@@ -119,13 +119,15 @@ def train(path, groups, replay, paired):
             "parameters": model.n_params()}
 
 
-def measure(model, groups, old, raw):
+def measure(model, groups, old, raw, *, predictor=None, domains=("dossiers", "mesures")):
+    predict = reader.predict if predictor is None else predictor
+
     def evaluate(group, flipped):
         rows = []
         for c in group:
             passages = c.passages[::-1] if flipped else c.passages
             src = (1-c.source if flipped else c.source) if c.source is not None else None
-            pred, copies = reader.predict(model, passages, c.question)
+            pred, copies = predict(model, passages, c.question)
             rows.append({"source": src, "word": c.word, "pred": pred,
                          "oracle_copy": None if src is None else copies[src]})
         return rows
@@ -135,7 +137,7 @@ def measure(model, groups, old, raw):
 
     totals = dict(scenes=0, paired=0, paired_reversed=0, ambiguous_clarified=0, source=0, oracle_copy=0,
                   exact=0, false_clarifications=0)
-    by_domain = [{"scenes": 0, "paired": 0} for _ in TRANSFER]
+    by_domain = [{"scenes": 0, "paired": 0} for _ in domains]
     for i, group in enumerate(groups):
         rows, rev = evaluate(group, False), evaluate(group, True)
         ok = all(correct(r) for r in rows[:2])
@@ -153,14 +155,14 @@ def measure(model, groups, old, raw):
         raw.write(json.dumps({"scene": i, "original": rows, "reversed": rev}, ensure_ascii=False) + "\n")
     retained = previous = correct_old = 0
     for c, was_correct in old:
-        pred, _ = reader.predict(model, c.passages, c.question)
+        pred, _ = predict(model, c.passages, c.question)
         hit = pred["source"] == 0 and pred["answer"] == c.word
         retained += was_correct and hit
         previous += was_correct
         correct_old += hit
         raw.write(json.dumps({"retention": c.question, "passage": c.passages[0], "word": c.word,
                               "previous_correct": was_correct, "pred": pred}, ensure_ascii=False) + "\n")
-    return {**totals, "by_domain": dict(zip(("dossiers", "mesures"), by_domain)),
+    return {**totals, "by_domain": dict(zip(domains, by_domain)),
             "retained": retained, "previous_correct": previous, "correct_old": correct_old, "old": len(old)}
 
 
@@ -169,7 +171,7 @@ def passes(scores):
             and scores["retained"] == scores["previous_correct"] == 18)
 
 
-def run(out):
+def limit_training_memory():
     if sys.platform != "linux":
         raise ValueError("LC-01 training requires Linux for the measured address-space limit")
     import resource
@@ -178,6 +180,13 @@ def run(out):
     ceiling = min([512*MIB] + [n for n in (soft, hard) if n != resource.RLIM_INFINITY])
     resource.setrlimit(resource.RLIMIT_AS, (ceiling, hard))
     backend.set_threads(1)
+    return ceiling
+
+
+def run(out):
+    import resource
+
+    ceiling = limit_training_memory()
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
     start = time.monotonic()
     groups = [tuple(c.example() for c in group) for group in scenes(False)]

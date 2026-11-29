@@ -7,6 +7,22 @@ résumés, de code ou de prose ; il ne remplace pas le moteur du chat.
 
 ## Essayer dans le dépôt
 
+**Essai immédiat, sans entraînement ni clé administrateur**, depuis la racine du dépôt :
+
+```sh
+python3 -m genesis.lm.anchor_reader --model docs/science/lecture-contrastive/lc02/reader \
+  --passage "Le badge de Lina porte le code ocre." --passage "Le badge de Sam porte le code azur." \
+  --question "Quel code porte le badge de Sam ?"
+```
+
+Le résultat est `{"source": 1, "answer": "azur", "clarify": false}`. Remplacer `Sam`
+par `Lina` donne `ocre`. Sans nom (`Quel est le code du badge ?`), le lecteur demande
+une précision. Le [manifeste](lecture-contrastive/lc02/reader/reader.json) lie les deux
+petits fichiers de poids par empreinte. Ce paquet de recherche n'est pas installé dans
+le registre du chat ; les empreintes n'équivalent pas à une signature administrative.
+
+### Reproduire les entraînements
+
 Depuis la racine du dépôt sous Linux, choisir un **nouveau** dossier pour les poids :
 
 ```sh
@@ -16,6 +32,8 @@ python3 -m genesis.lm.contrast_reader --weights runs/lecture-contrastive-lc01/pa
   --passage "Le badge de Lina porte le code ocre." \
   --passage "Le badge de Sam porte le code azur." \
   --question "Quel code porte le badge de Sam ?"
+GENESIS_NN_THREADS=1 GENESIS_NN_BACKEND=c timeout 120s \
+  python3 -m tools.target_reading --parent runs/lecture-contrastive-lc01 --out runs/lecture-cible-lc02
 ```
 
 Changer `Sam` en `Lina`, puis essayer `Quel est le code du badge ?`. `source` est
@@ -86,3 +104,56 @@ paires. En exécution locale : 35 248 Kio de RSS maximal et 9,24 s pour la compa
 Après rechargement du candidat, l'exemple interactif ci-dessus a rendu `azur` pour Sam,
 `ocre` pour Lina et la clarification pour la consigne sans cible. Ces trois réponses ne
 remplacent pas la mesure sur les 100 scènes.
+
+## LC-02 : mesurer la correction de sélection
+
+Le [second protocole](lecture-contrastive/protocole-cible.md) a été fixé **après** LC-01,
+avant la nouvelle réserve. Le candidat ne réentraîne pas la copie. Il apprend à repérer
+les mots qui changent entre deux questions d'entraînement ; lors de l'utilisation il
+ne voit qu'une question. Le [lecteur](../../genesis/lm/anchor_reader.py) lie les mots
+désignés aux passages par égalité, ou demande une précision faute de passage unique.
+Il n'apprend pas une grammaire générale du français.
+
+**Diagnostic supplémentaire prévu après gel** : rejouer aussi la validation d'origine des
+47 scènes à deux objets sur les poids historiques et LC-02 inchangés. Pour le lecteur
+extractif, séparer les deux phrases sources par leur ponctuation et ignorer seulement
+le point final de la réponse ; le GPT historique reste génératif. Ne pas utiliser ce
+rejeu connu pour changer les poids, le seuil, ou le résultat primaire LC-02.
+
+![Désignation de la cible et réemploi du lecteur de mots](lecture-contrastive/lecteur-cible.svg)
+
+**Journal d'exécution.** Protocole gelé (`f0ba907d33d5ae8d727e635f6e2eab6e02f70f6de245cca06e5f20d108f6d66a`).
+Implémentation et contrôles sur mots cibles, absence d'oracle et poids remplacés ;
+entraînement du MLP de 82 paramètres, sauvegarde puis relecture avant la mesure.
+[Rapport LC-02](lecture-contrastive/lc02/report.json), SHA-256
+`a8a653495cb5f337da04e02ff3f74905b93264285a10dcbe9f3e764acb6bd5b7` ;
+[prédictions de tous les bras](lecture-contrastive/lc02/predictions.jsonl.gz),
+SHA-256 `0fb781a8f52ea85e8c692a7e52138ab2b952c66935d6fa305c847fb4c90fa6b3`.
+Le [script de notation](../../tools/target_reading.py) utilise le même barème que LC-01.
+Le code exact du premier essai, avant ce partage de barème, est dans le commit `7d173e3`.
+
+| Nouvelle réserve LC-02 | LC-01 mélangé | LC-01 contrastif | Contrôle « mot rare » | LC-02 neuronal |
+|---|---:|---:|---:|---:|
+| Scènes avec les deux bonnes réponses et sources / 100 | 64 | 59 | 76 | **76** |
+| Sources exactes / 200 | 176 | 130 | 188 | **188** |
+| Copies exactes avec source donnée / 200 | 176 | 176 | 176 | 176 |
+| Réponses et sources exactes, de bout en bout / 200 | 164 | 130 | 176 | 176 |
+| Clarifications / 100 consignes ambiguës | 91 | 83 | 96 | **96** |
+| Réponses précédemment correctes conservées / 18 | 18 | 18 | 18 | **18** |
+| Paires exactes si la question demande d'ignorer un distracteur / 100 | 0 | 0 | 0 | **0** |
+
+LC-02 réussit 50/50 paires « bibliothèque » et 26/50 paires « atelier ». L'inversion
+des passages ne change pas le total. La tête améliore la sélection par rapport aux lecteurs
+LC-01, mais **ne dépasse pas le contrôle lexical**. Avec 76/100, le critère préannoncé
+de 80 n'est pas atteint. Le cas où il faut ignorer un mot montre une limite : repérer
+un mot partagé n'est pas comprendre une négation. Pic de RSS LC-02 : 34 084 Kio ;
+aucun processus d'entraînement permanent et aucune activation.
+
+**Retour au symptôme d'origine, hors critère primaire.** Les [deux prédictions pour chaque
+scène](lecture-contrastive/lc02/reference.json) donnent **0/47** paires au TinyGPT
+génératif historique et **47/47** au lecteur extractif LC-02. Le JSON brut a pour
+SHA-256 `77d85b3d1e7d18f2299ab907c037b8f664a2a39dc80ff6591bbed94470b4b09e` et relie
+l'empreinte des poids historiques à celle de la population de validation. Même contenu,
+mais formats différents : on ne peut pas attribuer le gain à la seule perte contrastive.
+Le lecteur résout ce problème de référence, **pas** la compréhension générale des consignes.
+Ne pas réentraîner sur ces échecs puis présenter le même lot comme un nouveau test.
