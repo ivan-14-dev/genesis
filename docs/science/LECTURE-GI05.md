@@ -22,8 +22,9 @@ document original. `--stdin` accepte aussi une note ; `--event carénage` permet
 de préciser un **mot déjà présent dans la question**, sans contourner le refus
 des mentions absentes ou répétées dans la note. Les codes de sortie sont 0 pour
 un extrait proposé, 1 pour `insufficient` et 2 pour une entrée ou un modèle
-invalide. Les deux réponses possibles ont `verified: false`. Rien n'est activé
-dans le chat ou le serveur, et aucun document n'est conservé.
+invalide. Les deux réponses possibles ont `verified: false`. Cette commande ne
+conserve aucun document. Le [chat](../../README.md#chat-entry-point) propose aussi
+le lecteur : dans ce cas, la note fait partie de l’historique de la conversation.
 
 ## Expérience
 

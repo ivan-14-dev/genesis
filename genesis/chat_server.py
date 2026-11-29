@@ -46,7 +46,7 @@ from urllib.parse import parse_qs, urlparse
 
 from . import governance
 from .agent import Genesis
-from .chat import ChatEngine
+from .chat import ChatEngine, InvalidChatInput
 from .metacognition import Metacognition
 
 MAX_BODY = 16 * 1024
@@ -198,10 +198,10 @@ def make_handler(engine: ChatEngine, allow_hosts: Iterable[str] = (), expected_p
                 return None
             return governance.Guard(policy, engine.ltm, actor, role)
 
-        def _call(self, guard, fn, *args):
+        def _call(self, guard, fn, *args, **kwargs):
             with lock:
                 engine.guard = guard
-                return fn(*args)
+                return fn(*args, **kwargs)
 
         # -------------------------------------------------------------- GET
         def do_GET(self):
@@ -331,7 +331,13 @@ def make_handler(engine: ChatEngine, allow_hosts: Iterable[str] = (), expected_p
                     text = data.get("text")
                     if not isinstance(text, str) or not text.strip():
                         return self._send(400, {"error": "text required"})
-                    return self._send(200, self._call(guard, engine.send, int(m.group(1)), text, data.get("lang")))
+                    try:
+                        result = self._call(guard, engine.send, int(m.group(1)), text, data.get("lang"),
+                                            mode=data.get("mode", "chat"), document=data.get("document", ""),
+                                            event=data.get("event", ""))
+                    except InvalidChatInput as exc:
+                        return self._send(400, {"error": str(exc)})
+                    return self._send(200, result)
             except KeyError:
                 return self._send(404, {"error": "conversation not found"})
             except governance.PolicyDenied as exc:

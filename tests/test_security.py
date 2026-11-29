@@ -7,6 +7,7 @@ import json
 import sqlite3
 import threading
 import time
+from contextlib import closing
 from http.server import HTTPServer
 
 import pytest
@@ -65,6 +66,32 @@ def test_disabled_domain_refuses_even_teachers(agent):
     r = eng.send(cid, "Nala est un chat")["reply"]
     assert r["meta"]["intent"] == "policy-denied" and "désactivé" in r["text"]
     assert agent.ltm.count("knowledge") == 0
+
+
+@pytest.mark.parametrize("policy,action,fields", [
+    ({"roles": {"teacher": ["chat.read", "lm.generate"]}}, "lm.pilot", {}),
+    ({"default_role": "auditor"}, "lm.generate", {}),
+    ({"domains": {"lm": False}}, "lm.generate", {}),
+    ({"blocked_terms": ["hidden"]}, "chat.read", {"document": "hidden"}),
+    ({"blocked_terms": ["hidden"]}, "chat.read", {"event": "hidden"}),
+    ({"limits": {"max_message_chars": 12}}, "chat.read", {"document": "0123456789"}),
+])
+def test_pilot_http_policy_covers_all_fields(serve, policy, action, fields):
+    p = serve(policy)["port"]
+    cid = _http(p, "POST", "/api/conversations", {})[1]["id"]
+    url = f"/api/conversations/{cid}"
+    code, r, _ = _http(p, "POST", url + "/messages", {"mode": "cause", "text": "why?", "document": "note", **fields})
+    assert code == 200 and r["reply"]["meta"]["action"] == action
+    user = _http(p, "GET", url)[1]["messages"][0]
+    assert user["meta"]["refused"] and "why?" not in user["text"] and "hidden" not in user["text"]
+
+
+def test_pilot_respects_low_generation_budget_and_output_filter(agent):
+    q = "Écris en Python la fonction indiquée qui double x."
+    for engine, status in [(_engine(agent, limits={"max_generate_tokens": 1}), "limit"),
+                           (_engine(agent, blocked_terms=["return"]), "withheld")]:
+        r = engine.send(engine.new_conversation()["id"], q, mode="write", document="quartz")["reply"]
+        assert r["meta"]["status"] == status and "return" not in r["text"]
 
 
 def test_refused_message_content_is_not_stored(agent):
@@ -272,9 +299,11 @@ def test_login_form_sets_cookie_and_is_audited_and_rate_limited(serve):
     assert who["user"] == "admin" and "policy.install" in who["permissions"]
     assert "Max-Age=0" in _http(p, "POST", "/api/logout", {})[2].getheader("Set-Cookie")
 
-    logins = [(e["decision"], e["actor"]) for e in box["engine"].ltm.audit_entries() if e["action"] == "auth.login"]
+    with closing(LongTermMemory(box["db"], read_only=True)) as audit:
+        entries = audit.audit_entries()
+    logins = [(e["decision"], e["actor"]) for e in entries if e["action"] == "auth.login"]
     assert logins.count(("deny", "anonymous")) == 4 and logins.count(("allow", "admin")) == 1
-    assert pw not in json.dumps(box["engine"].ltm.audit_entries())
+    assert pw not in json.dumps(entries)
     codes = [_http(p, "POST", "/api/login", {"user": "admin", "password": pw})[0] for _ in range(6)]
     assert codes[:5] == [200] * 5 and codes[5] == 429  # 10 attempts per minute and per address
 

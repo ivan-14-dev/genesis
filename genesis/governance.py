@@ -38,6 +38,7 @@ ACTIONS = {
     "objects.teach": "label objects and teach constructions",
     "world.explore": "let GENESIS explore sandboxed worlds on its own",
     "lm.generate": "generate text with an approved in-house language model",
+    "lm.pilot": "use the fixed, release-bundled experimental inference modes in chat",
     "corpus.submit": "submit a document to the training corpus (pending admin approval)",
     "corpus.approve": "approve or reject corpus documents",
     "lm.train": "train an in-house language model on approved documents",
@@ -66,8 +67,8 @@ DEFAULT_POLICY = {
     "roles": {
         "admin": ["*"],
         "teacher": ["chat.read", "sequence.learn", "semantic.teach", "lexicon.teach", "objects.*",
-                    "world.explore", "lm.generate", "corpus.submit"],
-        "user": ["chat.read", "sequence.learn", "lm.generate"],
+                    "world.explore", "lm.generate", "lm.pilot", "corpus.submit"],
+        "user": ["chat.read", "sequence.learn", "lm.generate", "lm.pilot"],
         "auditor": ["chat.read", "audit.read"],
     },
     "domains": {d: True for d in DOMAINS},

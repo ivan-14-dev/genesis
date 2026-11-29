@@ -181,6 +181,47 @@ def test_http_semantic_learning_and_correction(server):
     assert say("Is Nala an animal?")["meta"]["status"] == "unknown"
 
 
+def test_http_native_pilots_and_saved_evidence(server):
+    cid = json.loads(_req(server + "/api/conversations", {"lang": "fr"})[1])["id"]
+    conv = f"{server}/api/conversations/{cid}"
+
+    def say(mode, text, doc="", **fields):
+        code, raw = _req(conv + "/messages", {"mode": mode, "text": text, "document": doc, **fields})
+        assert code == 200
+        reply = json.loads(raw)["reply"]
+        assert reply["meta"]["mode"] == mode and reply["meta"]["verified"] is False
+        return reply
+
+    note = "Au chantier, un treuil grippé retarde le levage ; le carénage attendra à cause de la marée haute."
+    question = "Qu’est-ce qui a retardé le carénage ?"
+    r = say("cause", question, note, event="carénage")
+    assert r["meta"]["status"] == "extract" and "la marée haute" in r["text"]
+    user, saved = json.loads(_req(conv)[1])["messages"]
+    doc = user["text"][slice(*user["meta"]["document_span"])]
+    assert doc == note and doc[slice(*saved["meta"]["span"])] == "la marée haute"
+    assert say("cause", question, "Le dossier reste ouvert.")["meta"]["status"] == "insufficient"
+    assert "def quartz(x):\n    return x * 2" in say("write", "Écris en Python la fonction indiquée qui double x.", "quartz")["text"]
+    assert "Écho : lune pâle" in say("notes", "Liste Écho puis Miroir.", "Miroir : sable gris. Écho : lune pâle.")["text"]
+    assert _req(conv + "/messages", {"text": "read", "mode": "cause"})[0] == 400
+    assert _req(conv + "/messages", {"text": "read", "mode": ["cause"]})[0] == 400
+    assert _req(conv + "/messages", {"text": "read", "mode": "cause", "document": 123})[0] == 400
+
+
+def test_reason_scene_is_private_to_one_conversation(engine):
+    first, other = (engine.new_conversation("fr")["id"] for _ in range(2))
+    question = "De quoi est rempli le pli qui aboutit chez Lise ?"
+    facts = "Lise reçoit le pli de Varo. Le pli de Varo contient du jade. Le pli de Tima contient du mica."
+    def reason(cid, text):
+        return engine.send(cid, text, mode="reason")["reply"]
+    assert reason(first, "contexte : " + facts)["meta"]["status"] == "stored"
+    assert reason(other, question)["meta"]["status"] == "no_context"
+    assert reason(first, question)["meta"]["source_ids"] == [1, 2]
+    assert reason(first, "Et si [1] : Lise reçoit le pli de Tima ?")["meta"]["source_ids"] == [1, 3]
+    assert reason(first, question)["meta"]["source_ids"] == [1, 2]
+    assert reason(first, "oublie")["meta"]["status"] == "cleared"
+    assert reason(first, question)["meta"]["status"] == "no_context"
+
+
 def test_http_object_workshop(server):
     _, body = _req(server + "/api/conversations", {"lang": "fr"})
     cid = json.loads(body)["id"]

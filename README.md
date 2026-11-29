@@ -1,9 +1,9 @@
 # GENESIS — an experimental cognitive architecture that learns from (almost) nothing
 
-GENESIS is a research prototype. It is **not** a chatbot and does **not** use any external or pretrained model:
-every model, tokenizer and weight it has is built and trained in this repository, on data its administrator
-approved (see [Governance](#governance-the-admin-sets-the-rules) and
-[In-house language model](#in-house-language-model-built-here-nothing-pretrained)). It starts
+GENESIS is a research prototype with a chat interface, **not a general-purpose assistant**. It uses no
+external language service. Its experimental chat modes ship small models trained in this repository;
+the separate [in-house completion model](#in-house-language-model-built-here-nothing-pretrained) is
+trained on locally approved data and activated by the administrator. The default cognitive agent starts
 with a few innate computational primitives: integer `+ − × mod`, equality/conditional selection, and the
 constants 0–3. From there it builds its own model of small worlds whose rules are sampled from a seed and
 hidden from it. It works by observing, predicting, choosing informative experiments, and remembering what it
@@ -103,6 +103,25 @@ $G chat --db runs/demo.db --admin-pub ~/.genesis/admin.pub   # refuses to start 
 ```
 
 ## Chat entry point
+
+The web composer offers **Conversation** (the usual symbolic chat) and four experimental local engines.
+Choose an engine, or load its editable French example to get started. The interface is bilingual;
+the pilot models were evaluated on French inputs.
+
+| Mode / API value | What it does |
+|---|---|
+| Draft / `write` | GI-04R drafts from an instruction and optional document. If it rephrases the instruction it says so. Code is displayed, never run. |
+| Cause / `cause` | GI-05 proposes a passage and its character offsets `[start:end)` within the original document, or abstains. An optional `event` must be a word in the question. |
+| Reason / `reason` | R-02 + GC-01/02 follow short chains of French facts, cite them and handle `et si`, `corrige`, and `oublie`. Working scenes are private to a thread, held in memory (32 most recently used), and lost on server restart. The transcript persists. |
+| Structured notes / `notes` | GI-02 reads a short structured note and drafts from selected spans; if it cannot isolate a passage, it says so. |
+
+`POST /api/conversations/<id>/messages` accepts `{"mode":"notes","text":"Liste Écho puis Miroir.","document":"Miroir : sable gris. Écho : lune pâle."}`.
+Omit `mode` to use the unchanged conversation API; `document` is required for `cause` and `notes`.
+Pilot replies carry `meta.mode`, `status`, and `verified:false`; their inputs and outputs are transcripts, not
+training data or validated knowledge. Models load on first use from bundled, digest-checked files, with no network
+download. The signed registry for `complete: …` is separate and unchanged. Pilots require **both** `lm.generate`
+and `lm.pilot`, with the `lm` domain enabled. Existing signed roles granting only `lm.generate` can opt in by
+adding `lm.pilot` and installing the updated signed policy. No weight selection or training is exposed over HTTP.
 
 `python -m genesis chat` serves a ChatGPT-style page: a sidebar with persistent conversation history, message
 bubbles, suggestions, FR/EN. **No external language model is behind it.** GENESIS is born with an **innate

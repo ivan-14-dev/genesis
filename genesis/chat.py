@@ -28,6 +28,7 @@ from typing import Callable, Optional
 
 from .adapters import SEQ_VARS, Outcome, Query, Situation
 from . import governance, language
+from . import chat_pilots
 from .curiosity import Curiosity
 from .governance import PolicyDenied
 from .language import FUNCTION, INT_RE, Parse
@@ -178,6 +179,10 @@ class UserSequenceAdapter:
         self.agent.remember_term(self.key_, outcome.targets[self.key_])
 
 
+class InvalidChatInput(ValueError):
+    """Malformed fields in a user request, safe to report to the client."""
+
+
 class ChatEngine:
     """Turns a message into an action of the agent and an answer grounded in its memory.
 
@@ -193,6 +198,7 @@ class ChatEngine:
         self.guard = guard or governance.Guard(governance.load_policy(self.ltm), self.ltm)
         self.lexicon = Lexicon(self.ltm, TEACHABLE, lambda: agent.session, ignore=YES | NO)
         self.semantic = SemanticDialogue(agent)
+        self.pilots = chat_pilots.Pilots()
         self.objects = ObjectDialogue(agent, object_factory)
         self.semantic.require = self.objects.require = self._require
 
@@ -227,29 +233,47 @@ class ChatEngine:
             raise KeyError(cid)
         return self.ltm.messages(cid)
 
-    def send(self, cid: int, text: str, lang_hint: Optional[str] = None) -> dict:
+    def send(self, cid: int, text: str, lang_hint: Optional[str] = None, *, mode="chat", document="", event="") -> dict:
         conv = self.conversation(cid)
         if conv is None:
             raise KeyError(cid)
         text = (text or "").strip()
         if not text:
-            raise ValueError("empty message")
+            raise InvalidChatInput("empty message")
+        if mode not in ("chat", *chat_pilots.MODES) or not isinstance(document, str) or not isinstance(event, str):
+            raise InvalidChatInput("invalid mode, document or event")
+        if ((mode == "chat" and document) or (mode != "cause" and event)
+                or mode in ("cause", "notes") and not document.strip()):
+            raise InvalidChatInput("unexpected or missing document/event for this mode")
+        transcript = text + ("\n\n" + document if document else "") + ("\n[" + event + "]" if event else "")
+        if mode != "chat" and any(not ch.isprintable() and ch not in "\t\r\n" for ch in transcript):
+            raise InvalidChatInput("unexpected control character in input")
         gen = GENERATE_RE.match(text)
         # The prompt may be in any language: the command word decides the language of the reply.
         lang = (("en" if gen.group(1).lower() in ("complete", "generate") else "fr") if gen
                 else detect_lang(text[:MAX_TEXT], conv.get("lang") or lang_hint))
         try:
             self.guard.require("chat.read", f"conversation:{cid}")
-            self.guard.check_text(text)
+            self.guard.check_text(transcript)
+            if mode != "chat":
+                self.guard.require("lm.generate", f"pilot:{mode}")
+                self.guard.require("lm.pilot", f"pilot:{mode}")
         except PolicyDenied as exc:
             # The refused content is not stored: it may be exactly what the admin wants kept out of memory.
             user = self.ltm.add_message(cid, "user", _t(lang, "[message refusé par la politique]",
                                                         "[message refused by policy]"), {"refused": exc.reason})
             reply, meta = self.denied(exc, lang)
         else:
-            user = self.ltm.add_message(cid, "user", text)
+            fields = {"mode": mode} if mode != "chat" else {}
+            if document:
+                start = len(text) + 2
+                fields["document_span"] = [start, start + len(document)]
+            user = self.ltm.add_message(cid, "user", transcript, fields)
             try:
-                reply, meta = self.respond(cid, text, lang)
+                if mode == "chat":
+                    reply, meta = self.respond(cid, text, lang)
+                else:
+                    reply, meta = self.pilots.respond(mode, text, document, event, lang, self.guard, cid)
             except PolicyDenied as exc:
                 reply, meta = self.denied(exc, lang)
         meta = {"lang": lang, **meta}
