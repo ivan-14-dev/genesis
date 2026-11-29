@@ -44,6 +44,8 @@ problème ne se limite pas à des sujets inconnus. Le réseau peine à sélectio
 recopier des groupes de mots ; le budget d'entraînement ne fonde aucune conclusion
 sur ce que ferait un modèle plus grand.
 
+Suite : [GI-02 — apprendre à extraire un passage avant de rédiger](INSTRUCTION-GI02.md).
+
 [Protocole prospectif](instruction-gi01/protocole.md) · [réserve](instruction-gi01/reserve.json) ·
 [entraînement](../../tools/train_instruction.py) · [évaluation](../../tools/evaluate_instruction.py) ·
 [tests](../../tests/test_instruction.py) · [diagramme éditable](instruction-gi01/instruction.drawio) ·

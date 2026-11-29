@@ -89,9 +89,12 @@ class Codec:
 
 
 def draft(model, codec, instruction, document="", limit=MAX_NEW):
+    return decode_prompt(model, codec, codec.prompt(instruction, document), limit)
+
+
+def decode_prompt(model, codec, prompt, limit=MAX_NEW):
     if type(limit) is not int or not 1 <= limit <= MAX_NEW:
         raise ValueError(f"output budget must be 1–{MAX_NEW} tokens")
-    prompt = codec.prompt(instruction, document)
     seq, out = list(prompt.ids), []
     budget = min(limit, model.config["block_size"] - len(seq) + 1)
     stopped = False
@@ -125,7 +128,17 @@ def load(directory):
     if (not isinstance(doc, dict) or set(doc) != {"version", "tokenizer", "frequent", "addresses", "weights_sha256"}
             or doc["version"] != "GI-01" or type(doc["addresses"]) is not bool):
         raise ValueError("invalid GI-01 manifest")
-    tok, words = doc["tokenizer"], doc["frequent"]
+    codec = read_codec(doc["tokenizer"], doc["frequent"], doc["addresses"])
+    raw = _read(directory/"instruction.gnnw", 1024*1024)
+    if digest(raw) != doc["weights_sha256"]:
+        raise ValueError("GI-01 weights differ from their manifest")
+    model = loads(raw)
+    if type(model) is not TinyGPT or model.config != config(codec.tok.vocab_size):
+        raise ValueError("incompatible GI-01 architecture")
+    return model, codec
+
+
+def read_codec(tok, words, addresses):
     if (not isinstance(tok, dict) or tok.get("specials") != list(SPECIALS)
             or not isinstance(tok.get("merges"), list) or len(tok["merges"]) > 512
             or not isinstance(words, list) or len(words) > 1024
@@ -139,23 +152,21 @@ def load(directory):
                 or sizes[pair[0]] + sizes[pair[1]] > 256):
             raise ValueError("invalid or oversized BPE merge")
         sizes.append(sizes[pair[0]] + sizes[pair[1]])
-    tokenizer = BPETokenizer.from_dict(tok)
-    raw = _read(directory/"instruction.gnnw", 1024*1024)
-    if digest(raw) != doc["weights_sha256"]:
-        raise ValueError("GI-01 weights differ from their manifest")
-    model = loads(raw)
-    if type(model) is not TinyGPT or model.config != config(tokenizer.vocab_size):
-        raise ValueError("incompatible GI-01 architecture")
-    return model, Codec(tokenizer, words, doc["addresses"])
+    return Codec(BPETokenizer.from_dict(tok), words, addresses)
 
 
 def cli(args):
     document = sys.stdin.read(MAX_CHARS+1) if args.stdin else args.text
-    reply = draft(*load(args.model), args.instruction, document, args.max_new)
+    if args.spans:
+        from . import span_instruction
+        reply = span_instruction.load(args.model).draft(args.instruction, document, args.max_new)
+    else:
+        reply = draft(*load(args.model), args.instruction, document, args.max_new)
     if args.json:
         print(json.dumps(reply, ensure_ascii=False))
     else:
         labels = {"draft": "Brouillon non vérifié", "limit": "Brouillon incomplet (limite atteinte)",
-                  "empty": "Le modèle n'a produit aucun texte", "invalid": "Sortie du modèle invalide"}
+                  "empty": "Le modèle n'a produit aucun texte", "invalid": "Sortie du modèle invalide",
+                  "insufficient": "Passage source non identifié de façon unique"}
         print(labels[reply["status"]] + (": " + reply["text"] if reply.get("text") else ""))
     return 0 if reply["status"] == "draft" else 1
