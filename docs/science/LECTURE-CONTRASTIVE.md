@@ -131,6 +131,9 @@ entraînement du MLP de 82 paramètres, sauvegarde puis relecture avant la mesur
 SHA-256 `0fb781a8f52ea85e8c692a7e52138ab2b952c66935d6fa305c847fb4c90fa6b3`.
 Le [script de notation](../../tools/target_reading.py) utilise le même barème que LC-01.
 Le code exact du premier essai, avant ce partage de barème, est dans le commit `7d173e3`.
+Les sources LC-02 mesurées sont dans `7bb3c90`. Après gel, le lanceur LC-01 a été
+corrigé pour refuser une plateforme non Linux avant d'importer `resource` ; aucune
+modification des poids, du barème ou des résultats.
 
 | Nouvelle réserve LC-02 | LC-01 mélangé | LC-01 contrastif | Contrôle « mot rare » | LC-02 neuronal |
 |---|---:|---:|---:|---:|

@@ -1,4 +1,5 @@
 from collections import Counter
+import sys
 
 import pytest
 
@@ -7,6 +8,14 @@ from genesis.nn.models import TinyGPT
 from genesis.nn.serialize import save
 from genesis.nn.tensor import Tensor
 from tools import contrast_reading as study
+
+
+def test_training_refuses_unsupported_platform_before_allocating(tmp_path, monkeypatch):
+    monkeypatch.setattr(sys, "platform", "win32")
+    monkeypatch.setitem(sys.modules, "resource", None)
+    with pytest.raises(ValueError, match="requires Linux"):
+        study.run(tmp_path / "study")
+    assert not (tmp_path / "study").exists()
 
 
 def test_encoding_preserves_identity_relations_not_domains_or_labels():

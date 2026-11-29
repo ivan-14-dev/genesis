@@ -184,9 +184,9 @@ def limit_training_memory():
 
 
 def run(out):
+    ceiling = limit_training_memory()
     import resource
 
-    ceiling = limit_training_memory()
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
     start = time.monotonic()
     groups = [tuple(c.example() for c in group) for group in scenes(False)]
