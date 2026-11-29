@@ -7,70 +7,11 @@ from pathlib import Path
 import time
 
 from genesis.lm import relation_reader as rr
+from genesis.lm.relation_lessons import agree, fact_frame, question_frame
 from genesis.nn.models import MLPClassifier
 from genesis.nn.serialize import digest, save
 from genesis.nn.train import train_classifier
 from tools.contrast_reading import limit_training_memory
-
-
-def align(parts, arguments):
-    replacements = {}
-    covered = set()
-    for words, marker in arguments:
-        positions = [i for i in range(len(parts)) if parts[i:i + len(words)] == words]
-        if len(positions) != 1:
-            raise ValueError("demonstration must uniquely align each argument")
-        i = positions[0]
-        span = set(range(i, i + len(words)))
-        if covered & span:
-            raise ValueError("overlapping argument annotations")
-        covered.update(span)
-        replacements[i] = marker
-    pattern = " ".join(replacements.get(i, w) for i, w in enumerate(parts)
-                       if i in replacements or i not in covered)
-    return pattern, min(replacements)
-
-
-def fact_frame(sentence, triple):
-    left, relation, right = triple
-    parts = rr.tokens(sentence)
-    a, b = rr.tokens(left), rr.tokens(right)
-    kinds = rr.slot_type(a), rr.slot_type(b)
-    if not all(kinds):
-        raise ValueError("unsupported annotated noun phrase")
-    frame, first = align(parts, ((a, kinds[0]), (b, kinds[1])))
-    reverse = parts[first:first + len(b)] == b
-    return frame, f"{relation}:{int(reverse)}"
-
-
-def question_frame(question, graph, answer):
-    parts = rr.tokens(question)
-    candidates = []
-
-    def visit(nodes, path):
-        if path and nodes[-1] == answer:
-            candidates.append((nodes, path))
-        elif len(path) < 3:
-            for a, rel, b in graph:
-                if a == nodes[-1] and b not in nodes:
-                    visit((*nodes, b), (*path, rel))
-
-    for anchor in sorted({a for a, _, _ in graph if a in parts}):
-        visit((anchor,), ())
-    if len(candidates) != 1:
-        raise ValueError("question demonstration does not identify a unique anchor and path")
-    nodes, path = candidates[0]
-    arguments = [((nodes[0],), "@start")]
-    step = -1
-    for i, node in enumerate(nodes[1:]):
-        group = node.split()
-        if rr.slot_type(group) == "@owned" and group[1] in parts:
-            if step >= 0:
-                raise ValueError("ambiguous noun-kind constraint in question")
-            arguments.append(((group[1],), "@kind"))
-            step = i
-    frame, _ = align(parts, arguments)
-    return frame, [list(path), step]
 
 
 def demonstrations():
@@ -95,11 +36,6 @@ def demonstrations():
                      (f"Quel signe {name} permet-il de retrouver", sign),
                      (f"En partant de {name}, quel signe verra-t-on", sign)]
         yield facts, graph, questions
-
-
-def agree(table, frame, meaning):
-    if table.setdefault(frame, meaning) != meaning:
-        raise ValueError(f"inconsistent demonstrations for {frame}")
 
 
 def train(out):

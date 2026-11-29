@@ -61,6 +61,8 @@ Le lecteur ne complète ni un pronom libre ni une clause inconnue. Maximum : 12 
 4 096 caractères, trois relations. Ni génération générale, ni auto-modification.
 [Schéma éditable](relations-r02/relations.drawio) · [Aperçu](relations-r02/relations.svg).
 
+Suite : [GC-01 — apprendre une leçon d'un autre domaine et générer une réponse citée](GENERATION-GC01.md).
+
 ## Traçabilité
 
 [Protocole antérieur à la mesure](relations-r02/protocole.md) ·

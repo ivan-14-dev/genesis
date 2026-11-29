@@ -128,12 +128,20 @@ def main(argv=None) -> int:
     reason.add_argument("--model", required=True, help="directory containing a frozen R-02 reader")
     reason.add_argument("--text", help="facts then question; otherwise read one independent story per line")
     reason.add_argument("--json", action="store_true", help="include directed relations and exact source spans")
+    reason.add_argument("--compose", help="opt in to a frozen GC-01 French generator (directory)")
+    reason.add_argument("--lesson", help="local JSON teaching examples for a new domain; requires --compose")
+    reason.add_argument("--style", choices=("bref", "explique"), help="generated answer style; requires --compose")
     from .cli_admin import add_parsers, run as run_admin
     add_parsers(sub)
     args = ap.parse_args(argv)
     if args.cmd == "reason":
         from .lm import relation_reader
         try:
+            if args.compose:
+                from .lm import grounded_reply
+                return grounded_reply.cli(args)
+            if args.lesson or args.style:
+                ap.error("--lesson and --style require --compose")
             return relation_reader.cli(args)
         except (OSError, ValueError) as exc:
             ap.exit(2, f"genesis reason: {exc}\n")

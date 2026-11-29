@@ -209,11 +209,12 @@ def render(reply):
     return f'Je ne sais pas interpréter : « {reply["source"]["text"]} »'
 
 
-def cli(args):
-    reader = load_bundle(args.model)
+def cli(args, *, reader=None, display=render):
+    if reader is None:
+        reader = load_bundle(args.model)
     def reply(text):
         answer = reader.answer(text)
-        print(json.dumps(answer, ensure_ascii=False) if args.json else render(answer))
+        print(json.dumps(answer, ensure_ascii=False) if args.json else display(answer))
     if args.text is not None:
         reply(args.text)
     else:

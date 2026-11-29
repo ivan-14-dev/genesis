@@ -1,0 +1,12 @@
+{
+  "protocol": "GC-01",
+  "manifest_sha256": "a42e3e7edfcdf96152bdcfe144d2a003662650b8da80fbf8ea76ed4814865ac1",
+  "updates": 768,
+  "examples": 16,
+  "parameters": 6600,
+  "threads": 1,
+  "as_limit_bytes": 536870912,
+  "peak_rss_kib": 34252,
+  "seconds": 2.25,
+  "trainer_sha256": "0b6038a21ac3760a94ea3cfb17dfdf30e1e96b0122aaa70dc5fddc93530ad854"
+}
