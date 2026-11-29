@@ -36,15 +36,15 @@ class InputBudget:
     size: int = 0
 
 
-def read_examples(path, codec, block_size, *, budget=None):
+def iter_examples(path, codec, block_size, *, budget=None):
     path = Path(path)
     if not path.is_file():
         raise ValueError("supply a regular JSONL file")
     budget = InputBudget() if budget is None else budget
-    examples, fingerprint = [], hashlib.sha256()
+    number = 0
     with path.open("rb") as stream:
         while raw := stream.readline(MAX_RECORD_BYTES + 1):
-            number = len(examples) + 1
+            number += 1
             budget.size += len(raw)
             budget.count += 1
             if len(raw) > MAX_RECORD_BYTES or budget.size > MAX_FILE_BYTES or budget.count > MAX_EXAMPLES:
@@ -66,10 +66,16 @@ def read_examples(path, codec, block_size, *, budget=None):
                     raise ValueError("target or complete example exceeds the generation budget")
             except (ValueError, RecursionError) as exc:
                 raise ValueError(f"line {number}: {exc}") from exc
-            examples.append((seq, len(prompt.ids) - 1))
-            fingerprint.update(raw)
-    if not examples:
+            yield row, (seq, len(prompt.ids) - 1), raw
+    if not number:
         raise ValueError("supply at least one authorized training example")
+
+
+def read_examples(path, codec, block_size, *, budget=None):
+    examples, fingerprint = [], hashlib.sha256()
+    for _, sample, raw in iter_examples(path, codec, block_size, budget=budget):
+        examples.append(sample)
+        fingerprint.update(raw)
     return examples, fingerprint.hexdigest()
 
 

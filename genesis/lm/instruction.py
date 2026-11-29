@@ -160,6 +160,11 @@ def cli(args):
     if args.spans:
         from . import span_instruction
         reply = span_instruction.load(args.model).draft(args.instruction, document, args.max_new)
+    elif args.paraphrases:
+        from .instruction_wording import Wording
+        model, codec = load(args.model)
+        guide = Wording.load(args.paraphrases, codec, model.config["block_size"])
+        reply = guide.draft(model, codec, args.instruction, document, args.max_new)
     else:
         reply = draft(*load(args.model), args.instruction, document, args.max_new)
     if args.json:
@@ -168,5 +173,7 @@ def cli(args):
         labels = {"draft": "Brouillon non vérifié", "limit": "Brouillon incomplet (limite atteinte)",
                   "empty": "Le modèle n'a produit aucun texte", "invalid": "Sortie du modèle invalide",
                   "insufficient": "Passage source non identifié de façon unique"}
+        if reply.get("wording", {}).get("status") == "rephrased":
+            print("Consigne reformulée : " + json.dumps(reply["wording"]["instruction_used"], ensure_ascii=True))
         print(labels[reply["status"]] + (": " + reply["text"] if reply.get("text") else ""))
     return 0 if reply["status"] == "draft" else 1

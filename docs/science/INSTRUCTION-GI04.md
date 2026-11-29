@@ -6,6 +6,8 @@ les mêmes cas. Avec révision il en conserve 16. Les deux candidats conservent
 aussi les 12 paires que GI-03 avait apprises. Aucun n'atteint les seuils
 annoncés pour les formulations écrites à part. Aucun changement dans le chat.
 
+Suite : [GI-04R — ce que change un guide de reformulation à poids identiques](INSTRUCTION-GI04R.md).
+
 ## Utiliser la révision
 
 `genesis adapt --replay CHEMIN.jsonl` remplace le quatrième exemple de chaque
