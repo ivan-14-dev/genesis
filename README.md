@@ -10,6 +10,8 @@ hidden from it. It works by observing, predicting, choosing informative experime
 learned along with the evidence for it. A designer-provided bilingual grammar and symbolic inference mechanism
 also let it acquire simple facts from teaching; these external assertions are never labelled as verified observations.
 
+- [Train and try the experimental contrastive reader](docs/science/LECTURE-CONTRASTIVE.md):
+  two questions about the same passages, measured without activating a chat model.
 - Architecture, scientific rationale, interfaces, memory model, curriculum, roadmap and risks:
   [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - Measured results on held-out seeds: [`docs/RESULTS.md`](docs/RESULTS.md)
