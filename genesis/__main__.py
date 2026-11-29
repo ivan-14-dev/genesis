@@ -144,6 +144,7 @@ def main(argv=None) -> int:
     adapt = sub.add_parser("adapt", help="train a separate instruction GPT on an authorized local JSONL file (Linux)")
     adapt.add_argument("--model", required=True, help="frozen write model to copy (without --spans)")
     adapt.add_argument("--examples", required=True, help="training JSONL: instruction, optional document, answer")
+    adapt.add_argument("--replay", help="authorized old training JSONL; replace one of four examples per update")
     adapt.add_argument("--out", required=True, help="new directory for the candidate; never activates it")
     adapt.add_argument("--steps", type=int, default=256, help="updates of four examples (1–1200)")
     from .cli_admin import add_parsers, run as run_admin
@@ -152,7 +153,7 @@ def main(argv=None) -> int:
     if args.cmd == "adapt":
         from .lm.instruction_adaptation import adapt as adapt_model
         try:
-            receipt = adapt_model(args.model, args.examples, args.out, args.steps)
+            receipt = adapt_model(args.model, args.examples, args.out, args.steps, replay=args.replay)
         except (OSError, ValueError) as exc:
             ap.exit(2, f"genesis adapt: {exc}\n")
         print(json.dumps(receipt))

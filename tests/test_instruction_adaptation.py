@@ -42,6 +42,28 @@ def test_bad_row_is_reported_instead_of_skipped_or_truncated(tmp_path, extra, re
         adaptation.read_examples(path, codec, 128)
 
 
+def test_replay_replaces_only_the_last_draw_on_every_update():
+    new, old = range(40), range(100, 130)
+    control = list(adaptation.batches(new, None, 12))
+    revised = list(adaptation.batches(new, old, 12))
+    assert all(c[:3] == r[:3] and len(r) == 4 and r[-1] in old for c, r in zip(control, revised))
+    assert revised == list(adaptation.batches(new, old, 12))
+
+
+@pytest.mark.parametrize("cap", ["MAX_EXAMPLES", "MAX_FILE_BYTES"])
+def test_replay_cannot_double_the_total_input_budget(tmp_path, monkeypatch, cap):
+    row = b'{"instruction":"Q","answer":"a"}\n'
+    new, old = tmp_path / "new", tmp_path / "old"
+    new.write_bytes(row * 2)
+    old.write_bytes(row)
+    monkeypatch.setattr(adaptation, cap, 2 if cap == "MAX_EXAMPLES" else 2 * len(row))
+    codec = lm.Codec(BPETokenizer(special_tokens=lm.SPECIALS), [], True)
+    budget = adaptation.InputBudget()
+    adaptation.read_examples(new, codec, 128, budget=budget)
+    with pytest.raises(ValueError, match="line 1: dataset budget exceeded"):
+        adaptation.read_examples(old, codec, 128, budget=budget)
+
+
 @pytest.mark.skipif(sys.platform != "linux", reason="training budget requires Linux")
 def test_adapt_cli_saves_a_separate_loadable_candidate_only(tmp_path):
     path, out = tmp_path / "examples", tmp_path / "copy"

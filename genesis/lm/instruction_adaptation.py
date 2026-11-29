@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from dataclasses import dataclass
 from pathlib import Path
 import random
 import time
@@ -29,16 +30,24 @@ def _unique_fields(pairs):
     return row
 
 
-def read_examples(path, codec, block_size):
+@dataclass
+class InputBudget:
+    count: int = 0
+    size: int = 0
+
+
+def read_examples(path, codec, block_size, *, budget=None):
     path = Path(path)
     if not path.is_file():
         raise ValueError("supply a regular JSONL file")
-    examples, fingerprint, total = [], hashlib.sha256(), 0
+    budget = InputBudget() if budget is None else budget
+    examples, fingerprint = [], hashlib.sha256()
     with path.open("rb") as stream:
         while raw := stream.readline(MAX_RECORD_BYTES + 1):
             number = len(examples) + 1
-            total += len(raw)
-            if len(raw) > MAX_RECORD_BYTES or total > MAX_FILE_BYTES or number > MAX_EXAMPLES:
+            budget.size += len(raw)
+            budget.count += 1
+            if len(raw) > MAX_RECORD_BYTES or budget.size > MAX_FILE_BYTES or budget.count > MAX_EXAMPLES:
                 raise ValueError(f"line {number}: dataset budget exceeded; nothing was truncated")
             try:
                 row = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_fields)
@@ -64,7 +73,17 @@ def read_examples(path, codec, block_size):
     return examples, fingerprint.hexdigest()
 
 
-def adapt(base, data, out, steps):
+def batches(examples, replay, steps):
+    rng, old_rng = random.Random(SEED), random.Random(SEED + 1)
+    for _ in range(steps):
+        batch = [rng.choice(examples) for _ in range(4)]
+        if replay is not None:
+            # Keep the first three new draws identical to the no-replay control at *every* step.
+            batch[-1] = old_rng.choice(replay)
+        yield batch
+
+
+def adapt(base, data, out, steps, *, replay=None):
     if type(steps) is not int or not 1 <= steps <= MAX_STEPS:
         raise ValueError(f"steps must be in [1, {MAX_STEPS}]")
     out = Path(out)
@@ -76,14 +95,21 @@ def adapt(base, data, out, steps):
     start = time.monotonic()
     model, codec = lm.load(base)
     initial = digest(dumps(model))
-    examples, file_hash = read_examples(data, codec, model.config["block_size"])
-    params, rng = model.parameters(), random.Random(SEED)
+    budget = InputBudget()
+    examples, file_hash = read_examples(data, codec, model.config["block_size"], budget=budget)
+    previous, replay_record = None, {}
+    if replay is not None:
+        try:
+            previous, old_hash = read_examples(replay, codec, model.config["block_size"], budget=budget)
+        except ValueError as exc:
+            raise ValueError(f"replay: {exc}") from exc
+        replay_record = {"replay_sha256": old_hash, "replay_examples": len(previous), "replay_per_batch": 1}
+    params = model.parameters()
     opt = AdamW(params, lr=0.0025)
-    for step in range(steps):
+    for step, batch in enumerate(batches(examples, previous, steps)):
         opt.lr = cosine_lr(step, steps, 0.0025, warmup=min(24, steps // 8))
         opt.zero_grad()
-        for _ in range(4):
-            seq, first = rng.choice(examples)
+        for seq, first in batch:
             logits = embedding(model.forward(seq[:-1]), range(first, len(seq) - 1))
             scale(cross_entropy(logits, seq[first + 1:]), 0.25).backward()
         clip_grad_norm(params, 1.0)
@@ -93,7 +119,8 @@ def adapt(base, data, out, steps):
     manifest = {"version": "GI-01", "frequent": sorted(codec.frequent), "addresses": codec.use_addresses,
                 "tokenizer": codec.tok.to_dict(), "weights_sha256": weights}
     encoded = json.dumps(manifest, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
-    receipt = {"version": "GI-03", "parent_weights_sha256": initial, "weights_sha256": weights,
+    receipt = {"version": "GI-04" if replay is not None else "GI-03", **replay_record,
+               "parent_weights_sha256": initial, "weights_sha256": weights,
                "manifest_sha256": digest(encoded.encode()), "dataset_sha256": file_hash, "examples": len(examples),
                "steps": steps, "batch": 4, "seed": SEED, "as_limit_bytes": cap, "threads": 1,
                "backend": backend.backend_name(), "seconds": round(time.monotonic() - start, 2),

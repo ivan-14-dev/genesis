@@ -6,6 +6,8 @@ document et la réponse souhaitée. Aucune liste de métiers, d'opérations ou d
 types de réponses dans [l'adaptateur](../../genesis/lm/instruction_adaptation.py).
 Le modèle de 31 136 paramètres reste un prototype, pas un assistant généraliste.
 
+Suite : [GI-04 — mesurer les paraphrases séparément et réduire l'oubli avec `--replay`](INSTRUCTION-GI04.md).
+
 ## Utiliser le candidat publié
 
 Depuis la racine du dépôt, sans réentraînement :
