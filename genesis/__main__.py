@@ -131,6 +131,7 @@ def main(argv=None) -> int:
     reason.add_argument("--compose", help="opt in to a frozen GC-01 French generator (directory)")
     reason.add_argument("--lesson", help="local JSON teaching examples for a new domain; requires --compose")
     reason.add_argument("--style", choices=("bref", "explique"), help="generated answer style; requires --compose")
+    reason.add_argument("--dialogue", action="store_true", help="keep a bounded, revisable scene in terminal memory")
     from .cli_admin import add_parsers, run as run_admin
     add_parsers(sub)
     args = ap.parse_args(argv)
@@ -138,10 +139,12 @@ def main(argv=None) -> int:
         from .lm import relation_reader
         try:
             if args.compose:
+                if args.dialogue and args.text is not None:
+                    ap.error("--dialogue reads turns from stdin; omit --text")
                 from .lm import grounded_reply
                 return grounded_reply.cli(args)
-            if args.lesson or args.style:
-                ap.error("--lesson and --style require --compose")
+            if args.lesson or args.style or args.dialogue:
+                ap.error("--lesson, --style and --dialogue require --compose")
             return relation_reader.cli(args)
         except (OSError, ValueError) as exc:
             ap.exit(2, f"genesis reason: {exc}\n")

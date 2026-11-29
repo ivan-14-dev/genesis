@@ -158,7 +158,7 @@ def load_bundle(directory):
     return Reader.from_model(facts, questions, loads(data))
 
 
-def split_story(text):
+def split_clauses(text):
     if not isinstance(text, str) or not 1 <= len(text) <= MAX_CHARS:
         return None
     clauses, pos = [], 0
@@ -167,7 +167,12 @@ def split_story(text):
             return None
         pos = match.end()
         clauses.append({"id": len(clauses) + 1, "start": match.start(1), "end": pos, "text": match[1]})
-    if (not 2 <= len(clauses) <= MAX_FACTS + 1 or text[pos:].strip() or clauses[-1]["text"][-1] != "?"
+    return clauses if clauses and not text[pos:].strip() else None
+
+
+def split_story(text):
+    clauses = split_clauses(text)
+    if (not clauses or not 2 <= len(clauses) <= MAX_FACTS + 1 or clauses[-1]["text"][-1] != "?"
             or any(c["text"][-1] not in ".;" for c in clauses[:-1])):
         return None
     return clauses
@@ -209,7 +214,7 @@ def render(reply):
     return f'Je ne sais pas interpréter : « {reply["source"]["text"]} »'
 
 
-def cli(args, *, reader=None, display=render):
+def cli(args, *, reader=None, display=render, prompt="Une histoire et sa question par ligne. Ctrl+D pour quitter."):
     if reader is None:
         reader = load_bundle(args.model)
     def reply(text):
@@ -219,7 +224,7 @@ def cli(args, *, reader=None, display=render):
         reply(args.text)
     else:
         if sys.stdin.isatty():
-            print("Une histoire et sa question par ligne. Ctrl+D pour quitter.", file=sys.stderr)
+            print(prompt, file=sys.stderr)
         for line in iter(lambda: sys.stdin.readline(MAX_CHARS + 2), ""):
             if len(line.rstrip("\n")) > MAX_CHARS:
                 raise ValueError(f"line exceeds {MAX_CHARS} characters; nothing was truncated")

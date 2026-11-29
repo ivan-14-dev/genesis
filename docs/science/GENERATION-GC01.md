@@ -17,6 +17,8 @@ les jetons émis et le texte final. Sans `--text`, entrer une histoire et une qu
 par ligne. Pas de base personnelle, d'écriture de faits, de réseau ni d'activation
 dans le chat. Le mode R-02 sans `--compose` reste inchangé.
 
+Option de dialogue : [conserver une scène, simuler une hypothèse et corriger un fait](DIALOGUE-GC02.md).
+
 ## Changer de domaine sans modifier le code
 
 Copier la [leçon atelier](generation-gc01/atelier.json). Chaque fait est un quadruplet

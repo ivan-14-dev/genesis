@@ -128,4 +128,9 @@ def cli(args):
     reader = lessons.extend(rr.load_bundle(args.model), builtin)
     if args.lesson:
         reader = lessons.extend(reader, read_json(args.lesson))
-    return rr.cli(args, reader=GroundedReader(reader, speaker, args.style or "explique"), display=render)
+    model = GroundedReader(reader, speaker, args.style or "explique")
+    if args.dialogue:
+        from . import working_dialogue
+        return rr.cli(args, reader=working_dialogue.Session(model), display=working_dialogue.render,
+                      prompt=working_dialogue.HELP)
+    return rr.cli(args, reader=model, display=render)
