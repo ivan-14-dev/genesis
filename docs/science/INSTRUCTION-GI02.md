@@ -6,6 +6,8 @@ progrès par rapport à [GI-01](INSTRUCTION-GI01.md), pas une démonstration de
 compréhension générale. Le pilote reste local et facultatif ; le chat, l'API
 et leurs modèles actifs ne changent pas.
 
+Suite : [GI-03 — adapter un même rédacteur aux exemples choisis par l'utilisateur](INSTRUCTION-GI03.md).
+
 ## Essai depuis la racine du dépôt
 
 ```sh

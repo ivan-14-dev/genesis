@@ -6,13 +6,13 @@ import gzip
 import io
 import json
 import random
-import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
 
 from genesis.lm import contrast_reader as reader
 from genesis.nn import backend
+from genesis.nn.budget import limit_training_memory
 from genesis.nn.models import TinyGPT
 from genesis.nn.optim import AdamW, clip_grad_norm, cosine_lr
 from genesis.nn.serialize import digest, dumps, save
@@ -21,7 +21,6 @@ from genesis.nn.tensor import scale
 
 RECORD = Path(__file__).resolve().parents[1] / "docs/science/lecture-contrastive"
 EPOCHS = 8
-MIB = 1024 * 1024
 
 
 @dataclass(frozen=True)
@@ -169,18 +168,6 @@ def measure(model, groups, old, raw, *, predictor=None, domains=("dossiers", "me
 def passes(scores):
     return (scores["scenes"] == 100 and scores["paired"] >= 80 and scores["ambiguous_clarified"] >= 90
             and scores["retained"] == scores["previous_correct"] == 18)
-
-
-def limit_training_memory():
-    if sys.platform != "linux":
-        raise ValueError("LC-01 training requires Linux for the measured address-space limit")
-    import resource
-
-    soft, hard = resource.getrlimit(resource.RLIMIT_AS)
-    ceiling = min([512*MIB] + [n for n in (soft, hard) if n != resource.RLIM_INFINITY])
-    resource.setrlimit(resource.RLIMIT_AS, (ceiling, hard))
-    backend.set_threads(1)
-    return ceiling
 
 
 def run(out):

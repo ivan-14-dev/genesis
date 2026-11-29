@@ -12,6 +12,8 @@ also let it acquire simple facts from teaching; these external assertions are ne
 
 - [Train and try the experimental contrastive reader](docs/science/LECTURE-CONTRASTIVE.md):
   two questions about the same passages, measured without activating a chat model.
+- [Teach the native instruction GPT with local JSONL examples](docs/science/INSTRUCTION-GI03.md):
+  `genesis adapt` trains a separate candidate; `genesis write` tries it without replacing the chat model.
 - Architecture, scientific rationale, interfaces, memory model, curriculum, roadmap and risks:
   [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - Measured results on held-out seeds: [`docs/RESULTS.md`](docs/RESULTS.md)

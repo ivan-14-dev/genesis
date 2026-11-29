@@ -141,9 +141,22 @@ def main(argv=None) -> int:
     source.add_argument("--stdin", action="store_true", help="read optional source text from standard input")
     writer.add_argument("--max-new", type=int, default=48, help="maximum output tokens (1–48)")
     writer.add_argument("--json", action="store_true")
+    adapt = sub.add_parser("adapt", help="train a separate instruction GPT on an authorized local JSONL file (Linux)")
+    adapt.add_argument("--model", required=True, help="frozen write model to copy (without --spans)")
+    adapt.add_argument("--examples", required=True, help="training JSONL: instruction, optional document, answer")
+    adapt.add_argument("--out", required=True, help="new directory for the candidate; never activates it")
+    adapt.add_argument("--steps", type=int, default=256, help="updates of four examples (1–1200)")
     from .cli_admin import add_parsers, run as run_admin
     add_parsers(sub)
     args = ap.parse_args(argv)
+    if args.cmd == "adapt":
+        from .lm.instruction_adaptation import adapt as adapt_model
+        try:
+            receipt = adapt_model(args.model, args.examples, args.out, args.steps)
+        except (OSError, ValueError) as exc:
+            ap.exit(2, f"genesis adapt: {exc}\n")
+        print(json.dumps(receipt))
+        return 0
     if args.cmd == "write":
         from .lm import instruction
         try:
