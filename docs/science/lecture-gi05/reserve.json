@@ -1,0 +1,98 @@
+[
+  {
+    "a": "vernissage",
+    "b": "récital",
+    "x": "la panne du monte-charge",
+    "y": "une fuite au plafond",
+    "question": "Pourquoi a-t-on dû retarder le {target} ?",
+    "document": "Le {a} a commencé en retard à cause de {x}. Pour le {b}, c’est {y} qui a retardé l’ouverture des portes."
+  },
+  {
+    "a": "bornage",
+    "b": "carottage",
+    "x": "une balise manquante",
+    "y": "un sentier inondé",
+    "question": "Sur le chantier, qu’est-ce qui a retardé le {target} ?",
+    "document": "Sur le chantier, {y} a retardé le {b}. Le {a}, lui, a dû attendre : {x} empêchait l’équipe de commencer."
+  },
+  {
+    "a": "battage",
+    "b": "pressurage",
+    "x": "une courroie rompue",
+    "y": "un moteur grippé",
+    "question": "Pour quelle raison le {target} a-t-il été reporté ?",
+    "document": "On a reporté le {a} en raison d’{x} et le {b} en raison d’{y}. Le hangar est resté ouvert."
+  },
+  {
+    "a": "ferrage",
+    "b": "parage",
+    "x": "un licol cassé",
+    "y": "une barrière coincée",
+    "question": "Qu’est-ce qui a empêché de commencer le {target} à l’heure ?",
+    "document": "À l’écurie, le {b} aurait commencé à l’heure sans {y}. C’est {x}, en revanche, qui a retardé le {a}."
+  },
+  {
+    "a": "remorquage",
+    "b": "renflouage",
+    "x": "un câble effiloché",
+    "y": "une forte houle",
+    "question": "Au port, pourquoi le {target} doit-il attendre ?",
+    "document": "Le {a} attendra : {x} nous empêche de commencer à l’heure. Pour le {b}, le retard est dû à {y}."
+  },
+  {
+    "a": "doublage",
+    "b": "mixage",
+    "x": "la panne de console",
+    "y": "la perceuse du voisin",
+    "question": "Au studio, à quoi attribue-t-on le retard pris par le {target} ?",
+    "document": "Le studio signale deux retards : le {b} à cause de {y}, puis le {a} à cause de {x}."
+  },
+  {
+    "a": "guillochage",
+    "b": "brunissage",
+    "x": "une lampe grillée",
+    "y": "un établi bancal",
+    "question": "Pourquoi le {target} n’a-t-il pas pu démarrer comme prévu ?",
+    "document": "À l’atelier, {x} a retardé le {a}, tandis que {y} a obligé les artisans à différer le {b}."
+  },
+  {
+    "a": "quadrille",
+    "b": "cotillon",
+    "x": "un archet brisé",
+    "y": "une latte descellée",
+    "question": "Qu’est-ce qui explique que le {target} ait commencé en retard ?",
+    "document": "C’est {y} qui a retardé le {b} et {x} qui a retardé le {a}. Les danseurs portaient du bleu."
+  },
+  {
+    "a": "soutirage",
+    "b": "foulage",
+    "x": "un tuyau fendu",
+    "y": "une cuve mal rincée",
+    "question": "À quoi tient le retard annoncé pour le {target} ?",
+    "document": "En cave, le {a} est remis à demain à cause d’{x}. Le {b} aussi a pris du retard, mais c’est {y} qui est en cause."
+  },
+  {
+    "a": "curage",
+    "b": "faucardage",
+    "x": "une vanne bloquée",
+    "y": "un ponton instable",
+    "question": "Quel problème a contraint l’équipe à remettre le {target} à plus tard ?",
+    "document": "Le canal reste fermé. En raison d’{y}, l’équipe a décalé le {b} ; elle a aussi repoussé le {a}, cette fois à cause d’{x}."
+  },
+  {
+    "a": "scrutin",
+    "b": "dépouillement",
+    "x": "un scellé manquant",
+    "y": "une évacuation imprévue",
+    "question": "Pourquoi le {target} a-t-il pris du retard ?",
+    "document": "Le {a} devait commencer à huit heures, mais {x} l’a retardé. C’est en revanche {y} qui a fait prendre du retard au {b}."
+  },
+  {
+    "a": "pentathlon",
+    "b": "décathlon",
+    "x": "un orage soudain",
+    "y": "un contrôle médical",
+    "question": "Pour quel motif a-t-il fallu décaler le {target} ?",
+    "document": "Au stade, {y} a contraint les organisateurs à décaler le {b}. Pour le {a}, l’attente est due à {x}."
+  }
+]

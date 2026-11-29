@@ -14,6 +14,8 @@ also let it acquire simple facts from teaching; these external assertions are ne
   two questions about the same passages, measured without activating a chat model.
 - [Teach the native instruction GPT with local JSONL examples](docs/science/INSTRUCTION-GI03.md):
   `genesis adapt` trains a separate candidate; `genesis write` tries it without replacing the chat model.
+- [Try the experimental French cause reader](docs/science/LECTURE-GI05.md):
+  `genesis extract-cause` proposes an exact source span or abstains.
 - Architecture, scientific rationale, interfaces, memory model, curriculum, roadmap and risks:
   [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - Measured results on held-out seeds: [`docs/RESULTS.md`](docs/RESULTS.md)

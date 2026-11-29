@@ -7,6 +7,8 @@ mais il réécrit à tort deux demandes sur huit hors tâche. **Le seuil de
 qualification n'est pas atteint.** L'option reste expérimentale et inactive
 par défaut.
 
+Étape suivante : [GI-05 — lecture avec extrait à l'appui et mesure des abstentions](LECTURE-GI05.md).
+
 ## Essayer
 
 Depuis la racine du dépôt :

@@ -143,6 +143,14 @@ def main(argv=None) -> int:
     source.add_argument("--stdin", action="store_true", help="read optional source text from standard input")
     writer.add_argument("--max-new", type=int, default=48, help="maximum output tokens (1–48)")
     writer.add_argument("--json", action="store_true")
+    cause = sub.add_parser("extract-cause", help="experimental French reader; return a proposed source extract")
+    cause.add_argument("--model", required=True, help="frozen GI-05 reader directory")
+    cause.add_argument("--question", required=True)
+    cause.add_argument("--event", help="explicitly identify one word from the question; it must occur once in the note")
+    note = cause.add_mutually_exclusive_group(required=True)
+    note.add_argument("--text", help="short note containing the activity named in the question")
+    note.add_argument("--stdin", action="store_true", help="read one note from standard input")
+    cause.add_argument("--json", action="store_true", help="include character offsets or an abstention reason")
     adapt = sub.add_parser("adapt", help="train a separate instruction GPT on an authorized local JSONL file (Linux)")
     adapt.add_argument("--model", required=True, help="frozen write model to copy (without --spans)")
     adapt.add_argument("--examples", required=True, help="training JSONL: instruction, optional document, answer")
@@ -152,6 +160,12 @@ def main(argv=None) -> int:
     from .cli_admin import add_parsers, run as run_admin
     add_parsers(sub)
     args = ap.parse_args(argv)
+    if args.cmd == "extract-cause":
+        from .lm import cause_reader
+        try:
+            return cause_reader.cli(args)
+        except (OSError, ValueError) as exc:
+            ap.exit(2, f"genesis extract-cause: {exc}\n")
     if args.cmd == "adapt":
         from .lm.instruction_adaptation import adapt as adapt_model
         try:
