@@ -124,9 +124,19 @@ def main(argv=None) -> int:
     ch.add_argument("--terminal", action="store_true", help="chat in the terminal instead of the browser")
     ch.add_argument("--allow-host", action="append", default=[], help="extra accepted Host header (repeatable)")
     ch.add_argument("--admin-pub", help="expected admin public key (file or hex); refuse to start otherwise")
+    reason = sub.add_parser("reason", help="experimental French story reader; no chat memory or network")
+    reason.add_argument("--model", required=True, help="directory containing a frozen R-02 reader")
+    reason.add_argument("--text", help="facts then question; otherwise read one independent story per line")
+    reason.add_argument("--json", action="store_true", help="include directed relations and exact source spans")
     from .cli_admin import add_parsers, run as run_admin
     add_parsers(sub)
     args = ap.parse_args(argv)
+    if args.cmd == "reason":
+        from .lm import relation_reader
+        try:
+            return relation_reader.cli(args)
+        except (OSError, ValueError) as exc:
+            ap.exit(2, f"genesis reason: {exc}\n")
     if args.cmd in ("admin", "audit", "corpus", "lm"):
         return run_admin(args)
     if getattr(args, "db", None) and args.cmd in ("improve", "approve", "rollback", "dashboard") \

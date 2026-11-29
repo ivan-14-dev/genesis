@@ -35,6 +35,8 @@ des mots copiables : cet échec n'est pas imputable au vocabulaire de sortie ou 
 une troncature. Le lecteur a sélectionné le passage sur Lise sans rejoindre celui
 qui donne le contenu du pli.
 
+Suite : [R-02 — relier les deux phrases, inverser un maillon et vérifier les citations](RELATIONS-R02.md).
+
 **Calcul et présentation.** Le chat ne donne ni 22 ni 34 pour les bacs de jetons,
 ni 12 ni 17 minutes pour le travail en parallèle ou en série. Les réponses libres
 du premier passage ont été relues : aucune bonne conclusion en prose n'était masquée
