@@ -378,73 +378,92 @@ def serve(db_path: str, host: str = "127.0.0.1", port: int = 8766,
 
 PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GENESIS</title>
+<meta name="color-scheme" content="dark"><title>GENESIS · Chat</title>
 <style>
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{display:flex;background:#212121;color:#ececec;font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+:root{--surface:#0c1a25;--border:#294454;--muted:#a2b7c3;--glow:#75e3ed;--amber:#f2bd78}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0}body{height:100dvh}
+body{display:flex;background:#09131d;color:#e5f1f5;font:16px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 button{font:inherit;color:inherit;cursor:pointer}
-#side{width:260px;flex:none;background:#171717;display:flex;flex-direction:column;padding:8px;transition:margin .2s}
+:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+#side{width:260px;flex:none;background:#08121b;border-right:1px solid var(--border);display:flex;flex-direction:column;padding:12px;transition:margin .2s}
 #side.hidden{margin-left:-260px}
 .side-top{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 10px}
 .icon-btn{background:none;border:0;border-radius:8px;padding:6px;display:flex;color:#b4b4b4}
 .icon-btn:hover{background:#2f2f2f;color:#fff}
-#new{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-radius:8px;padding:8px 10px;font-size:14px;text-align:left}
+#new{display:flex;align-items:center;gap:10px;width:100%;background:#10232f;border:1px solid var(--border);border-radius:12px;padding:9px 12px;font-size:14px;text-align:left}
 #new:hover{background:#2f2f2f}
-.logo{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;
- background:conic-gradient(from 200deg,#10a37f,#3b82f6,#a855f7,#10a37f)}
-.hist-label{font-size:12px;color:#8e8e8e;padding:16px 10px 6px;font-weight:600}
+.logo{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 13px ui-monospace,monospace;color:var(--glow);border:1px solid #477481;background:#0c2631}
+.wordmark,.eyebrow{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--glow)}
+.wordmark{display:flex;align-items:center;gap:10px}.hist-label{font-size:12px;color:var(--muted);padding:20px 10px 6px;font-weight:600}
 #convs{flex:1;overflow-y:auto}
 .conv{display:block;width:100%;background:none;border:0;border-radius:8px;padding:8px 10px;font-size:14px;text-align:left;
  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#ececec}
-.conv:hover{background:#212121}.conv.active{background:#2f2f2f}
+.conv:hover{background:#10212c}.conv.active{background:#162e3b;color:var(--glow)}
 #status{border-top:1px solid #2f2f2f;padding:12px 10px 6px;font-size:12px;color:#b4b4b4}
 #status b{color:#ececec;font-weight:600}
 .badge{display:inline-block;margin-top:6px;padding:2px 8px;border:1px solid #3a3a3a;border-radius:999px;font-size:11px;color:#9b9b9b}
-#main{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
-header{height:56px;flex:none;display:flex;align-items:center;gap:8px;padding:0 12px}
-.model{font-size:18px;font-weight:600;padding:6px 10px;border-radius:8px}
-.model span{color:#9b9b9b;font-weight:400;font-size:15px;margin-left:6px}
-#thread{flex:1;overflow-y:auto}
+#main{flex:1;display:flex;flex-direction:column;min-width:0;position:relative;background:radial-gradient(ellipse at 60% 0%,#102b39 0%,transparent 59%)}
+header{min-height:60px;flex:none;display:flex;align-items:center;gap:10px;padding:8px clamp(12px,3vw,40px);border-bottom:1px solid var(--border)}
+.model{font:650 16px/1.2 ui-monospace,monospace;letter-spacing:.12em}
+.model span{display:block;color:var(--muted);font:11px/1.5 system-ui;letter-spacing:.04em}
+#signal{margin-left:auto;display:flex;align-items:center;gap:10px;color:var(--glow);font:12px ui-monospace,monospace}
+.core{--size:34px;display:inline-grid;place-items:center;width:var(--size);height:var(--size);flex:none;position:relative;border-radius:50%;color:var(--glow);
+ background:radial-gradient(circle,#e7ffff 3%,#76e6f4 9%,#31889e 17%,#112e3d 30%,transparent 33%),repeating-radial-gradient(circle,transparent 0 16%,#31606c 18%,transparent 20% 27%)}
+.core::before,.core::after{content:"";position:absolute;inset:5%;border-radius:50%;border:2px solid currentColor;border-left-color:transparent;border-bottom-style:dotted;transform:rotate(-25deg)}
+.core::after{inset:19%;transform:rotate(46deg);border-width:1px;border-right-color:transparent}
+.hero-core{--size:clamp(72px,13vh,124px);filter:drop-shadow(0 0 14px #2c87957a)}
+[data-state="working"] #signal{color:var(--amber)}[data-state="working"] .core{color:var(--amber)}
+[data-state="working"] .core::before,[data-state="working"] .core::after{animation:orbit 2.4s linear infinite}
+[data-state="working"] .core::after{animation-direction:reverse;animation-duration:1.6s}
+[data-state="error"] #signal,[data-state="error"] #signal .core{color:#ffac98}
+@keyframes orbit{to{transform:rotate(335deg)}}
+#thread{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 .col{max-width:48rem;margin:0 auto;padding:0 24px}
 .msg{padding:14px 0}
 .msg.user{display:flex;justify-content:flex-end}
-.bubble{background:#303030;border-radius:24px;padding:10px 20px;max-width:75%;white-space:pre-wrap;word-wrap:break-word}
+.bubble{background:#193442;border:1px solid #2c4d5b;border-radius:20px 20px 5px 20px;padding:10px 17px;max-width:80%;white-space:pre-wrap;overflow-wrap:anywhere}
 .msg.genesis{display:flex;gap:16px;align-items:flex-start}
-.msg.genesis .body{flex:1;min-width:0;padding-top:1px}
+.msg.genesis .body{flex:1;min-width:0;padding-top:1px;overflow-wrap:anywhere}
+.pilot-text{white-space:pre-wrap}.pilot-tag{font:600 11px/1.5 ui-monospace,monospace;color:var(--amber);margin:0 0 7px}
 .body p{margin:0 0 12px}.body p:last-child{margin-bottom:0}
 .body ul{margin:4px 0 12px;padding-left:22px}.body li{margin:2px 0}
 .body code{background:#2f2f2f;border-radius:6px;padding:2px 6px;font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .body em{color:#a3a3a3;font-size:14px}
 .body a.kid{color:#7ab7ff;text-decoration:none;cursor:pointer}.body a.kid:hover{text-decoration:underline}
 .actions{display:flex;gap:4px;margin-top:6px;align-items:center;opacity:.0;transition:opacity .15s}
-.msg.genesis:hover .actions,.msg.genesis:last-child .actions{opacity:1}
+.msg.genesis:hover .actions,.msg.genesis:focus-within .actions,.msg.genesis:last-child .actions{opacity:1}
 .choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .choice{background:transparent;color:#ececec;border:1px solid #424242;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer}
 .choice:hover{background:#2f2f2f}
 .chip{font-size:11px;color:#8e8e8e;border:1px solid #333;border-radius:999px;padding:1px 8px;margin-left:4px}
-.dots span{display:inline-block;width:8px;height:8px;margin-right:4px;border-radius:50%;background:#b4b4b4;animation:b 1.2s infinite}
-.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
-@keyframes b{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
-#empty{position:absolute;inset:56px 0 150px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
-#empty h1{font-size:28px;font-weight:600;margin:0 0 8px}
-#empty p{color:#9b9b9b;margin:0 0 28px;max-width:34rem;font-size:15px}
+.processing{display:flex;align-items:center;gap:14px;color:var(--amber);font:13px ui-monospace,monospace}
+.processing .core{--size:52px}
+#empty{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center}
+#empty h1{font-size:clamp(26px,4vw,40px);line-height:1.15;font-weight:550;letter-spacing:-.04em;margin:0}
+#empty p{color:var(--muted);margin:0 0 12px;max-width:34rem;font-size:15px}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:40rem;width:100%}
-.card{background:none;border:1px solid #383838;border-radius:16px;padding:12px 14px;text-align:left;font-size:14px}
-.card:hover{background:#2a2a2a}.card small{display:block;color:#8e8e8e}
-#composer{flex:none;padding:0 0 10px}
-.box{display:flex;align-items:flex-end;gap:8px;background:#303030;border-radius:28px;padding:10px 10px 10px 22px;box-shadow:0 0 0 1px #3a3a3a}
+.card{background:#10212b;border:1px solid var(--border);border-radius:14px;padding:12px 14px;text-align:left;font-size:14px}
+.card:hover{border-color:var(--glow)}.card small{display:block;color:var(--muted)}
+#composer{flex:none;max-height:58%;overflow:auto;padding:8px 0 max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--border);background:#09151f}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:0 2px 6px;font-size:13px}
+.controls select,.controls button,#pilot-fields input,#document{font:inherit;color:#dcf2f4;border:1px solid var(--border);background:#102530;border-radius:8px;padding:4px 8px}
+.controls button{color:var(--glow);background:transparent;margin-left:auto}
+#pilot-fields{font-size:13px;color:var(--muted);margin-bottom:6px}#pilot-fields label{display:block}
+#document{display:block;width:100%;resize:vertical;min-height:2.4em;max-height:12vh}
+#event-row{margin-top:4px}#event{max-width:100%}
+.box{display:flex;align-items:flex-end;gap:8px;background:#112530;border-radius:22px;padding:8px 10px 8px 18px;box-shadow:0 0 0 1px var(--border)}
+.box:focus-within{box-shadow:0 0 0 1px var(--glow)}
 textarea{flex:1;resize:none;border:0;outline:0;background:none;color:#ececec;font:inherit;max-height:200px;padding:6px 0;line-height:1.5}
 textarea::placeholder{color:#9b9b9b}
-#send{width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:#000;display:grid;place-items:center;flex:none}
+#send{width:36px;height:36px;border-radius:50%;border:0;background:var(--glow);color:#08232d;display:grid;place-items:center;flex:none}
 #send:disabled{background:#676767;color:#2f2f2f;cursor:default}
 .note{font-size:12px;color:#9b9b9b;text-align:center;padding-top:8px}
-#menu{display:none}
 #me{padding:2px 10px 8px;font-size:12px;color:#b4b4b4;display:flex;align-items:center;justify-content:space-between;gap:8px}
 #me b{color:#ececec}
 #me button{background:none;border:1px solid #3a3a3a;border-radius:999px;padding:2px 10px;font-size:12px;color:#b4b4b4}
 #me button:hover{background:#2f2f2f;color:#fff}
-#login{position:fixed;inset:0;z-index:10;background:#212121;display:flex;align-items:center;justify-content:center;padding:24px}
+#login{position:fixed;inset:0;z-index:10;background:#0b1924;display:flex;align-items:center;justify-content:center;padding:24px}
 #login[hidden]{display:none}
 #login form{width:100%;max-width:24rem;display:flex;flex-direction:column;gap:12px;text-align:center}
 #login .logo{width:48px;height:48px;font-size:22px;margin:0 auto 4px}
@@ -458,10 +477,11 @@ textarea::placeholder{color:#9b9b9b}
 #login-err{color:#f87171;font-size:14px;min-height:1.2em}
 #login .hint{font-size:12px;color:#8e8e8e;line-height:1.5}
 #login code{background:#2f2f2f;border-radius:6px;padding:1px 5px;font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-@media (max-width:768px){#side{position:fixed;z-index:5;height:100%}#side.hidden{margin-left:-260px}.cards{grid-template-columns:1fr}.bubble{max-width:90%}}
-</style></head><body>
+@media (max-width:768px){#side{position:fixed;z-index:5;height:100%;box-shadow:8px 0 30px #040a10aa}#side.hidden{margin-left:-260px;box-shadow:none}.cards{grid-template-columns:1fr}.bubble{max-width:90%}.col{padding:0 13px}.msg.genesis{gap:9px}#empty{padding:18px}.note{font-size:11px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body data-state="ready">
 <nav id="side">
-  <div class="side-top"><div class="logo">G</div>
+  <div class="side-top"><div class="wordmark"><span class="logo" aria-hidden="true">G</span> Genesis</div>
     <button class="icon-btn" id="close" title="Close sidebar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button></div>
   <button id="new"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span data-i="new"></span></button>
   <div class="hist-label" data-i="history"></div>
@@ -470,12 +490,20 @@ textarea::placeholder{color:#9b9b9b}
   <div id="me" hidden></div>
 </nav>
 <main id="main">
-  <header><button class="icon-btn" id="menu" title="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
-    <div class="model">GENESIS<span data-i="model"></span></div></header>
-  <div id="thread"><div class="col" id="msgs"></div></div>
-  <div id="empty"><h1 data-i="hello"></h1><p data-i="sub"></p><div class="cards" id="cards"></div></div>
+  <header><button class="icon-btn" id="menu" hidden aria-controls="side" title="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
+    <div class="model">GENESIS<span data-i="model"></span></div>
+    <div id="signal"><span class="core" aria-hidden="true"></span><span id="state" role="status" data-i="ready"></span></div></header>
+  <div id="thread"><div id="empty"><span class="core hero-core" aria-hidden="true"></span>
+    <span class="eyebrow" data-i="console"></span><h1 data-i="hello"></h1><p id="intro" data-i="sub"></p><div class="cards" id="cards"></div></div>
+    <div class="col" id="msgs" role="log" aria-live="polite"></div></div>
   <div id="composer"><div class="col">
-    <div class="box"><textarea id="input" rows="1"></textarea>
+    <div class="controls"><label for="mode" data-i="engine"></label><select id="mode" disabled>
+      <option value="chat" data-i="chat"></option><option value="write" data-i="write" disabled></option>
+      <option value="cause" data-i="cause" disabled></option><option value="reason" data-i="reason" disabled></option>
+      <option value="notes" data-i="notes" disabled></option></select><button id="example" hidden data-i="example"></button></div>
+    <div id="pilot-fields" hidden><label for="document" id="doc-label"></label><textarea rows="2" id="document" maxlength="2000"></textarea>
+      <label id="event-row" hidden><span data-i="event"></span> <input id="event" maxlength="80"></label></div>
+    <div class="box"><textarea id="input" rows="1" maxlength="2000"></textarea>
       <button id="send" disabled title="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button></div>
     <div class="note" data-i="note"></div></div></div>
 </main>
@@ -494,10 +522,14 @@ const FR = (navigator.language||'').toLowerCase().startsWith('fr');
 const LANG = FR ? 'fr' : 'en';
 document.documentElement.lang = LANG;
 const T = FR ? {
-  new:'Nouvelle discussion', history:'Historique', model:'· aucun LLM externe', hello:'Que dois-je apprendre ?',
-  sub:"Je ne sais que ce que j'ai appris par expérience. Donne-moi une suite de nombres : je prédirai chaque terme avant de le lire, puis je te dirai quelle règle j'ai trouvée, et avec quelles preuves.",
+  new:'Nouvelle discussion', history:'Conversations', model:'Assistant local', hello:'Sur quoi travaillons-nous ?',
+  sub:'Pose une question, enseigne un fait ou choisis un moteur pour travailler sur ton texte.',
   placeholder:'Enseigne un fait, pose une question ou envoie une suite…',
-  note:"GENESIS n'utilise aucun modèle de langage externe ni pré-entraîné : il comprend quelques commandes, apprend les mots que tu lui enseignes et n'affirme que ce que sa mémoire justifie. Le texte de son petit modèle interne (« complète : … ») est marqué non vérifié.",
+  note:'Traitement local · Les brouillons et les extraits proposés ne sont pas des faits vérifiés.',
+  console:'Interface cognitive', engine:'Moteur', chat:'Conversation', write:'Rédiger', cause:'Extraire une cause',
+  reason:'Raisonner', notes:'Lire une note structurée', ready:'Prêt', working:'En cours…', errorState:'Attention',
+  example:'Charger un exemple', doc:'Document source', optional:'facultatif', event:'Mot cible (facultatif)',
+  task:'Consigne ou question…', pilot:'Expérimental', send:'Envoyer', close:'Fermer l’historique', open:'Ouvrir l’historique',
   stage:'Stade', beliefs:'croyances', validated:'validées', episodes:'épisodes', copy:'Copier', copied:'Copié',
   untitled:'Nouvelle discussion', error:'Erreur : ', explain:'explique ',
   cards:[['3, 7, 11, 15, 19, 23, 27','une suite arithmétique'],['atelier objets','apprendre des mots à partir des objets'],
@@ -506,10 +538,14 @@ const T = FR ? {
   learnedWord:'mots appris',
   intents:{clarify:'vérification',vocabulary:'vocabulaire','teach-request':'apprentissage de mots','yes-no':'oui/non',thanks:'merci',continue:'apprentissage','too-short':'trop court',sequence:'apprentissage',explain:'preuves',knowledge:'mémoire',explore:'exploration',stage:'stade',limitations:'limites',questions:'curiosité',predict:'prédiction','not-understood':'non compris',help:'aide',intro:'présentation',refused:'refusé',define:'définition',languages:'langues',smalltalk:'conversation',bye:'au revoir',declined:'refus','unknown-topic':'hors de mes connaissances'}
 } : {
-  new:'New chat', history:'History', model:'· no external LLM', hello:'What should I learn?',
-  sub:"I only know what I learned from experience. Give me a number sequence: I will predict each term before reading it, then tell you which rule I found and on what evidence.",
+  new:'New chat', history:'Conversations', model:'Local assistant', hello:'What shall we work on?',
+  sub:'Ask a question, teach a fact, or choose an engine to work with your text.',
   placeholder:'Teach a fact, ask a question or send a sequence…',
-  note:'GENESIS uses no external or pretrained language model: it understands a few commands, learns the words you teach it, and only claims what its memory justifies. Text from its small in-house model ("complete: …") is labelled unverified.',
+  note:'Processed locally · Drafts and proposed extracts are not verified facts.',
+  console:'Cognitive interface', engine:'Engine', chat:'Conversation', write:'Draft', cause:'Extract a cause',
+  reason:'Reason', notes:'Read a structured note', ready:'Ready', working:'Working…', errorState:'Attention',
+  example:'Load example', doc:'Source document', optional:'optional', event:'Target word (optional)',
+  task:'Instruction or question…', pilot:'Experimental', send:'Send', close:'Close history', open:'Open history',
   stage:'Stage', beliefs:'beliefs', validated:'validated', episodes:'episodes', copy:'Copy', copied:'Copied',
   untitled:'New chat', error:'Error: ', explain:'explain ',
   cards:[['3, 7, 11, 15, 19, 23, 27','an arithmetic sequence'],['object workshop','learn words from objects'],
@@ -556,8 +592,43 @@ Object.assign(T.intents, FR ? {
 document.querySelectorAll('[data-i]').forEach(e => e.textContent = T[e.dataset.i]);
 const $ = id => document.getElementById(id);
 const input = $('input'), send = $('send'), msgs = $('msgs'), thread = $('thread');
-input.placeholder = T.placeholder;
-let current = null, busy = false;
+const mode = $('mode'), doc = $('document'), target = $('event');
+const pilots = {
+  write:[FR?'Demande un brouillon ; le petit modèle peut se tromper ou reformuler ta consigne.':'Ask for a draft. The small French model can make mistakes or rephrase the instruction.',
+         'Écris en Python la fonction indiquée qui double x.', 'quartz'],
+  cause:[FR?'Fournis une note et demande pourquoi un événement a eu lieu. Le lecteur cite un passage ou s’abstient.':'Provide a French note and ask why an event happened. The reader quotes a passage or abstains.',
+         'Qu’est-ce qui a retardé le carénage ?', 'Au chantier, un treuil grippé retarde le levage ; le carénage attendra à cause de la marée haute.'],
+  reason:[FR?'Donne quelques faits et une question. Dans le même fil, essaie ensuite « et si [1] : … » ou « oublie ».':'Supply a few French facts and a question. In this thread you can then try “et si [1] : …” or “oublie”.',
+          'De quoi est rempli le pli qui aboutit chez Lise ?', 'Lise reçoit le pli de Varo. Le pli de Varo contient du jade.'],
+  notes:[FR?'Donne une note structurée et précise quelles entrées lire. Le résultat reste un brouillon.':'Supply a structured French note and name the entries to read. The result is a draft.',
+         'Liste Écho puis Miroir.', 'Miroir : sable gris. Écho : lune pâle.']
+};
+let current = null, busy = false, loading = false, navigation = 0, canPilot = false;
+function signal(state) {
+  document.body.dataset.state = state;
+  $('state').textContent = state === 'error' ? T.errorState : T[state];
+}
+function setMode(value, clear = true) {
+  mode.value = canPilot && pilots[value] ? value : 'chat';
+  const info = pilots[mode.value];
+  if (clear) { doc.value = ''; target.value = ''; }
+  $('pilot-fields').hidden = $('example').hidden = !info;
+  $('event-row').hidden = mode.value !== 'cause';
+  $('cards').hidden = !!info;
+  doc.required = mode.value === 'cause' || mode.value === 'notes';
+  $('doc-label').textContent = T.doc + (doc.required ? '' : ' (' + T.optional + ')');
+  $('intro').textContent = info ? info[0] : T.sub;
+  mode.title = info ? info[0] : T.chat;
+  input.placeholder = info ? T.task : T.placeholder;
+  input.setAttribute('aria-label', input.placeholder);
+  resize();
+}
+mode.onchange = () => setMode(mode.value, false);
+$('example').onclick = () => {
+  const [,q,d] = pilots[mode.value];
+  input.value = q; doc.value = d; target.value = ''; resize(); input.focus();
+};
+$('close').title = T.close; $('menu').title = T.open; send.title = T.send;
 
 async function api(path, body) {
   const r = await fetch(path, body === undefined ? {} : {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
@@ -621,7 +692,7 @@ function md(text) {
 }
 function scrollDown() { thread.scrollTop = thread.scrollHeight; }
 function addMsg(m) {
-  $('empty').style.display = 'none';
+  $('empty').hidden = true;
   msgs.querySelectorAll('.choices').forEach(e => e.remove());
   const div = document.createElement('div');
   div.className = 'msg ' + m.role;
@@ -631,15 +702,18 @@ function addMsg(m) {
   } else {
     const meta = m.meta || {}, intent = T.intents[meta.intent] || meta.intent || '';
     const st = meta.status ? ' · ' + ((T.status||{})[meta.status] || meta.status) : '';
-    div.innerHTML = '<div class="logo">G</div><div class="body">' + md(m.text) +
+    const pilot = Object.hasOwn(pilots, meta.mode);
+    div.innerHTML = '<div class="logo" aria-hidden="true">G</div><div class="body">' + (pilot
+      ? '<div class="pilot-tag">' + esc(T[meta.mode] + ' · ' + T.pilot) + '</div><div class="pilot-text">' + esc(m.text) + '</div>'
+      : md(m.text)) +
       '<div class="actions"><button class="icon-btn copy" title="' + T.copy + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>' +
-      (intent ? '<span class="chip">' + esc(intent + st) + '</span>' : '') +
+      (intent ? '<span class="chip">' + esc((pilot ? T[meta.mode] : intent) + st) + '</span>' : '') +
       (meta.learned_word || meta.interpreted ? '<span class="chip">' + esc(T.learnedWord) + '</span>' : '') + '</div></div>';
     if (Array.isArray(meta.choices) && meta.choices.length) {
       const box = document.createElement('div'); box.className = 'choices';
       for (const c of meta.choices) {
         const b = document.createElement('button'); b.className = 'choice'; b.textContent = c;
-        b.onclick = () => submit(c); box.appendChild(b);
+        b.onclick = () => submit(c, 'chat'); box.appendChild(b);
       }
       div.querySelector('.body').insertBefore(box, div.querySelector('.actions'));
     }
@@ -649,16 +723,16 @@ function addMsg(m) {
   scrollDown();
   return div;
 }
-function typing() {
+function typing(selected) {
   const div = document.createElement('div');
-  div.className = 'msg genesis';
-  div.innerHTML = '<div class="logo">G</div><div class="body"><div class="dots"><span></span><span></span><span></span></div></div>';
+  div.className = 'msg processing'; div.setAttribute('aria-hidden','true');
+  div.innerHTML = '<span class="core"></span><span>' + esc(T[selected] + ' · ' + T.working) + '</span>';
   msgs.appendChild(div); scrollDown();
   return div;
 }
 function showEmpty() {
   msgs.innerHTML = '';
-  $('empty').style.display = 'flex';
+  $('empty').hidden = false;
 }
 async function loadConvs() {
   const list = await api('/api/conversations');
@@ -667,7 +741,7 @@ async function loadConvs() {
     const b = document.createElement('button');
     b.className = 'conv' + (c.id === current ? ' active' : '');
     b.textContent = c.title || T.untitled;
-    b.onclick = () => openConv(c.id);
+    b.onclick = () => openConv(c.id).catch(showError);
     box.appendChild(b);
   }
 }
@@ -676,63 +750,90 @@ async function loadStatus() {
     const s = await api('/api/status');
     $('status').innerHTML = '<b>' + T.stage + ' ' + s.stage + '</b> — ' + esc(s.stage_name) + '<br>' +
       s.knowledge + ' ' + T.beliefs + ' (' + s.validated + ' ' + T.validated + ') · ' + s.episodes + ' ' + T.episodes +
-      '<br><span class="badge">no LLM · stdlib · local</span>';
+      '<br><span class="badge">GENESIS · local</span>';
   } catch (e) {}
 }
 async function openConv(id) {
-  current = id; location.hash = 'c=' + id;
-  const d = await api('/api/conversations/' + id);
-  msgs.innerHTML = '';
-  if (!d.messages.length) showEmpty();
-  d.messages.forEach(addMsg);
-  loadConvs();
-  if (innerWidth <= 768) $('side').classList.add('hidden');
+  if (busy) return;
+  const nav = ++navigation;
+  loading = true; resize();
+  try {
+    const d = await api('/api/conversations/' + id);
+    if (nav !== navigation) return;
+    current = id; location.hash = 'c=' + id;
+    input.value = ''; showEmpty();
+    d.messages.forEach(addMsg);
+    const last = d.messages[d.messages.length - 1];
+    setMode(last?.meta?.mode); signal('ready');
+    await loadConvs();
+    if (mobile.matches) setSide(false);
+  } finally { if (nav === navigation) { loading = false; resize(); } }
 }
 function newChat() {
-  current = null; history.replaceState(null, '', location.pathname);
-  showEmpty(); loadConvs(); input.focus();
-  if (innerWidth <= 768) $('side').classList.add('hidden');
+  if (busy) return;
+  ++navigation; loading = false; current = null; history.replaceState(null, '', location.pathname);
+  input.value = ''; setMode('chat'); showEmpty(); signal('ready'); loadConvs().catch(showError); input.focus();
+  if (mobile.matches) setSide(false);
 }
-async function submit(text) {
+function showError(e) {
+  signal('error'); addMsg({role:'genesis', text:T.error + e.message, meta:{}});
+}
+async function submit(text, selected = mode.value) {
   text = (text ?? input.value).trim();
-  if (!text || busy) return;
-  busy = true; input.value = ''; resize(); send.disabled = true;
-  addMsg({role:'user', text});
-  const t = typing();
+  const source = selected === 'chat' ? '' : doc.value, event = selected === 'cause' ? target.value.trim() : '';
+  if (!text || busy || loading || ((selected === 'cause' || selected === 'notes') && !source.trim())) return;
+  const payload = {text, lang:LANG, mode:selected, document:source, event};
+  busy = true; signal('working'); $('new').disabled = mode.disabled = $('example').disabled = true;
+  input.readOnly = doc.readOnly = target.readOnly = true; resize();
+  const optimistic = addMsg({role:'user', text:text + (source ? '\n\n' + source : '') + (event ? '\n[' + event + ']' : '')});
+  const t = typing(selected);
   try {
     if (current === null) { const c = await api('/api/conversations', {lang: LANG}); current = c.id; location.hash = 'c=' + current; }
-    const r = await api('/api/conversations/' + current + '/messages', {text, lang: LANG});
-    t.remove(); addMsg(r.reply);
-    loadConvs(); loadStatus();
+    const r = await api('/api/conversations/' + current + '/messages', payload);
+    t.remove(); optimistic.firstChild.textContent = r.user.text; addMsg(r.reply);
+    input.value = doc.value = target.value = '';
+    const m = r.reply.meta;
+    signal(m.intent === 'policy-denied' || ['unavailable','invalid_input','withheld','rejected'].includes(m.status) ? 'error' : 'ready');
+    loadConvs().catch(showError); loadStatus();
   } catch (e) {
-    t.remove(); addMsg({role:'genesis', text: T.error + e.message, meta:{}});
+    t.remove(); optimistic.remove(); showError(e);
+  } finally {
+    busy = false; $('new').disabled = $('example').disabled = false; mode.disabled = !canPilot;
+    input.readOnly = doc.readOnly = target.readOnly = false; resize(); input.focus();
   }
-  busy = false; input.focus();
 }
-function resize() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 200) + 'px'; send.disabled = !input.value.trim(); }
+function resize() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 200) + 'px'; send.disabled = busy || loading || !input.value.trim() || (doc.required && !doc.value.trim()); }
 input.addEventListener('input', resize);
+doc.addEventListener('input', resize);
 input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(); } });
 send.onclick = () => submit();
 $('new').onclick = newChat;
-$('close').onclick = () => $('side').classList.add('hidden');
-$('menu').onclick = () => $('side').classList.toggle('hidden');
-new MutationObserver(() => { $('menu').style.display = $('side').classList.contains('hidden') ? 'flex' : 'none'; })
-  .observe($('side'), {attributes:true});
-msgs.addEventListener('click', e => { const a = e.target.closest('a.kid'); if (a) submit(T.explain + a.dataset.k); });
+function setSide(open) {
+  $('side').classList.toggle('hidden', !open); $('side').inert = !open; $('menu').hidden = open;
+}
+const mobile = matchMedia('(max-width:768px)');
+$('close').onclick = () => { setSide(false); $('menu').focus(); };
+$('menu').onclick = () => { setSide(true); $('close').focus(); };
+mobile.addEventListener('change', () => setSide(!mobile.matches));
+$('side').addEventListener('keydown', e => { if (e.key === 'Escape') $('close').click(); });
+msgs.addEventListener('click', e => { const a = e.target.closest('a.kid'); if (a) submit(T.explain + a.dataset.k, 'chat'); });
 for (const [q, sub] of T.cards) {
   const b = document.createElement('button'); b.className = 'card';
   b.innerHTML = esc(q) + '<small>' + esc(sub) + '</small>';
   b.onclick = () => submit(q);
   $('cards').appendChild(b);
 }
-if (innerWidth <= 768) $('side').classList.add('hidden');
+setSide(!mobile.matches); setMode('chat');
 async function boot() {
-  let me = null;
-  try { me = await api('/api/whoami'); } catch (e) { if (e.status === 401) return; }
-  if (me && me.user !== 'local') showMe(me);
+  let me;
+  try { me = await api('/api/whoami'); } catch (e) { if (e.status !== 401) showError(e); return; }
+  canPilot = ['chat.read','lm.generate','lm.pilot'].every(p => me.permissions.includes(p));
+  for (const opt of mode.options) opt.disabled = opt.value !== 'chat' && !canPilot;
+  mode.disabled = !canPilot;
+  if (me.user !== 'local') showMe(me);
   const m = location.hash.match(/c=(\d+)/);
   loadStatus();
-  if (m) openConv(+m[1]).catch(newChat); else newChat();
+  if (m) openConv(+m[1]).catch(e => { if (e.status === 404) newChat(); else showError(e); }); else newChat();
   input.focus();
 }
 boot();

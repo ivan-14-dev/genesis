@@ -244,9 +244,10 @@ def test_security_headers_and_csp(serve):
     code, page, r = _http(p, "GET", "/")
     csp = r.getheader("Content-Security-Policy")
     assert code == 200 and "default-src 'none'" in csp and "frame-ancestors 'none'" in csp
-    script = page.decode().split("<script>", 1)[1].split("</script>", 1)[0]
-    digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
-    assert f"script-src 'sha256-{digest}'" in csp and "unsafe" not in csp
+    for tag in ("script", "style"):
+        source = page.decode().split(f"<{tag}>", 1)[1].split(f"</{tag}>", 1)[0]
+        digest = base64.b64encode(hashlib.sha256(source.encode()).digest()).decode()
+        assert f"{tag}-src 'sha256-{digest}'" in csp and "unsafe" not in csp
     assert " on" + "click=" not in page.decode()  # no inline handlers: they would be blocked by the CSP
     assert r.getheader("X-Frame-Options") == "DENY" and r.getheader("X-Content-Type-Options") == "nosniff"
     assert _http(p, "GET", "/api/status")[2].getheader("Cache-Control") == "no-store"

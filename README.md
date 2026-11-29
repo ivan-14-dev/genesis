@@ -104,6 +104,11 @@ $G chat --db runs/demo.db --admin-pub ~/.genesis/admin.pub   # refuses to start 
 
 ## Chat entry point
 
+Run `python -m genesis chat` and open **http://127.0.0.1:8766/** (or `genesis start --open` for an
+initialized installation). The local console keeps conversation history in a collapsible sidebar and the
+composer below the thread. Its luminous core animates only while a request is in flight; reduced-motion
+preferences keep it still. Press Enter to send, Shift+Enter for a newline.
+
 The web composer offers **Conversation** (the usual symbolic chat) and four experimental local engines.
 Choose an engine, or load its editable French example to get started. The interface is bilingual;
 the pilot models were evaluated on French inputs.
