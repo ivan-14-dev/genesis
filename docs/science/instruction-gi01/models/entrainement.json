@@ -1,0 +1,28 @@
+{
+  "arms": {
+    "bpe": {
+      "initial_sha256": "743b986691b973db7b38aa944748c14854d3248d406210a66b7a07b192c0b851",
+      "manifest_sha256": "fa174ff11cf9cd5e024b76a76dbecbf1e7d154696ec4b4a56a9a2497e6fd2d15",
+      "max_training_tokens": 83,
+      "parameters": 31136,
+      "updates": 1536
+    },
+    "local": {
+      "initial_sha256": "743b986691b973db7b38aa944748c14854d3248d406210a66b7a07b192c0b851",
+      "manifest_sha256": "a6a8380b982967f6d7186f59d18080015f6ec962bad1e2b695a37c7e20338267",
+      "max_training_tokens": 58,
+      "parameters": 31136,
+      "updates": 1536
+    }
+  },
+  "as_limit_bytes": 536870912,
+  "examples": 1080,
+  "examples_sha256": "845eea92342a3d4f75c6dce745cf7fbf94b4ba35908e899601a15227b92c2028",
+  "groups": 120,
+  "max_rss_kib": 36980,
+  "protocol": "GI-01",
+  "seconds": 30.15,
+  "threads": 1,
+  "tokenizer_sha256": "afee6b0dfb7b636784ec563efe14d53c6fad38e74f347508144b61de8997b9ed",
+  "training_code_sha256": "785e1571d5aa0f96595c5f0c0318c0a07fa2a6be1728a72157b349a238f3b0ff"
+}

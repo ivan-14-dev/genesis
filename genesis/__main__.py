@@ -132,9 +132,23 @@ def main(argv=None) -> int:
     reason.add_argument("--lesson", help="local JSON teaching examples for a new domain; requires --compose")
     reason.add_argument("--style", choices=("bref", "explique"), help="generated answer style; requires --compose")
     reason.add_argument("--dialogue", action="store_true", help="keep a bounded, revisable scene in terminal memory")
+    writer = sub.add_parser("write", help="experimental native instruction GPT; unverified local drafts")
+    writer.add_argument("--model", required=True, help="frozen GI-01 directory")
+    writer.add_argument("--instruction", required=True)
+    source = writer.add_mutually_exclusive_group()
+    source.add_argument("--text", default="", help="optional source text")
+    source.add_argument("--stdin", action="store_true", help="read optional source text from standard input")
+    writer.add_argument("--max-new", type=int, default=48, help="maximum output tokens (1–48)")
+    writer.add_argument("--json", action="store_true")
     from .cli_admin import add_parsers, run as run_admin
     add_parsers(sub)
     args = ap.parse_args(argv)
+    if args.cmd == "write":
+        from .lm import instruction
+        try:
+            return instruction.cli(args)
+        except (OSError, ValueError) as exc:
+            ap.exit(2, f"genesis write: {exc}\n")
     if args.cmd == "reason":
         from .lm import relation_reader
         try:

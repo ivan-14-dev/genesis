@@ -1,0 +1,38 @@
+{
+  "groups": [
+    ["musique","Alto","Tempo","brume rousse","voile gris","Programme de musique. {a} : {x}. {b} : {y}."],
+    ["musique","Luth","Clave","écho sourd","pluie fine","Au concert, la fiche indique pour {b} « {y} ». Pour {a}, elle indique « {x} »."],
+    ["musique","Trille","Rondo","ambre","vermeil","Les partitions portent un sous-titre. {b} porte la mention « {y} ». {a} porte la mention « {x} »."],
+    ["musique","Bémol","Archet","fin de soirée","matin sans ombre","Le carnet du chœur retient {x} pour {a}, mais {y} pour {b}."],
+    ["musique","Ostinato","Fugue","bleu nuit","ocre pâle","Musique. La valeur de {a} est {x}. La valeur de {b} est {y}."],
+    ["musique","Sourdine","Cadence","neige vive","sable rose","Voici les légendes retenues pour les pochettes : « {y} » accompagne {b} ; « {x} » accompagne {a}."],
+    ["musique","Tango","Valse","balcon vide","rive","Pour {b}, la fiche indique {y}. Pour {a}, la fiche indique {x}."],
+    ["musique","Hautbois","Cornet","reflet mauve","soir vermeil","Carnet de musique : le morceau {a} s'intitule {x}. Le morceau {b} s'intitule {y}."],
+    ["jardin","Clairière","Prairie","menthe douce","sauge bleue","Carnet du jardin. Pour {b}, la fiche indique {y}. Pour {a}, la fiche indique {x}."],
+    ["jardin","Cèdre","Orme","terre légère","sable brun","Sur les étiquettes du verger, on lit {x} près de {a} et {y} près de {b}."],
+    ["jardin","Sillon","Butte","argile","limon","Le dossier {a} retient {x}. Le dossier {b} retient {y}."],
+    ["jardin","Pervenche","Bruyère","allée du nord","cour du sud","La parcelle {b} est repérée sous le nom « {y} ». Sa voisine {a} est repérée sous le nom « {x} »."],
+    ["jardin","Galet","Flore","jonc vert","lierre nain","Carnet de jardinage. {a} : {x}. {b} : {y}."],
+    ["jardin","Bosquet","Haie","mousse tendre","écorce fine","Pour les paillages, {b} reçoit la désignation {y}, tandis que {a} reçoit la désignation {x}."],
+    ["jardin","Rocaille","Serre","grès blanc","ardoise","La valeur de {b} est {y}. La valeur de {a} est {x}."],
+    ["jardin","Tonnelle","Terrasse","terre ocre","sable doré","Sur le plan du jardin, {x} figure en regard de {a}. La légende de {b} est {y}."],
+    ["tissu","Velours","Lin","rayures fines","trame verte","Carnet de tissage. {a} porte la mention « {x} ». {b} porte la mention « {y} »."],
+    ["tissu","Moire","Satin","carreaux sable","fleurs mauves","La tisserande a noté deux motifs : {x} sur l'échantillon {a} et {y} sur l'échantillon {b}."],
+    ["tissu","Jersey","Coton","écru","indigo","Pour {b}, la fiche indique {y}. Pour {a}, la fiche indique {x}."],
+    ["tissu","Tulle","Feutre","gris de lune","blanc de lait","Le nuancier du musée rattache {y} à {b} ; il rattache {x} à {a}."],
+    ["tissu","Laine","Chanvre","point serré","maille large","La valeur de {a} est {x}. La valeur de {b} est {y}."],
+    ["tissu","Sergé","Taffetas","dessin floral","tissage uni","Sous {a}, le registre conserve l'intitulé « {x} ». Sous {b}, il conserve « {y} »."],
+    ["tissu","Crêpe","Drap","filet","damier pâle","Le dossier {b} retient {y}. Le dossier {a} retient {x}."],
+    ["tissu","Gabardine","Popeline","ocre clair","bleu glacier","Deux coupons en exposition : celui nommé {b} est décrit par « {y} », alors que {a} est décrit par « {x} »."]
+  ],
+  "open": [
+    ["lecture","Quel détail permet de reconnaître le classeur de Romy ?","Les deux classeurs ont la même taille. Romy a dessiné un phare sur le sien ; celui de Noé est resté uni.","un phare dessiné"],
+    ["lecture","À quel moment ouvrira la salle de lecture ?","L'affiche annonce huit heures. Une note plus récente précise que l'ouverture est repoussée à dix heures.","dix heures"],
+    ["raisonnement","Quelle équipe peut ranger les chaises ? Explique en une phrase.","Le rangement est confié à l'équipe qui termine en dernier. Les jaunes terminent avant les verts.","les verts, parce qu'ils terminent après les jaunes"],
+    ["raisonnement","Que manque-t-il pour savoir qui a gagné ?","Deux joueurs ont lancé un dé. On a noté que Maud a obtenu quatre, mais pas le résultat de Malo.","le résultat de Malo et, si nécessaire, la règle de classement"],
+    ["calcul","Il reste dix-huit cartons. On en remplit le tiers. Combien restent vides ?","","12"],
+    ["rédaction","Écris deux phrases sur une fenêtre ouverte après la pluie, sans utiliser le mot jardin.","","deux phrases cohérentes évoquant la scène, sans le mot interdit"],
+    ["programmation","Écris une fonction Python nommée double qui renvoie le double de son argument.","","une définition de double qui renvoie deux fois son argument"],
+    ["rédaction","Résume ce changement en une seule phrase sans recopier la note.","Le club ne se réunira plus le lundi. Les réunions auront lieu le jeudi, à la même heure.","le club passe du lundi au jeudi sans changement d'heure"]
+  ]
+}

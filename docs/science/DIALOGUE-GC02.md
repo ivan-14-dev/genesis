@@ -39,6 +39,7 @@ dans la scène, le tour d'origine, ses positions dans **ce tour** et sa nature
 (`story`, `hypothesis`, `correction`). Les numéros de faits restent stables
 lors des corrections. `oublie` efface la scène et la question, pas l'historique
 du terminal de l'utilisateur. Aucune base ni mémoire permanente n'est créée.
+Autre voie : [GI-01 — génération ouverte sur consigne, sans leçon ni graphe](INSTRUCTION-GI01.md).
 [Source](../../genesis/lm/working_dialogue.py) · [diagramme éditable](generation-gc01/dialogue.drawio) ·
 [aperçu](generation-gc01/dialogue.svg).
 
