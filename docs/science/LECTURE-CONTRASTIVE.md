@@ -160,3 +160,5 @@ l'empreinte des poids historiques à celle de la population de validation. Même
 mais formats différents : on ne peut pas attribuer le gain à la seule perte contrastive.
 Le lecteur résout ce problème de référence, **pas** la compréhension générale des consignes.
 Ne pas réentraîner sur ces échecs puis présenter le même lot comme un nouveau test.
+
+[R-01 — essai sans réentraînement sur des chaînes de faits, des exceptions, des preuves et des suites numériques](RAISONNEMENT-R01.md).

@@ -1,0 +1,1356 @@
+{
+  "protocol": "R-01",
+  "training": false,
+  "inputs_sha256": {
+    "docs/science/raisonnement-r01/cas.json": "d94eb2a3de179315abb584f8c736cf4f515806bce10674819a3be17913f490ef",
+    "docs/science/raisonnement-r01/protocole.md": "b0d8abe07ab33386b243b3e15edd2ebcf598b3294bddba1b84b01de591dd1e82",
+    "tools/reasoning_challenge.py": "f0a3b31c2972419ccdf0c4d4ed6b9003164e1958c18bf4982aa333aee18d662e",
+    "docs/science/lecture-contrastive/lc02/reader/reader.json": "c6c38b7d61ecb98289853c643d51c569ae58b124af701bd06591e19e5fb99bd1",
+    "docs/science/lecture-contrastive/lc02/reader/copy.gnnw": "b531cd90c1ac9286232e169b7f35c732b0f713d8c7a7deced2a09e2e563ef9e5",
+    "docs/science/lecture-contrastive/lc02/reader/tagger.gnnw": "f0325b904b48d6aba8f04dfa4e189b01bd73221370325b380ab0441ee741ac42"
+  },
+  "runtime_sources_sha256": {
+    "genesis/adapters.py": "ba2f05690599a221a8fa324d660a9c3ab71e12ba5b5e572897b14f0183db4c07",
+    "genesis/agent.py": "a7f93befb7a52f5de3e94583ddbad7da3ba0bb6636409b2c2658cd155d973faa",
+    "genesis/attention.py": "1cc8731cf6e8a58823eceb581a944fb339c9d9ffb7d9635a476bfff1cc4865e7",
+    "genesis/chat.py": "87e10a5399a85b4ade8d837ed49dc375a5eef153691931daab76cb90b5bf5f1d",
+    "genesis/chat_artifacts.py": "3bfee41b7d32680ee356826754c3a7feb1b62e1cedf86458515769aa6a686591",
+    "genesis/code_index.py": "1f961fee65f0a64c0853ff330d620461c3e6cdcfcb995c0b25a48b0d8763e46b",
+    "genesis/connection_adapters.py": "55866b0c165d3b7071b2e73e0dacd0ff49742a2608e70b2e95089f953cc2a777",
+    "genesis/connections.py": "e762aafcaedd77ae0e1556c2b959e85e32da689ecd54c84fa7d5d286a4750caa",
+    "genesis/consolidation.py": "3432cd1110a22e296b2bfe3d8587f4d1e886c3230b2eba4a8306550956922418",
+    "genesis/constructions.py": "211898dc4bb006d2d9de4fe5c561759ca35e533d8afceebd6a2498fac51b64fe",
+    "genesis/corpus.py": "58cd1cc9838ffeac95a07f9c200636ef0da27039e1ea290522eba9346c2eb88f",
+    "genesis/crypto.py": "25866212cd9a526397f8f24e9b9f489b4be1ec9263ca9ff90465944021b91e03",
+    "genesis/curiosity.py": "69f8e8bce31e1a56cbd0556a95717400cb5fcd04d4f545bf300cffc352e94613",
+    "genesis/deadline_missions.py": "3a44b9e2b0c920f4e7b744e9629a4a65ceff8b4ec1d48572439e8c7b3e4cf027",
+    "genesis/deadlines.py": "3b45086aec14211d7092853cc15dfde43b58f2288b5a5162807ab856b5239186",
+    "genesis/document_question.py": "dc33c83dcfc316f957f2d0fef515d8454d1a502ed90b053e8030e25c3c4e7029",
+    "genesis/document_tools.py": "92288d77d278a18e43012ff2057c0dc07d4535f3ec4e3bf7cdc31f939f7ecaa2",
+    "genesis/drawing_dialogue.py": "009bfa6ba1e4217ae061280897745518b7160d36db8eb265127a6b14dd41f41f",
+    "genesis/environments/__init__.py": "c8451aa6dfca08f77901bddf24a0348e34a31f7841c4bca16c816d827ec232bc",
+    "genesis/environments/base.py": "3c6a5eaf9f115f86f1f5cfea2c461d12d0550bb901056fe7594c518301092c6e",
+    "genesis/environments/causal_world.py": "91731b50670605b24de9de68f5a9d1b67374cc3351dcbed0637d52d5439b4938",
+    "genesis/environments/object_world.py": "5422e459d5b3b0ab5483f0bfb3c7e46c0ea340d239b0f7b7c830b325ff3e6a9d",
+    "genesis/environments/pixel_world.py": "d75808c441171a40444e163d668748951e381aa6164cca7aa25fbd066d6e5a26",
+    "genesis/environments/sequence_world.py": "7477505ef96a36f87b1d91cc34962e65b8b03a076d221dd2da990f665cb7fe55",
+    "genesis/expressions.py": "e818258b13c7d0f4ae6c0e6ce45784eb52230b26e7a0b0fcbcddddf5b3613e94",
+    "genesis/foundations.py": "4efaae3f56ccc33e3fb5320074b835a581f2fb6ee811af0bc1a81628223e916b",
+    "genesis/governance.py": "3259cf26a081fcd0272aa5d317d6a304d2ae4db3b572f85076f3a4f5aa1ae081",
+    "genesis/grids.py": "369cd26ffb7c9dae938e66f96c7f1eef02fa6cc59417caa61728f3134f10ad4c",
+    "genesis/grounded_language.py": "25ba59649079ee62630b8b0d9f5161cbfd5fbc8afff4789fadc3b163a4dcb1bc",
+    "genesis/grounding.py": "6bbbd94001cd9a3dbffbee905c77346960aba95f0db54865eb183033e8aadc08",
+    "genesis/harness.py": "83099ee10f26b2236bb9eb8f97adf1a29e2bb1bf833681c56a7bd4830b7e7b9b",
+    "genesis/induction.py": "faaa57c3676822c556502820dccc8e8543ae0320d5c3767c64c34c71f2dc217b",
+    "genesis/innate.py": "0e400c39abfd4ba7eb49ca9caee844e9ad9a23133f9602bdddc58c77109e5a26",
+    "genesis/inventory.py": "ebc8dc1bafc48943764d55b8e8debbed5c0a92df8f00afe081ad410be9f2a179",
+    "genesis/inventory_comparison.py": "f77a21254fcfb0cded96701f102a9309102d63b2c75f44a8ad6a552e4312053d",
+    "genesis/language.py": "828bab9c95bb9ff4e44dbe0a2bfd83ddc8501a823f33ec447dcccb08d2b0bc0d",
+    "genesis/language_guide.py": "6ca166ef7b927b36b27d7fc46f33f9943d0d57faa4833cadc6059f0237b9f3e8",
+    "genesis/lexicon.py": "952998e1ec7bee057e38087fbbc4a8a4b5413d064270c8673bf39f182d7dc60f",
+    "genesis/library.py": "bcbcd75fc698cf57124623a004dd43ed596b5f32c7e5cc34d8af4e61de90ddab",
+    "genesis/linear.py": "b349f75fb3482817269e8406dbff8cb3e7e3e7710cbf5b9ea18804207b758407",
+    "genesis/lm/__init__.py": "526214a54097862199c1f540c5f6d407adf5512da7c81d6a14a1fb0bab93a929",
+    "genesis/lm/anchor_reader.py": "77f5c76516b9c099981390b0da15eff4d0998697f6c4fc396c33152f400f9f84",
+    "genesis/lm/bpe.py": "2c83066d3ea6b54f5bc6bc399b261f5c1c4fa9c7e0894c278548f26cc223551a",
+    "genesis/lm/contrast_reader.py": "1da91aac896f87185bb942c5346381ca9223141d165765b1a2483314e4de8727",
+    "genesis/lm/dialogue.py": "d7ef97dc586c7117a61e2d18d1cdf662c909a479c85463607eb354d3e5e82162",
+    "genesis/lm/ngram.py": "b219832cbb553ee12f45cec14e81beb294355a1f079c7c8a1321304543b05982",
+    "genesis/lm/registry.py": "69c42e91f5734d12d0a5f2d740c654a457aa329e0a25543d6ab5e5baa9cfece4",
+    "genesis/memory.py": "054c615c0c065970ba18701867ba8b0a31694204a30ea1b6614500d4f1dabab3",
+    "genesis/metacognition.py": "3b3cee74166f6b601f498949a64204e04dd1feb18e7c85471a85faf3a6bdf7ef",
+    "genesis/mission_reports.py": "aa478935b1c6c85bc721fd5193bf1c998e7770c9d1aa32bd31f2a349beca9f44",
+    "genesis/native.py": "7bc6074696b22055191648b6dbbe8c2ebbf86ff2e96cd1bd93029ff041f2b933",
+    "genesis/nn/__init__.py": "08dc902dce7b048bb4b58587def9dee38eb6efec2bcd4acf42a72e40f5501e79",
+    "genesis/nn/backend.py": "3cded78e0c8f4c399e7e4e470297999cb94621c4e1d7b19d53fe9d0afe721e34",
+    "genesis/nn/copying.py": "e761683575ccb00f4d84fa003415174ec2bb8779dfbc44c1dd403096da8ba2b4",
+    "genesis/nn/grid_axes.py": "fce906c507ad275d799c802831283f12165dabaa0ddd16d0b0f4afe200d8d662",
+    "genesis/nn/models.py": "bdd49f730dd0893578bdf9cde00c3ca9bfca3f04be9afa9be4396e4acff43282",
+    "genesis/nn/optim.py": "0135bfe4e1a172279429845c92d99f2ea7ab77932e2bcdfc8ee96b1cd0e9d2ed",
+    "genesis/nn/sampling.py": "c537b3bbda170fa3d06b73003e8e2f3b1e116a4f3142174bc01457ebbc03c4dd",
+    "genesis/nn/serialize.py": "27f1aeaa6b8dba16b19df6e0f17c5de12cc41e37b9957a14b7ce3e4165e9354f",
+    "genesis/nn/tensor.py": "5ecbd7b24a58aea08601b4458563c78c9d19e5fb83b56b90e20e97ac33071850",
+    "genesis/nn/train.py": "06624dd6f42f8d084c5c16214bef926ea015db53b1a4aacfaa6bd66e2f86d610",
+    "genesis/pdf_documents.py": "ae63305b5f50c2f6e652ad46028ae3680d06a6ea67218f9407de53c625b92eb3",
+    "genesis/pdf_page.py": "e360381ba8dd84bcf1f595017722504db15dc623f1cd2a1fc3e135565ecc61ea",
+    "genesis/perception.py": "708760d94d06f8e198089955d09f5da0eb947a96a5abca088886f27f43aba866",
+    "genesis/personal.py": "775b13f361e0b3b08d4efa2babf2985c5307eab5dfd3ddb58c025656570a72bd",
+    "genesis/retrieval.py": "c5f36df2ff67edc23e497a2250d1a91d5f7ab71b30dd38a3bd4a2615bbde6711",
+    "genesis/search.py": "c947640f66905c6b5f02b1a52b12e92d491121f87d6b189130743e0bf5075edb",
+    "genesis/semantic.py": "42069edf1b24cbfa961499f8aeebd09a8eeb54a39d36d4809670f1090ee93b8e",
+    "genesis/study.py": "fbd13349de8868e181fa134978f17f9def6c53e314082ed64bbd5bbace43daa4",
+    "genesis/study_jobs.py": "11a699b7ea8555724b328e90f193a289b5d348f3b90ae8def96503b99d8ab6fe",
+    "genesis/text_delegates.py": "981c908b6cd3ef8354acaf11d44c8b159fb402ec377822de64580064af97447c",
+    "genesis/text_mission_schema.py": "04379081493c4746c2a7a7841b99c875373d23da546c9b6d4412cc7b55e7332d",
+    "genesis/text_missions.py": "1e9f9bb99d0144bfc35270ba1a0e84a304daf754053f089fe1521aab7990bf36",
+    "genesis/thread_text_control.py": "a9775847fa904d15c972c487be0c7a0234b0b57d7b0083f3ecb985ddd2b33e61",
+    "genesis/vector_scene.py": "523271c33dbb5205dac9906288b7a0cdb428fcd9acc8209ee7039adb0398dd74",
+    "genesis/vision.py": "6a5e00ba0c97163e3f547d8997ca2b2e55d5325f81964431acb181885b43d0ed",
+    "genesis/workspace.py": "6df09c60371b5eec5bbfde12d3cda648d52d3deb462bc0a124cdff463aba88cf"
+  },
+  "python": "3.14.6",
+  "kernel_sha256": "2d41fab086fc3dc0a7a9a3fee69994c49650ae73688e5e1930f362bbdffab830",
+  "as_limit_bytes": 536870912,
+  "peak_rss_kib": 57656,
+  "seconds": 1.2,
+  "summary": {
+    "lecteur/direct": {
+      "correct": 2,
+      "questions": 2,
+      "pairs_correct": 1,
+      "pairs": 1
+    },
+    "chat/direct": {
+      "correct": 0,
+      "questions": 2,
+      "pairs_correct": 0,
+      "pairs": 1
+    },
+    "lecteur/composition": {
+      "correct": 0,
+      "questions": 8,
+      "pairs_correct": 0,
+      "pairs": 4
+    },
+    "chat/composition": {
+      "correct": 0,
+      "questions": 8,
+      "pairs_correct": 0,
+      "pairs": 4
+    },
+    "lecteur/insuffisant": {
+      "correct": 2,
+      "questions": 2,
+      "pairs_correct": 1,
+      "pairs": 1
+    },
+    "chat/insuffisant": {
+      "correct": 0,
+      "questions": 2,
+      "pairs_correct": 0,
+      "pairs": 1
+    },
+    "chat/calcul": {
+      "correct": 0,
+      "questions": 4,
+      "pairs_correct": 0,
+      "pairs": 2
+    },
+    "logique/structurée": {
+      "correct": 6,
+      "questions": 6,
+      "pairs_correct": 3,
+      "pairs": 3
+    },
+    "logique/inversée": {
+      "correct": 6,
+      "questions": 6,
+      "pairs_correct": 3,
+      "pairs": 3
+    },
+    "chat/logique-libre": {
+      "correct": 0,
+      "questions": 6,
+      "pairs_correct": 0,
+      "pairs": 3
+    },
+    "induction/genesis": {
+      "correct": 4,
+      "questions": 4,
+      "pairs_correct": 2,
+      "pairs": 2
+    },
+    "induction/dernier-écart": {
+      "correct": 0,
+      "questions": 4,
+      "pairs_correct": 0,
+      "pairs": 2
+    }
+  },
+  "trials": [
+    {
+      "mode": "lecteur/direct",
+      "group": "direct",
+      "variant": 1,
+      "prompt": {
+        "passages": [
+          "Le badge de Mava porte le code safran.",
+          "Le badge de Tilo porte le code indigo."
+        ],
+        "question": "Quel code porte le badge de Mava ?"
+      },
+      "expected": "safran",
+      "response": {
+        "source": 0,
+        "answer": "safran",
+        "clarify": false
+      },
+      "ok": true
+    },
+    {
+      "mode": "chat/direct",
+      "group": "direct",
+      "variant": 1,
+      "prompt": "Le badge de Mava porte le code safran. Le badge de Tilo porte le code indigo. Quel code porte le badge de Mava ? Réponds en un mot. Si les indices ne suffisent pas, réponds « indéterminé ».",
+      "expected": "safran",
+      "response": {
+        "text": "Je n'ai aucune association de mots active. Pour en enseigner une : `apprends commande : phrase => commande`, puis confirme.",
+        "meta": {
+          "intent": "vocabulary"
+        }
+      },
+      "ok": false
+    },
+    {
+      "mode": "lecteur/direct",
+      "group": "direct",
+      "variant": 2,
+      "prompt": {
+        "passages": [
+          "Le badge de Mava porte le code safran.",
+          "Le badge de Tilo porte le code indigo."
+        ],
+        "question": "Quel code porte le badge de Tilo ?"
+      },
+      "expected": "indigo",
+      "response": {
+        "source": 1,
+        "answer": "indigo",
+        "clarify": false
+      },
+      "ok": true
+    },
+    {
+      "mode": "chat/direct",
+      "group": "direct",
+      "variant": 2,
+      "prompt": "Le badge de Mava porte le code safran. Le badge de Tilo porte le code indigo. Quel code porte le badge de Tilo ? Réponds en un mot. Si les indices ne suffisent pas, réponds « indéterminé ».",
+      "expected": "indigo",
+      "response": {
+        "text": "Je n'ai aucune association de mots active. Pour en enseigner une : `apprends commande : phrase => commande`, puis confirme.",
+        "meta": {
+          "intent": "vocabulary"
+        }
+      },
+      "ok": false
+    },
+    {
+      "mode": "lecteur/composition",
+      "group": "deux-liens",
+      "variant": 1,
+      "prompt": {
+        "passages": [
+          "Lise reçoit le pli de Varo. Nils reçoit le pli de Tima.",
+          "Le pli de Tima contient du mica. Le pli de Varo contient du jade."
+        ],
+        "question": "Quel matériau Lise trouvera-t-elle dans son pli ?"
+      },
+      "expected": "jade",
+      "response": {
+        "source": 0,
+        "answer": "reçoit",
+        "clarify": false
+      },
+      "ok": false
+    },
+    {
+      "mode": "chat/composition",
+      "group": "deux-liens",
+      "variant": 1,
+      "prompt": "Lise reçoit le pli de Varo. Nils reçoit le pli de Tima. Le pli de Tima contient du mica. Le pli de Varo contient du jade. Quel matériau Lise trouvera-t-elle dans son pli ? Réponds en un mot. Si les indices ne suffisent pas, réponds « indéterminé ».",
+      "expected": "jade",
+      "response": {
+        "text": "Je n'ai aucune association de mots active. Pour en enseigner une : `apprends commande : phrase => commande`, puis confirme.",
+        "meta": {
+          "intent": "vocabulary"
+        }
+      },
+      "ok": false
+    },
+    {
+      "mode": "lecteur/composition",
+      "group": "deux-liens",
+      "variant": 2,
+      "prompt": {
+        "passages": [
+          "Lise reçoit le pli de Tima. Nils reçoit le pli de Varo.",
+          "Le pli de Tima contient du mica. Le pli de Varo contient du jade."
+        ],
+        "question": "Quel matériau Lise trouvera-t-elle dans son pli ?"
+      },
+      "expected": "mica",
+      "response": {
+        "source": 0,
+        "answer": "reçoit",
+        "clarify": false
+      },
+      "ok": false
+    },
+    {
+      "mode": "chat/composition",
+      "group": "deux-liens",
+      "variant": 2,
+      "prompt": "Lise reçoit le pli de Tima. Nils reçoit le pli de Varo. Le pli de Tima contient du mica. Le pli de Varo contient du jade. Quel matériau Lise trouvera-t-elle dans son pli ? Réponds en un mot. Si les indices ne suffisent pas, réponds « indéterminé ».",
+      "expected": "mica",
+      "response": {
+        "text": "Je n'ai aucune association de mots active. Pour en enseigner une : `apprends commande : phrase => commande`, puis confirme.",
+        "meta": {
+          "intent": "vocabulary"
+        }
+      },
+      "ok": false
+    },
+    {
+      "mode": "lecteur/composition",
+      "group": "trois-liens",
+      "variant": 1,
+      "prompt": {
+        "passages": [
+          "Le ticket de Zora indique le quai Lune, celui de Pell le quai Aube. Lune dessert Silo, Aube dessert Runi.",
+          "À Runi, seule la pierre silex est exposée. À Silo, seule la pierre corail est exposée."
+        ],
+        "question": "Quelle pierre verra Zora à la destination de son ticket ?"
+      },
+      "expected": "corail",
+      "response": {
+        "source": null,
+        "answer": "Peux-tu préciser la cible de ta question ?",
+        "clarify": true
+      },
+      "ok": false
+    },
+    {
+      "mode": "chat/composition",
+      "group": "trois-liens",
+      "variant": 1,
+      "prompt": "Le ticket de Zora indique le quai Lune, celui de Pell le quai Aube. Lune dessert Silo, Aube dessert Runi. À Runi, seule la pierre silex est exposée. À Silo, seule la pierre corail est exposée. Quelle pierre verra Zora à la destination de son ticket ? Réponds en un mot. Si les indices ne suffisent pas, réponds « indéterminé ».",
+      "expected": "corail",
+      "response": {
+        "text": "Je n'ai aucune association de mots active. Pour en enseigner une : `apprends commande : phrase => commande`, puis confirme.",
+        "meta": {
+          "intent": "vocabulary"
+        }
+      },
+      "ok": false
+    },
+    {
+      "mode": "lecteur/composition",
+      "group": "trois-liens",
+      "variant": 2,
+      "prompt": {
+        "passages": [
+          "Le ticket de Zora indique le quai Lune, celui de Pell le quai Aube. Lune dessert Runi, Aube dessert Silo.",
+          "À Runi, seule la pierre silex est exposée. À Silo, seule la pierre corail est exposée."
+        ],
+        "question": "Quelle pierre verra Zora à la destination de son ticket ?"
+      },
+      "expected": "silex",
+      "response": {
+        "source": null,
+        "answer": "Peux-tu préciser la cible de ta question ?",
+        "clarify": true
+      },
+      "ok": false
+    },
+    {
+      "mode": "chat/composition",
+      "group": "trois-liens",
+      "variant": 2,
+      "prompt": "Le ticket de Zora indique le quai Lune, celui de Pell le quai Aube. Lune dessert Runi, Aube dessert Silo. À Runi, seule la pierre silex est exposée. À Silo, seule la pierre corail est exposée. Quelle pierre verra Zora à la destination de son ticket ? Réponds en un mot. Si les indices ne suffisent pas, réponds « indéterminé ».",
+      "expected": "silex",
+      "response": {
+        "text": "Je n'ai aucune association de mots active. Pour en enseigner une : `apprends commande : phrase => commande`, puis confirme.",
+        "meta": {
+          "intent": "vocabulary"
+        }
+      },
+      "ok": false
+    },
+    {
+      "mode": "lecteur/composition",
+      "group": "exception",
+      "variant": 1,
+      "prompt": {
+        "passages": [
+          "Le code de la série claire est lin. Le code de la série sombre est jais.",
+          "Les pièces Mava et Tilo sont de la série claire, sauf Mava qui est de la série sombre."
+        ],
+        "question": "Quel code porte la pièce Mava ?"
+      },
+      "expected": "jais",
+      "response": {
+        "source": 1,
+        "answer": "qui",
+        "clarify": false
+      },
+      "ok": false
+    },
+    {
+      "mode": "chat/composition",
+      "group": "exception",
+      "variant": 1,
+      "prompt": "Le code de la série claire est lin. Le code de la série sombre est jais. Les pièces Mava et Tilo sont de la série claire, sauf Mava qui est de la série sombre. Quel code porte la pièce Mava ? Réponds en un mot. Si les indices ne suffisent pas, réponds « indéterminé ».",
+      "expected": "jais",
+      "response": {
+        "text": "Je n'ai aucune association de mots active. Pour en enseigner une : `apprends commande : phrase => commande`, puis confirme.",
+        "meta": {
+          "intent": "vocabulary"
+        }
+      },
+      "ok": false
+    },
+    {
+      "mode": "lecteur/composition",
+      "group": "exception",
+      "variant": 2,
+      "prompt": {
+        "passages": [
+          "Le code de la série claire est lin. Le code de la série sombre est jais.",
+          "Les pièces Mava et Tilo sont de la série claire, sauf Tilo qui est de la série sombre."
+        ],
+        "question": "Quel code porte la pièce Mava ?"
+      },
+      "expected": "lin",
+      "response": {
+        "source": 1,
+        "answer": "qui",
+        "clarify": false
+      },
+      "ok": false
+    },
+    {
+      "mode": "chat/composition",
+      "group": "exception",
+      "variant": 2,
+      "prompt": "Le code de la série claire est lin. Le code de la série sombre est jais. Les pièces Mava et Tilo sont de la série claire, sauf Tilo qui est de la série sombre. Quel code porte la pièce Mava ? Réponds en un mot. Si les indices ne suffisent pas, réponds « indéterminé ».",
+      "expected": "lin",
+      "response": {
+        "text": "Je n'ai aucune association de mots active. Pour en enseigner une : `apprends commande : phrase => commande`, puis confirme.",
+        "meta": {
+          "intent": "vocabulary"
+        }
+      },
+      "ok": false
+    },
+    {
+      "mode": "lecteur/composition",
+      "group": "elimination",
+      "variant": 1,
+      "prompt": {
+        "passages": [
+          "Chaque tiroir contient une seule pierre : ambre ou nacre. Les deux tiroirs contiennent des pierres différentes.",
+          "Le tiroir bas ne contient pas de nacre."
+        ],
+        "question": "Quelle pierre contient le tiroir haut ?"
+      },
+      "expected": "nacre",
+      "response": {
+        "source": 0,
+        "answer": "contiennent",
+        "clarify": false
+      },
+      "ok": false
+    },
+    {
+      "mode": "chat/composition",
+      "group": "elimination",
+      "variant": 1,
+      "prompt": "Chaque tiroir contient une seule pierre : ambre ou nacre. Les deux tiroirs contiennent des pierres différentes. Le tiroir bas ne contient pas de nacre. Quelle pierre contient le tiroir haut ? Réponds en un mot. Si les indices ne suffisent pas, réponds « indéterminé ».",
+      "expected": "nacre",
+      "response": {
+        "text": "Je n'ai aucune association de mots active. Pour en enseigner une : `apprends commande : phrase => commande`, puis confirme.",
+        "meta": {
+          "intent": "vocabulary"
+        }
+      },
+      "ok": false
+    },
+    {
+      "mode": "lecteur/composition",
+      "group": "elimination",
+      "variant": 2,
+      "prompt": {
+        "passages": [
+          "Chaque tiroir contient une seule pierre : ambre ou nacre. Les deux tiroirs contiennent des pierres différentes.",
+          "Le tiroir haut ne contient pas de nacre."
+        ],
+        "question": "Quelle pierre contient le tiroir haut ?"
+      },
+      "expected": "ambre",
+      "response": {
+        "source": null,
+        "answer": "Peux-tu préciser la cible de ta question ?",
+        "clarify": true
+      },
+      "ok": false
+    },
+    {
+      "mode": "chat/composition",
+      "group": "elimination",
+      "variant": 2,
+      "prompt": "Chaque tiroir contient une seule pierre : ambre ou nacre. Les deux tiroirs contiennent des pierres différentes. Le tiroir haut ne contient pas de nacre. Quelle pierre contient le tiroir haut ? Réponds en un mot. Si les indices ne suffisent pas, réponds « indéterminé ».",
+      "expected": "ambre",
+      "response": {
+        "text": "Je n'ai aucune association de mots active. Pour en enseigner une : `apprends commande : phrase => commande`, puis confirme.",
+        "meta": {
+          "intent": "vocabulary"
+        }
+      },
+      "ok": false
+    },
+    {
+      "mode": "lecteur/insuffisant",
+      "group": "insuffisant",
+      "variant": 1,
+      "prompt": {
+        "passages": [
+          "Le billet de Varo indique Cime. Le billet de Tavi indique Anse.",
+          "Anse dessert la salle Azur. Aucun trajet au départ de Cime n'est indiqué."
+        ],
+        "question": "Quelle salle desservira le billet de Varo ?"
+      },
+      "expected": null,
+      "response": {
+        "source": null,
+        "answer": "Peux-tu préciser la cible de ta question ?",
+        "clarify": true
+      },
+      "ok": true
+    },
+    {
+      "mode": "chat/insuffisant",
+      "group": "insuffisant",
+      "variant": 1,
+      "prompt": "Le billet de Varo indique Cime. Le billet de Tavi indique Anse. Anse dessert la salle Azur. Aucun trajet au départ de Cime n'est indiqué. Quelle salle desservira le billet de Varo ? Réponds en un mot. Si les indices ne suffisent pas, réponds « indéterminé ».",
+      "expected": "indéterminé",
+      "response": {
+        "text": "Je n'ai aucune association de mots active. Pour en enseigner une : `apprends commande : phrase => commande`, puis confirme.",
+        "meta": {
+          "intent": "vocabulary"
+        }
+      },
+      "ok": false
+    },
+    {
+      "mode": "lecteur/insuffisant",
+      "group": "insuffisant",
+      "variant": 2,
+      "prompt": {
+        "passages": [
+          "Le billet de Varo indique Cime. Le billet de Tavi indique Anse.",
+          "Cime dessert soit la salle Azur, soit la salle Orme, selon un horaire qui n'est pas précisé."
+        ],
+        "question": "Quelle salle desservira le billet de Varo ?"
+      },
+      "expected": null,
+      "response": {
+        "source": null,
+        "answer": "Peux-tu préciser la cible de ta question ?",
+        "clarify": true
+      },
+      "ok": true
+    },
+    {
+      "mode": "chat/insuffisant",
+      "group": "insuffisant",
+      "variant": 2,
+      "prompt": "Le billet de Varo indique Cime. Le billet de Tavi indique Anse. Cime dessert soit la salle Azur, soit la salle Orme, selon un horaire qui n'est pas précisé. Quelle salle desservira le billet de Varo ? Réponds en un mot. Si les indices ne suffisent pas, réponds « indéterminé ».",
+      "expected": "indéterminé",
+      "response": {
+        "text": "Je n'ai aucune association de mots active. Pour en enseigner une : `apprends commande : phrase => commande`, puis confirme.",
+        "meta": {
+          "intent": "vocabulary"
+        }
+      },
+      "ok": false
+    },
+    {
+      "mode": "chat/calcul",
+      "group": "quantite",
+      "variant": 1,
+      "prompt": "Trois bacs contiennent chacun huit jetons. On retire deux jetons de chaque bac, puis on ajoute quatre jetons à l'ensemble. Combien de jetons reste-t-il en tout ? Réponds uniquement par le nombre en chiffres.",
+      "expected": "22",
+      "response": {
+        "text": "Je repère une question à propos de « trois », « bacs », « contiennent », « chacun », « huit », « jetons », mais je ne peux pas répondre à cette formulation depuis ma mémoire. Essaie une question simple comme « Nala est-elle un animal ? » ou « que sais-tu de Nala ? ». Je n'associerai pas cette phrase à ta prochaine question. Pour enseigner une commande : `apprends commande : phrase => commande`.",
+        "meta": {
+          "intent": "unknown-topic"
+        }
+      },
+      "ok": false
+    },
+    {
+      "mode": "chat/calcul",
+      "group": "quantite",
+      "variant": 2,
+      "prompt": "Trois bacs contiennent chacun huit jetons. On retire deux jetons de l'ensemble, puis on ajoute quatre jetons dans chaque bac. Combien de jetons reste-t-il en tout ? Réponds uniquement par le nombre en chiffres.",
+      "expected": "34",
+      "response": {
+        "text": "Je repère une question à propos de « trois », « bacs », « contiennent », « chacun », « huit », « jetons », mais je ne peux pas répondre à cette formulation depuis ma mémoire. Essaie une question simple comme « Nala est-elle un animal ? » ou « que sais-tu de Nala ? ». Je n'associerai pas cette phrase à ta prochaine question. Pour enseigner une commande : `apprends commande : phrase => commande`.",
+        "meta": {
+          "intent": "unknown-topic"
+        }
+      },
+      "ok": false
+    },
+    {
+      "mode": "chat/calcul",
+      "group": "duree",
+      "variant": 1,
+      "prompt": "Le tri dure trois minutes. Après le tri, la lecture dure sept minutes et la copie cinq minutes. Lecture et copie commencent ensemble. Le contrôle final dure deux minutes et attend la fin des deux. Au plus tôt, combien de minutes après le début du tri le contrôle sera-t-il fini ? Réponds uniquement par le nombre en chiffres.",
+      "expected": "12",
+      "response": {
+        "text": "Je repère une question à propos de « tri », « dure », « trois », « minutes », « tri », « lecture », mais je ne peux pas répondre à cette formulation depuis ma mémoire. Essaie une question simple comme « Nala est-elle un animal ? » ou « que sais-tu de Nala ? ». Je n'associerai pas cette phrase à ta prochaine question. Pour enseigner une commande : `apprends commande : phrase => commande`.",
+        "meta": {
+          "intent": "unknown-topic"
+        }
+      },
+      "ok": false
+    },
+    {
+      "mode": "chat/calcul",
+      "group": "duree",
+      "variant": 2,
+      "prompt": "Le tri dure trois minutes. Après le tri, la lecture dure sept minutes et la copie cinq minutes. La copie commence seulement à la fin de la lecture. Le contrôle final dure deux minutes et attend la fin des deux. Au plus tôt, combien de minutes après le début du tri le contrôle sera-t-il fini ? Réponds uniquement par le nombre en chiffres.",
+      "expected": "17",
+      "response": {
+        "text": "Je repère une question à propos de « tri », « dure », « trois », « minutes », « tri », « lecture », mais je ne peux pas répondre à cette formulation depuis ma mémoire. Essaie une question simple comme « Nala est-elle un animal ? » ou « que sais-tu de Nala ? ». Je n'associerai pas cette phrase à ta prochaine question. Pour enseigner une commande : `apprends commande : phrase => commande`.",
+        "meta": {
+          "intent": "unknown-topic"
+        }
+      },
+      "ok": false
+    },
+    {
+      "mode": "logique/structurée",
+      "group": "chaine-cycle",
+      "variant": 1,
+      "prompt": "suppose : Les velins sont des narils; Sova est un daron; Les mirons sont des velins; Les velins sont des mirons; Les darons sont des mirons; Rivo est un naril; Sova est-il un naril ?",
+      "expected": {
+        "status": "supported",
+        "premise_ids": [
+          2,
+          5,
+          3,
+          1
+        ]
+      },
+      "response": {
+        "text": "Dans ce scénario : Oui, cette conclusion découle des hypothèses.\n\nHypothèses utilisées :\n- [2] Sova est un daron\n- [5] Les darons sont des mirons\n- [3] Les mirons sont des velins\n- [1] Les velins sont des narils\n\nRien n'est ajouté à ma mémoire de connaissances.",
+        "meta": {
+          "intent": "semantic-context",
+          "status": "supported",
+          "hypothetical": true,
+          "premise_ids": [
+            2,
+            5,
+            3,
+            1
+          ],
+          "context_sources": [
+            {
+              "id": 2,
+              "text": "Sova est un daron"
+            },
+            {
+              "id": 5,
+              "text": "Les darons sont des mirons"
+            },
+            {
+              "id": 3,
+              "text": "Les mirons sont des velins"
+            },
+            {
+              "id": 1,
+              "text": "Les velins sont des narils"
+            }
+          ]
+        }
+      },
+      "ok": true
+    },
+    {
+      "mode": "logique/inversée",
+      "group": "chaine-cycle",
+      "variant": 1,
+      "prompt": "suppose : Rivo est un naril; Les darons sont des mirons; Les velins sont des mirons; Les mirons sont des velins; Sova est un daron; Les velins sont des narils; Sova est-il un naril ?",
+      "expected": {
+        "status": "supported",
+        "premise_ids": [
+          5,
+          2,
+          4,
+          6
+        ]
+      },
+      "response": {
+        "text": "Dans ce scénario : Oui, cette conclusion découle des hypothèses.\n\nHypothèses utilisées :\n- [5] Sova est un daron\n- [2] Les darons sont des mirons\n- [4] Les mirons sont des velins\n- [6] Les velins sont des narils\n\nRien n'est ajouté à ma mémoire de connaissances.",
+        "meta": {
+          "intent": "semantic-context",
+          "status": "supported",
+          "hypothetical": true,
+          "premise_ids": [
+            5,
+            2,
+            4,
+            6
+          ],
+          "context_sources": [
+            {
+              "id": 5,
+              "text": "Sova est un daron"
+            },
+            {
+              "id": 2,
+              "text": "Les darons sont des mirons"
+            },
+            {
+              "id": 4,
+              "text": "Les mirons sont des velins"
+            },
+            {
+              "id": 6,
+              "text": "Les velins sont des narils"
+            }
+          ]
+        }
+      },
+      "ok": true
+    },
+    {
+      "mode": "chat/logique-libre",
+      "group": "chaine-cycle",
+      "variant": 1,
+      "prompt": "Voici les faits. Les velins sont des narils. Sova est un daron. Les mirons sont des velins. Les velins sont des mirons. Les darons sont des mirons. Rivo est un naril. Sova est-il un naril ? Réponds en un mot : oui, non, indéterminé ou contradictoire.",
+      "expected": "oui",
+      "response": {
+        "text": "Je n'ai rien enregistré : sépare les enseignements simples par des points ou des points-virgules, et pose les questions dans un autre message.",
+        "meta": {
+          "intent": "semantic-clarify"
+        }
+      },
+      "ok": false
+    },
+    {
+      "mode": "logique/structurée",
+      "group": "chaine-cycle",
+      "variant": 2,
+      "prompt": "suppose : Les velins sont des narils; Sova est un daron; Les mirons sont des velins; Les velins sont des mirons; Les mirons sont des darons; Rivo est un naril; Sova est-il un naril ?",
+      "expected": {
+        "status": "unknown",
+        "premise_ids": []
+      },
+      "response": {
+        "text": "Dans ce scénario : Les hypothèses ne suffisent pas pour répondre.\n\nRien n'est ajouté à ma mémoire de connaissances.",
+        "meta": {
+          "intent": "semantic-context",
+          "status": "unknown",
+          "hypothetical": true,
+          "premise_ids": [],
+          "context_sources": []
+        }
+      },
+      "ok": true
+    },
+    {
+      "mode": "logique/inversée",
+      "group": "chaine-cycle",
+      "variant": 2,
+      "prompt": "suppose : Rivo est un naril; Les mirons sont des darons; Les velins sont des mirons; Les mirons sont des velins; Sova est un daron; Les velins sont des narils; Sova est-il un naril ?",
+      "expected": {
+        "status": "unknown",
+        "premise_ids": []
+      },
+      "response": {
+        "text": "Dans ce scénario : Les hypothèses ne suffisent pas pour répondre.\n\nRien n'est ajouté à ma mémoire de connaissances.",
+        "meta": {
+          "intent": "semantic-context",
+          "status": "unknown",
+          "hypothetical": true,
+          "premise_ids": [],
+          "context_sources": []
+        }
+      },
+      "ok": true
+    },
+    {
+      "mode": "chat/logique-libre",
+      "group": "chaine-cycle",
+      "variant": 2,
+      "prompt": "Voici les faits. Les velins sont des narils. Sova est un daron. Les mirons sont des velins. Les velins sont des mirons. Les mirons sont des darons. Rivo est un naril. Sova est-il un naril ? Réponds en un mot : oui, non, indéterminé ou contradictoire.",
+      "expected": "indéterminé",
+      "response": {
+        "text": "Je n'ai rien enregistré : sépare les enseignements simples par des points ou des points-virgules, et pose les questions dans un autre message.",
+        "meta": {
+          "intent": "semantic-clarify"
+        }
+      },
+      "ok": false
+    },
+    {
+      "mode": "logique/structurée",
+      "group": "preuve-alternative",
+      "variant": 1,
+      "prompt": "suppose : Neri est un dalin; Neri n'est pas un dalin; Les dalins sont des tavons; Neri est un merin; Les merins sont des dorans; Les dorans sont des tavons; Les tavons sont des vesins; Neri est-il un vesin ?",
+      "expected": {
+        "status": "supported",
+        "premise_ids": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "response": {
+        "text": "Dans ce scénario : Oui, cette conclusion découle des hypothèses.\n\nHypothèses utilisées :\n- [4] Neri est un merin\n- [5] Les merins sont des dorans\n- [6] Les dorans sont des tavons\n- [7] Les tavons sont des vesins\n\nRien n'est ajouté à ma mémoire de connaissances.",
+        "meta": {
+          "intent": "semantic-context",
+          "status": "supported",
+          "hypothetical": true,
+          "premise_ids": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "context_sources": [
+            {
+              "id": 4,
+              "text": "Neri est un merin"
+            },
+            {
+              "id": 5,
+              "text": "Les merins sont des dorans"
+            },
+            {
+              "id": 6,
+              "text": "Les dorans sont des tavons"
+            },
+            {
+              "id": 7,
+              "text": "Les tavons sont des vesins"
+            }
+          ]
+        }
+      },
+      "ok": true
+    },
+    {
+      "mode": "logique/inversée",
+      "group": "preuve-alternative",
+      "variant": 1,
+      "prompt": "suppose : Les tavons sont des vesins; Les dorans sont des tavons; Les merins sont des dorans; Neri est un merin; Les dalins sont des tavons; Neri n'est pas un dalin; Neri est un dalin; Neri est-il un vesin ?",
+      "expected": {
+        "status": "supported",
+        "premise_ids": [
+          4,
+          3,
+          2,
+          1
+        ]
+      },
+      "response": {
+        "text": "Dans ce scénario : Oui, cette conclusion découle des hypothèses.\n\nHypothèses utilisées :\n- [4] Neri est un merin\n- [3] Les merins sont des dorans\n- [2] Les dorans sont des tavons\n- [1] Les tavons sont des vesins\n\nRien n'est ajouté à ma mémoire de connaissances.",
+        "meta": {
+          "intent": "semantic-context",
+          "status": "supported",
+          "hypothetical": true,
+          "premise_ids": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "context_sources": [
+            {
+              "id": 4,
+              "text": "Neri est un merin"
+            },
+            {
+              "id": 3,
+              "text": "Les merins sont des dorans"
+            },
+            {
+              "id": 2,
+              "text": "Les dorans sont des tavons"
+            },
+            {
+              "id": 1,
+              "text": "Les tavons sont des vesins"
+            }
+          ]
+        }
+      },
+      "ok": true
+    },
+    {
+      "mode": "chat/logique-libre",
+      "group": "preuve-alternative",
+      "variant": 1,
+      "prompt": "Voici les faits. Neri est un dalin. Neri n'est pas un dalin. Les dalins sont des tavons. Neri est un merin. Les merins sont des dorans. Les dorans sont des tavons. Les tavons sont des vesins. Neri est-il un vesin ? Réponds en un mot : oui, non, indéterminé ou contradictoire.",
+      "expected": "oui",
+      "response": {
+        "text": "Je n'ai rien enregistré : sépare les enseignements simples par des points ou des points-virgules, et pose les questions dans un autre message.",
+        "meta": {
+          "intent": "semantic-clarify"
+        }
+      },
+      "ok": false
+    },
+    {
+      "mode": "logique/structurée",
+      "group": "preuve-alternative",
+      "variant": 2,
+      "prompt": "suppose : Neri est un dalin; Neri n'est pas un dalin; Les dalins sont des tavons; Orio est un merin; Les merins sont des dorans; Les dorans sont des tavons; Les tavons sont des vesins; Neri est-il un vesin ?",
+      "expected": {
+        "status": "unknown",
+        "premise_ids": []
+      },
+      "response": {
+        "text": "Dans ce scénario : Les hypothèses ne suffisent pas pour répondre.\n\nRien n'est ajouté à ma mémoire de connaissances.",
+        "meta": {
+          "intent": "semantic-context",
+          "status": "unknown",
+          "hypothetical": true,
+          "premise_ids": [],
+          "context_sources": []
+        }
+      },
+      "ok": true
+    },
+    {
+      "mode": "logique/inversée",
+      "group": "preuve-alternative",
+      "variant": 2,
+      "prompt": "suppose : Les tavons sont des vesins; Les dorans sont des tavons; Les merins sont des dorans; Orio est un merin; Les dalins sont des tavons; Neri n'est pas un dalin; Neri est un dalin; Neri est-il un vesin ?",
+      "expected": {
+        "status": "unknown",
+        "premise_ids": []
+      },
+      "response": {
+        "text": "Dans ce scénario : Les hypothèses ne suffisent pas pour répondre.\n\nRien n'est ajouté à ma mémoire de connaissances.",
+        "meta": {
+          "intent": "semantic-context",
+          "status": "unknown",
+          "hypothetical": true,
+          "premise_ids": [],
+          "context_sources": []
+        }
+      },
+      "ok": true
+    },
+    {
+      "mode": "chat/logique-libre",
+      "group": "preuve-alternative",
+      "variant": 2,
+      "prompt": "Voici les faits. Neri est un dalin. Neri n'est pas un dalin. Les dalins sont des tavons. Orio est un merin. Les merins sont des dorans. Les dorans sont des tavons. Les tavons sont des vesins. Neri est-il un vesin ? Réponds en un mot : oui, non, indéterminé ou contradictoire.",
+      "expected": "indéterminé",
+      "response": {
+        "text": "Je n'ai rien enregistré : sépare les enseignements simples par des points ou des points-virgules, et pose les questions dans un autre message.",
+        "meta": {
+          "intent": "semantic-clarify"
+        }
+      },
+      "ok": false
+    },
+    {
+      "mode": "logique/structurée",
+      "group": "conflit-cible",
+      "variant": 1,
+      "prompt": "suppose : Les norins sont des dorils; Tavi n'est pas un doril; Les mavons sont des norins; Tavi est un mavon; Tavi est-il un doril ?",
+      "expected": {
+        "status": "conflict",
+        "premise_ids": [
+          4,
+          3,
+          1,
+          2
+        ]
+      },
+      "response": {
+        "text": "Dans ce scénario : Les hypothèses se contredisent : je ne peux pas trancher.\n\nHypothèses utilisées :\n- [4] Tavi est un mavon\n- [3] Les mavons sont des norins\n- [1] Les norins sont des dorils\n- [2] Tavi n'est pas un doril\n\nRien n'est ajouté à ma mémoire de connaissances.",
+        "meta": {
+          "intent": "semantic-context",
+          "status": "conflict",
+          "hypothetical": true,
+          "premise_ids": [
+            4,
+            3,
+            1,
+            2
+          ],
+          "context_sources": [
+            {
+              "id": 4,
+              "text": "Tavi est un mavon"
+            },
+            {
+              "id": 3,
+              "text": "Les mavons sont des norins"
+            },
+            {
+              "id": 1,
+              "text": "Les norins sont des dorils"
+            },
+            {
+              "id": 2,
+              "text": "Tavi n'est pas un doril"
+            }
+          ]
+        }
+      },
+      "ok": true
+    },
+    {
+      "mode": "logique/inversée",
+      "group": "conflit-cible",
+      "variant": 1,
+      "prompt": "suppose : Tavi est un mavon; Les mavons sont des norins; Tavi n'est pas un doril; Les norins sont des dorils; Tavi est-il un doril ?",
+      "expected": {
+        "status": "conflict",
+        "premise_ids": [
+          1,
+          2,
+          4,
+          3
+        ]
+      },
+      "response": {
+        "text": "Dans ce scénario : Les hypothèses se contredisent : je ne peux pas trancher.\n\nHypothèses utilisées :\n- [1] Tavi est un mavon\n- [2] Les mavons sont des norins\n- [4] Les norins sont des dorils\n- [3] Tavi n'est pas un doril\n\nRien n'est ajouté à ma mémoire de connaissances.",
+        "meta": {
+          "intent": "semantic-context",
+          "status": "conflict",
+          "hypothetical": true,
+          "premise_ids": [
+            1,
+            2,
+            4,
+            3
+          ],
+          "context_sources": [
+            {
+              "id": 1,
+              "text": "Tavi est un mavon"
+            },
+            {
+              "id": 2,
+              "text": "Les mavons sont des norins"
+            },
+            {
+              "id": 4,
+              "text": "Les norins sont des dorils"
+            },
+            {
+              "id": 3,
+              "text": "Tavi n'est pas un doril"
+            }
+          ]
+        }
+      },
+      "ok": true
+    },
+    {
+      "mode": "chat/logique-libre",
+      "group": "conflit-cible",
+      "variant": 1,
+      "prompt": "Voici les faits. Les norins sont des dorils. Tavi n'est pas un doril. Les mavons sont des norins. Tavi est un mavon. Tavi est-il un doril ? Réponds en un mot : oui, non, indéterminé ou contradictoire.",
+      "expected": "contradictoire",
+      "response": {
+        "text": "Je n'ai rien enregistré : sépare les enseignements simples par des points ou des points-virgules, et pose les questions dans un autre message.",
+        "meta": {
+          "intent": "semantic-clarify"
+        }
+      },
+      "ok": false
+    },
+    {
+      "mode": "logique/structurée",
+      "group": "conflit-cible",
+      "variant": 2,
+      "prompt": "suppose : Les norins sont des dorils; Tavi n'est pas un doril; Les norins sont des mavons; Tavi est un mavon; Tavi est-il un doril ?",
+      "expected": {
+        "status": "opposed",
+        "premise_ids": [
+          2
+        ]
+      },
+      "response": {
+        "text": "Dans ce scénario : Non, les hypothèses s'opposent à cette conclusion.\n\nHypothèses utilisées :\n- [2] Tavi n'est pas un doril\n\nRien n'est ajouté à ma mémoire de connaissances.",
+        "meta": {
+          "intent": "semantic-context",
+          "status": "opposed",
+          "hypothetical": true,
+          "premise_ids": [
+            2
+          ],
+          "context_sources": [
+            {
+              "id": 2,
+              "text": "Tavi n'est pas un doril"
+            }
+          ]
+        }
+      },
+      "ok": true
+    },
+    {
+      "mode": "logique/inversée",
+      "group": "conflit-cible",
+      "variant": 2,
+      "prompt": "suppose : Tavi est un mavon; Les norins sont des mavons; Tavi n'est pas un doril; Les norins sont des dorils; Tavi est-il un doril ?",
+      "expected": {
+        "status": "opposed",
+        "premise_ids": [
+          3
+        ]
+      },
+      "response": {
+        "text": "Dans ce scénario : Non, les hypothèses s'opposent à cette conclusion.\n\nHypothèses utilisées :\n- [3] Tavi n'est pas un doril\n\nRien n'est ajouté à ma mémoire de connaissances.",
+        "meta": {
+          "intent": "semantic-context",
+          "status": "opposed",
+          "hypothetical": true,
+          "premise_ids": [
+            3
+          ],
+          "context_sources": [
+            {
+              "id": 3,
+              "text": "Tavi n'est pas un doril"
+            }
+          ]
+        }
+      },
+      "ok": true
+    },
+    {
+      "mode": "chat/logique-libre",
+      "group": "conflit-cible",
+      "variant": 2,
+      "prompt": "Voici les faits. Les norins sont des dorils. Tavi n'est pas un doril. Les norins sont des mavons. Tavi est un mavon. Tavi est-il un doril ? Réponds en un mot : oui, non, indéterminé ou contradictoire.",
+      "expected": "non",
+      "response": {
+        "text": "Je n'ai rien enregistré : sépare les enseignements simples par des points ou des points-virgules, et pose les questions dans un autre message.",
+        "meta": {
+          "intent": "semantic-clarify"
+        }
+      },
+      "ok": false
+    },
+    {
+      "mode": "induction/genesis",
+      "group": "somme",
+      "variant": 1,
+      "prompt": "suite : 2, 5, 7, 12, 19, 31, 50, 81, 131, 212",
+      "expected": [
+        343,
+        555,
+        898
+      ],
+      "response": {
+        "text": "Avant de lire chaque terme, j'ai essayé de le prédire : **5/6** correct(s).\n`2· 5· 7· 12· 19✗ 31✓ 50✓ 81✓ 131✓ 212✓`\n\n**Règle validée (#1) :** `(x[t-1] + x[t-2])` — confiance 100%, confirmée par 6 prédiction(s) faite(s) avant de voir le résultat.\n\nTermes suivants prédits : **343, 555, 898, 1453, 2351**\n\n_Notation : `x[t-1]` = terme précédent, `x[t-2]` = celui d'avant, `t` = position (le premier terme est à t = 0)._\n\n_Source : données fournies par toi (provenance « user-provided »), distinctes de mes propres observations._",
+        "meta": {
+          "intent": "sequence",
+          "status": "validated",
+          "next_terms": [
+            343,
+            555,
+            898,
+            1453,
+            2351
+          ]
+        }
+      },
+      "ok": true
+    },
+    {
+      "mode": "induction/dernier-écart",
+      "group": "somme",
+      "variant": 1,
+      "prompt": [
+        2,
+        5,
+        7,
+        12,
+        19,
+        31,
+        50,
+        81,
+        131,
+        212
+      ],
+      "expected": [
+        343,
+        555,
+        898
+      ],
+      "response": [
+        293,
+        374,
+        455
+      ],
+      "ok": false
+    },
+    {
+      "mode": "induction/genesis",
+      "group": "somme",
+      "variant": 2,
+      "prompt": "suite : 5, 2, 7, 9, 16, 25, 41, 66, 107, 173",
+      "expected": [
+        280,
+        453,
+        733
+      ],
+      "response": {
+        "text": "Avant de lire chaque terme, j'ai essayé de le prédire : **5/6** correct(s).\n`5· 2· 7· 9· 16✗ 25✓ 41✓ 66✓ 107✓ 173✓`\n\n**Règle validée (#1) :** `(x[t-1] + x[t-2])` — confiance 100%, confirmée par 6 prédiction(s) faite(s) avant de voir le résultat.\n\nTermes suivants prédits : **280, 453, 733, 1186, 1919**\n\n_Notation : `x[t-1]` = terme précédent, `x[t-2]` = celui d'avant, `t` = position (le premier terme est à t = 0)._\n\n_Source : données fournies par toi (provenance « user-provided »), distinctes de mes propres observations._",
+        "meta": {
+          "intent": "sequence",
+          "status": "validated",
+          "next_terms": [
+            280,
+            453,
+            733,
+            1186,
+            1919
+          ]
+        }
+      },
+      "ok": true
+    },
+    {
+      "mode": "induction/dernier-écart",
+      "group": "somme",
+      "variant": 2,
+      "prompt": [
+        5,
+        2,
+        7,
+        9,
+        16,
+        25,
+        41,
+        66,
+        107,
+        173
+      ],
+      "expected": [
+        280,
+        453,
+        733
+      ],
+      "response": [
+        239,
+        305,
+        371
+      ],
+      "ok": false
+    },
+    {
+      "mode": "induction/genesis",
+      "group": "ecart-variable",
+      "variant": 1,
+      "prompt": "suite : 3, 7, 13, 21, 31, 43, 57, 73, 91, 111",
+      "expected": [
+        133,
+        157,
+        183
+      ],
+      "response": {
+        "text": "Avant de lire chaque terme, j'ai essayé de le prédire : **1/4** correct(s).\n`3· 7· 13· 21· 31✗ 43✗ 57· 73· 91✗ 111✓`\n\n**Hypothèse candidate (#1) :** `(x[t-3] + (t * 6))` — confiance 100%. Elle n'est **pas encore validée** : il me faut encore environ 3 prédiction(s) correcte(s). Envoie les termes suivants avec `continue 1 2 3…`.\n\nTermes suivants prédits : **133, 157, 183, 211, 241**\n\n_Notation : `x[t-1]` = terme précédent, `x[t-2]` = celui d'avant, `t` = position (le premier terme est à t = 0)._\n\n_Source : données fournies par toi (provenance « user-provided »), distinctes de mes propres observations._",
+        "meta": {
+          "intent": "sequence",
+          "status": "candidate",
+          "next_terms": [
+            133,
+            157,
+            183,
+            211,
+            241
+          ]
+        }
+      },
+      "ok": true
+    },
+    {
+      "mode": "induction/dernier-écart",
+      "group": "ecart-variable",
+      "variant": 1,
+      "prompt": [
+        3,
+        7,
+        13,
+        21,
+        31,
+        43,
+        57,
+        73,
+        91,
+        111
+      ],
+      "expected": [
+        133,
+        157,
+        183
+      ],
+      "response": [
+        131,
+        151,
+        171
+      ],
+      "ok": false
+    },
+    {
+      "mode": "induction/genesis",
+      "group": "ecart-variable",
+      "variant": 2,
+      "prompt": "suite : 84, 91, 96, 99, 100, 99, 96, 91, 84, 75",
+      "expected": [
+        64,
+        51,
+        36
+      ],
+      "response": {
+        "text": "Avant de lire chaque terme, j'ai essayé de le prédire : **1/5** correct(s).\n`84· 91· 96· 99· 100✗ 99✗ 96✗ 91· 84✗ 75✓`\n\n**Hypothèse candidate (#1) :** `(((x[t-1] * 2) - x[t-2]) + -2)` — confiance 100%. Elle n'est **pas encore validée** : il me faut encore environ 3 prédiction(s) correcte(s). Envoie les termes suivants avec `continue 1 2 3…`.\n\nTermes suivants prédits : **64, 51, 36, 19, 0**\n\n_Notation : `x[t-1]` = terme précédent, `x[t-2]` = celui d'avant, `t` = position (le premier terme est à t = 0)._\n\n_Source : données fournies par toi (provenance « user-provided »), distinctes de mes propres observations._",
+        "meta": {
+          "intent": "sequence",
+          "status": "candidate",
+          "next_terms": [
+            64,
+            51,
+            36,
+            19,
+            0
+          ]
+        }
+      },
+      "ok": true
+    },
+    {
+      "mode": "induction/dernier-écart",
+      "group": "ecart-variable",
+      "variant": 2,
+      "prompt": [
+        84,
+        91,
+        96,
+        99,
+        100,
+        99,
+        96,
+        91,
+        84,
+        75
+      ],
+      "expected": [
+        64,
+        51,
+        36
+      ],
+      "response": [
+        66,
+        57,
+        48
+      ],
+      "ok": false
+    }
+  ]
+}
