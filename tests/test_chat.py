@@ -1,5 +1,7 @@
 import json
+import os
 import threading
+import time
 import urllib.error
 import urllib.request
 from http.server import HTTPServer
@@ -199,9 +201,14 @@ def test_http_native_pilots_and_saved_evidence(server):
     user, saved = json.loads(_req(conv)[1])["messages"]
     doc = user["text"][slice(*user["meta"]["document_span"])]
     assert doc == note and doc[slice(*saved["meta"]["span"])] == "la marée haute"
-    assert say("cause", question, "Le dossier reste ouvert.")["meta"]["status"] == "insufficient"
-    assert "def quartz(x):\n    return x * 2" in say("write", "Écris en Python la fonction indiquée qui double x.", "quartz")["text"]
-    assert "Écho : lune pâle" in say("notes", "Liste Écho puis Miroir.", "Miroir : sable gris. Écho : lune pâle.")["text"]
+    missing = say("cause", question, "Le dossier reste ouvert.")["meta"]
+    assert missing["status"] == "insufficient" and missing["abstention"] == "no_unique_anchor"
+    draft = say("write", "Écris en Python la fonction indiquée qui double x.", "quartz")
+    assert "def quartz(x):\n    return x * 2" in draft["text"] and draft["meta"]["output_tokens"] > 0
+    note = "Miroir : sable gris. Écho : lune pâle."
+    listing = say("notes", "Liste Écho puis Miroir.", note)
+    assert "Écho : lune pâle" in listing["text"]
+    assert [note[a:b] for a, b in listing["meta"]["source_spans"]] == ["lune pâle", "sable gris"]
     assert _req(conv + "/messages", {"text": "read", "mode": "cause"})[0] == 400
     assert _req(conv + "/messages", {"text": "read", "mode": ["cause"]})[0] == 400
     assert _req(conv + "/messages", {"text": "read", "mode": "cause", "document": 123})[0] == 400
@@ -216,7 +223,9 @@ def test_reason_scene_is_private_to_one_conversation(engine):
     assert reason(first, "contexte : " + facts)["meta"]["status"] == "stored"
     assert reason(other, question)["meta"]["status"] == "no_context"
     assert reason(first, question)["meta"]["source_ids"] == [1, 2]
-    assert reason(first, "Et si [1] : Lise reçoit le pli de Tima ?")["meta"]["source_ids"] == [1, 3]
+    hypothetical = reason(first, "Et si [1] : Lise reçoit le pli de Tima ?")["meta"]
+    assert hypothetical["proof_refs"] == [{"fact": 1, "turn": 3, "origin": "hypothesis"},
+                                           {"fact": 3, "turn": 1, "origin": "story"}]
     assert reason(first, question)["meta"]["source_ids"] == [1, 2]
     assert reason(first, "oublie")["meta"]["status"] == "cleared"
     assert reason(first, question)["meta"]["status"] == "no_context"
@@ -241,3 +250,72 @@ def test_http_object_workshop(server):
     assert taught["intent"] == "object-word-teach" and not taught["validated"]
     assert "agreement" in say(f"explain {taught['knowledge_id']}")["text"]
     assert say("show an object unknown")["meta"]["objects"] == []
+
+
+@pytest.mark.skipif(not os.getenv("GENESIS_TEST_WEBDRIVER_PORT"), reason="requires a local Firefox WebDriver")
+@pytest.mark.parametrize("reduced", [False, True])
+def test_browser_reply_presentation(server, reduced):
+    driver = "http://127.0.0.1:" + str(int(os.environ["GENESIS_TEST_WEBDRIVER_PORT"]))
+
+    def command(path, data=None, method=None):
+        body = json.dumps(data).encode() if data is not None else None
+        req = urllib.request.Request(driver + path, body, {"Content-Type": "application/json"}, method=method)
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            return json.load(resp)["value"]
+
+    opts = {"args": ["-headless"], "prefs": {"intl.accept_languages": "fr-FR,fr", "ui.prefersReducedMotion": int(reduced),
+            "layout.css.prefers-color-scheme.content-override": int(not reduced)}}
+    if "GENESIS_TEST_FIREFOX" in os.environ:
+        opts["binary"] = os.environ["GENESIS_TEST_FIREFOX"]
+    session = command("/session", {"capabilities": {"alwaysMatch": {"browserName": "firefox", "moz:firefoxOptions": opts}}})
+    base = "/session/" + session["sessionId"]
+
+    def js(script):
+        return command(base + "/execute/sync", {"script": script, "args": []})
+
+    def wait(expr):
+        until = time.monotonic() + 12
+        while time.monotonic() < until:
+            if js("return " + expr):
+                return
+            time.sleep(.04)
+        pytest.fail("browser condition not reached: " + expr)
+
+    try:
+        command(base + "/url", {"url": server})
+        wait("!document.querySelector('#mode').disabled")
+        scheme = js("return getComputedStyle(document.documentElement).colorScheme")
+        assert scheme == ("dark" if reduced else "light")
+        js("""window.wrote=false; window.prefix='';
+            new MutationObserver(() => {
+              if (document.body.dataset.state !== 'writing') return;
+              window.wrote=true;
+              const s=document.querySelector('.reply-text')?.textContent;
+              if (s && !window.prefix) window.prefix=s;
+            }).observe(document.querySelector('body'), {subtree:true,attributes:true,characterData:true,childList:true});
+            const q=document.querySelector('#input'); q.value='3, 7, 11, 15, 19, 23, 27, 31';
+            q.dispatchEvent(new Event('input')); document.querySelector('#send').click();
+            window.pendingLabel=document.querySelector('.processing small').textContent;""")
+        assert "En attente" in js("return window.pendingLabel")
+        if not reduced:
+            wait("window.prefix && !document.querySelector('#skip').hidden")
+            js("document.querySelector('#skip').click()")
+        wait("document.querySelector('.reply-text code') && document.body.dataset.state==='ready'")
+        full = js("return document.querySelector('.reply-text').textContent")
+        assert js("return window.wrote") == (not reduced)
+        if not reduced:
+            prefix = js("return window.prefix")
+            assert full.startswith(prefix) and len(prefix) < len(full)
+        js("document.querySelector('.receipt summary').click()")
+        detail = js("return document.querySelector('.receipt[open]').innerText")
+        assert "Prédictions justes avant observation" in detail and "(x[t-1] + 4)" in detail
+        command(base + "/refresh", {})
+        wait("document.querySelector('.reply-text code') && document.querySelector('#skip').hidden")
+        assert js("return document.querySelector('.reply-text').textContent") == full
+        if not reduced:
+            js("""const mode=document.querySelector('#mode'); mode.value='reason'; mode.dispatchEvent(new Event('change'));
+                document.querySelector('#example').click(); document.querySelector('#send').click();""")
+            wait("document.body.dataset.state==='ready' && document.querySelector('.pilot-text')?.textContent.includes('jade')")
+            assert "[1] (tour 1) → [2] (tour 1)" in js("return document.querySelector('.msg:last-child .receipt dl').textContent")
+    finally:
+        command(base, method="DELETE")

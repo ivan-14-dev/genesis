@@ -178,6 +178,17 @@ class Pilots:
             return tr("Réponse masquée par la politique.", "Response withheld by policy."), {**meta, "status": "withheld"}
         if redactions:
             meta["redactions"] = redactions
+        if mode == "reason" and result["status"] == "answered" and meta["status"] != "rejected":
+            meta["proof_refs"] = [{"fact": edge["source"]["id"], "turn": edge["source"]["turn"],
+                                   "origin": edge["source"]["origin"]} for edge in result["proof"]]
+        if mode == "cause" and result["status"] == "insufficient":
+            meta["abstention"] = result["reason"]
+        if mode in ("notes", "write") and result["status"] in ("draft", "limit"):
+            meta["output_tokens"] = len(result["tokens"])
+            if mode == "notes":
+                meta["source_spans"] = [entry["value_span"] for entry in result["evidence"]]
+            elif result["wording"]["status"] == "rephrased":
+                meta["rephrased"] = True
         if session is not None:
             if not session.edges:
                 self.scenes.pop(key, None)

@@ -428,6 +428,12 @@ header{min-height:60px;flex:none;display:flex;align-items:center;gap:10px;paddin
 .msg.genesis{display:flex;gap:16px;align-items:flex-start}
 .msg.genesis .body{flex:1;min-width:0;padding-top:1px;overflow-wrap:anywhere}
 .pilot-text{white-space:pre-wrap}.pilot-tag{font:600 12px/1.5 system-ui;color:var(--accent);margin:0 0 7px}
+.receipt{color:var(--muted);font:13px/1.55 system-ui;margin:0 0 10px}
+.receipt summary{cursor:pointer;width:fit-content;padding:3px 0}
+.receipt summary:hover,.receipt[open] summary{color:var(--ink)}
+.receipt dl{display:grid;grid-template-columns:fit-content(40%) 1fr;gap:4px 12px;margin:6px 0;padding:4px 12px;border-left:2px solid var(--ring)}
+.receipt dt{font-weight:600}.receipt dd{margin:0;white-space:pre-wrap}
+.revealing .actions,.revealing .choices{display:none}
 .body p{margin:0 0 12px}.body p:last-child{margin-bottom:0}
 .body ul{margin:4px 0 12px;padding-left:22px}.body li{margin:2px 0}
 .body code{background:var(--tint);border-radius:6px;padding:2px 6px;font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -441,6 +447,7 @@ header{min-height:60px;flex:none;display:flex;align-items:center;gap:10px;paddin
 .chip{font-size:11px;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:1px 8px;margin-left:4px}
 .processing{display:flex;align-items:center;gap:14px;color:var(--accent);font:14px system-ui}
 .processing .core{--size:52px}
+.processing small{display:block;color:var(--muted);margin-top:3px}
 #empty{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center}
 #empty h1{font:normal clamp(30px,4vw,44px)/1.15 Georgia,serif;letter-spacing:-.035em;margin:0}
 #empty p{color:var(--muted);margin:0 0 12px;max-width:34rem;font-size:15px}
@@ -502,7 +509,8 @@ textarea::placeholder{color:var(--muted)}
     <div class="controls"><label for="mode" data-i="engine"></label><select id="mode" disabled>
       <option value="chat" data-i="chat"></option><option value="write" data-i="write" disabled></option>
       <option value="cause" data-i="cause" disabled></option><option value="reason" data-i="reason" disabled></option>
-      <option value="notes" data-i="notes" disabled></option></select><button id="example" hidden data-i="example"></button></div>
+      <option value="notes" data-i="notes" disabled></option></select><button id="example" hidden data-i="example"></button>
+      <button id="skip" hidden data-i="skip"></button></div>
     <div id="pilot-fields" hidden><label for="document" id="doc-label"></label><textarea rows="2" id="document" maxlength="2000"></textarea>
       <label id="event-row" hidden><span data-i="event"></span> <input id="event" maxlength="80"></label></div>
     <div class="box"><textarea id="input" rows="1" maxlength="2000"></textarea>
@@ -556,12 +564,34 @@ const T = FR ? {
   intents:{clarify:'check',vocabulary:'vocabulary','teach-request':'word learning','yes-no':'yes/no',thanks:'thanks',continue:'learning','too-short':'too short',sequence:'learning',explain:'evidence',knowledge:'memory',explore:'exploration',stage:'stage',limitations:'limitations',questions:'curiosity',predict:'prediction','not-understood':'not understood',help:'help',intro:'intro',refused:'refused',define:'definition',languages:'languages',smalltalk:'small talk',bye:'goodbye',declined:'declined','unknown-topic':'outside my knowledge'}
 };
 Object.assign(T, FR ? {
+  writing:'Écriture à l’écran…', skip:'Tout afficher', details:'Comment cette réponse a été obtenue',
+  action:'Action reconnue', completion:'Complétion locale',
+  pending:{chat:'En attente de la réponse du moteur de conversation.', write:'Demande : rédiger un brouillon à partir de la consigne.',
+    notes:'Demande : repérer les entrées de la note.', reason:'Demande : examiner les liens entre les faits du récit.',
+    cause:'Demande : chercher un passage qui explique l’événement.'},
+  method:'Méthode', basis:'Appui', rule:'Règle testée', predictions:'Prédictions justes avant observation',
+  cited:'Faits reliés, dans l’ordre', source:'Passages du document (fin exclue)', premises:'Prémisses utilisées',
+  tokens:'Jetons de texte produits', wording:'Consigne', rephrased:'Reformulée à partir des exemples locaux',
+  reasonForStop:'Limite rencontrée', turn:'tour', hypothetical:'hypothèse', corrected:'correction',
+  noAnchor:'Pas de mention unique de l’événement.', noCandidate:'Aucun passage candidat.', weak:'Aucun passage ne se distingue assez nettement.',
+  noTrace:'Aucun élément de preuve détaillé fourni pour cette réponse.', draftBasis:'Le modèle a produit un brouillon ; son contenu n’a pas été vérifié.',
   loginTitle:'Connexion à GENESIS', loginSub:"Cette mémoire est protégée. Connecte-toi avec les identifiants créés à l'installation.",
   userLabel:"Nom d'utilisateur", passLabel:'Mot de passe', loginBtn:'Se connecter',
   loginHint:"Ils ont été affichés par l'installateur et enregistrés dans <code>credentials.txt</code>, dans le dossier de GENESIS (par défaut <code>~/.genesis</code>). Perdus ? <code>genesis init --reset-password</code>",
   badLogin:"Nom d'utilisateur ou mot de passe incorrect.", tooMany:'Trop de tentatives : réessaie dans une minute.',
   signedIn:'Connecté :', logout:'Se déconnecter'
 } : {
+  writing:'Displaying reply…', skip:'Show full reply', details:'How this answer was obtained',
+  action:'Recognized action', completion:'Local completion',
+  pending:{chat:'Waiting for the local conversation engine.', write:'Requested: draft a response to the instruction.',
+    notes:'Requested: locate the entries in the note.', reason:'Requested: examine links between the facts in the story.',
+    cause:'Requested: find a passage that explains the event.'},
+  method:'Method', basis:'Basis', rule:'Rule tested', predictions:'Correct predictions before observation',
+  cited:'Facts linked, in order', source:'Document characters [start:end)', premises:'Premises used',
+  tokens:'Output text tokens', wording:'Instruction', rephrased:'Rephrased using local examples',
+  reasonForStop:'Limitation', turn:'turn', hypothetical:'hypothesis', corrected:'correction',
+  noAnchor:'No unique mention of the event.', noCandidate:'No candidate passage.', weak:'No passage stands out clearly enough.',
+  noTrace:'No detailed evidence was returned for this reply.', draftBasis:'The model produced a draft; its contents were not verified.',
   loginTitle:'Sign in to GENESIS', loginSub:'This memory is protected. Sign in with the credentials created at installation.',
   userLabel:'User name', passLabel:'Password', loginBtn:'Sign in',
   loginHint:'The installer printed them and saved them in <code>credentials.txt</code>, in the GENESIS folder (<code>~/.genesis</code> by default). Lost them? <code>genesis init --reset-password</code>',
@@ -693,7 +723,43 @@ function md(text) {
   return html;
 }
 function scrollDown() { thread.scrollTop = thread.scrollHeight; }
-function addMsg(m) {
+function nearBottom() { return thread.scrollHeight - thread.scrollTop - thread.clientHeight < 48; }
+function replyDetails(meta) {
+  if (!meta.intent || meta.intent === 'policy-denied' || meta.withheld || meta.active === false || meta.error ||
+      ['withheld','unavailable','invalid_input','rejected'].includes(meta.status)) return null;
+  const methods = {write:'TinyGPT · GI-04R', notes:'GI-02 · ' + T.notes, reason:'R-02 / GC-02 · ' + T.reason, cause:'GI-05 · ' + T.cause};
+  const rows = [[T.method, methods[meta.mode] || (meta.intent === 'lm-generate' ? T.completion : T.chat)]];
+  if (!methods[meta.mode] && T.intents[meta.intent]) rows.push([T.action,T.intents[meta.intent]]);
+  const headerRows = rows.length;
+  if (meta.intent === 'sequence') {
+    if (meta.rule) rows.push([T.rule, meta.rule]);
+    if (Number.isInteger(meta.predicted_before_seeing)) rows.push([T.predictions, meta.correct_before_seeing + ' / ' + meta.predicted_before_seeing]);
+  }
+  if (meta.intent === 'semantic-query' && meta.premises?.length) {
+    rows.push([T.premises, meta.premises.map((p,i) => '#' + meta.knowledge_ids[i] + ' · ' + p).join('\n')]);
+  }
+  if (meta.mode === 'reason' && meta.source_ids?.length) {
+    const refs = meta.proof_refs?.map(r => '[' + r.fact + '] (' + T.turn + ' ' + r.turn +
+      (r.origin === 'hypothesis' ? ', ' + T.hypothetical : r.origin === 'correction' ? ', ' + T.corrected : '') + ')');
+    rows.push([T.cited, (refs || meta.source_ids.map(id => '[' + id + ']')).join(' → ')]);
+  }
+  const spans = meta.span ? [meta.span] : meta.source_spans;
+  if (spans?.length) rows.push([T.source, spans.map(([a,b]) => a + ':' + b).join(' · ')]);
+  const stop = {no_unique_anchor:T.noAnchor, no_candidate:T.noCandidate, weak_or_competing_passage:T.weak}[meta.abstention];
+  if (stop) rows.push([T.reasonForStop, stop]);
+  if (meta.rephrased) rows.push([T.wording,T.rephrased]);
+  if (Number.isInteger(meta.output_tokens)) rows.push([T.tokens,meta.output_tokens], [T.basis,T.draftBasis]);
+  if (rows.length === headerRows) rows.push([T.basis,T.noTrace]);
+  const details = document.createElement('details'), summary = document.createElement('summary'), dl = document.createElement('dl');
+  details.className = 'receipt'; summary.textContent = T.details;
+  for (const [label,value] of rows) {
+    const dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = label; dd.textContent = value; dl.append(dt,dd);
+  }
+  details.append(summary,dl);
+  return details;
+}
+function addMsg(m, follow = true) {
   $('empty').hidden = true;
   msgs.querySelectorAll('.choices').forEach(e => e.remove());
   const div = document.createElement('div');
@@ -705,12 +771,14 @@ function addMsg(m) {
     const meta = m.meta || {}, intent = T.intents[meta.intent] || meta.intent || '';
     const st = meta.status ? ' · ' + ((T.status||{})[meta.status] || meta.status) : '';
     const pilot = Object.hasOwn(pilots, meta.mode);
-    div.innerHTML = '<div class="logo" aria-hidden="true">G</div><div class="body">' + (pilot
-      ? '<div class="pilot-tag">' + esc(T[meta.mode] + ' · ' + T.pilot) + '</div><div class="pilot-text">' + esc(m.text) + '</div>'
-      : md(m.text)) +
+    div.innerHTML = '<div class="logo" aria-hidden="true">G</div><div class="body">' +
+      (pilot ? '<div class="pilot-tag">' + esc(T[meta.mode] + ' · ' + T.pilot) + '</div>' : '') +
+      (pilot ? '<div class="reply-text pilot-text">' + esc(m.text) : '<div class="reply-text">' + md(m.text)) + '</div>' +
       '<div class="actions"><button class="icon-btn copy" title="' + T.copy + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>' +
       (intent ? '<span class="chip">' + esc((pilot ? T[meta.mode] : intent) + st) + '</span>' : '') +
       (meta.learned_word || meta.interpreted ? '<span class="chip">' + esc(T.learnedWord) + '</span>' : '') + '</div></div>';
+    const details = replyDetails(meta);
+    if (details) div.querySelector('.reply-text').before(details);
     if (Array.isArray(meta.choices) && meta.choices.length) {
       const box = document.createElement('div'); box.className = 'choices';
       for (const c of meta.choices) {
@@ -722,13 +790,66 @@ function addMsg(m) {
     div.querySelector('.copy').onclick = e => { navigator.clipboard && navigator.clipboard.writeText(m.text); e.currentTarget.title = T.copied; };
   }
   msgs.appendChild(div);
-  scrollDown();
+  if (follow) scrollDown();
   return div;
+}
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+// Move the already formatted nodes into view in reading order; never parse fragments of Markdown or HTML.
+function* revealPieces(parent) {
+  const children = [...parent.childNodes];
+  parent.replaceChildren();
+  for (const child of children) {
+    if (child.nodeType === Node.TEXT_NODE) {
+      const text = child.data;
+      child.data = ''; parent.append(child);
+      if (text) yield {node:child,text};
+    } else {
+      parent.append(child);
+      yield* revealPieces(child);
+    }
+  }
+}
+function revealReply(row) {
+  const content = row.querySelector('.reply-text'), length = content.textContent.length;
+  if (!length || reducedMotion.matches || document.hidden) return;
+  signal('writing'); row.classList.add('revealing');
+  const skip = $('skip'); skip.hidden = false;
+  const pieces = revealPieces(content), start = performance.now(), duration = Math.min(4200, Math.max(220, length * 15));
+  let piece = pieces.next().value, offset = 0, shown = 0, frame;
+  return new Promise(resolve => {
+    function advance(target) {
+      while (piece && shown < target) {
+        let end = Math.min(piece.text.length, offset + target - shown);
+        if (end < piece.text.length && /[\uD800-\uDBFF]/.test(piece.text[end-1])) end++;
+        piece.node.appendData(piece.text.slice(offset,end)); shown += end - offset; offset = end;
+        if (offset === piece.text.length) { piece = pieces.next().value; offset = 0; }
+      }
+    }
+    function finish() {
+      cancelAnimationFrame(frame);
+      const follow = nearBottom();
+      advance(length); row.classList.remove('revealing'); skip.hidden = true;
+      skip.removeEventListener('click',finish); reducedMotion.removeEventListener('change',finish);
+      document.removeEventListener('visibilitychange',finish);
+      if (follow) scrollDown();
+      resolve();
+    }
+    function tick(now) {
+      const follow = nearBottom();
+      advance(Math.max(1,Math.floor(length * Math.min(1,(now-start)/duration))));
+      if (follow) scrollDown();
+      if (!piece) finish(); else frame = requestAnimationFrame(tick);
+    }
+    skip.addEventListener('click',finish); reducedMotion.addEventListener('change',finish);
+    document.addEventListener('visibilitychange',finish);
+    frame = requestAnimationFrame(tick);
+  });
 }
 function typing(selected) {
   const div = document.createElement('div');
-  div.className = 'msg processing'; div.setAttribute('aria-hidden','true');
-  div.innerHTML = '<span class="core"></span><span>' + esc(T[selected] + ' · ' + T.working) + '</span>';
+  div.className = 'msg processing';
+  div.innerHTML = '<span class="core" aria-hidden="true"></span><span>' + esc(T[selected] + ' · ' + T.working) +
+    '<small>' + esc(T.pending[selected]) + '</small></span>';
   msgs.appendChild(div); scrollDown();
   return div;
 }
@@ -764,7 +885,7 @@ async function openConv(id) {
     if (nav !== navigation) return;
     current = id; location.hash = 'c=' + id;
     input.value = ''; showEmpty();
-    d.messages.forEach(addMsg);
+    d.messages.forEach(m => addMsg(m, false)); scrollDown();
     const last = d.messages[d.messages.length - 1];
     setMode(last?.meta?.mode); signal('ready');
     await loadConvs();
@@ -792,16 +913,23 @@ async function submit(text, selected = mode.value) {
   try {
     if (current === null) { const c = await api('/api/conversations', {lang: LANG}); current = c.id; location.hash = 'c=' + current; }
     const r = await api('/api/conversations/' + current + '/messages', payload);
-    t.remove(); optimistic.firstChild.textContent = r.user.text; addMsg(r.reply);
+    const follow = nearBottom();
+    t.remove(); optimistic.firstChild.textContent = r.user.text;
     input.value = doc.value = target.value = '';
     const m = r.reply.meta;
-    signal(m.intent === 'policy-denied' || ['unavailable','invalid_input','withheld','rejected'].includes(m.status) ? 'error' : 'ready');
+    const isError = m.intent === 'policy-denied' || m.withheld || ['unavailable','invalid_input','withheld','rejected'].includes(m.status);
+    msgs.setAttribute('aria-busy','true');
+    const row = addMsg(r.reply, follow);
+    if (!isError) await revealReply(row);
+    signal(isError ? 'error' : 'ready');
     loadConvs().catch(showError); loadStatus();
   } catch (e) {
     t.remove(); optimistic.remove(); showError(e);
   } finally {
+    msgs.removeAttribute('aria-busy');
     busy = false; $('new').disabled = $('example').disabled = false; mode.disabled = !canPilot;
-    input.readOnly = doc.readOnly = target.readOnly = false; resize(); input.focus();
+    input.readOnly = doc.readOnly = target.readOnly = false; resize();
+    if ($('login').hidden && !msgs.contains(document.activeElement)) input.focus({preventScroll:true});
   }
 }
 function resize() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 200) + 'px'; send.disabled = busy || loading || !input.value.trim() || (doc.required && !doc.value.trim()); }

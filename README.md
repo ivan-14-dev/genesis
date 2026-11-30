@@ -106,8 +106,15 @@ $G chat --db runs/demo.db --admin-pub ~/.genesis/admin.pub   # refuses to start 
 
 Run `python -m genesis chat` and open **http://127.0.0.1:8766/** (or `genesis start --open` for an
 initialized installation). The local console keeps conversation history in a collapsible sidebar and the
-composer below the thread. Its luminous core animates only while a request is in flight; reduced-motion
-preferences keep it still. Press Enter to send, Shift+Enter for a newline.
+composer below the thread. Its warm paper and charcoal themes follow the system appearance. The core
+animates while the request is in flight; once the reply arrives, the browser reveals the formatted text
+progressively. **Show full reply** skips the animation. History and reduced-motion mode display the
+whole answer immediately. **How this answer was obtained** shows the evidence the engine actually returned
+(such as predictions checked, cited facts or source spans), not a simulated inner monologue.
+Press Enter to send, Shift+Enter for a newline.
+
+To run the optional browser regression locally, start `geckodriver --port 4444` and run
+`GENESIS_TEST_WEBDRIVER_PORT=4444 python -m pytest -q tests/test_chat.py -k browser` from another terminal.
 
 The web composer offers **Conversation** (the usual symbolic chat) and four experimental local engines.
 Choose an engine, or load its editable French example to get started. The interface is bilingual;
