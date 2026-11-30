@@ -297,16 +297,21 @@ def test_browser_reply_presentation(server, reduced):
         scheme = js("return getComputedStyle(document.documentElement).colorScheme")
         assert scheme == ("dark" if reduced else "light")
         js("""window.wrote=false; window.prefix='';
+            window.motion=sel=>document.querySelector(sel).getAnimations({subtree:true}).map(a=>a.animationName);
             new MutationObserver(() => {
               if (document.body.dataset.state !== 'writing') return;
               window.wrote=true;
+              window.ink=motion('.revealing .core');
               const s=document.querySelector('.reply-text')?.textContent;
               if (s && !window.prefix) window.prefix=s;
             }).observe(document.querySelector('body'), {subtree:true,attributes:true,characterData:true,childList:true});
             const q=document.querySelector('#input'); q.value='3, 7, 11, 15, 19, 23, 27, 31';
             q.dispatchEvent(new Event('input')); document.querySelector('#send').click();
-            window.pendingLabel=document.querySelector('.processing small').textContent;""")
+            window.pendingLabel=document.querySelector('.processing small').textContent;
+            window.waitMark=motion('.processing .core'); window.headerMark=motion('#signal .core');""")
         assert "En attente" in js("return window.pendingLabel")
+        for animations in js("return [window.waitMark,window.headerMark]"):
+            assert set(animations) == (set() if reduced else {"core-orbit", "core-beat"})
         if not reduced:
             wait("window.prefix && !document.querySelector('#skip').hidden")
             js("document.querySelector('#skip').click()")
@@ -316,6 +321,8 @@ def test_browser_reply_presentation(server, reduced):
         if not reduced:
             prefix = js("return window.prefix")
             assert full.startswith(prefix) and len(prefix) < len(full)
+            assert js("return window.ink") == ["core-ink"]
+        assert js("return motion('.msg.genesis .core').length + motion('#signal .core').length") == 0
         js("document.querySelector('.receipt summary').click()")
         detail = js("return document.querySelector('.receipt[open]').innerText")
         assert "Prédictions justes avant observation" in detail and "(x[t-1] + 4)" in detail
@@ -324,7 +331,9 @@ def test_browser_reply_presentation(server, reduced):
         assert js("return document.querySelector('.reply-text').textContent") == full
         if not reduced:
             js("""const mode=document.querySelector('#mode'); mode.value='reason'; mode.dispatchEvent(new Event('change'));
-                document.querySelector('#example').click(); document.querySelector('#send').click();""")
+                document.querySelector('#example').click(); document.querySelector('#send').click();
+                window.oldMotion=document.querySelector('.msg.genesis .core').getAnimations({subtree:true}).length;""")
+            assert js("return window.oldMotion") == 0
             wait("document.body.dataset.state==='ready' && document.querySelector('.pilot-text')?.textContent.includes('jade')")
             assert "[1] (tour 1) → [2] (tour 1)" in js("return document.querySelector('.msg:last-child .receipt dl').textContent")
 

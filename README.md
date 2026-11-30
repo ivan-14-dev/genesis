@@ -112,8 +112,8 @@ this browser, not in the agent’s memory. **Account & memory** shows the curren
 and counters, and lets signed-in users sign out. The message editor sits under the greeting in a new chat,
 then stays beneath the thread. Its **+** button opens examples and the source-text fields supported by
 the selected engine; closing the panel does not discard the source. The engine picker and send arrow
-share the editor's bottom row. The core
-animates while the request is in flight; once the reply arrives, the browser reveals the formatted text
+share the editor's bottom row. The Genesis mark orbits and pulses beside the pending reply; when the
+reply arrives, only the letter fades in and out as the browser reveals the formatted text
 progressively. **Show full reply** skips the animation. History and reduced-motion mode display the
 whole answer immediately. **How this answer was obtained** shows the evidence the engine actually returned
 (such as predictions checked, cited facts or source spans), not a simulated inner monologue.

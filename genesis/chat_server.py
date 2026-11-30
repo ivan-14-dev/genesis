@@ -418,16 +418,20 @@ header{min-height:60px;flex:none;display:flex;align-items:center;gap:10px;paddin
 .model{font:650 16px/1.2 ui-monospace,monospace;letter-spacing:.12em}
 .model span{display:block;color:var(--muted);font:11px/1.5 system-ui;letter-spacing:.04em}
 #signal{margin-left:auto;display:flex;align-items:center;gap:10px;color:var(--muted);font:13px system-ui}
-.core{--size:32px;display:inline-grid;place-items:center;width:var(--size);height:var(--size);flex:none;position:relative;border-radius:50%;color:var(--accent);
- background:radial-gradient(circle,var(--surface) 3%,var(--accent) 10%,var(--ring) 17%,transparent 25%),repeating-radial-gradient(circle,transparent 0 16%,var(--ring) 18%,transparent 20% 27%)}
-.core::before,.core::after{content:"";position:absolute;inset:5%;border-radius:50%;border:2px solid currentColor;border-left-color:transparent;border-bottom-style:dotted;transform:rotate(-25deg)}
-.core::after{inset:19%;transform:rotate(46deg);border-width:1px;border-right-color:transparent}
+.core{--size:32px;display:inline-grid;place-items:center;width:var(--size);height:var(--size);flex:none;position:relative;border-radius:50%;color:var(--accent);background:var(--surface)}
+.core b{display:grid;place-items:center;width:53%;height:53%;border-radius:50%;font:600 calc(var(--size) * .46)/1 Georgia,serif}
+.core::before,.core::after{content:"";position:absolute;inset:2%;border-radius:50%;border:2px solid currentColor;border-left-color:transparent;border-bottom-style:dotted;transform:rotate(-25deg)}
+.core::after{inset:15%;border:1px solid var(--ring);border-right-color:transparent;transform:rotate(40deg)}
 .hero-core{--size:clamp(60px,10vh,90px)}
 [data-state="working"] #signal{color:var(--accent)}
-[data-state="working"] .core::before,[data-state="working"] .core::after{animation:orbit 2.4s linear infinite}
-[data-state="working"] .core::after{animation-direction:reverse;animation-duration:1.6s}
+[data-state="working"] :is(#signal,.processing) .core::before{animation:core-orbit 1.8s linear infinite}
+[data-state="working"] :is(#signal,.processing) .core::after{animation:core-orbit 1.25s linear infinite reverse}
+[data-state="working"] :is(#signal,.processing) .core b{animation:core-beat 1.3s ease-in-out infinite}
+[data-state="writing"] :is(#signal,.revealing) .core b{animation:core-ink 1.6s ease-in-out infinite}
 [data-state="error"] #signal,[data-state="error"] #signal .core{color:var(--error)}
-@keyframes orbit{to{transform:rotate(335deg)}}
+@keyframes core-orbit{from{rotate:0deg}to{rotate:360deg}}
+@keyframes core-beat{0%,100%{transform:scale(.9)}50%{transform:scale(1.12)}}
+@keyframes core-ink{0%,100%{opacity:1}50%{opacity:.55}}
 #thread{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 .col{max-width:48rem;margin:0 auto;padding:0 24px}
 .msg{padding:14px 0}
@@ -453,8 +457,8 @@ header{min-height:60px;flex:none;display:flex;align-items:center;gap:10px;paddin
 .choice{background:transparent;color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer}
 .choice:hover{background:var(--tint)}
 .chip{font-size:11px;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:1px 8px;margin-left:4px}
-.processing{display:flex;align-items:center;gap:14px;color:var(--accent);font:14px system-ui}
-.processing .core{--size:52px}
+.processing{display:flex;align-items:flex-start;gap:16px;color:var(--accent);font:14px system-ui}
+.msg .core{--size:36px}
 .processing small{display:block;color:var(--muted);margin-top:3px}
 #workspace{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto}
 #empty{flex:none;margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:9px;padding:20px 20px 8px;text-align:center}
@@ -544,9 +548,9 @@ textarea::placeholder{color:var(--muted)}
 <main id="main">
   <header><button class="icon-btn" id="menu" hidden aria-controls="side" title="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
     <div class="model">GENESIS<span data-i="model"></span></div>
-    <div id="signal"><span class="core" aria-hidden="true"></span><span id="state" role="status" data-i="ready"></span></div></header>
+    <div id="signal"><span class="core" aria-hidden="true"><b>G</b></span><span id="state" role="status" data-i="ready"></span></div></header>
   <div id="workspace">
-  <div id="empty"><span class="core hero-core" aria-hidden="true"></span>
+  <div id="empty"><span class="core hero-core" aria-hidden="true"><b>G</b></span>
     <span class="eyebrow" data-i="console"></span><h1 data-i="hello"></h1><p id="intro" data-i="sub"></p></div>
   <div id="thread"><div class="col" id="msgs" role="log" aria-live="polite"></div></div>
   <div id="composer"><div class="col">
@@ -892,6 +896,7 @@ function md(text) {
 }
 function scrollDown() { thread.scrollTop = thread.scrollHeight; }
 function nearBottom() { return thread.scrollHeight - thread.scrollTop - thread.clientHeight < 48; }
+const genesisMark = $('signal').querySelector('.core');
 function replyDetails(meta) {
   if (!meta.intent || meta.intent === 'policy-denied' || meta.withheld || meta.active === false || meta.error ||
       ['withheld','unavailable','invalid_input','rejected'].includes(meta.status)) return null;
@@ -939,12 +944,13 @@ function addMsg(m, follow = true) {
     const meta = m.meta || {}, intent = T.intents[meta.intent] || meta.intent || '';
     const st = meta.status ? ' · ' + ((T.status||{})[meta.status] || meta.status) : '';
     const pilot = Object.hasOwn(pilots, meta.mode);
-    div.innerHTML = '<div class="logo" aria-hidden="true">G</div><div class="body">' +
+    div.innerHTML = '<div class="body">' +
       (pilot ? '<div class="pilot-tag">' + esc(T[meta.mode] + ' · ' + T.pilot) + '</div>' : '') +
       (pilot ? '<div class="reply-text pilot-text">' + esc(m.text) : '<div class="reply-text">' + md(m.text)) + '</div>' +
       '<div class="actions"><button class="icon-btn copy" title="' + T.copy + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>' +
       (intent ? '<span class="chip">' + esc((pilot ? T[meta.mode] : intent) + st) + '</span>' : '') +
       (meta.learned_word || meta.interpreted ? '<span class="chip">' + esc(T.learnedWord) + '</span>' : '') + '</div></div>';
+    div.prepend(genesisMark.cloneNode(true));
     const details = replyDetails(meta);
     if (details) div.querySelector('.reply-text').before(details);
     if (Array.isArray(meta.choices) && meta.choices.length) {
@@ -1018,8 +1024,9 @@ function revealReply(row) {
 function typing(selected) {
   const div = document.createElement('div');
   div.className = 'msg processing';
-  div.innerHTML = '<span class="core" aria-hidden="true"></span><span>' + esc(T[selected] + ' · ' + T.working) +
+  div.innerHTML = '<span>' + esc(T[selected] + ' · ' + T.working) +
     '<small>' + esc(T.pending[selected]) + '</small></span>';
+  div.prepend(genesisMark.cloneNode(true));
   msgs.appendChild(div); scrollDown();
   return div;
 }
