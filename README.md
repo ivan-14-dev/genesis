@@ -109,7 +109,10 @@ initialized installation). The sidebar lets you start a chat, search your conver
 thread. On desktop it folds into an icon rail; on mobile it opens as a drawer. Open **Settings** at its foot:
 **General** offers system, light and dark themes and a progressive-replies switch. These preferences stay in
 this browser, not in the agent’s memory. **Account & memory** shows the current identity, role, learning stage
-and counters, and lets signed-in users sign out. The core
+and counters, and lets signed-in users sign out. The message editor sits under the greeting in a new chat,
+then stays beneath the thread. Its **+** button opens examples and the source-text fields supported by
+the selected engine; closing the panel does not discard the source. The engine picker and send arrow
+share the editor's bottom row. The core
 animates while the request is in flight; once the reply arrives, the browser reveals the formatted text
 progressively. **Show full reply** skips the animation. History and reduced-motion mode display the
 whole answer immediately. **How this answer was obtained** shows the evidence the engine actually returned

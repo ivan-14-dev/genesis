@@ -456,25 +456,39 @@ header{min-height:60px;flex:none;display:flex;align-items:center;gap:10px;paddin
 .processing{display:flex;align-items:center;gap:14px;color:var(--accent);font:14px system-ui}
 .processing .core{--size:52px}
 .processing small{display:block;color:var(--muted);margin-top:3px}
-#empty{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center}
+#workspace{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto}
+#empty{flex:none;margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:9px;padding:20px 20px 8px;text-align:center}
+#empty:not([hidden]) ~ #thread,#empty[hidden] ~ #composer .cards{display:none}
+#empty:not([hidden]) ~ #composer{margin-bottom:auto}
 #empty h1{font:normal clamp(30px,4vw,44px)/1.15 Georgia,serif;letter-spacing:-.035em;margin:0}
 #empty p{color:var(--muted);margin:0 0 12px;max-width:34rem;font-size:15px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:40rem;width:100%}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;text-align:left;font-size:14px}
-.card:hover{border-color:var(--ring)}.card small{display:block;color:var(--muted)}
-#composer{flex:none;max-height:58%;overflow:auto;padding:8px 0 max(10px,env(safe-area-inset-bottom));background:var(--page)}
-.controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:0 2px 6px;font-size:13px}
-.controls select,.controls button,#pilot-fields input,#document{font:inherit;color:var(--ink);border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:4px 8px}
-.controls button{color:var(--accent);background:transparent;margin-left:auto}
-#pilot-fields{font-size:13px;color:var(--muted);margin-bottom:6px}#pilot-fields label{display:block}
-#document{display:block;width:100%;resize:vertical;min-height:2.4em;max-height:12vh}
-#event-row{margin-top:4px}#event{max-width:100%}
-.box{display:flex;align-items:flex-end;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:8px 10px 8px 18px;box-shadow:0 3px 14px var(--shadow)}
-.box:focus-within{border-color:var(--accent)}
-textarea{flex:1;resize:none;border:0;outline:0;background:none;color:var(--ink);font:inherit;max-height:200px;padding:6px 0;line-height:1.5}
+.cards{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:12px auto 0}
+.card{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:5px 11px;font-size:13px}
+.card:hover{border-color:var(--ring);color:var(--ink)}
+#composer{flex:none;padding:8px 0 max(10px,env(safe-area-inset-bottom));background:var(--page)}
+#compose-form{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:13px 12px 10px;box-shadow:0 4px 16px var(--shadow)}
+#compose-form:focus-within{border-color:var(--ring)}
+#input{display:block;width:100%;min-height:3.2em;max-height:min(10rem,21dvh);resize:none;border:0;outline:0;background:none;color:var(--ink);
+ font:inherit;line-height:1.5;padding:2px 5px 6px}
 textarea::placeholder{color:var(--muted)}
-#send{width:36px;height:36px;border-radius:50%;border:0;background:var(--action);color:var(--on-action);display:grid;place-items:center;flex:none}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;font-size:13px}
+.tool-group,.send-group{display:flex;align-items:center;gap:5px;min-width:0}
+.controls button,.controls select,#example{font:inherit;color:var(--muted);background:none;border:0;border-radius:9px;min-height:36px;cursor:pointer}
+.controls button:not(:disabled):hover,.controls select:not(:disabled):hover,#example:hover{background:var(--tint);color:var(--ink)}
+#mode{min-width:0;max-width:min(42vw,14rem);text-overflow:ellipsis;padding:3px 4px;color:var(--ink)}
+#tools-toggle{display:grid;place-items:center;width:36px;flex:none;border:1px solid var(--border)}
+#tools-toggle[aria-expanded="true"]{background:var(--tint)}#tools-toggle[aria-expanded="true"] svg{transform:rotate(45deg)}
+#source-chip{max-width:25vw;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-size:12px}
+#compose-tools{margin:4px 0;padding:8px 10px;max-height:24dvh;overflow:auto;border:1px solid var(--border);border-radius:12px;font-size:13px;color:var(--muted)}
+#pilot-fields label{display:block}#doc-label{font-weight:600}
+#pilot-fields input,#document{font:inherit;color:var(--ink);border:1px solid var(--border);background:var(--page);border-radius:7px;padding:4px 8px}
+#document{display:block;width:100%;resize:vertical;min-height:2.4em;max-height:10dvh}
+#event-row{margin-top:5px}#event{max-width:100%}
+#example,#skip{color:var(--accent);padding:3px 8px}#example{min-height:30px}
+.controls #send{width:38px;height:38px;border-radius:12px;border:0;background:var(--accent);color:var(--page);display:grid;place-items:center;flex:none}
+.controls #send:not(:disabled):hover{background:var(--action);color:var(--on-action)}
 #send:disabled{background:var(--tint);color:var(--muted);cursor:default}
+#skip:not([hidden]) + #send{display:none}
 .note{font-size:12px;color:var(--muted);text-align:center;padding-top:8px}
 #settings{width:min(44rem,calc(100% - 24px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--border);border-radius:18px;background:var(--page);color:var(--ink);box-shadow:0 18px 70px #0003}
 #settings::backdrop,#shade{background:#211c1859}#shade{position:fixed;inset:0;z-index:4;border:0}
@@ -510,7 +524,7 @@ textarea::placeholder{color:var(--muted)}
 #login-err{color:var(--error);font-size:14px;min-height:1.2em}
 #login .hint{font-size:12px;color:var(--muted);line-height:1.5}
 #login code{background:var(--tint);border-radius:6px;padding:1px 5px;font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-@media (max-width:768px){#side{position:fixed;inset:0 auto 0 0;z-index:5;width:min(18rem,88vw);box-shadow:8px 0 30px var(--shadow)}#side.collapsed{visibility:hidden;transform:translateX(-100%)}.cards{grid-template-columns:1fr}.bubble{max-width:90%}.col{padding:0 13px}.msg.genesis{gap:9px}#empty{padding:18px}.note{font-size:11px}}
+@media (max-width:768px){#side{position:fixed;inset:0 auto 0 0;z-index:5;width:min(18rem,88vw);box-shadow:8px 0 30px var(--shadow)}#side.collapsed{visibility:hidden;transform:translateX(-100%)}.bubble{max-width:90%}.col{padding:0 13px}.msg.genesis{gap:9px}#empty{padding:18px 14px 5px}.note{font-size:11px}}
 @media (max-width:540px){.settings-layout{grid-template-columns:1fr;min-height:0}.settings-nav{display:flex;gap:4px;padding:6px 12px}.settings-nav button{width:auto}.settings-pane{padding:16px}.settings-head{padding:14px 16px}.pref-row{flex-wrap:wrap}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body data-state="ready">
@@ -531,20 +545,31 @@ textarea::placeholder{color:var(--muted)}
   <header><button class="icon-btn" id="menu" hidden aria-controls="side" title="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
     <div class="model">GENESIS<span data-i="model"></span></div>
     <div id="signal"><span class="core" aria-hidden="true"></span><span id="state" role="status" data-i="ready"></span></div></header>
-  <div id="thread"><div id="empty"><span class="core hero-core" aria-hidden="true"></span>
-    <span class="eyebrow" data-i="console"></span><h1 data-i="hello"></h1><p id="intro" data-i="sub"></p><div class="cards" id="cards"></div></div>
-    <div class="col" id="msgs" role="log" aria-live="polite"></div></div>
+  <div id="workspace">
+  <div id="empty"><span class="core hero-core" aria-hidden="true"></span>
+    <span class="eyebrow" data-i="console"></span><h1 data-i="hello"></h1><p id="intro" data-i="sub"></p></div>
+  <div id="thread"><div class="col" id="msgs" role="log" aria-live="polite"></div></div>
   <div id="composer"><div class="col">
-    <div class="controls"><label for="mode" data-i="engine"></label><select id="mode" disabled>
-      <option value="chat" data-i="chat"></option><option value="write" data-i="write" disabled></option>
-      <option value="cause" data-i="cause" disabled></option><option value="reason" data-i="reason" disabled></option>
-      <option value="notes" data-i="notes" disabled></option></select><button id="example" hidden data-i="example"></button>
-      <button id="skip" hidden data-i="skip"></button></div>
-    <div id="pilot-fields" hidden><label for="document" id="doc-label"></label><textarea rows="2" id="document" maxlength="2000"></textarea>
-      <label id="event-row" hidden><span data-i="event"></span> <input id="event" maxlength="80"></label></div>
-    <div class="box"><textarea id="input" rows="1" maxlength="2000"></textarea>
-      <button id="send" disabled title="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button></div>
-    <div class="note" data-i="note"></div></div></div>
+    <form id="compose-form">
+      <textarea id="input" rows="2" maxlength="2000" required></textarea>
+      <div id="compose-tools" hidden>
+        <div id="pilot-fields" hidden><label for="document" id="doc-label"></label><textarea rows="2" id="document" maxlength="2000"></textarea>
+          <label id="event-row" hidden><span data-i="event"></span> <input id="event" maxlength="80"></label></div>
+        <button type="button" id="example" data-i="example"></button>
+      </div>
+      <div class="controls"><div class="tool-group">
+        <button type="button" id="tools-toggle" aria-expanded="false" aria-controls="compose-tools"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg></button>
+        <button type="button" id="source-chip" aria-controls="compose-tools" hidden></button></div>
+        <div class="send-group"><select id="mode" disabled>
+          <option value="chat" data-i="chat"></option><option value="write" data-i="write" disabled></option>
+          <option value="cause" data-i="cause" disabled></option><option value="reason" data-i="reason" disabled></option>
+          <option value="notes" data-i="notes" disabled></option></select>
+          <button type="button" id="skip" hidden data-i="skip"></button>
+          <button type="submit" id="send" disabled><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+        </div></div>
+    </form>
+    <div class="note" data-i="note"></div><div class="cards" id="cards"></div>
+  </div></div></div>
 </main>
 <dialog id="settings" aria-labelledby="settings-title">
   <div class="settings-head"><h2 id="settings-title" data-i="settings"></h2>
@@ -584,7 +609,7 @@ document.documentElement.lang = LANG;
 const T = FR ? {
   new:'Nouvelle discussion', history:'Conversations', model:'Assistant local', hello:'Sur quoi travaillons-nous ?',
   sub:'Pose une question, enseigne un fait ou choisis un moteur pour travailler sur ton texte.',
-  placeholder:'Enseigne un fait, pose une question ou envoie une suite…',
+  placeholder:'Écris à Genesis…', tools:'Options du message', sourceAdded:'Source ajoutée', sourceNeeded:'Source requise',
   note:'Traitement local · Les brouillons et les extraits proposés ne sont pas des faits vérifiés.',
   console:'Interface cognitive', engine:'Moteur', chat:'Conversation', write:'Rédiger', cause:'Extraire une cause',
   reason:'Raisonner', notes:'Lire une note structurée', ready:'Prêt', working:'En cours…', errorState:'Attention',
@@ -600,7 +625,7 @@ const T = FR ? {
 } : {
   new:'New chat', history:'Conversations', model:'Local assistant', hello:'What shall we work on?',
   sub:'Ask a question, teach a fact, or choose an engine to work with your text.',
-  placeholder:'Teach a fact, ask a question or send a sequence…',
+  placeholder:'Message Genesis…', tools:'Message options', sourceAdded:'Source added', sourceNeeded:'Source required',
   note:'Processed locally · Drafts and proposed extracts are not verified facts.',
   console:'Cognitive interface', engine:'Engine', chat:'Conversation', write:'Draft', cause:'Extract a cause',
   reason:'Reason', notes:'Read a structured note', ready:'Ready', working:'Working…', errorState:'Attention',
@@ -693,6 +718,7 @@ document.querySelectorAll('[data-i]').forEach(e => e.textContent = T[e.dataset.i
 const $ = id => document.getElementById(id);
 const input = $('input'), send = $('send'), msgs = $('msgs'), thread = $('thread');
 const mode = $('mode'), doc = $('document'), target = $('event');
+const form = $('compose-form'), tray = $('compose-tools'), tools = $('tools-toggle'), sourceChip = $('source-chip');
 const pilots = {
   write:[FR?'Demande un brouillon ; le petit modèle peut se tromper ou reformuler ta consigne.':'Ask for a draft. The small French model can make mistakes or rephrase the instruction.',
          'Écris en Python la fonction indiquée qui double x.', 'quartz'],
@@ -708,11 +734,23 @@ function signal(state) {
   document.body.dataset.state = state;
   $('state').textContent = state === 'error' ? T.errorState : T[state];
 }
+function setTools(open) {
+  tray.hidden = !open; tools.setAttribute('aria-expanded',String(open)); updateComposer();
+}
+tools.onclick = () => {
+  const open = tray.hidden;
+  setTools(open);
+  if (open) (mode.value === 'chat' ? $('example') : doc).focus();
+};
+sourceChip.onclick = () => { setTools(true); doc.focus(); };
+tray.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { e.preventDefault(); setTools(false); tools.focus(); }
+});
 function setMode(value, clear = true) {
   mode.value = canPilot && pilots[value] ? value : 'chat';
   const info = pilots[mode.value];
   if (clear) { doc.value = ''; target.value = ''; }
-  $('pilot-fields').hidden = $('example').hidden = !info;
+  $('pilot-fields').hidden = !info;
   $('event-row').hidden = mode.value !== 'cause';
   $('cards').hidden = !!info;
   doc.required = mode.value === 'cause' || mode.value === 'notes';
@@ -721,12 +759,13 @@ function setMode(value, clear = true) {
   mode.title = info ? info[0] : T.chat;
   input.placeholder = info ? T.task : T.placeholder;
   input.setAttribute('aria-label', input.placeholder);
-  resize();
+  setTools(!!info); resize();
 }
 mode.onchange = () => setMode(mode.value, false);
 $('example').onclick = () => {
-  const [,q,d] = pilots[mode.value];
-  input.value = q; doc.value = d; target.value = ''; resize(); input.focus();
+  const info = pilots[mode.value];
+  input.value = info ? info[1] : T.cards[0][0]; doc.value = info ? info[2] : ''; target.value = '';
+  setTools(!!info); resize(); input.focus();
 };
 $('side').setAttribute('aria-label', T.history);
 for (const [id,label] of [['new',T.new],['find',T.searchTitle],['open-settings',T.settings],['menu',T.open],
@@ -734,7 +773,9 @@ for (const [id,label] of [['new',T.new],['find',T.searchTitle],['open-settings',
   $(id).title = label; $(id).setAttribute('aria-label',label);
 }
 $('conv-search').placeholder = T.searchTitle; $('conv-search').setAttribute('aria-label',T.searchTitle);
-send.title = T.send;
+form.setAttribute('aria-label',T.placeholder); mode.setAttribute('aria-label',T.engine);
+tools.title = T.tools; tools.setAttribute('aria-label',T.tools);
+send.title = T.send; send.setAttribute('aria-label',T.send);
 
 const systemDark = matchMedia('(prefers-color-scheme:dark)'), settings = $('settings'), preferencesKey = 'genesis.chat.display.v1';
 const themeChoice = $('display-prefs').elements.namedItem('theme');
@@ -1055,7 +1096,8 @@ async function submit(text, selected = mode.value) {
   const source = selected === 'chat' ? '' : doc.value, event = selected === 'cause' ? target.value.trim() : '';
   if (!text || busy || loading || ((selected === 'cause' || selected === 'notes') && !source.trim())) return;
   const payload = {text, lang:LANG, mode:selected, document:source, event};
-  busy = true; signal('working'); $('new').disabled = mode.disabled = $('example').disabled = true;
+  busy = true; signal('working'); $('new').disabled = mode.disabled = $('example').disabled = tools.disabled = true;
+  setTools(false);
   input.readOnly = doc.readOnly = target.readOnly = true; resize();
   const optimistic = addMsg({role:'user', text:text + (source ? '\n\n' + source : '') + (event ? '\n[' + event + ']' : '')});
   const t = typing(selected);
@@ -1074,20 +1116,29 @@ async function submit(text, selected = mode.value) {
     loadConvs().catch(showError);
     if (settings.open && !$('account-pane').hidden) loadStatus();
   } catch (e) {
-    t.remove(); optimistic.remove(); showError(e);
+    t.remove(); optimistic.remove(); setTools(mode.value !== 'chat'); showError(e);
   } finally {
     msgs.removeAttribute('aria-busy');
-    busy = false; $('new').disabled = $('example').disabled = false; mode.disabled = !canPilot;
+    busy = false; $('new').disabled = $('example').disabled = tools.disabled = false; mode.disabled = !canPilot;
     input.readOnly = doc.readOnly = target.readOnly = false; resize();
     if ($('login').hidden && !settings.open && !$('side').contains(document.activeElement) &&
         !msgs.contains(document.activeElement)) input.focus({preventScroll:true});
   }
 }
-function resize() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 200) + 'px'; send.disabled = busy || loading || !input.value.trim() || (doc.required && !doc.value.trim()); }
+function updateComposer() {
+  const hasSource = !!doc.value.trim(), needsSource = doc.required && !hasSource;
+  sourceChip.hidden = busy || !tray.hidden || mode.value === 'chat' || (!hasSource && !needsSource);
+  sourceChip.textContent = hasSource ? T.sourceAdded : T.sourceNeeded;
+  send.disabled = busy || loading || !input.value.trim() || needsSource;
+}
+function resize() { input.style.height = 'auto'; input.style.height = input.scrollHeight + 'px'; updateComposer(); }
 input.addEventListener('input', resize);
-doc.addEventListener('input', resize);
-input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(); } });
-send.onclick = () => submit();
+doc.addEventListener('input', updateComposer);
+window.addEventListener('resize',resize);
+input.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!send.disabled) form.requestSubmit(); }
+});
+form.addEventListener('submit', e => { e.preventDefault(); submit(); });
 $('new').onclick = newChat;
 function setSide(open) {
   const narrow = mobile.matches, login = !$('login').hidden;
@@ -1114,7 +1165,7 @@ $('side').addEventListener('keydown', e => {
 msgs.addEventListener('click', e => { const a = e.target.closest('a.kid'); if (a) submit(T.explain + a.dataset.k, 'chat'); });
 for (const [q, sub] of T.cards) {
   const b = document.createElement('button'); b.className = 'card';
-  b.innerHTML = esc(q) + '<small>' + esc(sub) + '</small>';
+  b.textContent = sub; b.title = q;
   b.onclick = () => submit(q);
   $('cards').appendChild(b);
 }

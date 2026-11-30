@@ -381,3 +381,35 @@ def test_browser_sidebar_search_and_settings(server):
         escape()
         click("#shade")
         assert js("return document.querySelector('#side').inert && !document.querySelector('#main').inert && document.activeElement.id==='menu'")
+
+
+def test_browser_composer_keeps_one_draft_and_its_source(server):
+    with _browser(reduced=True) as (command, js, wait):
+        command("/window/rect", {"width": 1080, "height": 780})
+        command("/url", {"url": server})
+        wait("!document.querySelector('#mode').disabled")
+        js("window.rect = sel => document.querySelector(sel).getBoundingClientRect()")
+        assert js("return rect('#input').bottom <= rect('.controls').top && rect('#compose-form').bottom < innerHeight-80")
+        js("""const mode=document.querySelector('#mode'); mode.value='cause'; mode.dispatchEvent(new Event('change'));
+            document.querySelector('#tools-toggle').click();""")
+        assert js("return !document.querySelector('#source-chip').hidden && document.querySelector('#send').disabled")
+        js("document.querySelector('#source-chip').click()")
+        assert js("return document.activeElement.id==='document'")
+        js("""document.querySelector('#example').click(); document.querySelector('#tools-toggle').click();
+            window.note=document.querySelector('#document').value; window.question=document.querySelector('#input').value;""")
+        command("/window/rect", {"width": 390, "height": 700})
+        wait("matchMedia('(max-width:540px)').matches")
+        assert js("""return document.querySelector('#compose-tools').hidden && !document.querySelector('#send').disabled &&
+            rect('#send').right<=innerWidth && rect('#source-chip').right<=rect('#mode').left""")
+        js("const q=document.querySelector('#input'); q.focus(); q.setSelectionRange(q.value.length,q.value.length)")
+
+        def keys(actions):
+            command("/actions", {"actions": [{"type": "key", "id": "composer-kbd", "actions": [
+                {"type": kind, "value": key} for kind, key in actions]}]})
+
+        keys([("keyDown", "\ue008"), ("keyDown", "\ue007"), ("keyUp", "\ue007"), ("keyUp", "\ue008")])
+        assert js("return document.querySelector('#input').value===window.question+'\\n' && !document.querySelector('.msg')")
+        keys([("keyDown", "\ue007"), ("keyUp", "\ue007")])
+        wait("document.querySelector('.pilot-text')?.textContent.includes('la marée haute') && document.body.dataset.state==='ready'")
+        assert js("""return document.querySelector('.bubble').textContent.includes(window.note) &&
+            document.querySelectorAll('#compose-form').length===1 && innerHeight-rect('#compose-form').bottom<90""")
