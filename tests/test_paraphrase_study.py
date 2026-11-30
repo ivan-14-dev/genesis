@@ -1,6 +1,7 @@
 from tools.common_benchmark import UNKNOWN
 from tools.paraphrase_cases import make_pairs, pairs, score
 from tools.paraphrase_train import training_examples
+from tools.paraphrase_transfer import decision
 
 
 def test_missing_evidence_and_swapped_roles_are_scored_as_pairs():
@@ -30,3 +31,17 @@ def test_training_arms_change_wording_only_and_never_treat_absence_as_a_city():
         assert (a["document"], a["answer"]) == (b["document"], b["answer"])
         assert a["instruction"] != b["instruction"]
     assert [row["answer"] for row in varied] == ["Ax", "Oz", "Ax", "Oz", "Ax", UNKNOWN, UNKNOWN, "Oz"]
+
+
+def test_paired_gain_needs_strict_lead_full_documents_and_retention():
+    def summary(both, full, unsupported):
+        return {"novel": {"both": both, "both_full": full, "full_pairs": 4},
+                "prose": {"unsupported": unsupported}}
+    stats = {"parent": summary(2, 1, 2), "canonical": summary(3, 1, 1), "varied": summary(4, 2, 2)}
+    assert decision(stats, {"audio": 1}, [])["broader_progress"]
+    assert not decision(stats, {"audio": 1, "toile": 0}, [])["broader_progress"]
+    assert not decision(stats, {"audio": 1}, ["old"])["broader_progress"]
+    stats["varied"] = summary(4, 1, 2)
+    assert not decision(stats, {"audio": 1}, [])["paired_paraphrase_gain"]
+    stats["varied"] = summary(3, 2, 2)
+    assert not decision(stats, {"audio": 1}, [])["paired_paraphrase_gain"]
