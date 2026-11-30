@@ -1,5 +1,6 @@
 from tools.common_benchmark import UNKNOWN
 from tools.paraphrase_cases import make_pairs, pairs, score
+from tools.paraphrase_train import training_examples
 
 
 def test_missing_evidence_and_swapped_roles_are_scored_as_pairs():
@@ -20,3 +21,12 @@ def test_splits_share_neither_complete_questions_nor_documents():
         assert len({p.key for p in cases}) == len(cases)
         seen_q |= qs
         seen_doc |= docs
+
+
+def test_training_arms_change_wording_only_and_never_treat_absence_as_a_city():
+    dataset = list(make_pairs("route", "demo", ("source ?", "but ?"), ("Départ : Ax", "Arrivée : Oz"), ("Ax", "Oz")))
+    fixed, varied = (list(training_examples(dataset, flag)) for flag in (False, True))
+    for a, b in zip(fixed, varied, strict=True):
+        assert (a["document"], a["answer"]) == (b["document"], b["answer"])
+        assert a["instruction"] != b["instruction"]
+    assert [row["answer"] for row in varied] == ["Ax", "Oz", "Ax", "Oz", "Ax", UNKNOWN, UNKNOWN, "Oz"]
