@@ -21,6 +21,7 @@ also let it acquire simple facts from teaching; these external assertions are ne
 - Measured results on held-out seeds: [`docs/RESULTS.md`](docs/RESULTS.md)
 - [Shared-model experiment: weights, frozen transfer test and promotion decision](docs/science/common-01/transfer.md).
   To reproduce: [training data and commands](docs/science/common-01/data.md), [memory measurements](docs/science/common-01/memory.md).
+- [Twenty-example diagnostic: a field-order error fixed, but no generalization gain](docs/science/diagnostic-20/transfert.md).
 
 ## Install in one command
 

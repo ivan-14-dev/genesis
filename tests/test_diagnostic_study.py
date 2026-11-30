@@ -5,6 +5,7 @@ from tools.common_benchmark import UNKNOWN
 from tools.diagnostic_contrast import variants
 from tools.diagnostic_fit import PARENT, inspect, routes
 from tools.diagnostic_remedy import lessons, revised_parent
+from tools.diagnostic_transfer import verdict
 
 
 def test_diagnostic_detects_identical_network_inputs_with_opposite_targets():
@@ -54,3 +55,18 @@ def test_augmented_single_field_documents_include_answerable_and_missing_queries
         if "\n" not in row["document"]:
             grouped.setdefault(row["document"], set()).add(row["answer"])
     assert grouped and all(answers == {doc.split(" : ")[1], UNKNOWN} for doc, answers in grouped.items())
+
+
+def test_parent_and_old_successes_block_promotion_despite_two_family_gains():
+    def arm(hits):
+        counts = {f: {"correct": int(f in hits)} for f in "abc"}
+        records = [{"source": f, "outcome": "correct" if f in hits else "wrong"} for f in counts]
+        return {"by_family": counts, "records": records}
+    arms = {key: arm("") for key in ("chat", "writer", "lexical", "parent")}
+    arms["combined"] = arm("ab")
+    assert verdict(arms, [], [])["eligible_for_review"]
+    assert not verdict(arms, ["old-1"], ["old-2"])["eligible_for_review"]
+    arms["parent"] = arm("c")
+    result = verdict(arms, [], [])
+    assert result["lost_parent_cases"] == ["c"]
+    assert result["delta_vs_best_by_family"]["c"] == -1 and not result["eligible_for_review"]
