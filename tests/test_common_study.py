@@ -3,8 +3,12 @@ from tools import common_data
 from tools.common_benchmark import read_cases
 from tools.common_transfer import ARMS, decision
 from collections import Counter
+from io import BytesIO
 
 import pytest
+
+from genesis.nn.models import MLPClassifier
+from tools.common_precision import encode_tensor, unpack
 
 
 def test_scoring_distinguishes_unusable_output_from_refusal_and_evidence():
@@ -42,3 +46,14 @@ def test_promotion_requires_paired_retention_and_no_extra_unsupported_answers():
     assert not decision(controls, arm(swapped))["eligible_for_review"]
     with pytest.raises(ValueError, match="populations"):
         decision(controls, arm(candidate[:-1]))
+
+
+def test_quantized_payload_roundtrip_is_bounded_and_rejects_truncation():
+    model = MLPClassifier(4, 2, dim=3, hidden=4)
+    originals = [p.data[:] for p in model.parameters()]
+    payload = b"".join(encode_tensor(a) for a in originals)
+    unpack(BytesIO(payload), model)
+    for old, p in zip(originals, model.parameters()):
+        assert max(abs(x - y) for x, y in zip(old, p.data)) <= max(map(abs, old)) / 254 + 1e-15
+    with pytest.raises(ValueError, match="truncated"):
+        unpack(BytesIO(payload[:-1]), model)
