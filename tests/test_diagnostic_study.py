@@ -4,6 +4,7 @@ from genesis.lm import instruction as lm
 from tools.common_benchmark import UNKNOWN
 from tools.diagnostic_contrast import variants
 from tools.diagnostic_fit import PARENT, inspect, routes
+from tools.diagnostic_remedy import lessons, revised_parent
 
 
 def test_diagnostic_detects_identical_network_inputs_with_opposite_targets():
@@ -32,3 +33,24 @@ def test_pairs_change_only_the_requested_factor_for_either_field_order():
         assert pairs["changed_value"]["answer"] == "Berne"
         assert pairs["removed"]["document"] in known
         assert row["answer"] not in pairs["removed"]["document"] and pairs["removed"]["answer"] == UNKNOWN
+
+
+def test_lexical_intervention_separates_field_order_without_relabeling_cities(tmp_path):
+    new = tmp_path / "model"
+    revised_parent(new)
+    _, codec = lm.load(new)
+    row = next(routes())
+    first = codec.prompt(row["instruction"], row["document"])
+    other = codec.prompt(row["instruction"], variants(row, "Berne")["swapped_lines"]["document"])
+    assert first.ids != other.ids
+    assert set(first.words) == set(other.words) == {"Lyon", "Lille"}
+    for prompt in (first, other):
+        assert codec.decode(prompt, codec.target(prompt, "Lyon")[:-1])[0] == "Lyon"
+
+
+def test_augmented_single_field_documents_include_answerable_and_missing_queries():
+    grouped = {}
+    for row in lessons():
+        if "\n" not in row["document"]:
+            grouped.setdefault(row["document"], set()).add(row["answer"])
+    assert grouped and all(answers == {doc.split(" : ")[1], UNKNOWN} for doc, answers in grouped.items())

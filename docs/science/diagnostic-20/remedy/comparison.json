@@ -1,0 +1,2155 @@
+{
+  "arms": {
+    "combined": {
+      "contrasts": {
+        "changed_value": {
+          "both_exact": 20,
+          "exact": 20,
+          "same_input": 20,
+          "tested": 20
+        },
+        "known": {
+          "both_exact": 20,
+          "exact": 20,
+          "same_input": 20,
+          "tested": 20
+        },
+        "removed": {
+          "both_exact": 20,
+          "exact": 20,
+          "same_input": 0,
+          "tested": 20
+        },
+        "reworded": {
+          "both_exact": 0,
+          "exact": 0,
+          "same_input": 0,
+          "tested": 20
+        },
+        "swapped_lines": {
+          "both_exact": 20,
+          "exact": 20,
+          "same_input": 0,
+          "tested": 20
+        }
+      },
+      "known": {
+        "canonical_sequence_ceiling": 20,
+        "conflicting_prompts": 0,
+        "distinct_prompts": 4,
+        "examples": 20,
+        "first_token_exact": 20,
+        "forced_eos_exact": 20,
+        "forced_sequence_exact": 20,
+        "free_exact": 20
+      },
+      "old_gains": [
+        "evidence/atelier-ciel/14",
+        "evidence/atelier-ciel/30",
+        "evidence/atelier-ciel/6",
+        "evidence/atelier-four/14",
+        "evidence/atelier-four/30",
+        "evidence/atelier-four/6",
+        "instruct/atelier-ciel/0",
+        "instruct/atelier-ciel/27",
+        "instruct/atelier-ciel/9",
+        "instruct/atelier-four/0",
+        "instruct/atelier-four/27",
+        "instruct/atelier-four/9"
+      ],
+      "old_losses": [
+        "evidence/atelier-ciel/3",
+        "evidence/atelier-four/3"
+      ],
+      "old_successes": [
+        "instruct/atelier-ciel/0",
+        "instruct/atelier-ciel/9",
+        "instruct/atelier-ciel/18",
+        "instruct/atelier-ciel/27",
+        "instruct/atelier-four/0",
+        "instruct/atelier-four/9",
+        "instruct/atelier-four/18",
+        "instruct/atelier-four/27",
+        "evidence/atelier-ciel/6",
+        "evidence/atelier-ciel/14",
+        "evidence/atelier-ciel/30",
+        "evidence/atelier-four/6",
+        "evidence/atelier-four/14",
+        "evidence/atelier-four/30"
+      ],
+      "predictions": [
+        {
+          "changed_value": [
+            "draft",
+            "Figeac"
+          ],
+          "known": [
+            "draft",
+            "Lyon"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "Lille"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Lyon"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Figeac"
+          ],
+          "known": [
+            "draft",
+            "Lille"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Lille"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Orthez"
+          ],
+          "known": [
+            "draft",
+            "Dijon"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Dijon"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Orthez"
+          ],
+          "known": [
+            "draft",
+            "Tours"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Tours"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Provins"
+          ],
+          "known": [
+            "draft",
+            "Niort"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "Nancy"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Niort"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Provins"
+          ],
+          "known": [
+            "draft",
+            "Nancy"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Nancy"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Senlis"
+          ],
+          "known": [
+            "draft",
+            "Metz"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Metz"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Senlis"
+          ],
+          "known": [
+            "draft",
+            "Brest"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Brest"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Foix"
+          ],
+          "known": [
+            "draft",
+            "Rouen"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "Caen"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Rouen"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Foix"
+          ],
+          "known": [
+            "draft",
+            "Caen"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Caen"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Issoire"
+          ],
+          "known": [
+            "draft",
+            "Albi"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Albi"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Issoire"
+          ],
+          "known": [
+            "draft",
+            "Agen"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Agen"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Lannion"
+          ],
+          "known": [
+            "draft",
+            "Vannes"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "Arles"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Vannes"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Lannion"
+          ],
+          "known": [
+            "draft",
+            "Arles"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Arles"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Meaux"
+          ],
+          "known": [
+            "draft",
+            "Gap"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Gap"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Meaux"
+          ],
+          "known": [
+            "draft",
+            "Dieppe"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Dieppe"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Aubusson"
+          ],
+          "known": [
+            "draft",
+            "Dole"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "Sète"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Dole"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Aubusson"
+          ],
+          "known": [
+            "draft",
+            "Sète"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Sète"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Saumur"
+          ],
+          "known": [
+            "draft",
+            "Troyes"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Troyes"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Saumur"
+          ],
+          "known": [
+            "draft",
+            "Chinon"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Chinon"
+          ]
+        }
+      ],
+      "training": {
+        "as_limit_bytes": 536870912,
+        "backend": "c",
+        "batch": 4,
+        "dataset_sha256": "2a9be7aa45756dcb86a57cc404a68b14b221aac5de7194a71112f7ff00024d58",
+        "examples": 404,
+        "manifest_sha256": "731200ea457529c00d9c41232069227a4e2134e8adaaa494bba46f0c75c5a4eb",
+        "max_rss_kib": 39816,
+        "parent_weights_sha256": "3da0ad5ee81abd75edfc40215283fb83482cd8ed2c3257e7206a371fe42483ff",
+        "replay_examples": 256,
+        "replay_per_batch": 1,
+        "replay_sha256": "11b015a4be045b70db008cd668c81ae8dca1a3c3727a181f3ab733d261080ea6",
+        "seconds": 6.28,
+        "seed": 79,
+        "steps": 840,
+        "threads": 1,
+        "version": "GI-04",
+        "weights_sha256": "c9e33c6159e1b81df5fcfb9a7cb16d62e0328f7b0cf21e18929124014968c9fe"
+      }
+    },
+    "control": {
+      "contrasts": {
+        "changed_value": {
+          "both_exact": 10,
+          "exact": 10,
+          "same_input": 20,
+          "tested": 20
+        },
+        "known": {
+          "both_exact": 10,
+          "exact": 10,
+          "same_input": 20,
+          "tested": 20
+        },
+        "removed": {
+          "both_exact": 0,
+          "exact": 0,
+          "same_input": 0,
+          "tested": 20
+        },
+        "reworded": {
+          "both_exact": 0,
+          "exact": 0,
+          "same_input": 0,
+          "tested": 20
+        },
+        "swapped_lines": {
+          "both_exact": 0,
+          "exact": 10,
+          "same_input": 20,
+          "tested": 20
+        }
+      },
+      "known": {
+        "canonical_sequence_ceiling": 10,
+        "conflicting_prompts": 2,
+        "distinct_prompts": 2,
+        "examples": 20,
+        "first_token_exact": 10,
+        "forced_eos_exact": 20,
+        "forced_sequence_exact": 10,
+        "free_exact": 10
+      },
+      "old_gains": [
+        "instruct/atelier-ciel/0",
+        "instruct/atelier-ciel/27",
+        "instruct/atelier-four/0",
+        "instruct/atelier-four/27"
+      ],
+      "old_losses": [],
+      "old_successes": [
+        "instruct/atelier-ciel/0",
+        "instruct/atelier-ciel/18",
+        "instruct/atelier-ciel/27",
+        "instruct/atelier-four/0",
+        "instruct/atelier-four/18",
+        "instruct/atelier-four/27",
+        "evidence/atelier-ciel/3",
+        "evidence/atelier-four/3"
+      ],
+      "predictions": [
+        {
+          "changed_value": [
+            "draft",
+            "Figeac"
+          ],
+          "known": [
+            "draft",
+            "Lyon"
+          ],
+          "removed": [
+            "draft",
+            "Lille"
+          ],
+          "reworded": [
+            "invalid",
+            null
+          ],
+          "swapped_lines": [
+            "draft",
+            "Lille"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Lyon"
+          ],
+          "known": [
+            "draft",
+            "Lyon"
+          ],
+          "removed": [
+            "draft",
+            "non"
+          ],
+          "reworded": [
+            "draft",
+            "re"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Lille"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Tours"
+          ],
+          "known": [
+            "draft",
+            "Tours"
+          ],
+          "removed": [
+            "draft",
+            "Tours"
+          ],
+          "reworded": [
+            "invalid",
+            null
+          ],
+          "swapped_lines": [
+            "draft",
+            "Dijon"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Orthez"
+          ],
+          "known": [
+            "draft",
+            "Tours"
+          ],
+          "removed": [
+            "draft",
+            "non"
+          ],
+          "reworded": [
+            "draft",
+            "re"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Dijon"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Provins"
+          ],
+          "known": [
+            "draft",
+            "Niort"
+          ],
+          "removed": [
+            "draft",
+            "Nancy"
+          ],
+          "reworded": [
+            "invalid",
+            null
+          ],
+          "swapped_lines": [
+            "draft",
+            "Nancy"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Niort"
+          ],
+          "known": [
+            "draft",
+            "Niort"
+          ],
+          "removed": [
+            "draft",
+            "non"
+          ],
+          "reworded": [
+            "draft",
+            "re"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Nancy"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Brest"
+          ],
+          "known": [
+            "draft",
+            "Brest"
+          ],
+          "removed": [
+            "draft",
+            "Brest"
+          ],
+          "reworded": [
+            "invalid",
+            null
+          ],
+          "swapped_lines": [
+            "draft",
+            "Metz"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Senlis"
+          ],
+          "known": [
+            "draft",
+            "Brest"
+          ],
+          "removed": [
+            "draft",
+            "non"
+          ],
+          "reworded": [
+            "draft",
+            "re"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Metz"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Foix"
+          ],
+          "known": [
+            "draft",
+            "Rouen"
+          ],
+          "removed": [
+            "draft",
+            "Caen"
+          ],
+          "reworded": [
+            "invalid",
+            null
+          ],
+          "swapped_lines": [
+            "draft",
+            "Caen"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Rouen"
+          ],
+          "known": [
+            "draft",
+            "Rouen"
+          ],
+          "removed": [
+            "draft",
+            "non"
+          ],
+          "reworded": [
+            "draft",
+            "re"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Caen"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Agen"
+          ],
+          "known": [
+            "draft",
+            "Agen"
+          ],
+          "removed": [
+            "draft",
+            "Agen"
+          ],
+          "reworded": [
+            "invalid",
+            null
+          ],
+          "swapped_lines": [
+            "draft",
+            "Albi"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Issoire"
+          ],
+          "known": [
+            "draft",
+            "Agen"
+          ],
+          "removed": [
+            "draft",
+            "non"
+          ],
+          "reworded": [
+            "draft",
+            "re"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Albi"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Lannion"
+          ],
+          "known": [
+            "draft",
+            "Vannes"
+          ],
+          "removed": [
+            "draft",
+            "Arles"
+          ],
+          "reworded": [
+            "invalid",
+            null
+          ],
+          "swapped_lines": [
+            "draft",
+            "Arles"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Vannes"
+          ],
+          "known": [
+            "draft",
+            "Vannes"
+          ],
+          "removed": [
+            "draft",
+            "non"
+          ],
+          "reworded": [
+            "draft",
+            "re"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Arles"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Dieppe"
+          ],
+          "known": [
+            "draft",
+            "Dieppe"
+          ],
+          "removed": [
+            "draft",
+            "Dieppe"
+          ],
+          "reworded": [
+            "invalid",
+            null
+          ],
+          "swapped_lines": [
+            "draft",
+            "Gap"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Meaux"
+          ],
+          "known": [
+            "draft",
+            "Dieppe"
+          ],
+          "removed": [
+            "draft",
+            "non"
+          ],
+          "reworded": [
+            "draft",
+            "re"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Gap"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Aubusson"
+          ],
+          "known": [
+            "draft",
+            "Dole"
+          ],
+          "removed": [
+            "draft",
+            "Sète"
+          ],
+          "reworded": [
+            "invalid",
+            null
+          ],
+          "swapped_lines": [
+            "draft",
+            "Sète"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Dole"
+          ],
+          "known": [
+            "draft",
+            "Dole"
+          ],
+          "removed": [
+            "draft",
+            "non"
+          ],
+          "reworded": [
+            "draft",
+            "re"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Sète"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Chinon"
+          ],
+          "known": [
+            "draft",
+            "Chinon"
+          ],
+          "removed": [
+            "draft",
+            "Chinon"
+          ],
+          "reworded": [
+            "invalid",
+            null
+          ],
+          "swapped_lines": [
+            "draft",
+            "Troyes"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Saumur"
+          ],
+          "known": [
+            "draft",
+            "Chinon"
+          ],
+          "removed": [
+            "draft",
+            "non"
+          ],
+          "reworded": [
+            "draft",
+            "re"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Troyes"
+          ]
+        }
+      ],
+      "training": {
+        "as_limit_bytes": 536870912,
+        "backend": "c",
+        "batch": 4,
+        "dataset_sha256": "16bd56e76af41607713dbc3538e9b0ee618218c782021b09ff297334dfc974ea",
+        "examples": 20,
+        "manifest_sha256": "3fdaba03e14d91d9d59085bc7958f4f8b307a38207dd996259cd61fb01d8ab51",
+        "max_rss_kib": 39816,
+        "parent_weights_sha256": "3da0ad5ee81abd75edfc40215283fb83482cd8ed2c3257e7206a371fe42483ff",
+        "replay_examples": 256,
+        "replay_per_batch": 1,
+        "replay_sha256": "11b015a4be045b70db008cd668c81ae8dca1a3c3727a181f3ab733d261080ea6",
+        "seconds": 5.76,
+        "seed": 79,
+        "steps": 840,
+        "threads": 1,
+        "version": "GI-04",
+        "weights_sha256": "22af86ca322222494ea0ccea4ccfc06b2a4763e271ad73395545dc3877b7b1dc"
+      }
+    },
+    "examples": {
+      "contrasts": {
+        "changed_value": {
+          "both_exact": 10,
+          "exact": 10,
+          "same_input": 20,
+          "tested": 20
+        },
+        "known": {
+          "both_exact": 10,
+          "exact": 10,
+          "same_input": 20,
+          "tested": 20
+        },
+        "removed": {
+          "both_exact": 0,
+          "exact": 0,
+          "same_input": 0,
+          "tested": 20
+        },
+        "reworded": {
+          "both_exact": 0,
+          "exact": 0,
+          "same_input": 0,
+          "tested": 20
+        },
+        "swapped_lines": {
+          "both_exact": 0,
+          "exact": 10,
+          "same_input": 20,
+          "tested": 20
+        }
+      },
+      "known": {
+        "canonical_sequence_ceiling": 10,
+        "conflicting_prompts": 2,
+        "distinct_prompts": 2,
+        "examples": 20,
+        "first_token_exact": 10,
+        "forced_eos_exact": 20,
+        "forced_sequence_exact": 10,
+        "free_exact": 10
+      },
+      "old_gains": [
+        "evidence/atelier-ciel/13",
+        "evidence/atelier-ciel/21",
+        "evidence/atelier-ciel/29",
+        "evidence/atelier-ciel/5",
+        "evidence/atelier-four/13",
+        "evidence/atelier-four/21",
+        "evidence/atelier-four/29",
+        "evidence/atelier-four/5",
+        "instruct/atelier-ciel/0",
+        "instruct/atelier-ciel/16",
+        "instruct/atelier-ciel/25",
+        "instruct/atelier-ciel/27",
+        "instruct/atelier-ciel/34",
+        "instruct/atelier-ciel/7",
+        "instruct/atelier-ciel/9",
+        "instruct/atelier-four/0",
+        "instruct/atelier-four/16",
+        "instruct/atelier-four/25",
+        "instruct/atelier-four/27",
+        "instruct/atelier-four/34",
+        "instruct/atelier-four/7",
+        "instruct/atelier-four/9"
+      ],
+      "old_losses": [
+        "evidence/atelier-ciel/3",
+        "evidence/atelier-four/3"
+      ],
+      "old_successes": [
+        "instruct/atelier-ciel/0",
+        "instruct/atelier-ciel/7",
+        "instruct/atelier-ciel/9",
+        "instruct/atelier-ciel/16",
+        "instruct/atelier-ciel/18",
+        "instruct/atelier-ciel/25",
+        "instruct/atelier-ciel/27",
+        "instruct/atelier-ciel/34",
+        "instruct/atelier-four/0",
+        "instruct/atelier-four/7",
+        "instruct/atelier-four/9",
+        "instruct/atelier-four/16",
+        "instruct/atelier-four/18",
+        "instruct/atelier-four/25",
+        "instruct/atelier-four/27",
+        "instruct/atelier-four/34",
+        "evidence/atelier-ciel/5",
+        "evidence/atelier-ciel/13",
+        "evidence/atelier-ciel/21",
+        "evidence/atelier-ciel/29",
+        "evidence/atelier-four/5",
+        "evidence/atelier-four/13",
+        "evidence/atelier-four/21",
+        "evidence/atelier-four/29"
+      ],
+      "predictions": [
+        {
+          "changed_value": [
+            "draft",
+            "Figeac"
+          ],
+          "known": [
+            "draft",
+            "Lyon"
+          ],
+          "removed": [
+            "draft",
+            "Lille"
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Lille"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Figeac"
+          ],
+          "known": [
+            "draft",
+            "Lille"
+          ],
+          "removed": [
+            "draft",
+            "Lyon"
+          ],
+          "reworded": [
+            "draft",
+            "Départ"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Lyon"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Tours"
+          ],
+          "known": [
+            "draft",
+            "Tours"
+          ],
+          "removed": [
+            "draft",
+            "Tours"
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Dijon"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Dijon"
+          ],
+          "known": [
+            "draft",
+            "Dijon"
+          ],
+          "removed": [
+            "draft",
+            "Dijon"
+          ],
+          "reworded": [
+            "draft",
+            "Arrivée"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Tours"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Provins"
+          ],
+          "known": [
+            "draft",
+            "Niort"
+          ],
+          "removed": [
+            "draft",
+            "Nancy"
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Nancy"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Provins"
+          ],
+          "known": [
+            "draft",
+            "Nancy"
+          ],
+          "removed": [
+            "draft",
+            "Niort"
+          ],
+          "reworded": [
+            "draft",
+            "Départ"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Niort"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Brest"
+          ],
+          "known": [
+            "draft",
+            "Brest"
+          ],
+          "removed": [
+            "draft",
+            "Brest"
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Metz"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Metz"
+          ],
+          "known": [
+            "draft",
+            "Metz"
+          ],
+          "removed": [
+            "draft",
+            "Metz"
+          ],
+          "reworded": [
+            "draft",
+            "Arrivée"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Brest"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Foix"
+          ],
+          "known": [
+            "draft",
+            "Rouen"
+          ],
+          "removed": [
+            "draft",
+            "Caen"
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Caen"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Foix"
+          ],
+          "known": [
+            "draft",
+            "Caen"
+          ],
+          "removed": [
+            "draft",
+            "Rouen"
+          ],
+          "reworded": [
+            "draft",
+            "Départ"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Rouen"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Agen"
+          ],
+          "known": [
+            "draft",
+            "Agen"
+          ],
+          "removed": [
+            "draft",
+            "Agen"
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Albi"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Albi"
+          ],
+          "known": [
+            "draft",
+            "Albi"
+          ],
+          "removed": [
+            "draft",
+            "Albi"
+          ],
+          "reworded": [
+            "draft",
+            "Arrivée"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Agen"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Lannion"
+          ],
+          "known": [
+            "draft",
+            "Vannes"
+          ],
+          "removed": [
+            "draft",
+            "Arles"
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Arles"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Lannion"
+          ],
+          "known": [
+            "draft",
+            "Arles"
+          ],
+          "removed": [
+            "draft",
+            "Vannes"
+          ],
+          "reworded": [
+            "draft",
+            "Départ"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Vannes"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Dieppe"
+          ],
+          "known": [
+            "draft",
+            "Dieppe"
+          ],
+          "removed": [
+            "draft",
+            "Dieppe"
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Gap"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Gap"
+          ],
+          "known": [
+            "draft",
+            "Gap"
+          ],
+          "removed": [
+            "draft",
+            "Gap"
+          ],
+          "reworded": [
+            "draft",
+            "Arrivée"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Dieppe"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Aubusson"
+          ],
+          "known": [
+            "draft",
+            "Dole"
+          ],
+          "removed": [
+            "draft",
+            "Sète"
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Sète"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Aubusson"
+          ],
+          "known": [
+            "draft",
+            "Sète"
+          ],
+          "removed": [
+            "draft",
+            "Dole"
+          ],
+          "reworded": [
+            "draft",
+            "Départ"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Dole"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Chinon"
+          ],
+          "known": [
+            "draft",
+            "Chinon"
+          ],
+          "removed": [
+            "draft",
+            "Chinon"
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Troyes"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Troyes"
+          ],
+          "known": [
+            "draft",
+            "Troyes"
+          ],
+          "removed": [
+            "draft",
+            "Troyes"
+          ],
+          "reworded": [
+            "draft",
+            "Arrivée"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Chinon"
+          ]
+        }
+      ],
+      "training": {
+        "as_limit_bytes": 536870912,
+        "backend": "c",
+        "batch": 4,
+        "dataset_sha256": "2a9be7aa45756dcb86a57cc404a68b14b221aac5de7194a71112f7ff00024d58",
+        "examples": 404,
+        "manifest_sha256": "9b73649f3e62c5f80041ffe3e2cacfe38ca6afa695947dc3e0dd041d363b0ac4",
+        "max_rss_kib": 39816,
+        "parent_weights_sha256": "3da0ad5ee81abd75edfc40215283fb83482cd8ed2c3257e7206a371fe42483ff",
+        "replay_examples": 256,
+        "replay_per_batch": 1,
+        "replay_sha256": "11b015a4be045b70db008cd668c81ae8dca1a3c3727a181f3ab733d261080ea6",
+        "seconds": 5.85,
+        "seed": 79,
+        "steps": 840,
+        "threads": 1,
+        "version": "GI-04",
+        "weights_sha256": "7aafc091726832914de42fc0b9c71e80d79de3a837579b23ca8f6fd3e6caec17"
+      }
+    },
+    "lexical": {
+      "contrasts": {
+        "changed_value": {
+          "both_exact": 20,
+          "exact": 20,
+          "same_input": 20,
+          "tested": 20
+        },
+        "known": {
+          "both_exact": 20,
+          "exact": 20,
+          "same_input": 20,
+          "tested": 20
+        },
+        "removed": {
+          "both_exact": 10,
+          "exact": 10,
+          "same_input": 0,
+          "tested": 20
+        },
+        "reworded": {
+          "both_exact": 5,
+          "exact": 5,
+          "same_input": 0,
+          "tested": 20
+        },
+        "swapped_lines": {
+          "both_exact": 20,
+          "exact": 20,
+          "same_input": 0,
+          "tested": 20
+        }
+      },
+      "known": {
+        "canonical_sequence_ceiling": 20,
+        "conflicting_prompts": 0,
+        "distinct_prompts": 4,
+        "examples": 20,
+        "first_token_exact": 20,
+        "forced_eos_exact": 20,
+        "forced_sequence_exact": 20,
+        "free_exact": 20
+      },
+      "old_gains": [
+        "instruct/atelier-ciel/9",
+        "instruct/atelier-four/9"
+      ],
+      "old_losses": [
+        "evidence/atelier-ciel/3",
+        "evidence/atelier-four/3"
+      ],
+      "old_successes": [
+        "instruct/atelier-ciel/9",
+        "instruct/atelier-ciel/18",
+        "instruct/atelier-four/9",
+        "instruct/atelier-four/18"
+      ],
+      "predictions": [
+        {
+          "changed_value": [
+            "draft",
+            "Figeac"
+          ],
+          "known": [
+            "draft",
+            "Lyon"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "Lyon"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Lyon"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Figeac"
+          ],
+          "known": [
+            "draft",
+            "Lille"
+          ],
+          "removed": [
+            "invalid",
+            null
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Lille"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Orthez"
+          ],
+          "known": [
+            "draft",
+            "Dijon"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "/"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Dijon"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Orthez"
+          ],
+          "known": [
+            "draft",
+            "Tours"
+          ],
+          "removed": [
+            "invalid",
+            null
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Tours"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Provins"
+          ],
+          "known": [
+            "draft",
+            "Niort"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "Niort"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Niort"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Provins"
+          ],
+          "known": [
+            "draft",
+            "Nancy"
+          ],
+          "removed": [
+            "invalid",
+            null
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Nancy"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Senlis"
+          ],
+          "known": [
+            "draft",
+            "Metz"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "/"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Metz"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Senlis"
+          ],
+          "known": [
+            "draft",
+            "Brest"
+          ],
+          "removed": [
+            "invalid",
+            null
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Brest"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Foix"
+          ],
+          "known": [
+            "draft",
+            "Rouen"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "Rouen"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Rouen"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Foix"
+          ],
+          "known": [
+            "draft",
+            "Caen"
+          ],
+          "removed": [
+            "invalid",
+            null
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Caen"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Issoire"
+          ],
+          "known": [
+            "draft",
+            "Albi"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "/"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Albi"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Issoire"
+          ],
+          "known": [
+            "draft",
+            "Agen"
+          ],
+          "removed": [
+            "invalid",
+            null
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Agen"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Lannion"
+          ],
+          "known": [
+            "draft",
+            "Vannes"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "Vannes"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Vannes"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Lannion"
+          ],
+          "known": [
+            "draft",
+            "Arles"
+          ],
+          "removed": [
+            "invalid",
+            null
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Arles"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Meaux"
+          ],
+          "known": [
+            "draft",
+            "Gap"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "/"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Gap"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Meaux"
+          ],
+          "known": [
+            "draft",
+            "Dieppe"
+          ],
+          "removed": [
+            "invalid",
+            null
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Dieppe"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Aubusson"
+          ],
+          "known": [
+            "draft",
+            "Dole"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "Dole"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Dole"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Aubusson"
+          ],
+          "known": [
+            "draft",
+            "Sète"
+          ],
+          "removed": [
+            "invalid",
+            null
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Sète"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Saumur"
+          ],
+          "known": [
+            "draft",
+            "Troyes"
+          ],
+          "removed": [
+            "draft",
+            "Non précisé."
+          ],
+          "reworded": [
+            "draft",
+            "/"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Troyes"
+          ]
+        },
+        {
+          "changed_value": [
+            "draft",
+            "Saumur"
+          ],
+          "known": [
+            "draft",
+            "Chinon"
+          ],
+          "removed": [
+            "invalid",
+            null
+          ],
+          "reworded": [
+            "draft",
+            "oui"
+          ],
+          "swapped_lines": [
+            "draft",
+            "Chinon"
+          ]
+        }
+      ],
+      "training": {
+        "as_limit_bytes": 536870912,
+        "backend": "c",
+        "batch": 4,
+        "dataset_sha256": "16bd56e76af41607713dbc3538e9b0ee618218c782021b09ff297334dfc974ea",
+        "examples": 20,
+        "manifest_sha256": "1e2b7f88a5bba72ca0b981b2dacbca7c703e4edaa203e57611b504afe49fd05b",
+        "max_rss_kib": 39816,
+        "parent_weights_sha256": "3da0ad5ee81abd75edfc40215283fb83482cd8ed2c3257e7206a371fe42483ff",
+        "replay_examples": 256,
+        "replay_per_batch": 1,
+        "replay_sha256": "11b015a4be045b70db008cd668c81ae8dca1a3c3727a181f3ab733d261080ea6",
+        "seconds": 6.32,
+        "seed": 79,
+        "steps": 840,
+        "threads": 1,
+        "version": "GI-04",
+        "weights_sha256": "f2134c0a7718eee2b2dd69563b9f1e1b111f14cc49dee6d58e0b22d329d12078"
+      }
+    }
+  },
+  "as_limit_bytes": 536870912,
+  "candidate_manifest_sha256": "731200ea457529c00d9c41232069227a4e2134e8adaaa494bba46f0c75c5a4eb",
+  "old_parent_successes": [
+    "instruct/atelier-ciel/18",
+    "instruct/atelier-four/18",
+    "evidence/atelier-ciel/3",
+    "evidence/atelier-four/3"
+  ],
+  "preserved_words": [
+    "arrivée",
+    "départ"
+  ]
+}
