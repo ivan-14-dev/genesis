@@ -25,3 +25,13 @@ textes à la fois. Chaque époque publie un répertoire complet, jamais écrasé
 Pour reprendre après l'époque 1 : `python -m tools.common_pretrain --parent
 runs/common-pre/epoch-1 --epochs 2 --out runs/common-reprise`. AdamW est
 réinitialisé à chaque frontière d'époque, y compris sans interruption.
+
+## Consignes
+
+`python -m tools.common_adapt --data runs/common-data --out runs/common-consignes`
+part des poids `pretrained/` et vérifie l'empreinte du fichier avant de lancer
+840 mises à jour GI-03. Les réponses seules contribuent à la perte supervisée.
+`dev.json` compare les poids avant/après sur quatre exemples par formulation et
+par atelier de développement, y compris le changement de consigne sur une même
+fiche, la correction de rendez-vous et la demande de précision. Ce contrôle
+diagnostique n'est pas le test final.
