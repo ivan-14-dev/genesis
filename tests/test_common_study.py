@@ -1,6 +1,10 @@
 from tools.common_benchmark import UNKNOWN, grade
 from tools import common_data
 from tools.common_benchmark import read_cases
+from tools.common_transfer import ARMS, decision
+from collections import Counter
+
+import pytest
 
 
 def test_scoring_distinguishes_unusable_output_from_refusal_and_evidence():
@@ -22,3 +26,19 @@ def test_sources_topics_and_supervised_inputs_are_disjoint():
         def prompts(split):
             return {(r["instruction"], r["document"]) for src in split for r in common_data.records(src, stage)}
         assert prompts(train).isdisjoint(prompts(dev))
+
+
+def test_promotion_requires_paired_retention_and_no_extra_unsupported_answers():
+    def arm(outcomes):
+        return {"by_family": {k: Counter(outcomes[i:i + 2]) for k, i in [("a", 0), ("b", 2), ("c", 4)]},
+                "records": [{"source": i, "outcome": v} for i, v in enumerate(outcomes)]}
+
+    controls = dict.fromkeys(ARMS, arm(["correct", "wrong", "wrong", "wrong", "wrong", "wrong"]))
+    candidate = ["correct", "correct", "correct", "wrong", "wrong", "wrong"]
+    assert decision(controls, arm(candidate))["eligible_for_review"]
+    assert not decision(controls, arm([*candidate[:5], "unsupported_on_missing"]))["eligible_for_review"]
+    swapped = ["wrong", "correct", "correct", "correct", "correct", "wrong"]
+    assert decision(controls, arm(swapped))["lost_writer_cases"] == [0]
+    assert not decision(controls, arm(swapped))["eligible_for_review"]
+    with pytest.raises(ValueError, match="populations"):
+        decision(controls, arm(candidate[:-1]))
