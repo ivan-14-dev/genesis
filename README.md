@@ -105,8 +105,11 @@ $G chat --db runs/demo.db --admin-pub ~/.genesis/admin.pub   # refuses to start 
 ## Chat entry point
 
 Run `python -m genesis chat` and open **http://127.0.0.1:8766/** (or `genesis start --open` for an
-initialized installation). The local console keeps conversation history in a collapsible sidebar and the
-composer below the thread. Its warm paper and charcoal themes follow the system appearance. The core
+initialized installation). The sidebar lets you start a chat, search your conversation titles, or reopen a recent
+thread. On desktop it folds into an icon rail; on mobile it opens as a drawer. Open **Settings** at its foot:
+**General** offers system, light and dark themes and a progressive-replies switch. These preferences stay in
+this browser, not in the agent’s memory. **Account & memory** shows the current identity, role, learning stage
+and counters, and lets signed-in users sign out. The core
 animates while the request is in flight; once the reply arrives, the browser reveals the formatted text
 progressively. **Show full reply** skips the animation. History and reduced-motion mode display the
 whole answer immediately. **How this answer was obtained** shows the evidence the engine actually returned

@@ -4,6 +4,7 @@ import threading
 import time
 import urllib.error
 import urllib.request
+from contextlib import contextmanager
 from http.server import HTTPServer
 
 import pytest
@@ -252,9 +253,10 @@ def test_http_object_workshop(server):
     assert say("show an object unknown")["meta"]["objects"] == []
 
 
-@pytest.mark.skipif(not os.getenv("GENESIS_TEST_WEBDRIVER_PORT"), reason="requires a local Firefox WebDriver")
-@pytest.mark.parametrize("reduced", [False, True])
-def test_browser_reply_presentation(server, reduced):
+@contextmanager
+def _browser(reduced=False):
+    if not os.getenv("GENESIS_TEST_WEBDRIVER_PORT"):
+        pytest.skip("requires a local Firefox WebDriver")
     driver = "http://127.0.0.1:" + str(int(os.environ["GENESIS_TEST_WEBDRIVER_PORT"]))
 
     def command(path, data=None, method=None):
@@ -270,8 +272,8 @@ def test_browser_reply_presentation(server, reduced):
     session = command("/session", {"capabilities": {"alwaysMatch": {"browserName": "firefox", "moz:firefoxOptions": opts}}})
     base = "/session/" + session["sessionId"]
 
-    def js(script):
-        return command(base + "/execute/sync", {"script": script, "args": []})
+    def js(script, *args):
+        return command(base + "/execute/sync", {"script": script, "args": args})
 
     def wait(expr):
         until = time.monotonic() + 12
@@ -282,7 +284,15 @@ def test_browser_reply_presentation(server, reduced):
         pytest.fail("browser condition not reached: " + expr)
 
     try:
-        command(base + "/url", {"url": server})
+        yield lambda path, data: command(base + path, data), js, wait
+    finally:
+        command(base, method="DELETE")
+
+
+@pytest.mark.parametrize("reduced", [False, True])
+def test_browser_reply_presentation(server, reduced):
+    with _browser(reduced) as (command, js, wait):
+        command("/url", {"url": server})
         wait("!document.querySelector('#mode').disabled")
         scheme = js("return getComputedStyle(document.documentElement).colorScheme")
         assert scheme == ("dark" if reduced else "light")
@@ -309,7 +319,7 @@ def test_browser_reply_presentation(server, reduced):
         js("document.querySelector('.receipt summary').click()")
         detail = js("return document.querySelector('.receipt[open]').innerText")
         assert "Prédictions justes avant observation" in detail and "(x[t-1] + 4)" in detail
-        command(base + "/refresh", {})
+        command("/refresh", {})
         wait("document.querySelector('.reply-text code') && document.querySelector('#skip').hidden")
         assert js("return document.querySelector('.reply-text').textContent") == full
         if not reduced:
@@ -317,5 +327,57 @@ def test_browser_reply_presentation(server, reduced):
                 document.querySelector('#example').click(); document.querySelector('#send').click();""")
             wait("document.body.dataset.state==='ready' && document.querySelector('.pilot-text')?.textContent.includes('jade')")
             assert "[1] (tour 1) → [2] (tour 1)" in js("return document.querySelector('.msg:last-child .receipt dl').textContent")
-    finally:
-        command(base, method="DELETE")
+
+
+def test_browser_sidebar_search_and_settings(server):
+    chats = server + "/api/conversations"
+    for title in ("Résumé du jour", "Autre sujet"):
+        cid = json.loads(_req(chats, {"lang": "fr"})[1])["id"]
+        assert _req(f"{chats}/{cid}/messages", {"text": title})[0] == 200
+    with _browser() as (command, js, wait):
+        def click(selector):
+            js("const button=document.querySelector(arguments[0]); button.focus(); button.click();", selector)
+
+        def escape():
+            command("/actions", {"actions": [{"type": "key", "id": "kbd", "actions": [
+                {"type": "keyDown", "value": "\ue00c"}, {"type": "keyUp", "value": "\ue00c"}]}]})
+
+        command("/window/rect", {"width": 1080, "height": 780})
+        command("/url", {"url": server})
+        wait("document.querySelectorAll('.conv').length===2")
+        click("#close")
+        assert js("return document.querySelector('#side').offsetWidth < 80 && !document.querySelector('#side').inert")
+        click("#find")
+        assert js("return document.activeElement.id === 'conv-search'")
+        js("const q=document.activeElement; q.value='resume'; q.dispatchEvent(new Event('input'))")
+        assert js("return [...document.querySelectorAll('.conv:not([hidden])')].map(b=>b.textContent)") == ["Résumé du jour"]
+        js("const q=document.activeElement; q.value='absent'; q.dispatchEvent(new Event('input'))")
+        assert js("return !document.querySelector('#history-note').hidden")
+        escape()
+        assert js("return document.activeElement.id==='find' && document.querySelectorAll('.conv:not([hidden])').length===2")
+        click("#open-settings")
+        assert js("return document.querySelector('#settings').matches(':modal')")
+        click("input[name=theme][value=dark]")
+        click("#animate")
+        assert js("return getComputedStyle(document.documentElement).colorScheme==='dark' && !document.querySelector('#animate').checked")
+        click("#show-account")
+        wait("document.querySelector('#status').textContent.includes('0 épisodes')")
+        assert js("return document.querySelector('#account-id').textContent==='Espace local' && document.querySelector('#logout').hidden")
+        escape()
+        assert js("return !document.querySelector('#settings').open && document.activeElement.id==='open-settings'")
+        command("/refresh", {})
+        wait("!document.querySelector('#open-settings').disabled")
+        assert js("return getComputedStyle(document.documentElement).colorScheme==='dark' && !document.querySelector('#animate').checked")
+        js("""window.wrote=false;new MutationObserver(()=>{if(document.body.dataset.state==='writing') window.wrote=true})
+            .observe(document.body,{attributes:true});document.querySelector('.card').click()""")
+        wait("document.querySelector('.reply-text') && document.body.dataset.state==='ready'")
+        assert not js("return window.wrote")
+        command("/window/rect", {"width": 420, "height": 740})
+        wait("document.querySelector('#side').inert")
+        click("#menu")
+        assert js("return document.querySelector('#main').inert && !document.querySelector('#shade').hidden")
+        click("#open-settings")
+        assert js("return document.querySelector('#settings').getBoundingClientRect().width <= innerWidth")
+        escape()
+        click("#shade")
+        assert js("return document.querySelector('#side').inert && !document.querySelector('#main').inert && document.activeElement.id==='menu'")

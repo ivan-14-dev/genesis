@@ -382,29 +382,37 @@ PAGE = r"""<!doctype html>
 <style>
 :root{color-scheme:light;--page:#faf9f6;--rail:#f1efe9;--surface:#fffefa;--tint:#ebe7de;--ink:#302d29;--muted:#665f56;
  --border:#d8d2c8;--accent:#964d34;--ring:#bba18d;--action:#34312e;--on-action:#fffefa;--error:#a03030;--shadow:#362b2015}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#252422;--rail:#201f1d;--surface:#2d2c29;--tint:#393632;--ink:#eeeae2;--muted:#beb6aa;
- --border:#49453f;--accent:#e5a181;--ring:#896d5b;--action:#e9e5dd;--on-action:#292725;--error:#ffaca0;--shadow:#0003}}
+:root[data-scheme="dark"]{color-scheme:dark;--page:#252422;--rail:#201f1d;--surface:#2d2c29;--tint:#393632;--ink:#eeeae2;--muted:#beb6aa;
+ --border:#49453f;--accent:#e5a181;--ring:#896d5b;--action:#e9e5dd;--on-action:#292725;--error:#ffaca0;--shadow:#0003}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{height:100%;margin:0}body{height:100dvh}
 body{display:flex;background:var(--page);color:var(--ink);font:16px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-#side{width:260px;flex:none;background:var(--rail);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:12px;transition:margin .2s}
-#side.hidden{margin-left:-260px}
-.side-top{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 10px}
+#side{width:17rem;flex:none;background:var(--rail);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:12px 10px 8px;overflow:hidden}
+.side-top{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:0 4px 16px}
 .icon-btn{background:none;border:0;border-radius:8px;padding:6px;display:flex;color:var(--muted)}
-.icon-btn:hover,#new:hover{background:var(--tint);color:var(--ink)}
-#new{display:flex;align-items:center;gap:10px;width:100%;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:9px 12px;font-size:14px;text-align:left}
+.icon-btn:hover,.nav-action:hover,#open-settings:hover{background:var(--tint);color:var(--ink)}
+.nav-action,#open-settings{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-radius:10px;padding:9px 10px;font-size:14px;text-align:left}
+.nav-action svg,#open-settings svg{width:20px;height:20px;flex:none}
+#new{font-weight:600}#new svg{background:var(--accent);color:var(--page);border-radius:50%;padding:3px}
+#search-box{padding:4px}#conv-search{width:100%;padding:7px 9px;border-radius:8px;border:1px solid var(--border);font:inherit;font-size:14px;background:var(--surface);color:var(--ink)}
 .logo{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font:600 16px Georgia,serif;color:var(--accent);border:1px solid var(--ring);background:var(--surface)}
-.wordmark,.eyebrow{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
-.wordmark{display:flex;align-items:center;gap:10px}.hist-label{font-size:12px;color:var(--muted);padding:20px 10px 6px;font-weight:600}
-#convs{flex:1;overflow-y:auto}
+.eyebrow{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+.wordmark{font:26px/1.2 Georgia,serif;letter-spacing:-.05em;color:var(--ink)}
+#history-list{flex:1;min-height:0;display:flex;flex-direction:column}
+.hist-label{font-size:12px;color:var(--muted);padding:24px 10px 6px;font-weight:600}
+#convs{overflow-y:auto;overscroll-behavior:contain}
+#history-note{font-size:13px;color:var(--muted);margin:8px 10px}
 .conv{display:block;width:100%;background:none;border:0;border-radius:8px;padding:8px 10px;font-size:14px;text-align:left;
  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
 .conv:hover,.conv.active{background:var(--tint)}.conv.active{font-weight:600}
-#status{border-top:1px solid var(--border);padding:12px 10px 6px;font-size:12px;color:var(--muted)}
-#status b{color:var(--ink);font-weight:600}
-.badge{display:inline-block;margin-top:6px;padding:2px 8px;border:1px solid var(--border);border-radius:999px;font-size:11px;color:var(--muted)}
+.side-foot{margin-top:auto;border-top:1px solid var(--border);padding:8px 0 0}
+.avatar{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--tint);color:var(--accent);font:600 15px Georgia,serif}
+.profile{display:grid;min-width:0;line-height:1.35}.profile strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.profile small{color:var(--muted)}#open-settings svg{margin-left:auto;color:var(--muted);width:16px}
+@media (min-width:769px){#side.collapsed{width:60px}#side.collapsed :is(.wordmark,.nav-label,#history-list,.profile,#open-settings svg){display:none}
+ #side.collapsed .side-top,#side.collapsed .nav-action,#side.collapsed #open-settings{justify-content:center;padding-inline:0;margin-inline:0}}
 #main{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
 header{min-height:60px;flex:none;display:flex;align-items:center;gap:10px;padding:8px clamp(12px,3vw,40px);border-bottom:1px solid var(--border)}
 .model{font:650 16px/1.2 ui-monospace,monospace;letter-spacing:.12em}
@@ -468,10 +476,26 @@ textarea::placeholder{color:var(--muted)}
 #send{width:36px;height:36px;border-radius:50%;border:0;background:var(--action);color:var(--on-action);display:grid;place-items:center;flex:none}
 #send:disabled{background:var(--tint);color:var(--muted);cursor:default}
 .note{font-size:12px;color:var(--muted);text-align:center;padding-top:8px}
-#me{padding:2px 10px 8px;font-size:12px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:8px}
-#me b{color:var(--ink)}
-#me button{background:none;border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--muted)}
-#me button:hover{background:var(--tint);color:var(--ink)}
+#settings{width:min(44rem,calc(100% - 24px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--border);border-radius:18px;background:var(--page);color:var(--ink);box-shadow:0 18px 70px #0003}
+#settings::backdrop,#shade{background:#211c1859}#shade{position:fixed;inset:0;z-index:4;border:0}
+.settings-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px 14px;border-bottom:1px solid var(--border)}
+.settings-head h2{margin:0;font:26px/1.2 Georgia,serif}
+.settings-layout{display:grid;grid-template-columns:10.5rem minmax(0,1fr);min-height:18rem}
+.settings-nav{padding:14px 8px;background:var(--rail)}.settings-nav button{width:100%;border:0;border-radius:7px;background:none;text-align:left;padding:8px 10px;font-size:14px}
+.settings-nav button[aria-current="page"],.settings-nav button:hover{background:var(--tint)}
+.settings-pane{min-width:0;padding:20px 24px}.settings-pane h3{margin:0 0 16px;font:22px/1.2 Georgia,serif}
+.pref-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid var(--border);font-size:14px}
+.pref-row small,.settings-hint{display:block;color:var(--muted);font-size:12px;line-height:1.5}
+.theme-group{border:0;padding:0;margin:0 0 15px}.theme-group legend{padding:0 0 8px;font-size:14px}
+.theme-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.theme-choices label{position:relative;cursor:pointer}
+.theme-choices input{position:absolute;opacity:0}.theme-card{display:grid;gap:6px;padding:7px;border:1px solid var(--border);border-radius:9px;font-size:12px}
+.theme-choices input:checked + .theme-card{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.theme-choices input:focus-visible + .theme-card{outline:2px solid var(--accent);outline-offset:2px}
+.swatch{height:28px;border-radius:4px;background:linear-gradient(90deg,#e1ddd5 23%,#faf9f6 23%)}
+.swatch.dark{background:linear-gradient(90deg,#201f1d 23%,#36332f 23%)}.swatch.system{background:linear-gradient(115deg,#ece9e2 50%,#34312e 50%)}
+#logout{background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:8px;padding:6px 8px;font:inherit}
+.pref-row input{accent-color:var(--accent);width:18px;height:18px;flex:none}
+#account-id{overflow-wrap:anywhere}#status{font-size:14px}#settings-error{color:var(--error);font-size:13px;margin:6px 0}
 #login{position:fixed;inset:0;z-index:10;background:var(--page);display:flex;align-items:center;justify-content:center;padding:24px}
 #login[hidden]{display:none}
 #login form{width:100%;max-width:24rem;display:flex;flex-direction:column;gap:12px;text-align:center}
@@ -486,18 +510,23 @@ textarea::placeholder{color:var(--muted)}
 #login-err{color:var(--error);font-size:14px;min-height:1.2em}
 #login .hint{font-size:12px;color:var(--muted);line-height:1.5}
 #login code{background:var(--tint);border-radius:6px;padding:1px 5px;font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-@media (max-width:768px){#side{position:fixed;z-index:5;height:100%;box-shadow:8px 0 30px var(--shadow)}#side.hidden{margin-left:-260px;box-shadow:none}.cards{grid-template-columns:1fr}.bubble{max-width:90%}.col{padding:0 13px}.msg.genesis{gap:9px}#empty{padding:18px}.note{font-size:11px}}
+@media (max-width:768px){#side{position:fixed;inset:0 auto 0 0;z-index:5;width:min(18rem,88vw);box-shadow:8px 0 30px var(--shadow)}#side.collapsed{visibility:hidden;transform:translateX(-100%)}.cards{grid-template-columns:1fr}.bubble{max-width:90%}.col{padding:0 13px}.msg.genesis{gap:9px}#empty{padding:18px}.note{font-size:11px}}
+@media (max-width:540px){.settings-layout{grid-template-columns:1fr;min-height:0}.settings-nav{display:flex;gap:4px;padding:6px 12px}.settings-nav button{width:auto}.settings-pane{padding:16px}.settings-head{padding:14px 16px}.pref-row{flex-wrap:wrap}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body data-state="ready">
 <nav id="side">
-  <div class="side-top"><div class="wordmark"><span class="logo" aria-hidden="true">G</span> Genesis</div>
-    <button class="icon-btn" id="close" title="Close sidebar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button></div>
-  <button id="new"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span data-i="new"></span></button>
-  <div class="hist-label" data-i="history"></div>
-  <div id="convs"></div>
-  <div id="status"></div>
-  <div id="me" hidden></div>
+  <div class="side-top"><div class="wordmark">Genesis</div>
+    <button class="icon-btn" id="close" aria-controls="history-list" title="Close sidebar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button></div>
+  <button id="new" class="nav-action"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v16M4 12h16"/></svg><span class="nav-label" data-i="new"></span></button>
+  <button id="find" class="nav-action" aria-expanded="false" aria-controls="search-box"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="nav-label" data-i="search"></span></button>
+  <div id="search-box" hidden><input type="search" id="conv-search" autocomplete="off"></div>
+  <div id="history-list"><div class="hist-label" data-i="recent"></div>
+    <div id="convs"></div><p id="history-note" role="status" hidden></p></div>
+  <div class="side-foot"><button id="open-settings" aria-haspopup="dialog" aria-controls="settings" disabled>
+    <span id="avatar" class="avatar" aria-hidden="true">G</span><span class="profile"><strong id="profile-name"></strong><small data-i="settings"></small></span>
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 10 4-4 4 4m-8 4 4 4 4-4"/></svg></button></div>
 </nav>
+<button id="shade" hidden tabindex="-1"></button>
 <main id="main">
   <header><button class="icon-btn" id="menu" hidden aria-controls="side" title="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
     <div class="model">GENESIS<span data-i="model"></span></div>
@@ -517,6 +546,27 @@ textarea::placeholder{color:var(--muted)}
       <button id="send" disabled title="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button></div>
     <div class="note" data-i="note"></div></div></div>
 </main>
+<dialog id="settings" aria-labelledby="settings-title">
+  <div class="settings-head"><h2 id="settings-title" data-i="settings"></h2>
+    <button id="settings-close" class="icon-btn"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div class="settings-layout">
+    <div class="settings-nav"><button id="show-general" aria-controls="general-pane" aria-current="page" data-i="general"></button>
+      <button id="show-account" aria-controls="account-pane" data-i="accountMemory"></button></div>
+    <section class="settings-pane" id="general-pane"><h3 data-i="general"></h3>
+      <form id="display-prefs"><fieldset class="theme-group"><legend data-i="appearance"></legend><div class="theme-choices">
+        <label><input type="radio" name="theme" value="system" checked><span class="theme-card"><span class="swatch system" aria-hidden="true"></span><span data-i="themeSystem"></span></span></label>
+        <label><input type="radio" name="theme" value="light"><span class="theme-card"><span class="swatch" aria-hidden="true"></span><span data-i="themeLight"></span></span></label>
+        <label><input type="radio" name="theme" value="dark"><span class="theme-card"><span class="swatch dark" aria-hidden="true"></span><span data-i="themeDark"></span></span></label>
+      </div></fieldset>
+      <label class="pref-row"><span><span data-i="animate"></span><small data-i="motionHint"></small></span><input id="animate" type="checkbox" checked></label>
+      </form><p class="settings-hint" id="pref-hint" data-i="localPrefs"></p></section>
+    <section class="settings-pane" id="account-pane" hidden><h3 data-i="accountMemory"></h3>
+      <div class="pref-row"><span data-i="identity"></span><strong id="account-id"></strong></div>
+      <div class="pref-row"><span data-i="role"></span><span id="account-role"></span></div>
+      <div class="pref-row"><div id="status" data-i="loadingMemory"></div></div>
+      <button id="logout" data-i="logout" hidden></button><p id="settings-error" role="alert" hidden></p></section>
+  </div>
+</dialog>
 <div id="login" hidden><form id="login-form" autocomplete="on">
   <div class="logo">G</div>
   <h1 data-i="loginTitle"></h1>
@@ -564,6 +614,15 @@ const T = FR ? {
   intents:{clarify:'check',vocabulary:'vocabulary','teach-request':'word learning','yes-no':'yes/no',thanks:'thanks',continue:'learning','too-short':'too short',sequence:'learning',explain:'evidence',knowledge:'memory',explore:'exploration',stage:'stage',limitations:'limitations',questions:'curiosity',predict:'prediction','not-understood':'not understood',help:'help',intro:'intro',refused:'refused',define:'definition',languages:'languages',smalltalk:'small talk',bye:'goodbye',declined:'declined','unknown-topic':'outside my knowledge'}
 };
 Object.assign(T, FR ? {
+  recent:'Discussions récentes', search:'Rechercher', searchTitle:'Rechercher dans les titres',
+  noMatches:'Aucune discussion ne correspond.', noHistory:'Tes discussions apparaîtront ici.',
+  settings:'Paramètres', closeSettings:'Fermer les paramètres', general:'Général', accountMemory:'Compte et mémoire',
+  appearance:'Apparence', themeSystem:'Système', themeLight:'Clair', themeDark:'Sombre', animate:'Écriture progressive',
+  motionHint:'Si le système réduit les animations, le texte s’affiche immédiatement.',
+  localPrefs:'Ces préférences sont enregistrées dans ce navigateur uniquement.',
+  unsaved:'Le navigateur ne permet pas de conserver ces préférences. Elles restent actives sur cette page.',
+  invalidPrefs:'Préférence enregistrée non reconnue. Les valeurs par défaut sont utilisées.',
+  localSpace:'Espace local', identity:'Compte', role:'Rôle', loadingMemory:'Lecture de la mémoire…', memoryError:'État de la mémoire indisponible.',
   writing:'Écriture à l’écran…', skip:'Tout afficher', details:'Comment cette réponse a été obtenue',
   action:'Action reconnue', completion:'Complétion locale',
   pending:{chat:'En attente de la réponse du moteur de conversation.', write:'Demande : rédiger un brouillon à partir de la consigne.',
@@ -581,6 +640,15 @@ Object.assign(T, FR ? {
   badLogin:"Nom d'utilisateur ou mot de passe incorrect.", tooMany:'Trop de tentatives : réessaie dans une minute.',
   signedIn:'Connecté :', logout:'Se déconnecter'
 } : {
+  recent:'Recent chats', search:'Search', searchTitle:'Search conversation titles',
+  noMatches:'No matching conversations.', noHistory:'Your conversations will appear here.',
+  settings:'Settings', closeSettings:'Close settings', general:'General', accountMemory:'Account & memory',
+  appearance:'Appearance', themeSystem:'System', themeLight:'Light', themeDark:'Dark', animate:'Progressive replies',
+  motionHint:'Replies appear immediately if your system requests reduced motion.',
+  localPrefs:'These preferences are saved only in this browser.',
+  unsaved:'This browser cannot save preferences. They still apply to this page.',
+  invalidPrefs:'Saved preference not recognized. Using the defaults.',
+  localSpace:'Local workspace', identity:'Account', role:'Role', loadingMemory:'Reading memory…', memoryError:'Memory status unavailable.',
   writing:'Displaying reply…', skip:'Show full reply', details:'How this answer was obtained',
   action:'Recognized action', completion:'Local completion',
   pending:{chat:'Waiting for the local conversation engine.', write:'Requested: draft a response to the instruction.',
@@ -635,7 +703,7 @@ const pilots = {
   notes:[FR?'Donne une note structurée et précise quelles entrées lire. Le résultat reste un brouillon.':'Supply a structured French note and name the entries to read. The result is a draft.',
          'Liste Écho puis Miroir.', 'Miroir : sable gris. Écho : lune pâle.']
 };
-let current = null, busy = false, loading = false, navigation = 0, canPilot = false;
+let current = null, busy = false, loading = false, navigation = 0, canPilot = false, finishReveal = null;
 function signal(state) {
   document.body.dataset.state = state;
   $('state').textContent = state === 'error' ? T.errorState : T[state];
@@ -660,7 +728,58 @@ $('example').onclick = () => {
   const [,q,d] = pilots[mode.value];
   input.value = q; doc.value = d; target.value = ''; resize(); input.focus();
 };
-$('close').title = T.close; $('menu').title = T.open; send.title = T.send;
+$('side').setAttribute('aria-label', T.history);
+for (const [id,label] of [['new',T.new],['find',T.searchTitle],['open-settings',T.settings],['menu',T.open],
+                           ['shade',T.close],['settings-close',T.closeSettings]]) {
+  $(id).title = label; $(id).setAttribute('aria-label',label);
+}
+$('conv-search').placeholder = T.searchTitle; $('conv-search').setAttribute('aria-label',T.searchTitle);
+send.title = T.send;
+
+const systemDark = matchMedia('(prefers-color-scheme:dark)'), settings = $('settings'), preferencesKey = 'genesis.chat.display.v1';
+const themeChoice = $('display-prefs').elements.namedItem('theme');
+function applyAppearance() {
+  const choice = themeChoice.value;
+  document.documentElement.dataset.scheme = choice === 'system' ? (systemDark.matches ? 'dark' : 'light') : choice;
+}
+function readPreferences() {
+  let saved;
+  try { saved = localStorage.getItem(preferencesKey); }
+  catch (e) { if (e.name !== 'SecurityError') throw e; $('pref-hint').textContent = T.unsaved; return; }
+  if (saved === null) return;
+  const match = /^(system|light|dark):(progressive|instant)$/.exec(saved);
+  if (!match) { $('pref-hint').textContent = T.invalidPrefs; return; }
+  themeChoice.value = match[1]; $('animate').checked = match[2] === 'progressive';
+}
+function savePreferences() {
+  applyAppearance();
+  if (!$('animate').checked) finishReveal?.();
+  try {
+    localStorage.setItem(preferencesKey,themeChoice.value + ':' + ($('animate').checked ? 'progressive' : 'instant'));
+    $('pref-hint').textContent = T.localPrefs;
+  } catch (e) {
+    if (!['SecurityError','QuotaExceededError'].includes(e.name)) throw e;
+    $('pref-hint').textContent = T.unsaved;
+  }
+}
+readPreferences(); applyAppearance();
+systemDark.addEventListener('change',applyAppearance);
+$('display-prefs').onchange = savePreferences;
+function settingsPane(account) {
+  $('general-pane').hidden = account; $('account-pane').hidden = !account;
+  $('show-' + (account ? 'account' : 'general')).setAttribute('aria-current','page');
+  $('show-' + (account ? 'general' : 'account')).removeAttribute('aria-current');
+  if (account) loadStatus();
+}
+$('show-general').onclick = () => settingsPane(false);
+$('show-account').onclick = () => settingsPane(true);
+$('open-settings').onclick = () => { settingsPane(false); settings.showModal(); $('show-general').focus(); };
+$('settings-close').onclick = () => settings.close();
+settings.addEventListener('click', e => {
+  if (e.target !== settings) return;
+  const r = settings.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) settings.close();
+});
 
 async function api(path, body) {
   const r = await fetch(path, body === undefined ? {} : {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
@@ -673,6 +792,8 @@ async function api(path, body) {
 }
 function showLogin() {
   if (!$('login').hidden) return;
+  if (settings.open) settings.close();
+  $('side').inert = $('main').inert = true; $('shade').hidden = true;
   $('login').hidden = false;
   $('login-user').focus();
 }
@@ -691,12 +812,18 @@ $('login-form').addEventListener('submit', async e => {
   btn.disabled = false;
 });
 function showMe(me) {
-  const box = $('me');
-  box.innerHTML = '<span>' + esc(T.signedIn) + ' <b>' + esc(me.user) + '</b></span>';
-  const b = document.createElement('button'); b.textContent = T.logout;
-  b.onclick = async () => { try { await api('/api/logout', {}); } catch (e) {} location.reload(); };
-  box.appendChild(b); box.hidden = false;
+  const local = me.user === 'local';
+  $('profile-name').textContent = $('account-id').textContent = local ? T.localSpace : me.user;
+  $('account-role').textContent = me.role; $('avatar').textContent = local ? 'G' : me.user[0].toLocaleUpperCase(LANG);
+  $('open-settings').disabled = false; $('logout').hidden = local;
 }
+$('logout').onclick = async () => {
+  $('logout').disabled = true; $('settings-error').hidden = true;
+  try { await api('/api/logout',{}); location.reload(); }
+  catch (e) {
+    $('settings-error').textContent = T.error + e.message; $('settings-error').hidden = false; $('logout').disabled = false;
+  }
+};
 const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function inline(s) {
   const codes = [];
@@ -811,7 +938,7 @@ function* revealPieces(parent) {
 }
 function revealReply(row) {
   const content = row.querySelector('.reply-text'), length = content.textContent.length;
-  if (!length || reducedMotion.matches || document.hidden) return;
+  if (!length || !$('animate').checked || reducedMotion.matches || document.hidden) return;
   signal('writing'); row.classList.add('revealing');
   const skip = $('skip'); skip.hidden = false;
   const pieces = revealPieces(content), start = performance.now(), duration = Math.min(4200, Math.max(220, length * 15));
@@ -826,6 +953,7 @@ function revealReply(row) {
       }
     }
     function finish() {
+      finishReveal = null;
       cancelAnimationFrame(frame);
       const follow = nearBottom();
       advance(length); row.classList.remove('revealing'); skip.hidden = true;
@@ -840,6 +968,7 @@ function revealReply(row) {
       if (follow) scrollDown();
       if (!piece) finish(); else frame = requestAnimationFrame(tick);
     }
+    finishReveal = finish;
     skip.addEventListener('click',finish); reducedMotion.addEventListener('change',finish);
     document.addEventListener('visibilitychange',finish);
     frame = requestAnimationFrame(tick);
@@ -863,18 +992,37 @@ async function loadConvs() {
   for (const c of list) {
     const b = document.createElement('button');
     b.className = 'conv' + (c.id === current ? ' active' : '');
-    b.textContent = c.title || T.untitled;
+    if (c.id === current) b.setAttribute('aria-current','page');
+    b.title = b.textContent = c.title || T.untitled;
     b.onclick = () => openConv(c.id).catch(showError);
     box.appendChild(b);
   }
+  filterHistory();
 }
+function filterHistory() {
+  const fold = s => s.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase(LANG);
+  const query = fold($('conv-search').value.trim()), buttons = $('convs').children;
+  let visible = 0;
+  for (const b of buttons) {
+    b.hidden = !fold(b.textContent).includes(query);
+    if (!b.hidden) visible++;
+  }
+  $('history-note').textContent = buttons.length ? T.noMatches : T.noHistory;
+  $('history-note').hidden = visible !== 0;
+}
+function searchHistory(open) {
+  $('search-box').hidden = !open; $('find').setAttribute('aria-expanded',String(open));
+  if (open) $('conv-search').focus();
+  else { $('conv-search').value = ''; filterHistory(); }
+}
+$('conv-search').oninput = filterHistory;
+$('find').onclick = () => { setSide(true); searchHistory($('search-box').hidden); };
 async function loadStatus() {
   try {
     const s = await api('/api/status');
     $('status').innerHTML = '<b>' + T.stage + ' ' + s.stage + '</b> — ' + esc(s.stage_name) + '<br>' +
-      s.knowledge + ' ' + T.beliefs + ' (' + s.validated + ' ' + T.validated + ') · ' + s.episodes + ' ' + T.episodes +
-      '<br><span class="badge">GENESIS · local</span>';
-  } catch (e) {}
+      s.knowledge + ' ' + T.beliefs + ' (' + s.validated + ' ' + T.validated + ') · ' + s.episodes + ' ' + T.episodes;
+  } catch (e) { $('status').textContent = T.memoryError + ' ' + e.message; }
 }
 async function openConv(id) {
   if (busy) return;
@@ -889,14 +1037,15 @@ async function openConv(id) {
     const last = d.messages[d.messages.length - 1];
     setMode(last?.meta?.mode); signal('ready');
     await loadConvs();
-    if (mobile.matches) setSide(false);
+    if (mobile.matches && !settings.open) { setSide(false); input.focus(); }
   } finally { if (nav === navigation) { loading = false; resize(); } }
 }
 function newChat() {
   if (busy) return;
   ++navigation; loading = false; current = null; history.replaceState(null, '', location.pathname);
-  input.value = ''; setMode('chat'); showEmpty(); signal('ready'); loadConvs().catch(showError); input.focus();
+  input.value = ''; setMode('chat'); showEmpty(); signal('ready'); searchHistory(false); loadConvs().catch(showError);
   if (mobile.matches) setSide(false);
+  input.focus();
 }
 function showError(e) {
   signal('error'); addMsg({role:'genesis', text:T.error + e.message, meta:{}});
@@ -922,14 +1071,16 @@ async function submit(text, selected = mode.value) {
     const row = addMsg(r.reply, follow);
     if (!isError) await revealReply(row);
     signal(isError ? 'error' : 'ready');
-    loadConvs().catch(showError); loadStatus();
+    loadConvs().catch(showError);
+    if (settings.open && !$('account-pane').hidden) loadStatus();
   } catch (e) {
     t.remove(); optimistic.remove(); showError(e);
   } finally {
     msgs.removeAttribute('aria-busy');
     busy = false; $('new').disabled = $('example').disabled = false; mode.disabled = !canPilot;
     input.readOnly = doc.readOnly = target.readOnly = false; resize();
-    if ($('login').hidden && !msgs.contains(document.activeElement)) input.focus({preventScroll:true});
+    if ($('login').hidden && !settings.open && !$('side').contains(document.activeElement) &&
+        !msgs.contains(document.activeElement)) input.focus({preventScroll:true});
   }
 }
 function resize() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 200) + 'px'; send.disabled = busy || loading || !input.value.trim() || (doc.required && !doc.value.trim()); }
@@ -939,13 +1090,27 @@ input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey &&
 send.onclick = () => submit();
 $('new').onclick = newChat;
 function setSide(open) {
-  $('side').classList.toggle('hidden', !open); $('side').inert = !open; $('menu').hidden = open;
+  const narrow = mobile.matches, login = !$('login').hidden;
+  $('side').classList.toggle('collapsed',!open); $('side').inert = login || (narrow && !open);
+  $('main').inert = login || (narrow && open); $('shade').hidden = login || !narrow || !open;
+  $('menu').hidden = !narrow || open; $('menu').setAttribute('aria-expanded',String(open));
+  $('close').title = open ? T.close : T.open; $('close').setAttribute('aria-label',$('close').title);
+  $('close').setAttribute('aria-expanded',String(open));
+  if (!open && !$('search-box').hidden) searchHistory(false);
 }
 const mobile = matchMedia('(max-width:768px)');
-$('close').onclick = () => { setSide(false); $('menu').focus(); };
+$('close').onclick = () => {
+  setSide($('side').classList.contains('collapsed'));
+  if (!$('menu').hidden) $('menu').focus();
+};
 $('menu').onclick = () => { setSide(true); $('close').focus(); };
+$('shade').onclick = () => { setSide(false); $('menu').focus(); };
 mobile.addEventListener('change', () => setSide(!mobile.matches));
-$('side').addEventListener('keydown', e => { if (e.key === 'Escape') $('close').click(); });
+$('side').addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (!$('search-box').hidden) { searchHistory(false); $('find').focus(); }
+  else if (!$('side').classList.contains('collapsed')) $('close').click();
+});
 msgs.addEventListener('click', e => { const a = e.target.closest('a.kid'); if (a) submit(T.explain + a.dataset.k, 'chat'); });
 for (const [q, sub] of T.cards) {
   const b = document.createElement('button'); b.className = 'card';
@@ -960,9 +1125,8 @@ async function boot() {
   canPilot = ['chat.read','lm.generate','lm.pilot'].every(p => me.permissions.includes(p));
   for (const opt of mode.options) opt.disabled = opt.value !== 'chat' && !canPilot;
   mode.disabled = !canPilot;
-  if (me.user !== 'local') showMe(me);
+  showMe(me);
   const m = location.hash.match(/c=(\d+)/);
-  loadStatus();
   if (m) openConv(+m[1]).catch(e => { if (e.status === 404) newChat(); else showError(e); }); else newChat();
   input.focus();
 }
