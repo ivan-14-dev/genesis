@@ -5,7 +5,6 @@ import hashlib
 import json
 import math
 from pathlib import Path
-import resource
 import struct
 import subprocess
 import sys
@@ -49,6 +48,7 @@ def rss_now():
 
 def worker(action, path):
     cap = limit_training_memory()
+    import resource
     manifest = json.loads((MODEL / "instruction.json").read_text())
     header = b"GCQ1" + bytes.fromhex(manifest["weights_sha256"])
     if action == "pack":

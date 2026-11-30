@@ -1,6 +1,5 @@
-from tools.common_benchmark import UNKNOWN, grade
 from tools import common_data
-from tools.common_benchmark import read_cases
+from tools.common_benchmark import UNKNOWN, grade, read_cases
 from tools.common_transfer import ARMS, decision
 from collections import Counter
 from io import BytesIO

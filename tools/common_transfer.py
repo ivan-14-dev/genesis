@@ -3,7 +3,6 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import resource
 
 from genesis.lm import instruction as lm
 from genesis.nn.budget import limit_training_memory
@@ -49,6 +48,7 @@ def decision(controls, candidate):
 
 def run(out):
     cap = limit_training_memory()
+    import resource
     baseline = json.loads((ROOT / "baseline.json").read_text())
     fingerprint = hashlib.sha256(RESERVE.read_bytes()).hexdigest()
     if baseline["reserve_sha256"] != fingerprint:

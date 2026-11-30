@@ -5,7 +5,6 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import resource
 
 from genesis.agent import Genesis
 from genesis.chat import ChatEngine
@@ -95,6 +94,7 @@ def write_report(path, data):
 
 def run(path):
     cap = limit_training_memory()
+    import resource
     cases = read_cases()
     report = {"reserve_sha256": hashlib.sha256(RESERVE.read_bytes()).hexdigest(), "as_limit_bytes": cap}
     for arm, predict in (("chat", lambda c: incumbent(c, "chat")), ("writer", lambda c: incumbent(c, "write")),

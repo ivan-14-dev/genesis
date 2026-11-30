@@ -19,6 +19,8 @@ also let it acquire simple facts from teaching; these external assertions are ne
 - Architecture, scientific rationale, interfaces, memory model, curriculum, roadmap and risks:
   [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - Measured results on held-out seeds: [`docs/RESULTS.md`](docs/RESULTS.md)
+- [Shared-model experiment: weights, frozen transfer test and promotion decision](docs/science/common-01/transfer.md).
+  To reproduce: [training data and commands](docs/science/common-01/data.md), [memory measurements](docs/science/common-01/memory.md).
 
 ## Install in one command
 
@@ -63,6 +65,40 @@ gh release create v0.4.0 dist/*.whl install.sh install.ps1 --title "GENESIS v0.4
 ```
 
 ## Quickstart
+
+### Offline removable directory (Linux)
+
+Build a fresh kit from a wheel made from this checkout. Only distribute the
+**uninitialized** kit, never a kit containing `state/` (private signing key,
+credentials and conversations). On the build machine:
+
+```bash
+python3 -m pip wheel --no-deps -w dist .
+python3 -m tools.build_portable --wheel dist/genesis_cognitive-0.4.0-py3-none-any.whl --out runs/genesis-kit
+```
+
+Copy the entire directory to a **trusted, private POSIX filesystem** (e.g.
+ext4 on an encrypted USB drive). Use a Linux machine with Python ≥3.10 and
+SQLite; no `pip`, install, model download or external service is needed there.
+This is a movable application, not a bootable operating system.
+
+```bash
+cd /path/to/genesis-kit
+python3 -IS launch.py init
+python3 -IS launch.py start              # local web chat and authenticated HTTP API
+python3 -IS launch.py pilot notes --instruction 'Liste Écho puis Miroir.' --text 'Miroir : sable gris. Écho : lune pâle.'
+```
+
+Stop the server before ejecting the volume. Memory, credentials and temporary
+kernel builds stay under `state/` beside the application. Browser preferences
+and sessions still belong to the browser on the host. The one-shot `pilot`
+command also works as `genesis pilot` after a normal installation; it uses the
+same pinned engines as the chat, in independent empty memory, not a server
+identity or a private transcript. The **unpromoted research model** remains
+available separately in this checkout, not in the portable kit:
+`python -m genesis write --model docs/science/common-01/reasoned --instruction 'Donne le motif.' --text 'Motif : arc'`.
+
+### From the source tree
 
 Requires Python ≥ 3.10. Runtime dependencies: none (stdlib + SQLite). pytest is needed for the tests.
 

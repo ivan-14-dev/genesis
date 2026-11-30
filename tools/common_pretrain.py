@@ -6,7 +6,6 @@ import json
 from itertools import islice
 from pathlib import Path
 import random
-import resource
 import tempfile
 
 from genesis.lm import instruction as lm
@@ -85,6 +84,7 @@ def checkpoint(path, model, codec, receipt):
 
 def train(out, parent=None, epochs=3):
     cap = limit_training_memory()
+    import resource
     fingerprint = provenance()
     if out.exists() or not 1 <= epochs <= 3:
         raise ValueError("choose a new run directory and 1 to 3 additional epochs")
