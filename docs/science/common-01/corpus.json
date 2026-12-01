@@ -1,0 +1,62 @@
+{
+  "dev-evidence.jsonl": {
+    "records": 384,
+    "sha256": "b05dbc2d29d90657fad1febfb6b75a268295df97808027464f222279da7a4e09",
+    "sources": {
+      "atelier-ciel": 192,
+      "atelier-four": 192
+    }
+  },
+  "dev-instruct.jsonl": {
+    "records": 432,
+    "sha256": "43d8114f5fc960966306409749b876de95946045dbf198348d8202a0aa7b414e",
+    "sources": {
+      "atelier-ciel": 216,
+      "atelier-four": 216
+    }
+  },
+  "dev-prose.jsonl": {
+    "records": 146,
+    "sha256": "c4b2f6c32659b2218136a287c119175f73cf7ea269f4f786ba2e92197d8b3b2b",
+    "sources": {
+      "atelier-ciel": 73,
+      "atelier-four": 73
+    }
+  },
+  "train-evidence.jsonl": {
+    "records": 1152,
+    "sha256": "ad251ac8ae52a178d4475c0ce03e675d3d20a21d6261d2ff7ef0b38c10be0de8",
+    "sources": {
+      "atelier-cartes": 192,
+      "atelier-fruit": 192,
+      "atelier-photo": 192,
+      "atelier-scene": 192,
+      "atelier-tissage": 192,
+      "atelier-voie": 192
+    }
+  },
+  "train-instruct.jsonl": {
+    "records": 1296,
+    "sha256": "d58d671c28b0eb057bd018f199bbe72f224017ffa80ab1f361faaadd35d0c0d9",
+    "sources": {
+      "atelier-cartes": 216,
+      "atelier-fruit": 216,
+      "atelier-photo": 216,
+      "atelier-scene": 216,
+      "atelier-tissage": 216,
+      "atelier-voie": 216
+    }
+  },
+  "train-prose.jsonl": {
+    "records": 438,
+    "sha256": "e8a6c4fb5bc15309e44cec1c73427f57b60eff9eb4397840421b0f69dff21248",
+    "sources": {
+      "atelier-cartes": 73,
+      "atelier-fruit": 73,
+      "atelier-photo": 73,
+      "atelier-scene": 73,
+      "atelier-tissage": 73,
+      "atelier-voie": 73
+    }
+  }
+}
