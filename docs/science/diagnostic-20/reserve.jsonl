@@ -1,0 +1,24 @@
+{"source":"papier-a","family":"lecture","domain":"papeterie","q":"Quelle texture a le feuillet mince ?","doc":"Feuillet mince : satiné\nFeuillet épais : grainé","answer":"satiné"}
+{"source":"papier-b","family":"redaction","domain":"papeterie","q":"Imprime sur une seule ligne le format suivi du grammage, séparés par un tiret.","doc":"Grammage : 90\nFormat : Aurore","answer":"Aurore-90"}
+{"source":"papier-c","family":"calcul","domain":"papeterie","q":"Combien de feuilles peut-on encore utiliser ? Chiffres seulement.","doc":"Seize feuilles sont prêtes. Six sont mises de côté.","answer":"10"}
+{"source":"papier-d","family":"logique","domain":"papeterie","q":"Le paquet Ivoire doit-il être pesé ? Oui ou non.","doc":"Tous les paquets carrés doivent être pesés. Ivoire est carré.","answer":"oui"}
+{"source":"papier-e","family":"dialogue","domain":"papeterie","history":["Le lot à livrer se nomme Givre.","Le client change le lot pour Étain."],"q":"Quel lot le client souhaite-t-il maintenant ?","doc":"","answer":"Étain"}
+{"source":"papier-f","family":"lecture","domain":"papeterie","q":"Quel est le grammage de la couverture ?","doc":"La fiche indique seulement sa texture : lisse.","answer":null}
+{"source":"meteo-a","family":"lecture","domain":"météorologie","q":"Recopie la direction relevée le soir.","doc":"Vent du soir : nord-est\nVent du matin : sud","answer":"nord-est"}
+{"source":"meteo-b","family":"redaction","domain":"météorologie","q":"Titre en deux mots : le poste puis le temps.","doc":"Temps : couvert\nPoste : Noroît","answer":"Noroît couvert"}
+{"source":"meteo-c","family":"calcul","domain":"météorologie","q":"Donne en chiffres la hausse de température.","doc":"Le thermomètre indiquait 8 degrés. Il indique maintenant 13 degrés.","answer":"5"}
+{"source":"meteo-d","family":"logique","domain":"météorologie","q":"Le témoin est-il allumé ? Réponds oui ou non.","doc":"Aucun témoin débranché ne s’allume. Ici le témoin est débranché.","answer":"non"}
+{"source":"meteo-e","family":"dialogue","domain":"météorologie","history":["Le contrôle aura lieu lundi.","Gardons le jour prévu mais changeons la durée."],"q":"Quel jour avions-nous prévu ?","doc":"","answer":"lundi"}
+{"source":"meteo-f","family":"calcul","domain":"météorologie","q":"Combien de millimètres sont tombés pendant la nuit ?","doc":"On a mesuré la pluie le matin. Le relevé de la veille est perdu.","answer":null}
+{"source":"tournoi-a","family":"lecture","domain":"tournoi","q":"Nomme seulement l’équipe au brassard clair.","doc":"Le brassard sombre revient à Lynx ; le clair revient à Hermine.","answer":"Hermine"}
+{"source":"tournoi-b","family":"redaction","domain":"tournoi","q":"Écris l’affiche sous la forme équipe / terrain.","doc":"Terrain : Polder\nÉquipe : Castor","answer":"Castor / Polder"}
+{"source":"tournoi-c","family":"calcul","domain":"tournoi","q":"Indique en chiffres combien de matchs sont prévus.","doc":"Deux groupes joueront chacun trois matchs distincts.","answer":"6"}
+{"source":"tournoi-d","family":"logique","domain":"tournoi","q":"Sora obtient-elle un ruban ? Oui ou non.","doc":"Une finaliste est invitée. Toute invitée obtient un ruban. Sora est finaliste.","answer":"oui"}
+{"source":"tournoi-e","family":"dialogue","domain":"tournoi","history":["L’arbitre du match est Célie.","Célie est remplacée par Ivo."],"q":"Qui arbitrera le match ?","doc":"","answer":"Ivo"}
+{"source":"tournoi-f","family":"dialogue","domain":"tournoi","history":["Nous avons réservé deux terrains."],"q":"Comment s’appelle notre arbitre ?","doc":"","answer":null}
+{"source":"lampe-a","family":"lecture","domain":"éclairage","q":"Donne le nom du filtre de la lampe droite.","doc":"Lampe gauche : lilas\nLampe droite : safran","answer":"safran"}
+{"source":"lampe-b","family":"redaction","domain":"éclairage","q":"Écris une ligne par filtre avec un tiret, dans l’ordre indiqué.","doc":"Les filtres sont Sauge puis Perle.","answer":"- Sauge\n- Perle"}
+{"source":"lampe-c","family":"calcul","domain":"éclairage","q":"Combien de lampes restent à régler ? En chiffres.","doc":"Il faut régler quatorze lampes et huit sont déjà réglées.","answer":"6"}
+{"source":"lampe-d","family":"logique","domain":"éclairage","q":"Le projecteur doit-il être déplacé ? Oui ou non si on peut le déduire.","doc":"Les projecteurs instables doivent être déplacés. La stabilité de celui-ci n’a pas été vérifiée.","answer":null}
+{"source":"lampe-e","family":"dialogue","domain":"éclairage","history":["Le boîtier sélectionné est Halo.","Prends plutôt le boîtier Boréal."],"q":"Quel boîtier faut-il prendre ?","doc":"","answer":"Boréal"}
+{"source":"lampe-f","family":"redaction","domain":"éclairage","q":"Rédige l’étiquette au format modèle / puissance ; ne devine pas les données absentes.","doc":"Modèle : Canopée. Aucun chiffre n’est fourni.","answer":null}
