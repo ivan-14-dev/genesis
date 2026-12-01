@@ -52,3 +52,14 @@ erreurs de Common-01. Sorties et cibles exactes : `fit/fit.json`.
 
 Empreinte SHA-256 du nouveau test, fixée avant la correction :
 `91f0993f56eb0cbcab88bc7b8645560a2419d8ad62b7205a3d9f246075242d8c`.
+
+## Perturbations à poids fixes
+
+`python -m tools.diagnostic_contrast --out runs/d20-contrastes.json`.
+Avec les poids de mémorisation, les réussites passent de 10/20 à 5/20 en
+reformulant et restent à 10/20 en remplaçant seulement la ville demandée. Mais
+**aucune des 20 paires** n'est juste dans les deux ordres de lignes, même si
+chaque ordre pris isolément donne 10/20. Le réseau choisit une position ; la
+table de copie restitue la ville qui se trouve à cette position. Il ne s'abstient
+correctement dans aucun des 20 cas où la ligne demandée est retirée. Le parent
+non adapté ne réussit aucun de ces exercices. Voir `contrasts.json`.
