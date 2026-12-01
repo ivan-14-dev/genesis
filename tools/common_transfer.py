@@ -20,7 +20,7 @@ def predictor(model, codec):
     return predict
 
 
-def decision(controls, candidate):
+def decision(controls, candidate, *, arms=ARMS):
     def scores(arm):
         return {k: sum(v.get(s, 0) for s in SUCCESS) for k, v in arm["by_family"].items()}
 
@@ -35,11 +35,11 @@ def decision(controls, candidate):
 
     actual, items = scores(candidate), index(candidate)
     if not actual or any(index(controls[a]).keys() != items.keys() or scores(controls[a]).keys() != actual.keys()
-                         for a in ARMS):
+                         for a in arms):
         raise ValueError("cannot compare different evaluation populations")
-    delta = {k: v - max(scores(controls[a])[k] for a in ARMS) for k, v in actual.items()}
+    delta = {k: v - max(scores(controls[a])[k] for a in arms) for k, v in actual.items()}
     lost = [key for key, outcome in index(controls["writer"]).items() if outcome in SUCCESS and items[key] not in SUCCESS]
-    allowed = min(unsupported(controls[a]) for a in ARMS)
+    allowed = min(unsupported(controls[a]) for a in arms)
     promote = (sum(x > 0 for x in delta.values()) >= 2 and min(delta.values()) >= 0
                and unsupported(candidate) <= allowed and not lost)
     return {"eligible_for_review": promote, "delta_vs_best_by_family": delta, "lost_writer_cases": lost,
