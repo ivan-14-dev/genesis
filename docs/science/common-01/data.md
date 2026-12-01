@@ -35,3 +35,13 @@ part des poids `pretrained/` et vérifie l'empreinte du fichier avant de lancer
 par atelier de développement, y compris le changement de consigne sur une même
 fiche, la correction de rendez-vous et la demande de précision. Ce contrôle
 diagnostique n'est pas le test final.
+
+## Fiabilité
+
+Même commande avec `--stage evidence` et un autre répertoire. Cette phase part
+des poids supervisés, alterne sept causes citées littéralement et entraîne sur
+les calculs, les implications, les négations et les absences de preuve. Dans
+chaque lot, une consigne antérieure sur quatre est rejouée. Les empreintes des
+deux fichiers effectivement consommés figurent dans `adaptation.json`.
+Les quatre paires de développement changent le document en gardant la question
+fixe ; une paire ne compte que si les **deux** sorties sont exactes.
