@@ -1,0 +1,19 @@
+{
+  "as_limit_bytes": 536870912,
+  "backend": "c",
+  "batch": 4,
+  "dataset_sha256": "9f8566e11e3c48a33307c9ce970844e4f7647ed02070efe709ed51f77a58de53",
+  "examples": 864,
+  "manifest_sha256": "2b466a55b58ff54fbc80d41e7e6c86cefffe82c634b68ab3f5e61905595c9fd3",
+  "max_rss_kib": 39004,
+  "parent_weights_sha256": "dd39815b603502fd502bc0e85a59dc2e95dd7f14627d31cc5d0f1c2b2298fc84",
+  "replay_examples": 1080,
+  "replay_per_batch": 1,
+  "replay_sha256": "fe361ba7400515ac60ebf75a9f72b3b619df8ceedc689d4ad5ad445979412e28",
+  "seconds": 14.04,
+  "seed": 79,
+  "steps": 1152,
+  "threads": 1,
+  "version": "GI-04",
+  "weights_sha256": "5f0742be3cfad5b3c0d979bf8e586786311eacc4584263132dff375334144ed0"
+}

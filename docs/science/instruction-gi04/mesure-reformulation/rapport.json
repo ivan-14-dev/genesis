@@ -1,0 +1,290 @@
+{
+  "examples_sha256": "9f8566e11e3c48a33307c9ce970844e4f7647ed02070efe709ed51f77a58de53",
+  "inputs_sha256": {
+    "docs/science/instruction-gi04/mesure/rapport.json": "4ecf8154e8669ebc0e2310333da59aed49c78c1834c4e3e3aa78cd8826f9eb09",
+    "docs/science/instruction-gi04/reformulation.md": "07024e55c488da13cf4c65c033ec5aa6f7208da589efb77a218f61244595219c",
+    "docs/science/instruction-gi04/reserve.json": "8c81091cee4da88c22a99f5d3f6dfebed6cbcc75edfc75876a0b34e16c17cb7c",
+    "docs/science/instruction-gi04/supplement.json": "6e4c2ea3f126a0d400f536b61f97162feaa709f7c1fded66157848a7642dd4df",
+    "genesis/lm/instruction.py": "66818f246dfe0268d233544c0df77cb086fd5a1a43d32bad0f3e42aa7d4c2cb6",
+    "genesis/lm/instruction_adaptation.py": "3c2a6d7be260e4fe1bc037d56731bc6541244dd1ce6201fec69c3e53925a9f02",
+    "genesis/lm/instruction_wording.py": "7889a2bebe8849e5df9a9ea95e0aca85a2c86d593bd6080a858bc74eb16f802e",
+    "tools/evaluate_instruction_replay.py": "0eef3ed05bab705b31c917061aefea39a48d8572df0cdd8f96a3a434efe6fcab",
+    "tools/evaluate_instruction_wording.py": "cba64dd325d45ed4c5414bc5c5bad409fc36cae906be44a7c0763bd7864230ae"
+  },
+  "intact_previous_successes": true,
+  "manifest_sha256": "2b466a55b58ff54fbc80d41e7e6c86cefffe82c634b68ab3f5e61905595c9fd3",
+  "passes_scoped_thresholds": false,
+  "predictions_sha256": "97de6c373698472c87f163b5da3ecb3d606646444885dca59847b994853768d7",
+  "results": {
+    "fresh": {
+      "after": {
+        "cause_both": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": []
+        },
+        "cause_document": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": []
+        },
+        "cause_familiar": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": []
+        },
+        "cause_question": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": []
+        },
+        "code_familiar": {
+          "correct": 12,
+          "gained": [],
+          "kept": 12,
+          "lost": []
+        },
+        "code_new": {
+          "correct": 11,
+          "gained": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "kept": 0,
+          "lost": []
+        }
+      },
+      "before": {
+        "cause_both": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": []
+        },
+        "cause_document": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": []
+        },
+        "cause_familiar": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": []
+        },
+        "cause_question": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": []
+        },
+        "code_familiar": {
+          "correct": 12,
+          "gained": [],
+          "kept": 12,
+          "lost": []
+        },
+        "code_new": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": []
+        }
+      }
+    },
+    "old01": {
+      "after": {
+        "absent": {
+          "correct": 16,
+          "gained": [],
+          "kept": 16,
+          "lost": []
+        },
+        "list": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": []
+        },
+        "sentence": {
+          "correct": 1,
+          "gained": [],
+          "kept": 1,
+          "lost": []
+        },
+        "title": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": []
+        },
+        "value": {
+          "correct": 1,
+          "gained": [],
+          "kept": 1,
+          "lost": []
+        }
+      },
+      "before": {
+        "absent": {
+          "correct": 16,
+          "gained": [],
+          "kept": 16,
+          "lost": []
+        },
+        "list": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": []
+        },
+        "sentence": {
+          "correct": 1,
+          "gained": [],
+          "kept": 1,
+          "lost": []
+        },
+        "title": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": []
+        },
+        "value": {
+          "correct": 1,
+          "gained": [],
+          "kept": 1,
+          "lost": []
+        }
+      }
+    },
+    "old03": {
+      "after": {
+        "cause": {
+          "correct": 6,
+          "gained": [],
+          "kept": 6,
+          "lost": []
+        },
+        "code": {
+          "correct": 8,
+          "gained": [
+            7,
+            10
+          ],
+          "kept": 6,
+          "lost": []
+        }
+      },
+      "before": {
+        "cause": {
+          "correct": 6,
+          "gained": [],
+          "kept": 6,
+          "lost": []
+        },
+        "code": {
+          "correct": 6,
+          "gained": [],
+          "kept": 6,
+          "lost": []
+        }
+      }
+    },
+    "rule": {
+      "after": {
+        "local_convention": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": []
+        }
+      },
+      "before": {
+        "local_convention": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": []
+        }
+      }
+    },
+    "supplement": {
+      "after": {
+        "code": {
+          "correct": 5,
+          "gained": [
+            2,
+            4,
+            6,
+            10,
+            11
+          ],
+          "kept": 0,
+          "lost": []
+        }
+      },
+      "before": {
+        "code": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": []
+        }
+      }
+    }
+  },
+  "routes": {
+    "fresh": {
+      "ambiguous": 1,
+      "illustrated": 24,
+      "outside_source_shape": 96,
+      "rephrased": 23
+    },
+    "old01": {
+      "outside_source_shape": 216
+    },
+    "old03": {
+      "ambiguous": 2,
+      "illustrated": 12,
+      "no_shared_context": 4,
+      "outside_source_shape": 24,
+      "rephrased": 6
+    },
+    "open": {
+      "outside_source_shape": 6
+    },
+    "outside": {
+      "no_contrast": 2,
+      "qualified_request": 4,
+      "rephrased": 2
+    },
+    "rule": {
+      "outside_source_shape": 12
+    },
+    "supplement": {
+      "ambiguous": 2,
+      "no_contrast": 5,
+      "rephrased": 17
+    }
+  },
+  "supplement_exact_singles": {
+    "after": 16,
+    "before": 0
+  },
+  "version": "GI-04R"
+}

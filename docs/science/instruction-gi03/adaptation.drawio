@@ -1,0 +1,13 @@
+<mxfile host="Electron"><diagram id="gi03" name="Adapter sans activer">
+<mxGraphModel page="1" pageWidth="820" pageHeight="460"><root>
+<mxCell id="0"/><mxCell id="1" parent="0"/>
+<mxCell id="input" value="Exemples autorisés de l’utilisateur : consigne, document facultatif, réponse. Lecture JSONL bornée." style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;" vertex="1" parent="1"><mxGeometry x="20" y="25" width="370" height="70" as="geometry"/></mxCell>
+<mxCell id="parent" value="Parent GI-01 figé : tokenizer et TinyGPT. Aucune modification du modèle de départ." style="rounded=1;whiteSpace=wrap;fillColor=#fff2cc;" vertex="1" parent="1"><mxGeometry x="430" y="25" width="370" height="70" as="geometry"/></mxCell>
+<mxCell id="train" value="Adaptation supervisée locale : apprendre à prédire la réponse (pas la consigne). Un seul thread, espace virtuel plafonné." style="rounded=1;whiteSpace=wrap;fillColor=#d5e8d4;" vertex="1" parent="1"><mxGeometry x="175" y="150" width="470" height="75" as="geometry"/></mxCell>
+<mxCell id="candidate" value="Nouveau répertoire de poids et reçu ; pas d’activation dans le chat ou le serveur." style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;" vertex="1" parent="1"><mxGeometry x="200" y="270" width="420" height="63" as="geometry"/></mxCell>
+<mxCell id="eval" value="Comparer au parent : paires nouvelles, formulations absentes, rétention historique et consignes ouvertes." style="rounded=1;whiteSpace=wrap;fillColor=#f8cecc;" vertex="1" parent="1"><mxGeometry x="150" y="380" width="520" height="64" as="geometry"/></mxCell>
+<mxCell id="a" edge="1" parent="1" source="input" target="train"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="b" edge="1" parent="1" source="parent" target="train"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="c" edge="1" parent="1" source="train" target="candidate"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="d" edge="1" parent="1" source="candidate" target="eval"><mxGeometry relative="1" as="geometry"/></mxCell>
+</root></mxGraphModel></diagram></mxfile>

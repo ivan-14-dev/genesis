@@ -1,0 +1,17 @@
+<mxfile host="Electron"><diagram id="gc01" name="Réponse fondée">
+  <mxGraphModel page="1" pageWidth="820" pageHeight="470"><root>
+    <mxCell id="0"/><mxCell id="1" parent="0"/>
+    <mxCell id="lesson" value="Leçon locale : exemples annotés, questions en deux fragments et réponses" style="rounded=1;whiteSpace=wrap;fillColor=#d5e8d4;" vertex="1" parent="1"><mxGeometry x="40" y="24" width="320" height="62" as="geometry"/></mxCell>
+    <mxCell id="story" value="Histoire et question de l'utilisateur : une requête, aucune mémoire partagée" style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;" vertex="1" parent="1"><mxGeometry x="460" y="24" width="320" height="62" as="geometry"/></mxCell>
+    <mxCell id="reason" value="Aligner les rôles ; recombiner les questions compatibles ; suivre le graphe orienté R-02" style="rounded=1;whiteSpace=wrap;fillColor=#fff2cc;" vertex="1" parent="1"><mxGeometry x="190" y="133" width="440" height="64" as="geometry"/></mxCell>
+    <mxCell id="decode" value="TinyGPT : statut + nombre de liens + style → mots et emplacements autorégressifs" style="rounded=1;whiteSpace=wrap;fillColor=#d5e8d4;" vertex="1" parent="1"><mxGeometry x="35" y="258" width="345" height="66" as="geometry"/></mxCell>
+    <mxCell id="proof" value="Preuve locale : valeur, relations, citations exactes, ou motif d'abstention" style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;" vertex="1" parent="1"><mxGeometry x="440" y="258" width="345" height="66" as="geometry"/></mxCell>
+    <mxCell id="out" value="Vérifier la phrase entière avant de lier ses références. Ne pas publier une génération rejetée." style="rounded=1;whiteSpace=wrap;fillColor=#fff2cc;" vertex="1" parent="1"><mxGeometry x="170" y="385" width="480" height="61" as="geometry"/></mxCell>
+    <mxCell id="a" edge="1" parent="1" source="lesson" target="reason"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="b" edge="1" parent="1" source="story" target="reason"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="c" edge="1" parent="1" source="reason" target="decode"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="d" edge="1" parent="1" source="reason" target="proof"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e" edge="1" parent="1" source="decode" target="out"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="f" edge="1" parent="1" source="proof" target="out"><mxGeometry relative="1" as="geometry"/></mxCell>
+  </root></mxGraphModel>
+</diagram></mxfile>

@@ -1,0 +1,20 @@
+{
+  "as_limit_bytes": 536870912,
+  "manifest_sha256": "a8242c650ae1a2ebdc86dbbc94bddffb6bceaa5fb17774353af04dddcc586d39",
+  "max_rss_kib": 47492,
+  "parameters": [
+    13891,
+    31136
+  ],
+  "reader_token_labels": [
+    6444,
+    480,
+    594
+  ],
+  "seconds": 10.53,
+  "steps_per_model": 1152,
+  "threads": 1,
+  "trainer_sha256": "9141f3a473cae10d7bfcb399a4e901be08291fa7e279873144424c42f6e55a31",
+  "version": "GI-02",
+  "writer_examples": 1920
+}
