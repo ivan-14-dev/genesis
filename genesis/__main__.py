@@ -124,6 +124,12 @@ def main(argv=None) -> int:
     ch.add_argument("--terminal", action="store_true", help="chat in the terminal instead of the browser")
     ch.add_argument("--allow-host", action="append", default=[], help="extra accepted Host header (repeatable)")
     ch.add_argument("--admin-pub", help="expected admin public key (file or hex); refuse to start otherwise")
+    from .chat_pilots import MODES
+    pilot = sub.add_parser("pilot", help="run a bundled chat engine once in an empty, temporary memory")
+    pilot.add_argument("mode", choices=MODES)
+    pilot.add_argument("--instruction", required=True)
+    pilot.add_argument("--text", default="", help="optional source document")
+    pilot.add_argument("--event", default="", help="optional target for cause mode")
     reason = sub.add_parser("reason", help="experimental French story reader; no chat memory or network")
     reason.add_argument("--model", required=True, help="directory containing a frozen R-02 reader")
     reason.add_argument("--text", help="facts then question; otherwise read one independent story per line")
@@ -160,6 +166,22 @@ def main(argv=None) -> int:
     from .cli_admin import add_parsers, run as run_admin
     add_parsers(sub)
     args = ap.parse_args(argv)
+    if args.cmd == "pilot":
+        from .agent import Genesis
+        from .chat import ChatEngine, InvalidChatInput
+        agent = Genesis(":memory:")
+        try:
+            engine = ChatEngine(agent)
+            reply = engine.send(engine.new_conversation("fr")["id"], args.instruction, mode=args.mode,
+                                document=args.text, event=args.event)["reply"]
+        except InvalidChatInput as exc:
+            ap.exit(2, f"genesis pilot: {exc}\n")
+        finally:
+            agent.close()
+        print(json.dumps({"text": reply["text"], "meta": reply["meta"]}, ensure_ascii=False))
+        meta = reply["meta"]
+        return int(meta.get("intent") == "policy-denied" or
+                   meta.get("status") in {"unavailable", "invalid_input", "limit", "withheld", "invalid", "rejected", "empty"})
     if args.cmd == "extract-cause":
         from .lm import cause_reader
         try:
