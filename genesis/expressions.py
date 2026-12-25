@@ -11,6 +11,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Iterable, Optional
 
+from . import rs
 from .innate import ARITHMETIC_PRIMITIVES
 
 # Beliefs (prediction, scoring, replay) use exact integers: a validated x*2 stays right past 10^18. The search
@@ -37,6 +38,8 @@ class Expr:
     args: tuple = ()
     value: object = None
     size: int = 1
+    # Compiled form for the optional Rust kernels (genesis.rs), filled on first use; not part of the value.
+    native: object = field(default=None, compare=False, hash=False, repr=False)
 
     def evaluate(self, env: dict, exact: bool = False) -> Optional[int]:
         """Bounded innate arithmetic by default (search semantics); ``exact=True`` for beliefs."""
@@ -174,6 +177,54 @@ def count_mismatches(e: Expr, rows, exact: bool = False, limit: Optional[int] = 
             if bad > limit:
                 break
     return bad
+
+
+def _program(mod, e: Expr):
+    prog = e.native
+    if prog is None:
+        prog = mod.compile(e)
+        object.__setattr__(e, "native", prog)
+    return prog
+
+
+def _layout(rows) -> list:
+    names: dict = {}
+    for d, _ in rows:
+        for k in d:
+            names.setdefault(k, None)
+    return list(names)
+
+
+def count_mismatches_many(exprs, rows, exact: bool = False, limits=None) -> list:
+    """``[count_mismatches(e, rows, exact, limit) ...]`` for each expression (``limits``: one limit, or one per
+    expression). Runs in the Rust kernels when they are available and the rows are plain integers, else in
+    Python; both stop at the same place, so they return the same list."""
+    exprs = list(exprs)
+    rows = list(rows)
+    per = limits if isinstance(limits, (list, tuple)) else [limits] * len(exprs)
+    mod = rs.module() if exprs and rows else None
+    if mod is not None:
+        try:
+            names = _layout(rows)
+            return mod.mismatches([_program(mod, e) for e in exprs], names,
+                                  [[d.get(n) for n in names] for d, _ in rows], [y for _, y in rows], exact,
+                                  [None if lim is None else int(lim) for lim in per])
+        except (TypeError, ValueError, OverflowError):
+            pass  # non-integer data or an operator the kernels do not know: the Python reference decides
+    return [count_mismatches(e, rows, exact, lim) for e, lim in zip(exprs, per)]
+
+
+def evaluate_many(exprs, env: dict, exact: bool = False) -> list:
+    """``[e.evaluate(env, exact) for e in exprs]``, in the Rust kernels when available."""
+    exprs = list(exprs)
+    mod = rs.module() if exprs else None
+    if mod is not None:
+        try:
+            names = list(env)
+            return mod.evaluate([_program(mod, e) for e in exprs], names, [env[n] for n in names], exact)
+        except (TypeError, ValueError, OverflowError):
+            pass
+    return [e.evaluate(env, exact) for e in exprs]
 
 
 def fill_shape(tree, vs: Iterable[str], cs: Iterable[int]) -> Optional[Expr]:
