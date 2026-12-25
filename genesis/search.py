@@ -43,6 +43,16 @@ from .expressions import Expr, _trivial, app, const, enumerate_programs, parse_s
 from .innate import ARITHMETIC_PRIMITIVES
 
 KERNEL_SOURCE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_search.c")
+# The deepening's meet in the middle can split its candidates over threads (results unchanged, see
+# gn_search_set_threads); GENESIS_SEARCH_THREADS sets how many (default: CPU count, at most 4; 1 = none).
+_CFLAGS = (*native.BASE_CFLAGS, "-pthread", "-DGN_SEARCH_THREADS")
+
+
+def _search_threads() -> int:
+    raw = os.environ.get("GENESIS_SEARCH_THREADS", "").strip()
+    if raw.isdigit() and int(raw) >= 1:
+        return int(raw)
+    return max(1, min(4, os.cpu_count() or 1))
 OPS = ("add", "sub", "mul", "mod")
 # Signatures are stored as int64 in a single arena: cap its size so a long history cannot exhaust memory.
 ARENA_BYTES = 256 * 2**20
@@ -395,7 +405,10 @@ def _setup(lib):
                    ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, P32, P32, P32, P32, P32,
                    P64, P64]
     fn.restype = ctypes.c_int
-    _c["fn"], _c["shapes"] = fn, sh
+    lib.gn_search_set_threads.argtypes = [ctypes.c_int]
+    lib.gn_search_set_threads.restype = ctypes.c_int
+    _c["fn"], _c["shapes"], _c["set_threads"] = fn, sh, lib.gn_search_set_threads
+    _c["threads"] = lib.gn_search_set_threads(_search_threads())
     # Self-test against the reference: wrap-around, a noisy observation, bias fits and deepening.
     inputs = [{"x": x, "t": t} for t, x in enumerate([3, 5, 7, 9, 0, 2, 4, 6, 8, 1])]
     ys = tuple((d["x"] + 2) % 10 for d in inputs)
@@ -560,7 +573,7 @@ def match_shape(tree, inputs: list, ys, var_names, consts, tol: int, fit_bias: b
 def _load_c() -> bool:
     if not _c["tried"]:
         _c["tried"] = True
-        info = native.load(KERNEL_SOURCE, "gn_search", _setup)
+        info = native.load(KERNEL_SOURCE, "gn_search", _setup, _CFLAGS)
         _c.update(fn=info["handle"], compiler=info["compiler"], library=info["library"], failure=info["failure"])
     return _c["fn"] is not None
 
@@ -581,7 +594,16 @@ def backend_info() -> dict:
     available = _load_c()
     req = _requested_backend()
     return {"requested": req, "active": "c" if available and req != "python" else "python",
-            "compiler": _c["compiler"], "library": _c["library"], "failure": _c["failure"]}
+            "compiler": _c["compiler"], "library": _c["library"], "failure": _c["failure"],
+            "threads": _c.get("threads", 1) if available else 1}
+
+
+def set_threads(n: int) -> int:
+    """Threads of the C deepening (1 = none); results never depend on it. Returns the number in use."""
+    if not _load_c():
+        return 1
+    _c["threads"] = _c["set_threads"](max(1, int(n)))
+    return _c["threads"]
 
 
 def search_programs(inputs: list, ys, var_names, constants, tol: int, max_size: int, max_candidates: int,

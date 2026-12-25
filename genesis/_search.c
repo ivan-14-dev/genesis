@@ -170,6 +170,186 @@ static int verify_affine(int op, const int64_t *l, const int64_t *r, int64_t c, 
 
 #define CHAIN_MAX 64
 
+/* One worker's share of the meet in the middle: candidates a in [a0, a1), results in enumeration order. */
+typedef struct {
+    const int64_t *sigs, *ys;
+    int n, win_len, ds, top, affine, tol;
+    const int32_t *rows, *node_size, *wslots, *wnext, *dslots, *dnext;
+    const int8_t *is_const;
+    const uint64_t *whash, *dhash;
+    uint64_t wsize;
+    const int *allowed_op;
+    double t0, max_seconds;
+} mitm_ctx;
+
+typedef struct {
+    const mitm_ctx *c;
+    int64_t a0, a1, cap_left, count, size;
+    int32_t *kind, *l, *r, *bad;
+    int64_t *val;
+    int64_t *need;
+    int timed_out, failed, own; /* own: buffers belong to this job (parallel), not to the caller's arrays */
+} mitm_job;
+
+static int mitm_push(mitm_job *J, int op, int64_t l, int64_t r, int bad, int64_t val) {
+    if (J->own && J->count == J->size) {
+        int64_t ns = J->size ? J->size * 2 : 256;
+        if (ns > J->cap_left) ns = J->cap_left;
+        int32_t *k = (int32_t *)realloc(J->kind, sizeof(int32_t) * (size_t)ns);
+        if (k) J->kind = k;
+        int32_t *ll = (int32_t *)realloc(J->l, sizeof(int32_t) * (size_t)ns);
+        if (ll) J->l = ll;
+        int32_t *rr = (int32_t *)realloc(J->r, sizeof(int32_t) * (size_t)ns);
+        if (rr) J->r = rr;
+        int32_t *bb = (int32_t *)realloc(J->bad, sizeof(int32_t) * (size_t)ns);
+        if (bb) J->bad = bb;
+        int64_t *vv = (int64_t *)realloc(J->val, sizeof(int64_t) * (size_t)ns);
+        if (vv) J->val = vv;
+        if (!k || !ll || !rr || !bb || !vv) { J->failed = 1; return 0; }
+        J->size = ns;
+    }
+    J->kind[J->count] = op; J->l[J->count] = (int32_t)l; J->r[J->count] = (int32_t)r;
+    J->bad[J->count] = bad; J->val[J->count] = val; J->count++;
+    return 1;
+}
+
+static void mitm_run(mitm_job *J) {
+    const mitm_ctx *C = J->c;
+    const int64_t *sigs = C->sigs, *ys = C->ys;
+    const int n = C->n, win_len = C->win_len, ds = C->ds, top = C->top, affine = C->affine, tol = C->tol;
+    const int32_t *rows = C->rows, *node_size = C->node_size, *wslots = C->wslots, *wnext = C->wnext;
+    const int32_t *dslots = C->dslots, *dnext = C->dnext;
+    const int8_t *is_const = C->is_const;
+    const uint64_t *whash = C->whash, *dhash = C->dhash;
+    const uint64_t wsize = C->wsize;
+    const int *allowed_op = C->allowed_op;
+    int64_t *need = J->need;
+    for (int64_t a = J->a0; a < J->a1 && J->count < J->cap_left; a++) {
+                    if ((a & 1023) == 0 && now_s() - C->t0 > C->max_seconds) { J->timed_out = 1; break; }
+                    int sa = node_size[a];
+                    const int64_t *A = sigs + a * n;
+                    int want = ds - 1 - sa;
+                    /* (op, a on the left?) in a fixed order: add, sub(A - B), sub(B - A), mul */
+                    for (int variant = 0; want >= 1 && want <= top && variant < 4 && J->count < J->cap_left; variant++) {
+                        int op = variant == 0 ? OP_ADD : variant == 3 ? OP_MUL : OP_SUB;
+                        int a_left = variant != 2;
+                        int allowed = allowed_op[op];
+                        /* A commutative pair is kept with its smaller side on the left (checked below), so a
+                         * left side larger than any partner could be is never kept: skip the lookup. */
+                        if (!allowed || ((op == OP_ADD || op == OP_MUL) && sa > want)) continue;
+                        int ok = 1;
+                        for (int i = 0; i < win_len && ok; i++) {
+                            int64_t y = ys[rows[i]], x = A[rows[i]];
+                            if (variant == 0) need[i] = y - x;
+                            else if (variant == 1) need[i] = x - y;
+                            else if (variant == 2) need[i] = y + x;
+                            else if (x == 0 || y % x != 0) ok = 0;
+                            else need[i] = y / x;
+                        }
+                        if (!ok) continue;
+                        uint64_t h = 0x9E3779B97F4A7C15ULL;
+                        for (int i = 0; i < win_len; i++) {
+                            h ^= (uint64_t)need[i] * 0xff51afd7ed558ccdULL;
+                            h = ((h << 31) | (h >> 33)) * 0xc4ceb9fe1a85ec53ULL;
+                        }
+                        h ^= h >> 29;
+                        int64_t head = -1;
+                        for (uint64_t i = h & (wsize - 1);; i = (i + 1) & (wsize - 1)) {
+                            int32_t s = wslots[i];
+                            if (!s) break;
+                            int64_t hd = s - 1;
+                            if (whash[hd] != h) continue;
+                            int eq = 1;
+                            for (int q = 0; q < win_len && eq; q++) eq = sigs[hd * n + rows[q]] == need[q];
+                            if (eq) { head = hd; break; }
+                        }
+                        int steps = 0;
+                        for (int64_t b = head; b >= 0 && steps < CHAIN_MAX && J->count < J->cap_left; b = wnext[b], steps++) {
+                            if (sa + node_size[b] + 1 != ds) continue;
+                            int64_t l = a_left ? a : b, r = a_left ? b : a;
+                            if ((op == OP_ADD || op == OP_MUL) &&
+                                (node_size[l] > node_size[r] || (node_size[l] == node_size[r] && l > r))) continue;
+                            if (trivial(op, is_const[l], is_const[l] ? sigs[l * n] : 0, is_const[r],
+                                        is_const[r] ? sigs[r * n] : 0, l == r)) continue;
+                            int bad = verify(op, sigs + l * n, sigs + r * n, ys, n, tol);
+                            if (bad <= tol && !mitm_push(J, op, l, r, bad, 0)) return;
+                        }
+                    }
+                    int awant = ds - 3 - sa;
+                    /* Affine: (A + B) + c, (A - B) + c, (B - A) + c with c != 0 fitted on the window. */
+                    for (int variant = 0; affine && awant >= 1 && awant <= top && variant < 3 && J->count < J->cap_left; variant++) {
+                        int op = variant == 0 ? OP_ADD : OP_SUB;
+                        int a_left = variant != 2;
+                        int allowed = allowed_op[op];
+                        if (!allowed || (op == OP_ADD && sa > awant)) continue;
+                        int ok = 1;
+                        for (int i = 0; i < win_len && ok; i++) {
+                            int64_t y = ys[rows[i]], x = A[rows[i]];
+                            need[i] = variant == 0 ? y - x : variant == 1 ? x - y : y + x;
+                            ok = need[i] >= -SAFE_ABS && need[i] <= SAFE_ABS;
+                        }
+                        if (!ok) continue;
+                        uint64_t h = 0x9E3779B97F4A7C15ULL;
+                        for (int i = 1; i < win_len; i++) {
+                            h ^= (uint64_t)(need[i] - need[0]) * 0xff51afd7ed558ccdULL;
+                            h = ((h << 31) | (h >> 33)) * 0xc4ceb9fe1a85ec53ULL;
+                        }
+                        h ^= h >> 29;
+                        int64_t head = -1;
+                        for (uint64_t i = h & (wsize - 1);; i = (i + 1) & (wsize - 1)) {
+                            int32_t s = dslots[i];
+                            if (!s) break;
+                            int64_t hd = s - 1;
+                            if (dhash[hd] != h) continue;
+                            const int64_t *H = sigs + hd * n;
+                            int eq = 1;
+                            for (int q = 1; q < win_len && eq; q++) eq = H[rows[q]] - H[rows[0]] == need[q] - need[0];
+                            if (eq) { head = hd; break; }
+                        }
+                        int steps = 0;
+                        for (int64_t b = head; b >= 0 && steps < CHAIN_MAX && J->count < J->cap_left; b = dnext[b], steps++) {
+                            if (sa + node_size[b] + 3 != ds) continue;
+                            int64_t l = a_left ? a : b, r = a_left ? b : a;
+                            if (op == OP_ADD &&
+                                (node_size[l] > node_size[r] || (node_size[l] == node_size[r] && l > r))) continue;
+                            if (trivial(op, is_const[l], is_const[l] ? sigs[l * n] : 0, is_const[r],
+                                        is_const[r] ? sigs[r * n] : 0, l == r)) continue;
+                            int64_t b0 = sigs[b * n + rows[0]];
+                            int64_t c = variant == 1 ? b0 - need[0] : need[0] - b0;
+                            if (c == 0) continue;
+                            int bad = verify_affine(op, sigs + l * n, sigs + r * n, c, ys, n, tol);
+                            if (bad <= tol && !mitm_push(J, op, l, r, bad, c)) return;
+                        }
+                    }
+                    }
+}
+
+#if defined(GN_SEARCH_THREADS)
+#include <pthread.h>
+static void *mitm_thread(void *arg) {
+    mitm_run((mitm_job *)arg);
+    return NULL;
+}
+#endif
+
+#define MITM_MAX_THREADS 16
+#define MITM_MIN_PARALLEL 4096 /* fewer candidates: one thread does the whole window */
+static int gn_search_threads = 1;
+
+/* Worker threads for the meet in the middle (1 = none); returns the number in use. Results never depend on
+ * it: each worker scans a contiguous range of candidates and the ranges are concatenated in order, up to
+ * the same cap. Without GN_SEARCH_THREADS (no pthreads) it stays 1. */
+int gn_search_set_threads(int n) {
+#if defined(GN_SEARCH_THREADS)
+    gn_search_threads = n < 1 ? 1 : n > MITM_MAX_THREADS ? MITM_MAX_THREADS : n;
+#else
+    (void)n;
+    gn_search_threads = 1;
+#endif
+    return gn_search_threads;
+}
+
+
 /*
  * n            observations; ys[n] observed outputs
  * n_leaves     leaves (variables then constants), leaf_sigs[n_leaves * n], leaf_const[n_leaves] (0/1)
@@ -420,105 +600,49 @@ int gn_search(int n, const int64_t *ys, int n_leaves, const int64_t *leaf_sigs, 
                         if (eq) { dnext[dtail[hd]] = (int32_t)k; dtail[hd] = (int32_t)k; break; }
                     }
                 }
-                for (int64_t a = 0; a < ncand && nd < cap; a++) {
-                    if ((a & 1023) == 0 && now_s() - t0 > max_seconds) { stats[1] = 1; timed_out = 1; break; }
-                    int sa = node_size[a];
-                    const int64_t *A = sigs + a * n;
-                    int want = ds - 1 - sa;
-                    /* (op, a on the left?) in a fixed order: add, sub(A - B), sub(B - A), mul */
-                    for (int variant = 0; want >= 1 && want <= top && variant < 4 && nd < cap; variant++) {
-                        int op = variant == 0 ? OP_ADD : variant == 3 ? OP_MUL : OP_SUB;
-                        int a_left = variant != 2;
-                        int allowed = allowed_op[op];
-                        /* A commutative pair is kept with its smaller side on the left (checked below), so a
-                         * left side larger than any partner could be is never kept: skip the lookup. */
-                        if (!allowed || ((op == OP_ADD || op == OP_MUL) && sa > want)) continue;
-                        int ok = 1;
-                        for (int i = 0; i < win_len && ok; i++) {
-                            int64_t y = ys[rows[i]], x = A[rows[i]];
-                            if (variant == 0) need[i] = y - x;
-                            else if (variant == 1) need[i] = x - y;
-                            else if (variant == 2) need[i] = y + x;
-                            else if (x == 0 || y % x != 0) ok = 0;
-                            else need[i] = y / x;
+                {
+                    mitm_ctx C = {sigs, ys, n, win_len, ds, top, affine, tol, rows, node_size, wslots, wnext,
+                                  dslots, dnext, is_const, whash, dhash, wsize, allowed_op, t0, max_seconds};
+                    int nt = ncand < MITM_MIN_PARALLEL ? 1 : gn_search_threads;
+                    if (nt <= 1) {
+                        mitm_job J = {&C, 0, ncand, cap - nd, 0, cap - nd, deep_kind + nd, deep_l + nd, deep_r + nd,
+                                      deep_bad + nd, deep_val + nd, need, 0, 0, 0};
+                        mitm_run(&J);
+                        nd += J.count;
+                        if (J.timed_out) { stats[1] = 1; timed_out = 1; }
+                    }
+#if defined(GN_SEARCH_THREADS)
+                    else {
+                        mitm_job jobs[MITM_MAX_THREADS];
+                        pthread_t tid[MITM_MAX_THREADS];
+                        int started[MITM_MAX_THREADS];
+                        int64_t chunk = (ncand + nt - 1) / nt;
+                        for (int i = 0; i < nt; i++) {
+                            int64_t a0 = (int64_t)i * chunk, a1 = a0 + chunk > ncand ? ncand : a0 + chunk;
+                            mitm_job J = {&C, a0, a1, cap - nd, 0, 0, NULL, NULL, NULL, NULL, NULL,
+                                          (int64_t *)malloc(sizeof(int64_t) * (size_t)(win_len + 1)), 0, 0, 1};
+                            if (!J.need) J.failed = 1;
+                            jobs[i] = J;
                         }
-                        if (!ok) continue;
-                        uint64_t h = 0x9E3779B97F4A7C15ULL;
-                        for (int i = 0; i < win_len; i++) {
-                            h ^= (uint64_t)need[i] * 0xff51afd7ed558ccdULL;
-                            h = ((h << 31) | (h >> 33)) * 0xc4ceb9fe1a85ec53ULL;
+                        for (int i = 0; i < nt; i++)
+                            started[i] = !jobs[i].failed && pthread_create(&tid[i], NULL, mitm_thread, &jobs[i]) == 0;
+                        for (int i = 0; i < nt; i++) {
+                            if (started[i]) pthread_join(tid[i], NULL);
+                            else if (!jobs[i].failed) mitm_run(&jobs[i]); /* no thread: run it on this one */
                         }
-                        h ^= h >> 29;
-                        int64_t head = -1;
-                        for (uint64_t i = h & (wsize - 1);; i = (i + 1) & (wsize - 1)) {
-                            int32_t s = wslots[i];
-                            if (!s) break;
-                            int64_t hd = s - 1;
-                            if (whash[hd] != h) continue;
-                            int eq = 1;
-                            for (int q = 0; q < win_len && eq; q++) eq = sigs[hd * n + rows[q]] == need[q];
-                            if (eq) { head = hd; break; }
-                        }
-                        int steps = 0;
-                        for (int64_t b = head; b >= 0 && steps < CHAIN_MAX && nd < cap; b = wnext[b], steps++) {
-                            if (sa + node_size[b] + 1 != ds) continue;
-                            int64_t l = a_left ? a : b, r = a_left ? b : a;
-                            if ((op == OP_ADD || op == OP_MUL) &&
-                                (node_size[l] > node_size[r] || (node_size[l] == node_size[r] && l > r))) continue;
-                            if (trivial(op, is_const[l], is_const[l] ? sigs[l * n] : 0, is_const[r],
-                                        is_const[r] ? sigs[r * n] : 0, l == r)) continue;
-                            int bad = verify(op, sigs + l * n, sigs + r * n, ys, n, tol);
-                            if (bad <= tol) { deep_kind[nd] = op; deep_l[nd] = (int32_t)l; deep_r[nd] = (int32_t)r;
-                                              deep_bad[nd] = bad; deep_val[nd] = 0; nd++; }
+                        for (int i = 0; i < nt; i++) {
+                            if (jobs[i].failed) rc = -1;
+                            if (jobs[i].timed_out) { stats[1] = 1; timed_out = 1; }
+                            for (int64_t q = 0; q < jobs[i].count && nd < cap; q++) {
+                                deep_kind[nd] = jobs[i].kind[q]; deep_l[nd] = jobs[i].l[q];
+                                deep_r[nd] = jobs[i].r[q]; deep_bad[nd] = jobs[i].bad[q];
+                                deep_val[nd] = jobs[i].val[q]; nd++;
+                            }
+                            free(jobs[i].kind); free(jobs[i].l); free(jobs[i].r); free(jobs[i].bad);
+                            free(jobs[i].val); free(jobs[i].need);
                         }
                     }
-                    int awant = ds - 3 - sa;
-                    /* Affine: (A + B) + c, (A - B) + c, (B - A) + c with c != 0 fitted on the window. */
-                    for (int variant = 0; affine && awant >= 1 && awant <= top && variant < 3 && nd < cap; variant++) {
-                        int op = variant == 0 ? OP_ADD : OP_SUB;
-                        int a_left = variant != 2;
-                        int allowed = allowed_op[op];
-                        if (!allowed || (op == OP_ADD && sa > awant)) continue;
-                        int ok = 1;
-                        for (int i = 0; i < win_len && ok; i++) {
-                            int64_t y = ys[rows[i]], x = A[rows[i]];
-                            need[i] = variant == 0 ? y - x : variant == 1 ? x - y : y + x;
-                            ok = need[i] >= -SAFE_ABS && need[i] <= SAFE_ABS;
-                        }
-                        if (!ok) continue;
-                        uint64_t h = 0x9E3779B97F4A7C15ULL;
-                        for (int i = 1; i < win_len; i++) {
-                            h ^= (uint64_t)(need[i] - need[0]) * 0xff51afd7ed558ccdULL;
-                            h = ((h << 31) | (h >> 33)) * 0xc4ceb9fe1a85ec53ULL;
-                        }
-                        h ^= h >> 29;
-                        int64_t head = -1;
-                        for (uint64_t i = h & (wsize - 1);; i = (i + 1) & (wsize - 1)) {
-                            int32_t s = dslots[i];
-                            if (!s) break;
-                            int64_t hd = s - 1;
-                            if (dhash[hd] != h) continue;
-                            const int64_t *H = sigs + hd * n;
-                            int eq = 1;
-                            for (int q = 1; q < win_len && eq; q++) eq = H[rows[q]] - H[rows[0]] == need[q] - need[0];
-                            if (eq) { head = hd; break; }
-                        }
-                        int steps = 0;
-                        for (int64_t b = head; b >= 0 && steps < CHAIN_MAX && nd < cap; b = dnext[b], steps++) {
-                            if (sa + node_size[b] + 3 != ds) continue;
-                            int64_t l = a_left ? a : b, r = a_left ? b : a;
-                            if (op == OP_ADD &&
-                                (node_size[l] > node_size[r] || (node_size[l] == node_size[r] && l > r))) continue;
-                            if (trivial(op, is_const[l], is_const[l] ? sigs[l * n] : 0, is_const[r],
-                                        is_const[r] ? sigs[r * n] : 0, l == r)) continue;
-                            int64_t b0 = sigs[b * n + rows[0]];
-                            int64_t c = variant == 1 ? b0 - need[0] : need[0] - b0;
-                            if (c == 0) continue;
-                            int bad = verify_affine(op, sigs + l * n, sigs + r * n, c, ys, n, tol);
-                            if (bad <= tol) { deep_kind[nd] = op; deep_l[nd] = (int32_t)l; deep_r[nd] = (int32_t)r;
-                                              deep_bad[nd] = bad; deep_val[nd] = c; nd++; }
-                        }
-                    }
+#endif
                 }
             }
             int good = 0;
