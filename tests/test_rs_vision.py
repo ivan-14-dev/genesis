@@ -76,3 +76,31 @@ def test_quantisation_rounds_half_to_even(mod):
         assert mod.compose_panels([[v]], side) == want
     with pytest.raises(ValueError):
         mod.compose_panels([[float("nan")]], 1)
+
+
+def test_rendering_continues_the_python_stream(mod):
+    """Same pixels and same stream afterwards: draws after the image are the same in both paths."""
+    rng = random.Random(9)
+    for seed in range(6):
+        noise = rng.choice([0.0, 0.08, 0.3])
+        a, b = pixel_world.PixelCausalWorld(seed, pixel_noise=noise), pixel_world.PixelCausalWorld(seed, pixel_noise=noise)
+        ra, rb = random.Random(f"r{seed}"), random.Random(f"r{seed}")
+        if seed % 2:  # start with a cached second Gaussian
+            ra.gauss(0, 1)
+            rb.gauss(0, 1)
+        for _ in range(3):
+            state = {p: rng.randint(-6, 6) for p in a.props}
+            got = a._image(state, ra)
+            want = _python(b._image, state, rb)
+            assert got == want
+            assert ra.getstate() == rb.getstate()
+        assert [ra.random() for _ in range(5)] == [rb.random() for _ in range(5)]
+
+
+def test_subclassed_or_odd_streams_use_python(mod):
+    class Mine(random.Random):
+        pass
+
+    a, b = pixel_world.PixelCausalWorld(1), pixel_world.PixelCausalWorld(1)
+    state = {p: 1 for p in a.props}
+    assert a._image(state, Mine(4)) == _python(b._image, state, Mine(4))

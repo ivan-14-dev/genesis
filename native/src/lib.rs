@@ -4,6 +4,7 @@
 //! `genesis.rs` self-tests this module against it before use and falls back to Python on any failure.
 
 mod expr;
+mod pyrandom;
 mod shape;
 mod value;
 mod vision;
@@ -343,6 +344,62 @@ fn compose_panels<'py>(py: Python<'py>, panels: Vec<Vec<f64>>, side: usize) -> P
     Ok(PyBytes::new(py, &out))
 }
 
+/// The panels of one `PixelCausalWorld` image, rendered on a `random.Random` stream given by its state
+/// (`getstate()[1]` and `getstate()[2]`) and quantised like `_image`. Returns the grey-8 pixels, the new
+/// state words and the cached Gaussian, for `setstate`.
+#[pyfunction]
+#[pyo3(signature = (values, state, gauss_next, noise, slots, slot, panel, max_distractors, plus, cross, ring))]
+#[allow(clippy::too_many_arguments)]
+fn render_image<'py>(
+    py: Python<'py>,
+    values: Vec<i64>,
+    state: Vec<u64>,
+    gauss_next: Option<f64>,
+    noise: f64,
+    slots: usize,
+    slot: usize,
+    panel: usize,
+    max_distractors: i64,
+    plus: Vec<(usize, usize)>,
+    cross: Vec<(usize, usize)>,
+    ring: Vec<(usize, usize)>,
+) -> PyResult<(Bound<'py, PyBytes>, Vec<u64>, Option<f64>)> {
+    if state.len() != 625 || state[624] > 624 || state[..624].iter().any(|&w| w > u32::MAX as u64) {
+        return Err(PyValueError::new_err("not a Mersenne Twister state"));
+    }
+    let glyph_max = plus.iter().chain(&cross).chain(&ring).map(|&(a, b)| a.max(b)).max().unwrap_or(0);
+    // A glyph starts at most 2 pixels into its slot; the last slot's glyph must stay inside the panel.
+    if slots == 0 || max_distractors < 0 || (slots - 1) * slot + 2 + glyph_max >= panel {
+        return Err(PyValueError::new_err("glyph layout does not fit the panel"));
+    }
+    let mut mt = [0u32; 624];
+    for (m, w) in mt.iter_mut().zip(&state) {
+        *m = *w as u32;
+    }
+    let mut rng = pyrandom::PyRandom { mt, index: state[624] as usize, gauss_next };
+    let layout = vision::Layout { slots, slot, panel, max_distractors, plus, cross, ring };
+    let mut panels = Vec::with_capacity(values.len());
+    for &v in &values {
+        panels.push(
+            vision::render_panel(v, &mut rng, noise, &layout)
+                .ok_or_else(|| PyValueError::new_err("too many glyphs for the panel"))?,
+        );
+    }
+    let width = panel * panels.len();
+    let mut out = vec![0u8; width * panel];
+    for (k, img) in panels.iter().enumerate() {
+        for y in 0..panel {
+            for x in 0..panel {
+                out[y * width + k * panel + x] =
+                    vision::quantize(img[y * panel + x]).ok_or_else(|| PyValueError::new_err("non-finite intensity"))?;
+            }
+        }
+    }
+    let mut words: Vec<u64> = rng.mt.iter().map(|&w| w as u64).collect();
+    words.push(rng.index as u64);
+    Ok((PyBytes::new(py, &out), words, rng.gauss_next))
+}
+
 #[pymodule]
 fn _rs(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<Program>()?;
@@ -354,6 +411,7 @@ fn _rs(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(patch_errors, m)?)?;
     m.add_function(wrap_pyfunction!(panel_patches, m)?)?;
     m.add_function(wrap_pyfunction!(compose_panels, m)?)?;
-    m.add("ABI", 3)?;
+    m.add_function(wrap_pyfunction!(render_image, m)?)?;
+    m.add("ABI", 4)?;
     Ok(())
 }
