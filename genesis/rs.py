@@ -15,7 +15,7 @@ from __future__ import annotations
 import os
 import random
 
-ABI = 2
+ABI = 3
 _BACKENDS = ("auto", "python", "rust")
 _requested: str | None = None
 _state: dict = {"tried": False, "module": None, "failure": None}
@@ -46,6 +46,7 @@ def module():
             if getattr(_rs, "ABI", None) != ABI:
                 raise ImportError(f"genesis._rs ABI {getattr(_rs, 'ABI', None)} != {ABI}: rebuild native/")
             _self_test(_rs)
+            _self_test_vision(_rs)
             _state["module"] = _rs
         except Exception as exc:  # any failure means "Rust unavailable"; reported in backend_info
             _state["failure"] = f"{type(exc).__name__}: {exc}"
@@ -79,6 +80,21 @@ def _random_expr(rng: random.Random, names, depth: int):
                      _random_expr(rng, names, depth - 1))
     return app(rng.choice(["add", "sub", "mul", "mod"]), _random_expr(rng, names, depth - 1),
                _random_expr(rng, names, depth - 1))
+
+
+def _self_test_vision(rs) -> None:
+    """Squared errors are summed like this interpreter's sum() and squared with its float pow."""
+    import sys  # noqa: PLC0415
+    from array import array  # noqa: PLC0415
+
+    rng = random.Random(5)
+    for _ in range(200):
+        p = rng.randint(1, 9)
+        x = array("d", [rng.random() for _ in range(p)])
+        proto = [rng.random() for _ in range(p)]
+        want = sum((x[j] - proto[j]) ** 2 for j in range(p))
+        if rs.patch_errors(x.tobytes(), p, [0], proto, sys.version_info >= (3, 12))[0] != want:
+            raise RuntimeError("self-test: patch errors differ from Python's sum")
 
 
 def _self_test(rs) -> None:
