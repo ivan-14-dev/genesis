@@ -38,8 +38,8 @@ from typing import Callable, Optional
 
 import itertools
 
-from .expressions import (Expr, _trivial, app, const, enumerate_programs, fill_shape, if_eq, parse_shape,
-                          shape_slots)
+from .expressions import (Expr, _trivial, app, const, count_mismatches, enumerate_programs, fill_shape, if_eq,
+                          parse_shape, shape_slots)
 from .library import RESERVED, features as task_features, inline
 from .innate import INNATE_CONSTANTS, VALUE_LIMIT
 from .linear import dense_windows, linear_rules
@@ -767,7 +767,7 @@ class RuleLearner:
         for e, _ in sr.matches:
             if _has_trivial(e) or all(e.evaluate(p, True) == v for p, v in labelled):
                 continue
-            exact = sum(e.evaluate(d, True) != y for d, y in self.data)
+            exact = count_mismatches(e, self.data, True, top_bad + extra)
             if exact > top_bad:
                 if exact > top_bad + extra:
                     continue
@@ -786,7 +786,7 @@ class RuleLearner:
             seen = {str(e) for e, _, _ in rivals}
             for e, _, lp in found:
                 if str(e) not in seen and not _has_trivial(e):
-                    exact = sum(e.evaluate(d, True) != y for d, y in self.data)
+                    exact = count_mismatches(e, self.data, True, top_bad)
                     if exact < top_bad:
                         seen.add(str(e))
                         rivals.append((e, exact, lp))
@@ -959,7 +959,7 @@ class RuleLearner:
             return found
         out = []
         for e, bad, lp in found:
-            miss = sum(e.evaluate(d, True) != y for d, y in check)
+            miss = count_mismatches(e, check, True, tol - bad if partial else tol)
             bad = bad + miss if partial else miss
             if bad <= tol:
                 out.append((e, bad, lp))
@@ -1045,7 +1045,7 @@ class RuleLearner:
                     if k in seen:
                         continue
                     seen.add(k)
-                    bad = sum(e.evaluate(d) != y for d, y in zip(inputs, ys))
+                    bad = count_mismatches(e, zip(inputs, ys), False, tol)
                     if bad <= tol:
                         found.append((e, bad, self._approx_prior(e, n_leaves)))
         return found
