@@ -121,12 +121,39 @@ static int combine(int op, int64_t a, int64_t b, int64_t *out) {
     return 1;
 }
 
-/* Mismatches of op(row_l, row_r) against ys over all observations, stopping once above tol. */
+/* Mismatches of op(row_l, row_r) against ys over all observations, stopping once above tol. The operator is
+ * dispatched once per call, not per observation; each element is computed exactly as combine() does. */
+#define VERIFY_LOOP(EXPR)                                                                                      \
+    for (int t = 0; t < n && bad <= tol; t++) {                                                                \
+        int64_t v;                                                                                             \
+        if (!(EXPR) || v != ys[t]) bad++;                                                                      \
+    }
 static int verify(int op, const int64_t *l, const int64_t *r, const int64_t *ys, int n, int tol) {
     int bad = 0;
-    for (int t = 0; t < n && bad <= tol; t++) {
-        int64_t v;
-        if (!combine(op, l[t], r[t], &v) || v != ys[t]) bad++;
+    switch (op) {
+    case OP_ADD: VERIFY_LOOP(!__builtin_add_overflow(l[t], r[t], &v) && v >= -LIMIT && v <= LIMIT) break;
+    case OP_SUB: VERIFY_LOOP(!__builtin_sub_overflow(l[t], r[t], &v) && v >= -LIMIT && v <= LIMIT) break;
+    case OP_MUL: VERIFY_LOOP(!__builtin_mul_overflow(l[t], r[t], &v) && v >= -LIMIT && v <= LIMIT) break;
+    default:
+        for (int t = 0; t < n && bad <= tol; t++) {
+            int64_t v;
+            if (!combine(op, l[t], r[t], &v) || v != ys[t]) bad++;
+        }
+    }
+    return bad;
+}
+
+/* verify(OP_MOD, row, constant m > 1): a remainder lies in [0, m), so the observations outside it ("forced",
+ * counted once per constant) are mismatches whatever the row; only the others (idx) are computed. Returns the
+ * same count as verify whenever that count is <= tol, and a count > tol otherwise. */
+static int verify_mod_const(const int64_t *l, int64_t m, const int32_t *idx, int n_idx, int forced,
+                            const int64_t *ys, int tol) {
+    int bad = forced;
+    for (int i = 0; i < n_idx && bad <= tol; i++) {
+        int t = idx[i];
+        int64_t r = l[t] % m;
+        if (r < 0) r += m;
+        if (r != ys[t]) bad++;
     }
     return bad;
 }
@@ -294,7 +321,24 @@ int gn_search(int n, const int64_t *ys, int n_leaves, const int64_t *leaf_sigs, 
         uint64_t *whash = (uint64_t *)malloc(sizeof(uint64_t) * (size_t)(ncand + 1));
         uint64_t *dhash = (uint64_t *)malloc(sizeof(uint64_t) * (size_t)(ncand + 1));
         int64_t *need = (int64_t *)malloc(sizeof(int64_t) * (size_t)(win_len + 1));
-        if (!wslots || !dslots || !wnext || !wtail || !dnext || !dtail || !whash || !dhash || !need) rc = -1;
+        /* Per constant leaf m > 1: observations a remainder by m can match, and how many it cannot. */
+        int64_t n_lv1 = lv_end[1];
+        int32_t *mod_idx = (int32_t *)malloc(sizeof(int32_t) * (size_t)(n_lv1 * n + 1));
+        int32_t *mod_nidx = (int32_t *)malloc(sizeof(int32_t) * (size_t)(n_lv1 + 1));
+        int32_t *mod_forced = (int32_t *)malloc(sizeof(int32_t) * (size_t)(n_lv1 + 1));
+        if (!wslots || !dslots || !wnext || !wtail || !dnext || !dtail || !whash || !dhash || !need || !mod_idx ||
+            !mod_nidx || !mod_forced) rc = -1;
+        for (int64_t c = 0; rc == 0 && c < n_lv1; c++) {
+            mod_nidx[c] = 0; mod_forced[c] = 0;
+            if (!is_const[c] || sigs[c * n] <= 1) continue;
+            int64_t m = sigs[c * n];
+            for (int t = 0; t < n; t++) {
+                if (ys[t] >= 0 && ys[t] < m) mod_idx[c * n + mod_nidx[c]++] = t;
+                else mod_forced[c]++;
+            }
+        }
+        int allowed_op[4] = {0, 0, 0, 0}; /* indexed by OP_ADD, OP_SUB, OP_MUL, OP_MOD */
+        for (int pi = 0; pi < n_ops; pi++) if (ops[pi] >= 0 && ops[pi] < 4) allowed_op[ops[pi]] = 1;
         int timed_out = 0;
         /* Iterative deepening: deep_size, deep_size + 2, ... deep_max, stopping at the first size that explains
          * all but deepen_bad observations. */
@@ -321,7 +365,9 @@ int gn_search(int n, const int64_t *ys, int n_leaves, const int64_t *leaf_sigs, 
                 for (int64_t k = lv_start[last]; has_mod && k < lv_end[last] && nd < cap; k++) {
                     for (int64_t c = lv_start[1]; c < lv_end[1] && nd < cap; c++) {
                         if (!is_const[c] || sigs[c * n] <= 1) continue;
-                        int bad = verify(OP_MOD, sigs + k * n, sigs + c * n, ys, n, tol);
+                        if (mod_forced[c] > tol) continue; /* too many outputs outside [0, m): never within tol */
+                        int bad = verify_mod_const(sigs + k * n, sigs[c * n], mod_idx + c * n, mod_nidx[c],
+                                                   mod_forced[c], ys, tol);
                         if (bad <= tol) { deep_kind[nd] = OP_MOD; deep_l[nd] = (int32_t)k; deep_r[nd] = (int32_t)c;
                                           deep_bad[nd] = bad; deep_val[nd] = 0; nd++; }
                     }
@@ -383,8 +429,7 @@ int gn_search(int n, const int64_t *ys, int n_leaves, const int64_t *leaf_sigs, 
                     for (int variant = 0; want >= 1 && want <= top && variant < 4 && nd < cap; variant++) {
                         int op = variant == 0 ? OP_ADD : variant == 3 ? OP_MUL : OP_SUB;
                         int a_left = variant != 2;
-                        int allowed = 0;
-                        for (int pi = 0; pi < n_ops; pi++) allowed |= ops[pi] == op;
+                        int allowed = allowed_op[op];
                         /* A commutative pair is kept with its smaller side on the left (checked below), so a
                          * left side larger than any partner could be is never kept: skip the lookup. */
                         if (!allowed || ((op == OP_ADD || op == OP_MUL) && sa > want)) continue;
@@ -432,8 +477,7 @@ int gn_search(int n, const int64_t *ys, int n_leaves, const int64_t *leaf_sigs, 
                     for (int variant = 0; affine && awant >= 1 && awant <= top && variant < 3 && nd < cap; variant++) {
                         int op = variant == 0 ? OP_ADD : OP_SUB;
                         int a_left = variant != 2;
-                        int allowed = 0;
-                        for (int pi = 0; pi < n_ops; pi++) allowed |= ops[pi] == op;
+                        int allowed = allowed_op[op];
                         if (!allowed || (op == OP_ADD && sa > awant)) continue;
                         int ok = 1;
                         for (int i = 0; i < win_len && ok; i++) {
@@ -482,7 +526,7 @@ int gn_search(int n, const int64_t *ys, int n_leaves, const int64_t *leaf_sigs, 
             if (good) break;
         }
         free(wslots); free(dslots); free(wnext); free(wtail); free(dnext); free(dtail); free(whash); free(dhash);
-        free(need);
+        free(need); free(mod_idx); free(mod_nidx); free(mod_forced);
         *n_deep = nd;
     }
     free(tb.slots); free(hashes); free(is_const);
