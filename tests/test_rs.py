@@ -156,3 +156,22 @@ def test_shape_instances_match_the_python_loop(rust):
             rows = [[d.get(v) for v in names] for d in inputs]
             got = mod.shape_instances(tree, len(names), rows, ys, consts, tol, fit_bias)
             assert (got[0], got[1]) == want, (tree, fit_bias)
+
+
+def test_evaluate_rows_matches_python(rust):
+    from genesis.expressions import evaluate_rows, row_layout
+
+    rng = random.Random(8)
+    for _ in range(100):
+        rows = [d for d, _ in _rows(rng, rng.randint(1, 12))]
+        layout = row_layout(rows)
+        for e in [_expr(rng, 4) for _ in range(5)]:
+            for exact in (False, True):
+                assert evaluate_rows(e, layout, exact) == [e.evaluate(d, exact) for d in rows]
+
+
+def test_rule_text_is_cached_and_unchanged():
+    e = if_eq("x", 2, app("mul", var("x"), const(3)), app("mod", var("y"), const(5)))
+    assert e.text is None
+    assert str(e) == "if x == 2 then (x * 3) else (y % 5)"
+    assert e.text == str(e) and e == if_eq("x", 2, app("mul", var("x"), const(3)), app("mod", var("y"), const(5)))

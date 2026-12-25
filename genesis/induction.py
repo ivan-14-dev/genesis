@@ -40,7 +40,8 @@ import itertools
 
 from . import rs
 from .expressions import (Expr, _trivial, app, const, count_mismatches, count_mismatches_many, enumerate_programs,
-                          evaluate_many, fill_shape, if_eq, parse_shape, shape_slots)
+                          evaluate_many, evaluate_rows, fill_shape, if_eq, parse_shape, row_layout,
+                          shape_slots)
 from .library import RESERVED, features as task_features, inline
 from .innate import INNATE_CONSTANTS, VALUE_LIMIT
 from .linear import dense_windows, linear_rules
@@ -336,6 +337,7 @@ class RuleLearner:
         self.refutations: list = []
         self._prev_top: Optional[Hypothesis] = None
         self._probes: list = []
+        self._probe_layout: Optional[tuple] = None  # (probes list, row_layout of it)
         self._status = "unknown"
         self.last_search: dict = {}
         # Memos of posterior(), best() and predict(), valid while the posterior is unchanged (same object).
@@ -344,6 +346,7 @@ class RuleLearner:
         self._inc_memo: Optional[tuple] = None
         self._best_memo: Optional[tuple] = None
         self._pred_memo: Optional[tuple] = None
+        self._post_exprs: Optional[tuple] = None  # (posterior result, its rules) for predict()
 
     # ------------------------------------------------------------------ beliefs
     def posterior(self) -> tuple:
@@ -567,7 +570,10 @@ class RuleLearner:
             return memo[2]
         post, p_null = result
         dist: dict = defaultdict(float)
-        values = evaluate_many([h.expr for h, _ in post], inputs, True)
+        exprs = self._post_exprs
+        if exprs is None or exprs[0] is not result:
+            exprs = self._post_exprs = (result, [h.expr for h, _ in post])
+        values = evaluate_many(exprs[1], inputs, True)
         for (h, p), v in zip(post, values):
             if v is None:
                 p_null += p
@@ -903,7 +909,10 @@ class RuleLearner:
         self._probes = [{v: rng.randint(*ranges[v]) for v in self.var_names} for _ in range(self.cfg.n_probes)]
 
     def _probe_sig(self, e: Expr) -> tuple:
-        return tuple(e.evaluate(p, True) for p in self._probes)
+        layout = self._probe_layout
+        if layout is None or layout[0] is not self._probes:
+            layout = self._probe_layout = (self._probes, row_layout(self._probes))
+        return tuple(evaluate_rows(e, layout[1], True))
 
     def _base_prior(self, e: Expr, counts: dict) -> float:
         return -2 * math.log(e.size) - math.log(counts.get(e.size, 1))
