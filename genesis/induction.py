@@ -38,6 +38,7 @@ from typing import Callable, Optional
 
 import itertools
 
+from . import rs
 from .expressions import (Expr, _trivial, app, const, count_mismatches, count_mismatches_many, enumerate_programs,
                           evaluate_many, fill_shape, if_eq, parse_shape, shape_slots)
 from .library import RESERVED, features as task_features, inline
@@ -1023,6 +1024,28 @@ class RuleLearner:
                                 break
                 found += [item for _, item in sorted(taken, key=lambda t: t[0])]
                 continue
+            native = self._native_shape(tree, nv, n_c_enum, inputs, ys, consts, tol, fit_bias)
+            if native is not None:
+                # Same loop in the Rust kernels (genesis.rs): only instances within tolerance come back, in
+                # product order, with the count of instances evaluated as below; filters and order are unchanged.
+                hits, evaluated = native
+                self.expressions_evaluated += evaluated
+                for vi, ci, r, bad in hits:
+                    vs = [self.var_names[i] for i in vi]
+                    cs = [consts[i] for i in ci]
+                    if fit_bias:
+                        e = app("add", fill_shape(tree[1][0], vs, cs), const(r))
+                    else:
+                        e = fill_shape(tree, vs, cs)
+                    if e is None or _has_trivial(e) or e.size > size_bound + (
+                            2 + 2 * cfg.branch_max_size if e.op == "if_eq" else 0):
+                        continue
+                    k = str(e)
+                    if k in seen:
+                        continue
+                    seen.add(k)
+                    found.append((e, bad, self._approx_prior(e, n_leaves)))
+                continue
             for vs in itertools.product(self.var_names, repeat=nv):
                 for cs in itertools.product(consts, repeat=n_c_enum):
                     if fit_bias:
@@ -1048,6 +1071,20 @@ class RuleLearner:
                     if bad <= tol:
                         found.append((e, bad, self._approx_prior(e, n_leaves)))
         return found
+
+    def _native_shape(self, tree, nv: int, n_c: int, inputs: list, ys: tuple, consts: list, tol: int,
+                      fit_bias: bool):
+        """The instance loop of :meth:`_library_search` in the Rust kernels, or None (Python loop). Returns
+        ``(hits, evaluated)``, hits = ``(variable indices, constant indices, fitted constant, n_bad)``."""
+        mod = rs.module()
+        if mod is None or not ys:
+            return None
+        body = tree[1][0] if fit_bias else tree
+        try:
+            rows = [[d.get(v) for v in self.var_names] for d in inputs]
+            return mod.shape_instances(body, len(self.var_names), rows, list(ys), consts, tol, fit_bias)
+        except (TypeError, ValueError, OverflowError):
+            return None
 
     def _full_search(self, inputs: list, ys: tuple, tol: int, consts: set) -> list:
         cfg = self.cfg
