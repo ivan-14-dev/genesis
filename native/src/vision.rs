@@ -43,35 +43,50 @@ fn sq(a: f64, b: f64) -> f64 {
 }
 
 /// `[row.index(min(row)) for each row]` with `row[c] = norms[c] - 2.0 * dots[i * codes + c]`.
-pub fn argmin_rows(norms: &[f64], dots: &[f64], n: usize) -> Vec<usize> {
+pub fn argmin_rows(norms: &[f64], dots: &[f64], n: usize, par: Option<&rayon::ThreadPool>) -> Vec<usize> {
     let codes = norms.len();
-    (0..n)
-        .map(|i| {
-            let mut best = 0usize;
-            let mut cur = norms[0] - 2.0 * dots[i * codes];
-            for c in 1..codes {
-                let v = norms[c] - 2.0 * dots[i * codes + c];
-                if v < cur {
-                    cur = v;
-                    best = c;
-                }
+    let one = |i: usize| {
+        let mut best = 0usize;
+        let mut cur = norms[0] - 2.0 * dots[i * codes];
+        for c in 1..codes {
+            let v = norms[c] - 2.0 * dots[i * codes + c];
+            if v < cur {
+                cur = v;
+                best = c;
             }
-            best
-        })
-        .collect()
+        }
+        best
+    };
+    match par {
+        Some(pool) => {
+            use rayon::prelude::*;
+            pool.install(|| (0..n).into_par_iter().map(one).collect())
+        }
+        None => (0..n).map(one).collect(),
+    }
 }
 
 /// `[sum((patches[i*p+j] - proto[codes[i]][j]) ** 2 for j in range(p)) for i]`.
-pub fn patch_errors(patches: &[f64], p: usize, codes: &[usize], protos: &[f64], compensated: bool) -> Vec<f64> {
-    codes
-        .iter()
-        .enumerate()
-        .map(|(i, &c)| {
-            let x = &patches[i * p..(i + 1) * p];
-            let q = &protos[c * p..(c + 1) * p];
-            py_sum(x.iter().zip(q).map(|(a, b)| sq(*a, *b)), compensated)
-        })
-        .collect()
+pub fn patch_errors(
+    patches: &[f64],
+    p: usize,
+    codes: &[usize],
+    protos: &[f64],
+    compensated: bool,
+    par: Option<&rayon::ThreadPool>,
+) -> Vec<f64> {
+    let one = |(i, &c): (usize, &usize)| {
+        let x = &patches[i * p..(i + 1) * p];
+        let q = &protos[c * p..(c + 1) * p];
+        py_sum(x.iter().zip(q).map(|(a, b)| sq(*a, *b)), compensated)
+    };
+    match par {
+        Some(pool) => {
+            use rayon::prelude::*;
+            pool.install(|| codes.par_iter().enumerate().map(one).collect())
+        }
+        None => codes.iter().enumerate().map(one).collect(),
+    }
 }
 
 /// `vision.panel_patches`: all stride-1 `k`x`k` patches of one panel, intensities `b / 255.0`, row-major.
@@ -110,7 +125,7 @@ mod tests {
 
     #[test]
     fn first_minimum_and_rounding() {
-        assert_eq!(argmin_rows(&[1.0, 0.0, 0.0], &[0.0, 0.0, 0.0], 1), vec![1]);
+        assert_eq!(argmin_rows(&[1.0, 0.0, 0.0], &[0.0, 0.0, 0.0], 1, None), vec![1]);
         assert_eq!(quantize(-0.3), Some(0));
         assert_eq!(quantize(2.0), Some(255));
         assert_eq!(quantize(f64::NAN), None);

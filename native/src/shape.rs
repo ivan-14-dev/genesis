@@ -61,7 +61,10 @@ impl Shape {
     }
 
     /// `rows[j][v]` = value of variable `v` on row j. Returns the instances with at most `tol` mismatches, in
-    /// product order, and the number of instances evaluated as `_library_search` counts them.
+    /// product order, and the number of instances evaluated as `_library_search` counts them. With `par`, the
+    /// variable tuples are spread over threads; results are concatenated in product order, so they do not
+    /// depend on the number of threads.
+    #[allow(clippy::too_many_arguments)]
     pub fn instances(
         &self,
         rows: &[Vec<Option<Val>>],
@@ -70,78 +73,104 @@ impl Shape {
         consts: &[Val],
         tol: i64,
         fit_bias: bool,
+        par: Option<&rayon::ThreadPool>,
+    ) -> (Vec<Hit>, u64) {
+        if (self.n_consts > 0 && consts.is_empty()) || (self.n_vars > 0 && n_var_choices == 0) {
+            return (Vec::new(), 0);
+        }
+        let mut tuples = Vec::new();
+        let mut vs = vec![0usize; self.n_vars];
+        loop {
+            tuples.push(vs.clone());
+            if !advance(&mut vs, n_var_choices) {
+                break;
+            }
+        }
+        let one = |vs: &Vec<usize>| self.instances_for(vs, rows, ys, consts, tol, fit_bias);
+        let parts: Vec<(Vec<Hit>, u64)> = match par {
+            Some(pool) => {
+                use rayon::prelude::*;
+                pool.install(|| tuples.par_iter().map(one).collect())
+            }
+            None => tuples.iter().map(one).collect(),
+        };
+        let mut hits = Vec::new();
+        let mut evaluated = 0u64;
+        for (h, e) in parts {
+            hits.extend(h);
+            evaluated += e;
+        }
+        (hits, evaluated)
+    }
+
+    /// The constants loop for one tuple of variables.
+    fn instances_for(
+        &self,
+        vs: &[usize],
+        rows: &[Vec<Option<Val>>],
+        ys: &[Option<Val>],
+        consts: &[Val],
+        tol: i64,
+        fit_bias: bool,
     ) -> (Vec<Hit>, u64) {
         let mut hits = Vec::new();
         let mut evaluated = 0u64;
-        let mut vs = vec![0usize; self.n_vars];
-        let n_c = self.n_consts;
-        let mut ci = vec![0usize; n_c];
-        let mut cvals: Vec<Val> = Vec::with_capacity(n_c);
-        let empty_consts = n_c > 0 && consts.is_empty();
-        let empty_vars = self.n_vars > 0 && n_var_choices == 0;
-        if empty_consts || empty_vars {
-            return (hits, 0);
-        }
+        let mut ci = vec![0usize; self.n_consts];
+        let mut cvals: Vec<Val> = Vec::with_capacity(self.n_consts);
         let root = self.root();
         let mut sig: Vec<Val> = Vec::with_capacity(rows.len());
         loop {
-            // constants, inner loop
-            loop {
-                cvals.clear();
-                cvals.extend(ci.iter().map(|&k| consts[k].clone()));
-                if fit_bias {
-                    if !self.invalid_root {
-                        sig.clear();
-                        let mut ok = true;
-                        for row in rows {
-                            match self.eval(root, row, &vs, &cvals) {
-                                Some(v) => sig.push(v),
-                                None => {
-                                    ok = false;
-                                    break;
-                                }
+            cvals.clear();
+            cvals.extend(ci.iter().map(|&k| consts[k].clone()));
+            if fit_bias {
+                if !self.invalid_root {
+                    sig.clear();
+                    let mut ok = true;
+                    for row in rows {
+                        match self.eval(root, row, vs, &cvals) {
+                            Some(v) => sig.push(v),
+                            None => {
+                                ok = false;
+                                break;
                             }
                         }
-                        if ok {
-                            evaluated += 1;
-                            if let Some(r) = majority_residual(ys, &sig) {
-                                let mut bad = 0i64;
-                                for (v, y) in sig.iter().zip(ys) {
-                                    if bounded(Op::Add, v, &r) != *y {
-                                        bad += 1;
-                                        if bad > tol {
-                                            break;
-                                        }
+                    }
+                    if ok {
+                        evaluated += 1;
+                        if let Some(r) = majority_residual(ys, &sig) {
+                            let mut bad = 0i64;
+                            for (v, y) in sig.iter().zip(ys) {
+                                if bounded(Op::Add, v, &r) != *y {
+                                    bad += 1;
+                                    if bad > tol {
+                                        break;
                                     }
                                 }
-                                if bad <= tol {
-                                    hits.push(Hit { vars: vs.clone(), consts: ci.clone(), bias: Some(r), bad });
-                                }
                             }
-                        }
-                    }
-                } else {
-                    evaluated += 1;
-                    if !self.invalid_root {
-                        let mut bad = 0i64;
-                        for (row, y) in rows.iter().zip(ys) {
-                            if self.eval(root, row, &vs, &cvals) != *y {
-                                bad += 1;
-                                if bad > tol {
-                                    break;
-                                }
+                            if bad <= tol {
+                                hits.push(Hit { vars: vs.to_vec(), consts: ci.clone(), bias: Some(r), bad });
                             }
-                        }
-                        if bad <= tol {
-                            hits.push(Hit { vars: vs.clone(), consts: ci.clone(), bias: None, bad });
                         }
                     }
                 }
-                if !advance(&mut ci, consts.len()) {
-                    break;
+            } else {
+                evaluated += 1;
+                if !self.invalid_root {
+                    let mut bad = 0i64;
+                    for (row, y) in rows.iter().zip(ys) {
+                        if self.eval(root, row, vs, &cvals) != *y {
+                            bad += 1;
+                            if bad > tol {
+                                break;
+                            }
+                        }
+                    }
+                    if bad <= tol {
+                        hits.push(Hit { vars: vs.to_vec(), consts: ci.clone(), bias: None, bad });
+                    }
                 }
             }
-            if !advance(&mut vs, n_var_choices) {
+            if !advance(&mut ci, consts.len()) {
                 break;
             }
         }

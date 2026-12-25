@@ -156,3 +156,26 @@ def test_shape_instances_match_the_python_loop(rust):
             rows = [[d.get(v) for v in names] for d in inputs]
             got = mod.shape_instances(tree, len(names), rows, ys, consts, tol, fit_bias)
             assert (got[0], got[1]) == want, (tree, fit_bias)
+
+
+def test_thread_count_does_not_change_results(rust):
+    from genesis.expressions import parse_shape
+
+    mod = rs.module()
+    rng = random.Random(21)
+    exprs = [_expr(rng, 4) for _ in range(400)]
+    rows = _rows(rng, 80)  # 400 x 80 evaluations: above the threshold for threads
+    names = ["x", "y", "t"]
+    inputs = [{k: rng.randint(-6, 6) for k in names} for _ in range(60)]
+    ys = [rng.randint(-12, 12) for _ in range(60)]
+    shape = parse_shape("if_eq(V,C,add(mul(V,V),C),V)")
+    outs = []
+    for n in (1, 2, 4):
+        rs.set_threads(n)
+        assert mod.threads() == n
+        outs.append((count_mismatches_many(_fresh(exprs), rows, True, 3),
+                     mod.shape_instances(shape, 3, [[d[k] for k in names] for d in inputs], ys, [0, 1, 2, 3], 40,
+                                         False)))
+    rs.set_threads(4)
+    assert outs[0] == outs[1] == outs[2]
+    assert outs[0][0] == [count_mismatches(e, rows, True, 3) for e in exprs]

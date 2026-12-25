@@ -8,6 +8,10 @@ version mismatch disables it, and callers run the Python reference. The reason i
 Selection: env ``GENESIS_EXPR_BACKEND`` in {``auto`` (default), ``python``, ``rust``} or :func:`set_backend`.
 ``rust`` reports a failure instead of falling back silently. Build it in a checkout with
 ``python native/build.py`` (needs cargo); release wheels ship it.
+
+Large calls are spread over worker threads (env ``GENESIS_RS_THREADS``, default the CPU count capped at 4, or
+:func:`set_threads`; 1 disables them). Items are independent and gathered in order, so results never depend on
+the thread count.
 """
 
 from __future__ import annotations
@@ -15,7 +19,7 @@ from __future__ import annotations
 import os
 import random
 
-ABI = 3
+ABI = 4
 _BACKENDS = ("auto", "python", "rust")
 _requested: str | None = None
 _state: dict = {"tried": False, "module": None, "failure": None}
@@ -58,7 +62,15 @@ def module():
 def backend_info() -> dict:
     mod = module() if requested() != "rust" else _state["module"]
     return {"name": "rust" if mod is not None else "python", "requested": requested(),
-            "library": getattr(mod, "__file__", None), "failure": _state["failure"]}
+            "library": getattr(mod, "__file__", None), "failure": _state["failure"],
+            "threads": mod.threads() if mod is not None else 1}
+
+
+def set_threads(n: int) -> None:
+    """Worker threads of the Rust kernels (1 = none); no effect on results, nor without the kernels."""
+    mod = module()
+    if mod is not None:
+        mod.set_threads(max(1, int(n)))
 
 
 def _reset_for_tests() -> None:

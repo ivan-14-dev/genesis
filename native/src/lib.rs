@@ -5,6 +5,7 @@
 
 mod expr;
 mod shape;
+mod threads;
 mod value;
 mod vision;
 
@@ -124,6 +125,7 @@ fn rows_of(rows: &[Vec<Bound<'_, PyAny>>], width: usize) -> PyResult<Vec<Vec<Opt
 #[pyfunction]
 #[pyo3(signature = (programs, names, rows, ys, exact, limits))]
 fn mismatches(
+    py: Python<'_>,
     programs: Vec<PyRef<'_, Program>>,
     names: Vec<String>,
     rows: Vec<Vec<Bound<'_, PyAny>>>,
@@ -136,23 +138,29 @@ fn mismatches(
     }
     let rows = rows_of(&rows, names.len())?;
     let ys: Vec<Option<Val>> = ys.iter().map(to_val).collect::<PyResult<_>>()?;
-    Ok(programs
-        .iter()
-        .zip(limits)
-        .map(|(p, limit)| {
-            let cols = p.prog.columns(&names);
-            let mut bad = 0i64;
-            for (row, y) in rows.iter().zip(&ys) {
-                if p.prog.eval(row, &cols, exact) != *y {
-                    bad += 1;
-                    if limit.is_some_and(|l| bad > l) {
-                        break;
-                    }
+    let progs: Vec<Arc<Prog>> = programs.iter().map(|p| p.prog.clone()).collect();
+    drop(programs);
+    let one = |(p, limit): (&Arc<Prog>, &Option<i64>)| {
+        let cols = p.columns(&names);
+        let mut bad = 0i64;
+        for (row, y) in rows.iter().zip(&ys) {
+            if p.eval(row, &cols, exact) != *y {
+                bad += 1;
+                if limit.is_some_and(|l| bad > l) {
+                    break;
                 }
             }
-            bad
-        })
-        .collect())
+        }
+        bad
+    };
+    let pool = threads::pool_for(progs.len() * rows.len());
+    Ok(py.allow_threads(|| match pool {
+        Some(pool) => {
+            use rayon::prelude::*;
+            pool.install(|| progs.par_iter().zip(limits.par_iter()).map(one).collect())
+        }
+        None => progs.iter().zip(limits.iter()).map(one).collect(),
+    }))
 }
 
 /// Value of each program on one row (`row[k]` = value of `names[k]`), as Python ints or None.
@@ -228,8 +236,12 @@ fn shape_walk(t: &Bound<'_, PyAny>, s: &mut Shape, depth: usize) -> PyResult<usi
 /// Instances of a parsed shape (`expressions.parse_shape`) that explain all but `tol` rows, for the loop of
 /// `RuleLearner._library_search`: `rows[j][k]` is the value of the k-th variable choice on row j, `consts` the
 /// sorted constants. Returns `([(var_indices, const_indices, bias or None, n_bad)], evaluated)`.
+/// `(variable indices, constant indices, fitted constant or None, mismatches)` of one instance.
+type ShapeHit = (Vec<usize>, Vec<usize>, PyObject, i64);
+
 #[pyfunction]
 #[pyo3(signature = (tree, n_var_choices, rows, ys, consts, tol, fit_bias))]
+#[allow(clippy::too_many_arguments)]
 fn shape_instances(
     py: Python<'_>,
     tree: &Bound<'_, PyAny>,
@@ -239,7 +251,7 @@ fn shape_instances(
     consts: Vec<Bound<'_, PyAny>>,
     tol: i64,
     fit_bias: bool,
-) -> PyResult<(Vec<(Vec<usize>, Vec<usize>, PyObject, i64)>, u64)> {
+) -> PyResult<(Vec<ShapeHit>, u64)> {
     let mut s = Shape::default();
     shape_walk(tree, &mut s, 0)?;
     if let Some(SNode::IfEq(..)) = s.nodes.last() {
@@ -265,15 +277,19 @@ fn shape_instances(
         .iter()
         .map(|c| to_val(c)?.ok_or_else(|| PyValueError::new_err("constants must be integers")))
         .collect::<PyResult<_>>()?;
-    let (hits, evaluated) = s.instances(&rows, &ys, n_var_choices, &consts, tol, fit_bias);
+    let work = n_var_choices.saturating_pow(s.n_vars as u32).saturating_mul(consts.len().saturating_pow(s.n_consts as u32));
+    let pool = threads::pool_for(work.saturating_mul(rows.len()));
+    let (hits, evaluated) =
+        py.allow_threads(|| s.instances(&rows, &ys, n_var_choices, &consts, tol, fit_bias, pool.as_deref()));
     Ok((hits.into_iter().map(|h| (h.vars, h.consts, to_py(py, h.bias), h.bad)).collect(), evaluated))
 }
 
+#[allow(clippy::manual_is_multiple_of)]
 fn f64s(b: &[u8]) -> PyResult<Vec<f64>> {
     if b.len() % 8 != 0 {
         return Err(PyValueError::new_err("buffer is not a whole number of doubles"));
     }
-    Ok(b.chunks_exact(8).map(|c| f64::from_ne_bytes(c.try_into().unwrap())).collect())
+    Ok(b.chunks_exact(8).map(|c| f64::from_ne_bytes(c.try_into().expect("8 bytes"))).collect())
 }
 
 fn f64_bytes<'py>(py: Python<'py>, v: &[f64]) -> Bound<'py, PyBytes> {
@@ -286,22 +302,24 @@ fn f64_bytes<'py>(py: Python<'py>, v: &[f64]) -> Bound<'py, PyBytes> {
 
 /// Nearest code of each row: `dots` = `array('d')` bytes of the `[n, len(norms)]` products.
 #[pyfunction]
-fn nearest_codes(norms: Vec<f64>, dots: &[u8], n: usize) -> PyResult<Vec<usize>> {
+fn nearest_codes(py: Python<'_>, norms: Vec<f64>, dots: &[u8], n: usize) -> PyResult<Vec<usize>> {
     let dots = f64s(dots)?;
     if norms.is_empty() || dots.len() != n * norms.len() {
         return Err(PyValueError::new_err("dots must hold n x len(norms) values"));
     }
-    Ok(vision::argmin_rows(&norms, &dots, n))
+    let pool = threads::pool_for(n * norms.len());
+    Ok(py.allow_threads(|| vision::argmin_rows(&norms, &dots, n, pool.as_deref())))
 }
 
 /// Squared distance of each patch to its code's prototype (`patches`: `array('d')` bytes, `p` per patch).
 #[pyfunction]
-fn patch_errors(patches: &[u8], p: usize, codes: Vec<usize>, prototypes: Vec<f64>, compensated: bool) -> PyResult<Vec<f64>> {
+fn patch_errors(py: Python<'_>, patches: &[u8], p: usize, codes: Vec<usize>, prototypes: Vec<f64>, compensated: bool) -> PyResult<Vec<f64>> {
     let x = f64s(patches)?;
     if p == 0 || x.len() < codes.len() * p || codes.iter().any(|&c| (c + 1) * p > prototypes.len()) {
         return Err(PyValueError::new_err("patches, codes and prototypes do not fit"));
     }
-    Ok(vision::patch_errors(&x, p, &codes, &prototypes, compensated))
+    let pool = threads::pool_for(codes.len() * p);
+    Ok(py.allow_threads(|| vision::patch_errors(&x, p, &codes, &prototypes, compensated, pool.as_deref())))
 }
 
 /// `vision.panel_patches` as `array('d')` bytes plus the patch count.
@@ -343,6 +361,18 @@ fn compose_panels<'py>(py: Python<'py>, panels: Vec<Vec<f64>>, side: usize) -> P
     Ok(PyBytes::new(py, &out))
 }
 
+/// Number of worker threads (1 = calling thread only); results never depend on it.
+#[pyfunction]
+fn set_threads(n: usize) {
+    threads::set_threads(n)
+}
+
+/// Current number of worker threads.
+#[pyfunction(name = "threads")]
+fn get_threads() -> usize {
+    threads::threads()
+}
+
 #[pymodule]
 fn _rs(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<Program>()?;
@@ -354,6 +384,8 @@ fn _rs(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(patch_errors, m)?)?;
     m.add_function(wrap_pyfunction!(panel_patches, m)?)?;
     m.add_function(wrap_pyfunction!(compose_panels, m)?)?;
-    m.add("ABI", 3)?;
+    m.add_function(wrap_pyfunction!(set_threads, m)?)?;
+    m.add_function(wrap_pyfunction!(get_threads, m)?)?;
+    m.add("ABI", 4)?;
     Ok(())
 }
