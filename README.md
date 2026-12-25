@@ -13,6 +13,7 @@ also let it acquire simple facts from teaching; these external assertions are ne
 - Architecture, scientific rationale, interfaces, memory model, curriculum, roadmap and risks:
   [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - Measured results on held-out seeds: [`docs/RESULTS.md`](docs/RESULTS.md)
+- Scores on public benchmarks (OEIS, ARC-AGI-1, bAbI): [`docs/EVALUATION.md`](docs/EVALUATION.md)
 
 ## Install in one command
 
@@ -74,6 +75,7 @@ python -m venv .venv && .venv/bin/pip install pytest
 .venv/bin/python -m genesis benchmark --seeds 100-109                 # full suite (~15 min, CPU)
 .venv/bin/python -m genesis vision --seeds 100-109                    # phase 5: rules from pixels (~10 min)
 .venv/bin/python -m genesis grounded --seed 100 --db runs/objects.db # new file only; object-concept experiment
+.venv/bin/python -m genesis eval fetch && .venv/bin/python -m genesis eval run --out results/eval.json  # public tests
 .venv/bin/python -m pytest -q
 ```
 
