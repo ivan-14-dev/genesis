@@ -221,3 +221,6 @@ __marimo__/
 
 # GENESIS runtime memory databases
 runs/
+
+# Rust kernels built in place (native/build.py)
+*.pyd

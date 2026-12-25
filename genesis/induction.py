@@ -38,8 +38,8 @@ from typing import Callable, Optional
 
 import itertools
 
-from .expressions import (Expr, _trivial, app, const, count_mismatches, enumerate_programs, fill_shape, if_eq,
-                          parse_shape, shape_slots)
+from .expressions import (Expr, _trivial, app, const, count_mismatches, count_mismatches_many, enumerate_programs,
+                          evaluate_many, fill_shape, if_eq, parse_shape, shape_slots)
 from .library import RESERVED, features as task_features, inline
 from .innate import INNATE_CONSTANTS, VALUE_LIMIT
 from .linear import dense_windows, linear_rules
@@ -566,10 +566,8 @@ class RuleLearner:
             return memo[2]
         post, p_null = result
         dist: dict = defaultdict(float)
-        values = []
-        for h, p in post:
-            v = h.expr.evaluate(inputs, True)
-            values.append(v)
+        values = evaluate_many([h.expr for h, _ in post], inputs, True)
+        for (h, p), v in zip(post, values):
             if v is None:
                 p_null += p
             else:
@@ -957,9 +955,10 @@ class RuleLearner:
         """Exact mismatches on ``check``: added to the search count (``partial``) or replacing it."""
         if not check:
             return found
+        misses = count_mismatches_many([e for e, _, _ in found], check, True,
+                                       [tol - bad if partial else tol for _, bad, _ in found])
         out = []
-        for e, bad, lp in found:
-            miss = count_mismatches(e, check, True, tol - bad if partial else tol)
+        for (e, bad, lp), miss in zip(found, misses):
             bad = bad + miss if partial else miss
             if bad <= tol:
                 out.append((e, bad, lp))

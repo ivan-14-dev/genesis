@@ -60,6 +60,11 @@ gh release create v0.4.0 dist/*.whl install.sh install.ps1 --title "GENESIS v0.4
 
 Requires Python ≥ 3.10. Runtime dependencies: none (stdlib + SQLite). pytest is needed for the tests.
 
+Optional Rust kernels (`native/`, module `genesis._rs`) speed up rule evaluation. In a checkout, build them with
+`python native/build.py` (needs [Rust](https://rustup.rs)); `pip install .` builds them when cargo is present and
+skips them otherwise. Every kernel has a pure-Python reference that it is self-tested against before use, so
+results are the same either way; `GENESIS_EXPR_BACKEND=python` forces the reference.
+
 ```bash
 python -m venv .venv && .venv/bin/pip install pytest
 .venv/bin/python -m genesis demo                    # one agent develops through stages 0–7 (~50 s)
