@@ -97,6 +97,16 @@ class InductionConfig:
     # a quarter of the observations is still 25 times chance, and a stream with half of its observations corrupted
     # keeps its rule through the bursts.
     max_mismatch_frac: float = 0.5
+    # Exact source: the observations are the world's own values, never corrupted (a sequence a person types, a
+    # published integer sequence). A rule that misses one of them is wrong or incomplete, not noisy, so it can be
+    # validated only if its misses all come first, within the first exact_max_lead of the observations (many
+    # published sequences start with a few irregular terms): it must hold from there on. Rules are still proposed,
+    # scored and used to predict as before; only validation changes. Off: errors are read as corruption.
+    exact_source: bool = False
+    exact_max_lead: float = 1 / 3
+    # Lag variables beyond the learner's own that the linear solver may also use (x[t-4], x[t-5] on an exact
+    # source): longer linear recurrences, without widening the enumerated search.
+    linear_extra_vars: tuple = ()
     # New rules are proposed only with at most this many mismatches (capped by max_mismatch_frac). Passive streams
     # use 0.75 (genesis.agent.default_configs: a stream with half of its observations corrupted is still learned,
     # although its first ones can be mostly corrupted); where the learner chooses its experiments, a wider search
@@ -596,11 +606,25 @@ class RuleLearner:
             if (mass >= self.cfg.validation_posterior and top.fwd_ok >= self.cfg.validation_k
                     and (top.fwd_bad <= int(self.cfg.validation_max_error * fwd) or self._sprt_accepts(top)
                          or self._beats_chance(top))
-                    and not self._structured_errors(top) and not self._untested_rival(top)):
+                    and not self._structured_errors(top) and not self._untested_rival(top)
+                    and self._holds_since_lead(top)):
                 return "validated"
             if mass >= 0.5:
                 return "candidate"
         return "unknown"
+
+    def _holds_since_lead(self, h: Hypothesis) -> bool:
+        """On an exact source (see InductionConfig.exact_source), every observation the rule defines and misses
+        lies within the first exact_max_lead of the data: the rule holds on everything after its leading misses.
+        Always true elsewhere, or for a rule without misses."""
+        if not self.cfg.exact_source or h.n_bad == 0:
+            return True
+        last_miss = -1
+        for i, (d, y) in enumerate(self.data):
+            v = h.expr.evaluate(d, True)
+            if v is not None and v != y:
+                last_miss = i
+        return last_miss + 1 <= self.cfg.exact_max_lead * len(self.data)
 
     def _promising(self, h: Optional[Hypothesis]) -> bool:
         """A surviving rule that predicted the future far better than chance (at least two forward successes, more
@@ -1120,7 +1144,26 @@ class RuleLearner:
                                      min_support=cfg.linear_min_support, spare=cfg.linear_spare)
         self.linear_searches += 1
         self.expressions_evaluated += solved
-        n_leaves = len(self.var_names) + len(consts)
+        extra = [v for v in cfg.linear_extra_vars if v not in self.var_names]
+        if extra:
+            # The extra lags exist only from some observation on: solve on that suffix, count misses on everything.
+            k = next((i for i, d in enumerate(inputs) if all(v in d for v in extra)), n)
+            m = n - k
+            if m >= 4:
+                more, solved2 = linear_rules(inputs[k:], ys[k:], self.var_names + extra,
+                                             lambda length: dense_windows(m, max(length, cfg.deepen_window),
+                                                                          cfg.linear_windows),
+                                             tol, cfg.linear_terms, cfg.linear_products, cfg.linear_max_coef,
+                                             min_support=cfg.linear_min_support, spare=cfg.linear_spare)
+                self.expressions_evaluated += solved2
+                known = {str(e) for e, _ in rules}
+                for e, _ in more:
+                    if str(e) in known or not (e.variables() & set(extra)):
+                        continue
+                    bad = sum(e.evaluate(d, True) != y for d, y in zip(inputs, ys))
+                    if bad <= tol:
+                        rules.append((e, bad))
+        n_leaves = len(self.var_names) + len(extra) + len(consts)
         return [(e, bad, self._approx_prior(e, n_leaves)) for e, bad in rules]
 
     def _search(self, inputs: list, ys: tuple, tol: int, consts: set, defs: dict, deepen_bad: int,
@@ -1284,6 +1327,7 @@ class RuleLearner:
     def to_state(self) -> dict:
         return {
             "key": self.key, "var_names": self.var_names, "data": self.data, "episodes": self.episodes,
+            "exact_source": self.cfg.exact_source,
             "provenance": self.provenance, "hyps": [h.to_json() for h in self.hyps], "backoff": self.backoff,
             "last_induction_n": self.last_induction_n, "n_inductions": self.n_inductions,
             "expressions_evaluated": self.expressions_evaluated, "induction_seconds": self.induction_seconds,

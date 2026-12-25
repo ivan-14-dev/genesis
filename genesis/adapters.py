@@ -13,6 +13,10 @@ from typing import Optional
 from .perception import Percept, Perception
 
 SEQ_VARS = ["x[t-1]", "x[t-2]", "x[t-3]", "t"]
+# Lags an exact source keeps (InductionConfig.exact_source): the linear solver may use x[t-4] and x[t-5] too.
+# Corrupted streams keep three, whose rules the benchmarks of docs/RESULTS.md were measured with.
+EXACT_LAGS = 5
+SEQ_WINDOW = max(3, EXACT_LAGS)  # terms kept in working memory for a sequence
 
 
 @dataclass
@@ -44,11 +48,15 @@ def sequence_rollout_probes(lr, expr, k: int = 12) -> list:
     if not lr.data:
         return []
     inp, y = lr.data[-1]
-    w = [inp["x[t-3]"], inp["x[t-2]"], inp["x[t-1]"], y]
+    lags = 3
+    while f"x[t-{lags + 1}]" in inp:
+        lags += 1
+    w = [inp[f"x[t-{j}]"] for j in range(lags, 0, -1)] + [y]
     t = inp["t"] + 1
     probes = []
     for _ in range(k):
-        p = {"x[t-1]": w[-1], "x[t-2]": w[-2], "x[t-3]": w[-3], "t": t}
+        p = {f"x[t-{j}]": w[-j] for j in range(1, lags + 1)}
+        p["t"] = t
         probes.append(p)
         v = expr.evaluate(p, True)
         if v is None:

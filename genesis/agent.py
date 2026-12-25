@@ -19,7 +19,7 @@ from collections import deque
 from dataclasses import dataclass, field, replace
 from typing import Optional
 
-from .adapters import (LabAdapter, PassiveLabAdapter, PixelLabAdapter, PixelPassiveAdapter, SequenceAdapter,
+from .adapters import (EXACT_LAGS, SEQ_WINDOW, LabAdapter, PassiveLabAdapter, PixelLabAdapter, PixelPassiveAdapter, SequenceAdapter,
                        sequence_rollout_probes)
 from . import library
 from . import language
@@ -202,7 +202,8 @@ class Genesis:
             "SELECT context, COUNT(*) FROM episodes GROUP BY context")}
         for key, env_id, state in self.ltm.load_learners():
             kind = state["kind"]
-            self.learners[key] = RuleLearner.from_state(state, self.configs[kind], self._shape_prior,
+            self.learners[key] = RuleLearner.from_state(state, self._config(kind, state.get("exact_source", False)),
+                                                        self._shape_prior,
                                                         self._probe_fn(kind), self._library(),
                                                         self._learned())
             self.learner_env[key] = env_id
@@ -244,10 +245,24 @@ class Genesis:
     def _probe_fn(kind: str):
         return sequence_rollout_probes if kind == "sequence" else None
 
-    def learner(self, key: str, kind: str, env_id: str, var_names: list) -> RuleLearner:
+    def _config(self, kind: str, exact: bool) -> InductionConfig:
+        """The induction settings of a learner. On an exact source (never corrupted: see
+        InductionConfig.exact_source) a sequence learner's linear solver also sees x[t-4] and x[t-5], with
+        coefficients up to 256: longer recurrences such as 10^n - 5^n (15 a(n-1) - 50 a(n-2)). Measured on the OEIS
+        development sample (docs/EVALUATION.md); streams that may be corrupted keep the settings of docs/RESULTS.md."""
+        cfg = self.configs[kind]
+        if not exact:
+            return cfg
+        extra = tuple(f"x[t-{j}]" for j in range(4, EXACT_LAGS + 1)) if kind == "sequence" else ()
+        return replace(cfg, exact_source=True, linear_extra_vars=extra,
+                       linear_max_coef=max(cfg.linear_max_coef, 256) if extra else cfg.linear_max_coef)
+
+    def learner(self, key: str, kind: str, env_id: str, var_names: list, exact: bool = False) -> RuleLearner:
+        """The learner of ``key``, created on first use. ``exact``: its observations are never corrupted (see
+        InductionConfig.exact_source); the choice is kept with the learner's state."""
         lr = self.learners.get(key)
         if lr is None:
-            lr = RuleLearner(key, var_names, self.configs[kind], self._shape_prior, self._probe_fn(kind),
+            lr = RuleLearner(key, var_names, self._config(kind, exact), self._shape_prior, self._probe_fn(kind),
                              self._library(), self._learned())
             self.learners[key] = lr
             self.learner_env[key] = env_id
@@ -264,7 +279,7 @@ class Genesis:
     def recall_sequence(self, key: str) -> tuple:
         item = self.wm.get(("seq", key))
         if item is None:
-            eps = self.ltm.recent_episodes(key, 3)
+            eps = self.ltm.recent_episodes(key, SEQ_WINDOW)
             window = [json.loads(e["outcome"])["term"] for e in eps]
             t = self.ltm.db.execute("SELECT COUNT(*) FROM episodes WHERE context=?", (key,)).fetchone()[0]
             item = (window, t)
@@ -279,7 +294,7 @@ class Genesis:
         if item is None:
             return  # not in working memory: the next recall reads the stored episode from LTM
         window, t = item
-        self.wm.put(("seq", key), ((list(window) + [y])[-3:], t + 1), salience=1.0)
+        self.wm.put(("seq", key), ((list(window) + [y])[-SEQ_WINDOW:], t + 1), salience=1.0)
 
     # ------------------------------------------------------------ the cycle
     def live(self, adapter, max_steps: int, strategy: str = "curiosity", stop_when_idle: bool = True,
@@ -420,7 +435,8 @@ class Genesis:
         for sit in cands:
             counts, ranges = {}, {}
             for q in sit.queries:
-                lr = self.learner(q.key, adapter.kind, adapter.env_id, adapter.var_names(q.key))
+                lr = self.learner(q.key, adapter.kind, adapter.env_id, adapter.var_names(q.key),
+                                  getattr(adapter, "exact_source", False))
                 sit.predictions[q.key] = lr.predict(q.inputs)
                 counts[q.key] = len(lr.data) if lr.status() not in ("validated", "unpredictable") else 10**9
                 ranges[q.key] = lr.cfg.outcome_range
@@ -537,14 +553,15 @@ class Genesis:
         lr = self.learners.get(key)
         window, t = self.recall_sequence(key)
         window = list(window)
+        lags = EXACT_LAGS if lr is not None and lr.cfg.linear_extra_vars else 3
         out = []
         for _ in range(k):
             if lr is None or len(window) < 3:
                 out.append(None)
                 continue
-            p = lr.predict(Perception.sequence_features(window, t))
+            p = lr.predict(Perception.sequence_features(window, t, lags))
             out.append(p.value)
-            window = (window + [p.value if p.value is not None else 0])[-3:]
+            window = (window + [p.value if p.value is not None else 0])[-SEQ_WINDOW:]
             t += 1
         return out
 

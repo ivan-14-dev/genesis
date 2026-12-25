@@ -26,7 +26,7 @@ import json
 import re
 from typing import Callable, Optional
 
-from .adapters import SEQ_VARS, Outcome, Query, Situation
+from .adapters import EXACT_LAGS, SEQ_VARS, Outcome, Query, Situation
 from . import governance, language
 from .curiosity import Curiosity
 from .governance import PolicyDenied
@@ -150,6 +150,8 @@ class UserSequenceAdapter:
 
     kind = "sequence"
     focusable = False
+    # Typed terms are the sequence itself, not noisy readings of it: a rule that misses one is not validated.
+    exact_source = True
 
     def __init__(self, agent, env_id: str, key: str, terms: list):
         self.agent = agent
@@ -164,7 +166,7 @@ class UserSequenceAdapter:
     def candidates(self) -> list:
         window, t = self.agent.recall_sequence(self.key_)
         if len(window) >= 3:
-            feats = Perception.sequence_features(window, t)
+            feats = Perception.sequence_features(window, t, EXACT_LAGS)
             percept = self.agent.perception.perceive("sequence", feats, self.key_)
             return [Situation({"read": "user term"}, [Query(self.key_, feats)], "user-provided", self.key_, percept)]
         return [Situation({"read": "user term"}, [], "user-provided", self.key_, None, warmup=1.0)]
