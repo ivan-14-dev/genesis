@@ -31,9 +31,11 @@ import hashlib
 import json
 import math
 import random
+import sys
 import time
 from array import array
 
+from . import rs
 from .nn import backend
 from .nn.optim import AdamW
 from .nn.tensor import Tensor, add, matmul, mean, mul, scale, tanh
@@ -82,9 +84,22 @@ def image_digest(image: dict) -> str:
     return hashlib.sha256(image["pixels"]).hexdigest()
 
 
+# CPython 3.12 made sum() of floats compensated (Neumaier); the Rust kernels sum the same way as this interpreter.
+_COMPENSATED_SUM = sys.version_info >= (3, 12)
+
+
 def panel_patches(image: dict, rect) -> tuple:
     """All stride-1 KxK patches of one panel, intensities in [0, 1], row-major."""
     x0, y0, w, h = rect
+    mod = rs.module()
+    if mod is not None:
+        try:
+            data, n = mod.panel_patches(image["pixels"], image["width"], x0, y0, w, h, K)
+            out = array("d")
+            out.frombytes(data)
+            return out, n
+        except (TypeError, ValueError, OverflowError):
+            pass
     width, px = image["width"], image["pixels"]
     rows = [[b / 255.0 for b in px[(y0 + y) * width + x0:(y0 + y) * width + x0 + w]] for y in range(h)]
     out = array("d")
@@ -138,6 +153,12 @@ class VisualCode:
         d, cb = self.dim, self.codebook
         norms = [sum(cb[c * d + j] ** 2 for j in range(d)) for c in range(CODES)]
         dots = backend.matmul(z, cb, n, d, CODES, trans_b=True)
+        mod = rs.module()
+        if mod is not None and isinstance(dots, array) and dots.typecode == "d":
+            try:
+                return mod.nearest_codes(norms, dots.tobytes(), n)
+            except (TypeError, ValueError, OverflowError):
+                pass
         out = []
         for i in range(n):
             row = [norms[c] - 2.0 * dots[i * CODES + c] for c in range(CODES)]
@@ -292,12 +313,22 @@ class VisualReader:
     def glance(self, patches: array, n: int) -> Glance:
         codes = self.code.codes(patches, n)
         hist = [0] * CODES
-        errors = []
         p = K * K
-        for i, c in enumerate(codes):
+        for c in codes:
             hist[c] += 1
-            proto = self.prototypes[c]
-            errors.append(sum((patches[i * p + j] - proto[j]) ** 2 for j in range(p)))
+        errors = None
+        mod = rs.module()
+        if mod is not None and isinstance(patches, array) and patches.typecode == "d":
+            try:
+                errors = mod.patch_errors(patches.tobytes(), p, codes, [v for proto in self.prototypes for v in proto],
+                                          _COMPENSATED_SUM)
+            except (TypeError, ValueError, OverflowError):
+                errors = None
+        if errors is None:
+            errors = []
+            for i, c in enumerate(codes):
+                proto = self.prototypes[c]
+                errors.append(sum((patches[i * p + j] - proto[j]) ** 2 for j in range(p)))
         return Glance(hist, codes, errors)
 
     def calibrate(self, g: Glance, value: int) -> None:

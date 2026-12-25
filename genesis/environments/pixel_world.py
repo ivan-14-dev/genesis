@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import random
 
+from .. import rs
 from .causal_world import CausalWorld
 
 SLOTS = 8  # 8 x 8 glyph slots per panel
@@ -71,9 +72,15 @@ class PixelCausalWorld:
     # ----------------------------------------------------------- rendering
     def _image(self, state: dict, rng: random.Random) -> dict:
         width = PANEL * len(self.props)
+        panels = [render_panel(state[p], rng, self.pixel_noise) for p in self.props]
+        mod = rs.module()
+        if mod is not None:
+            try:
+                return {"height": PANEL, "width": width, "pixels": mod.compose_panels(panels, PANEL)}
+            except (TypeError, ValueError, OverflowError):
+                pass  # the Python loop below decides (and raises on a non-finite intensity, as before)
         rows = [bytearray(width) for _ in range(PANEL)]
-        for k, p in enumerate(self.props):
-            panel = render_panel(state[p], rng, self.pixel_noise)
+        for k, panel in enumerate(panels):
             for y in range(PANEL):
                 rows[y][k * PANEL:(k + 1) * PANEL] = bytes(
                     max(0, min(255, int(round(v * 255)))) for v in panel[y * PANEL:(y + 1) * PANEL])
