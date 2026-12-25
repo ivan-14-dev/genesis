@@ -1,0 +1,8880 @@
+{
+ "environment": {
+  "genesis_commit": "6b40663af4810cbd730db317ff59e12f8ecb78db",
+  "genesis_version": null,
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "cpus": 4,
+  "measured_at": "2026-12-25T23:11:38Z"
+ },
+ "suites": {
+  "oeis": {
+   "suite": "oeis",
+   "shown": 25,
+   "asked": 5,
+   "seed": 2026,
+   "requested": 500,
+   "sample_sha256": "2cf4d02a3ce28a644727970a9353ec60fae24176bea604de375147840047f925",
+   "skipped_too_short": 195,
+   "items": [
+    {
+     "id": "A000011",
+     "keywords": [
+      "nonn",
+      "nice",
+      "easy"
+     ],
+     "truth": [
+      337594,
+      649532,
+      1246863,
+      2405236,
+      4636390
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": "((2 * (x[t-1] + x[t-2])) - (x[t-3] * 4))",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.287
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A000549",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      256,
+      320,
+      340,
+      400,
+      512
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "((x[t-1] + (x[t-1] - x[t-3])) + -2)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.301
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A000584",
+     "keywords": [
+      "nonn",
+      "easy",
+      "mult"
+     ],
+     "truth": [
+      9765625,
+      11881376,
+      14348907,
+      17210368,
+      20511149
+     ],
+     "genesis": {
+      "status": "validated",
+      "rule": "((t * t) * (t * (t * t)))",
+      "predicted": [
+       9765625,
+       11881376,
+       14348907,
+       17210368,
+       20511149
+      ],
+      "solved": true,
+      "seconds": 0.229
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A001613",
+     "keywords": [
+      "base",
+      "nonn"
+     ],
+     "truth": [
+      2,
+      26,
+      2,
+      28,
+      2
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(((x[t-2] + x[t-3]) - x[t-1]) + 2)",
+      "predicted": [
+       2,
+       26,
+       2,
+       28,
+       2
+      ],
+      "solved": true,
+      "seconds": 0.283
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A002586",
+     "keywords": [
+      "nonn",
+      "nice"
+     ],
+     "truth": [
+      5,
+      3,
+      17,
+      3,
+      5
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(((3 - x[t-2]) % 16) + 3)",
+      "predicted": [
+       5,
+       3,
+       17,
+       3,
+       5
+      ],
+      "solved": true,
+      "seconds": 0.288
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A003285",
+     "keywords": [
+      "nonn",
+      "nice"
+     ],
+     "truth": [
+      1,
+      2,
+      4,
+      5,
+      2
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "2",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.256
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A006185",
+     "keywords": [
+      "nonn",
+      "easy",
+      "changed"
+     ],
+     "truth": [
+      136,
+      138,
+      155,
+      155,
+      176
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "((((t * 2) + (x[t-4] * 2)) - x[t-2]) + 3)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.286
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A008446",
+     "keywords": [
+      "nonn",
+      "easy",
+      "nice"
+     ],
+     "truth": [
+      25242,
+      36750,
+      28700,
+      44100,
+      35364
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.369
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A011934",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      8281,
+      9295,
+      10388,
+      11564,
+      12825
+     ],
+     "genesis": {
+      "status": "validated",
+      "rule": "((t * (t * t)) - x[t-1])",
+      "predicted": [
+       8281,
+       9295,
+       10388,
+       11564,
+       12825
+      ],
+      "solved": true,
+      "seconds": 0.201
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A014098",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      3699,
+      5106,
+      7048,
+      9728,
+      13427
+     ],
+     "genesis": {
+      "status": "validated",
+      "rule": "(x[t-1] + x[t-4])",
+      "predicted": [
+       3699,
+       5106,
+       7048,
+       9728,
+       13427
+      ],
+      "solved": true,
+      "seconds": 0.205
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A016052",
+     "keywords": [
+      "nonn",
+      "base",
+      "easy"
+     ],
+     "truth": [
+      204,
+      210,
+      213,
+      219,
+      231
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + (x[t-2] - x[t-3]))",
+      "predicted": [
+       213,
+       228,
+       240,
+       255,
+       267
+      ],
+      "solved": false,
+      "seconds": 0.298
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A016482",
+     "keywords": [
+      "nonn",
+      "cofr"
+     ],
+     "truth": [
+      12,
+      1,
+      2,
+      12,
+      1
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "1",
+      "predicted": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "solved": false,
+      "seconds": 0.288
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A024378",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      972855,
+      1128834,
+      1302854,
+      1496255,
+      1710425
+     ],
+     "genesis": {
+      "status": "validated",
+      "rule": "(((((x[t-1] * 3) + x[t-3]) + (t * 48)) - (x[t-2] * 3)) + -4)",
+      "predicted": [
+       972855,
+       1128834,
+       1302854,
+       1496255,
+       1710425
+      ],
+      "solved": true,
+      "seconds": 0.304
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": true,
+      "linear_recurrence": true
+     }
+    },
+    {
+     "id": "A026162",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      335201540,
+      1213271620,
+      1956754230,
+      7098581115,
+      11453394879
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.29
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A026792",
+     "keywords": [
+      "nonn",
+      "tabf"
+     ],
+     "truth": [
+      4,
+      1,
+      2,
+      2,
+      1
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "1",
+      "predicted": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "solved": false,
+      "seconds": 0.252
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A028373",
+     "keywords": [
+      "easy",
+      "nonn",
+      "base"
+     ],
+     "truth": [
+      444,
+      447,
+      471,
+      474,
+      477
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "((x[t-1] - (21 * (x[t-2] % 2))) + 24)",
+      "predicted": [
+       444,
+       447,
+       471,
+       474,
+       477
+      ],
+      "solved": true,
+      "seconds": 0.305
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A029693",
+     "keywords": [
+      "nonn",
+      "base"
+     ],
+     "truth": [
+      1,
+      0,
+      1,
+      0,
+      0
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "x[t-3]",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.217
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A031029",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      113,
+      121,
+      128,
+      133,
+      138
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": "((x[t-2] - (t % 2)) + 7)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.312
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A031040",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      230,
+      232,
+      235,
+      238,
+      254
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + (x[t-1] - x[t-2]))",
+      "predicted": [
+       232,
+       235,
+       238,
+       241,
+       244
+      ],
+      "solved": false,
+      "seconds": 0.256
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A031585",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      7827,
+      7831,
+      7867,
+      7879,
+      7883
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + 4)",
+      "predicted": [
+       7827,
+       7831,
+       7835,
+       7839,
+       7843
+      ],
+      "solved": false,
+      "seconds": 0.339
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A032230",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      207,
+      267,
+      383,
+      470,
+      616
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-2] + x[t-5])",
+      "predicted": [
+       189,
+       241,
+       289,
+       366,
+       456
+      ],
+      "solved": false,
+      "seconds": 0.24
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A033693",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      304128,
+      534528,
+      403200,
+      819072,
+      521856
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.462
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A034929",
+     "keywords": [
+      "nonn",
+      "tabl"
+     ],
+     "truth": [
+      30,
+      30,
+      21,
+      1,
+      7
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "1",
+      "predicted": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "solved": false,
+      "seconds": 0.262
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A035472",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      10458540,
+      12720552,
+      15358212,
+      18416496,
+      21943836
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.433
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A035652",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      3,
+      8,
+      3,
+      8,
+      14
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "x[t-2]",
+      "predicted": [
+       3,
+       8,
+       3,
+       8,
+       3
+      ],
+      "solved": false,
+      "seconds": 0.207
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A036493",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      32432400,
+      64864800,
+      122522400,
+      245044800,
+      514594080
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + x[t-1])",
+      "predicted": [
+       28828800,
+       57657600,
+       115315200,
+       230630400,
+       461260800
+      ],
+      "solved": false,
+      "seconds": 0.28
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A037268",
+     "keywords": [
+      "easy",
+      "nonn",
+      "base",
+      "fini",
+      "full"
+     ],
+     "truth": [
+      4436,
+      4444,
+      4463,
+      4634,
+      4643
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.441
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A037993",
+     "keywords": [
+      "nonn",
+      "base",
+      "changed"
+     ],
+     "truth": [
+      147,
+      148,
+      149,
+      150,
+      151
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + (x[t-1] - x[t-2]))",
+      "predicted": [
+       146,
+       147,
+       148,
+       149,
+       150
+      ],
+      "solved": false,
+      "seconds": 0.363
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A038365",
+     "keywords": [
+      "nonn",
+      "easy",
+      "base",
+      "nice"
+     ],
+     "truth": [
+      34,
+      35,
+      36,
+      38,
+      39
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + 1)",
+      "predicted": [
+       34,
+       35,
+       36,
+       37,
+       38
+      ],
+      "solved": false,
+      "seconds": 0.272
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A038872",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      251,
+      269,
+      271,
+      281,
+      311
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-2] + 12)",
+      "predicted": [
+       251,
+       253,
+       263,
+       265,
+       275
+      ],
+      "solved": false,
+      "seconds": 0.336
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A039599",
+     "keywords": [
+      "nonn",
+      "tabl",
+      "easy",
+      "nice"
+     ],
+     "truth": [
+      54,
+      11,
+      1,
+      429,
+      1001
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": "((x[t-1] + (x[t-2] % 9)) % 4)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.257
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A040089",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      137,
+      149,
+      163,
+      167,
+      173
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + 6)",
+      "predicted": [
+       137,
+       143,
+       149,
+       155,
+       161
+      ],
+      "solved": false,
+      "seconds": 0.264
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A040184",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      127,
+      137,
+      139,
+      149,
+      157
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + (x[t-2] - x[t-3]))",
+      "predicted": [
+       115,
+       119,
+       121,
+       125,
+       127
+      ],
+      "solved": false,
+      "seconds": 0.266
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A040656",
+     "keywords": [
+      "nonn",
+      "cofr",
+      "easy"
+     ],
+     "truth": [
+      4,
+      2,
+      7,
+      52,
+      7
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "1",
+      "predicted": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "solved": false,
+      "seconds": 0.249
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A043333",
+     "keywords": [
+      "nonn",
+      "base"
+     ],
+     "truth": [
+      74,
+      75,
+      77,
+      78,
+      79
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + 1)",
+      "predicted": [
+       74,
+       75,
+       76,
+       77,
+       78
+      ],
+      "solved": false,
+      "seconds": 0.289
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A043870",
+     "keywords": [
+      "nonn",
+      "base"
+     ],
+     "truth": [
+      57,
+      59,
+      65,
+      66,
+      67
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + 1)",
+      "predicted": [
+       57,
+       58,
+       59,
+       60,
+       61
+      ],
+      "solved": false,
+      "seconds": 0.31
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A044474",
+     "keywords": [
+      "nonn",
+      "base"
+     ],
+     "truth": [
+      541,
+      566,
+      584,
+      591,
+      616
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "((x[t-1] + ((84 - x[t-1]) % 25)) + 7)",
+      "predicted": [
+       541,
+       566,
+       591,
+       616,
+       641
+      ],
+      "solved": false,
+      "seconds": 0.354
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A045929",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      110,
+      115,
+      120,
+      125,
+      130
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + 5)",
+      "predicted": [
+       110,
+       115,
+       120,
+       125,
+       130
+      ],
+      "solved": true,
+      "seconds": 0.33
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A048887",
+     "keywords": [
+      "nonn",
+      "tabl"
+     ],
+     "truth": [
+      13,
+      13,
+      1,
+      1,
+      2
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "1",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.239
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A049304",
+     "keywords": [
+      "nonn",
+      "base",
+      "easy"
+     ],
+     "truth": [
+      73,
+      74,
+      75,
+      76,
+      77
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + 1)",
+      "predicted": [
+       71,
+       72,
+       73,
+       74,
+       75
+      ],
+      "solved": false,
+      "seconds": 0.31
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A051066",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      12,
+      12,
+      12,
+      13,
+      13
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-2] + 1)",
+      "predicted": [
+       12,
+       12,
+       13,
+       13,
+       14
+      ],
+      "solved": false,
+      "seconds": 0.264
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A051348",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      521,
+      98209,
+      24447,
+      1,
+      83204
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "1",
+      "predicted": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "solved": false,
+      "seconds": 0.229
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A053029",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      149,
+      157,
+      169,
+      170,
+      173
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-2] + 12)",
+      "predicted": [
+       149,
+       158,
+       161,
+       170,
+       173
+      ],
+      "solved": false,
+      "seconds": 0.252
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A054877",
+     "keywords": [
+      "nonn",
+      "walk",
+      "easy"
+     ],
+     "truth": [
+      6643782,
+      13530350,
+      26667864,
+      53971350,
+      106914242
+     ],
+     "genesis": {
+      "status": "validated",
+      "rule": "((x[t-1] + x[t-2]) + (-2 * (x[t-3] - x[t-2])))",
+      "predicted": [
+       6643782,
+       13530350,
+       26667864,
+       53971350,
+       106914242
+      ],
+      "solved": true,
+      "seconds": 0.229
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": true
+     }
+    },
+    {
+     "id": "A055050",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      79,
+      83,
+      87,
+      91,
+      92
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "((x[t-1] + (x[t-1] % 2)) + 3)",
+      "predicted": [
+       79,
+       83,
+       87,
+       91,
+       95
+      ],
+      "solved": false,
+      "seconds": 0.259
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A057691",
+     "keywords": [
+      "nonn",
+      "nice",
+      "easy"
+     ],
+     "truth": [
+      18,
+      33,
+      288,
+      47,
+      29
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": "(((x[t-3] * -29) % 18) + 1)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.353
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A059283",
+     "keywords": [
+      "nonn",
+      "tabl",
+      "easy",
+      "nice"
+     ],
+     "truth": [
+      424,
+      862,
+      1081,
+      0,
+      2
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(2 * (x[t-2] % 2))",
+      "predicted": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "solved": false,
+      "seconds": 0.269
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A061305",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      2178309,
+      3524578,
+      5702887,
+      9227465,
+      24157817
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-2] + (x[t-1] * (x[t-3] % 4)))",
+      "predicted": [
+       4553036,
+       5899305,
+       10452341,
+       5899305,
+       16351646
+      ],
+      "solved": false,
+      "seconds": 0.316
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A063964",
+     "keywords": [
+      "easy",
+      "nonn"
+     ],
+     "truth": [
+      79833,
+      84134,
+      93632,
+      106600,
+      111506
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.47
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A066344",
+     "keywords": [
+      "easy",
+      "nonn"
+     ],
+     "truth": [
+      37,
+      38,
+      40,
+      41,
+      42
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-2] + 3)",
+      "predicted": [
+       37,
+       38,
+       40,
+       41,
+       43
+      ],
+      "solved": false,
+      "seconds": 0.288
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A066515",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      501,
+      543,
+      599,
+      613,
+      625
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.418
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A067233",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      1265,
+      1343,
+      1824,
+      2367,
+      2757
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.432
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A069286",
+     "keywords": [
+      "nonn",
+      "cons"
+     ],
+     "truth": [
+      5,
+      3,
+      6,
+      4,
+      3
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": "(x[t-3] % 7)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.298
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A070367",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      1,
+      5,
+      3,
+      4,
+      9
+     ],
+     "genesis": {
+      "status": "validated",
+      "rule": "((x[t-1] + x[t-3]) % 11)",
+      "predicted": [
+       1,
+       5,
+       3,
+       4,
+       9
+      ],
+      "solved": true,
+      "seconds": 0.21
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A071417",
+     "keywords": [
+      "nonn",
+      "tabl"
+     ],
+     "truth": [
+      3,
+      1,
+      0,
+      19,
+      12
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "(x[t-3] % 2)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.276
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A071486",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      4,
+      2,
+      6,
+      4,
+      1
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "x[t-3]",
+      "predicted": [
+       0,
+       2,
+       1,
+       0,
+       2
+      ],
+      "solved": false,
+      "seconds": 0.257
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A072861",
+     "keywords": [
+      "nonn",
+      "mult"
+     ],
+     "truth": [
+      1764,
+      1600,
+      3136,
+      900,
+      5184
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.383
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A073273",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      103,
+      105,
+      109,
+      117,
+      121
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + 4)",
+      "predicted": [
+       103,
+       107,
+       111,
+       115,
+       119
+      ],
+      "solved": false,
+      "seconds": 0.256
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A074902",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      186,
+      200,
+      204,
+      210,
+      222
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(18 + (t * 6))",
+      "predicted": [
+       168,
+       174,
+       180,
+       186,
+       192
+      ],
+      "solved": false,
+      "seconds": 0.32
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A078158",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      542781169,
+      1132075405,
+      2357197804,
+      4900443545,
+      10173068455
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.362
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A078610",
+     "keywords": [
+      "nonn",
+      "base"
+     ],
+     "truth": [
+      8388609,
+      8388608,
+      33554435,
+      33554433,
+      67108864
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.338
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A082091",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      2,
+      3,
+      3,
+      2,
+      2
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "2",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.267
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A082324",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      37,
+      42,
+      51,
+      58,
+      62
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "t",
+      "predicted": [
+       25,
+       26,
+       27,
+       28,
+       29
+      ],
+      "solved": false,
+      "seconds": 0.26
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A082802",
+     "keywords": [
+      "nonn",
+      "base",
+      "easy"
+     ],
+     "truth": [
+      266,
+      273,
+      28,
+      294,
+      301
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-2] + 21)",
+      "predicted": [
+       266,
+       273,
+       287,
+       294,
+       308
+      ],
+      "solved": false,
+      "seconds": 0.314
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A083413",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      419430481,
+      872468485,
+      1811941645,
+      3758211557,
+      7784628225
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.441
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A084660",
+     "keywords": [
+      "cons",
+      "easy",
+      "nonn"
+     ],
+     "truth": [
+      9,
+      1,
+      0,
+      9,
+      3
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": "(8 * (x[t-1] % 2))",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.257
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A086288",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      2,
+      3,
+      2,
+      2,
+      1
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "x[t-1]",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.277
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A086970",
+     "keywords": [
+      "easy",
+      "nonn"
+     ],
+     "truth": [
+      53,
+      51,
+      57,
+      55,
+      61
+     ],
+     "genesis": {
+      "status": "validated",
+      "rule": "(x[t-2] + 4)",
+      "predicted": [
+       53,
+       51,
+       57,
+       55,
+       61
+      ],
+      "solved": true,
+      "seconds": 0.187
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": true
+     }
+    },
+    {
+     "id": "A088153",
+     "keywords": [
+      "nonn",
+      "base"
+     ],
+     "truth": [
+      7,
+      2,
+      3,
+      5,
+      2
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "0",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.377
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A089796",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      504802508,
+      1310843123,
+      3411070838,
+      8893590454,
+      23230151872
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.312
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A091029",
+     "keywords": [
+      "sign",
+      "tabf"
+     ],
+     "truth": [
+      45,
+      -6,
+      14,
+      462,
+      300
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.322
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A091109",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      39784,
+      80524,
+      117862,
+      171036,
+      124143
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.427
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A093932",
+     "keywords": [
+      "nonn",
+      "fini",
+      "full",
+      "less"
+     ],
+     "truth": [
+      383,
+      227,
+      389,
+      109,
+      283
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + (t * 4))",
+      "predicted": [
+       333,
+       437,
+       545,
+       657,
+       773
+      ],
+      "solved": false,
+      "seconds": 0.273
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A094141",
+     "keywords": [
+      "cons",
+      "nonn"
+     ],
+     "truth": [
+      8,
+      8,
+      7,
+      3,
+      1
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "((t + t) % 5)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.236
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A096070",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      26,
+      23,
+      27,
+      28,
+      30
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "(t + (x[t-2] % 3))",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.261
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A097375",
+     "keywords": [
+      "dead"
+     ],
+     "truth": [
+      139,
+      149,
+      151,
+      157,
+      167
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "((x[t-1] - (x[t-2] % 8)) + 9)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.348
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A097408",
+     "keywords": [
+      "nonn",
+      "base",
+      "easy"
+     ],
+     "truth": [
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "(x[t-1] % 5)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.245
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A100344",
+     "keywords": [
+      "nonn",
+      "tabl"
+     ],
+     "truth": [
+      0,
+      0,
+      0,
+      126,
+      3864
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "0",
+      "predicted": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "solved": false,
+      "seconds": 0.275
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A100452",
+     "keywords": [
+      "nonn",
+      "tabl",
+      "nice"
+     ],
+     "truth": [
+      45,
+      48,
+      49,
+      49,
+      50
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-3] + 5)",
+      "predicted": [
+       45,
+       47,
+       49,
+       50,
+       52
+      ],
+      "solved": false,
+      "seconds": 0.337
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A102054",
+     "keywords": [
+      "sign",
+      "tabl"
+     ],
+     "truth": [
+      -25,
+      6,
+      1,
+      1,
+      -1931
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "1",
+      "predicted": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "solved": false,
+      "seconds": 0.234
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A102547",
+     "keywords": [
+      "nonn",
+      "tabf"
+     ],
+     "truth": [
+      4,
+      1,
+      9,
+      21,
+      10
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "1",
+      "predicted": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "solved": false,
+      "seconds": 0.268
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A102593",
+     "keywords": [
+      "nonn",
+      "tabl"
+     ],
+     "truth": [
+      19,
+      5,
+      1,
+      3876,
+      2448
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "1",
+      "predicted": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "solved": false,
+      "seconds": 0.278
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A102840",
+     "keywords": [
+      "sign"
+     ],
+     "truth": [
+      850446025,
+      -749925189,
+      -5944471092,
+      -8220606800,
+      14049061455
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.32
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A103119",
+     "keywords": [
+      "base",
+      "nonn"
+     ],
+     "truth": [
+      175,
+      181,
+      182,
+      191,
+      197
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": "(x[t-1] + (x[t-2] % 7))",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.371
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A107178",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      1097,
+      1153,
+      1193,
+      1217,
+      1223
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.458
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A109315",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      77470,
+      90790,
+      101946,
+      104670,
+      156772
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.397
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A109951",
+     "keywords": [
+      "sign",
+      "base"
+     ],
+     "truth": [
+      8,
+      10,
+      0,
+      14,
+      -1
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "2",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.23
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A110845",
+     "keywords": [
+      "nonn",
+      "fini",
+      "full"
+     ],
+     "truth": [
+      3128434688,
+      74078592,
+      0,
+      94488,
+      0
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.492
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A112348",
+     "keywords": [
+      "nonn",
+      "word"
+     ],
+     "truth": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "x[t-1]",
+      "predicted": [
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "solved": true,
+      "seconds": 0.271
+     },
+     "baselines": {
+      "repeat_last": true,
+      "differences": true,
+      "linear_recurrence": true
+     }
+    },
+    {
+     "id": "A112435",
+     "keywords": [
+      "base",
+      "easy",
+      "nonn"
+     ],
+     "truth": [
+      28,
+      29,
+      33,
+      34,
+      37
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "x[t-1]",
+      "predicted": [
+       30,
+       30,
+       30,
+       30,
+       30
+      ],
+      "solved": false,
+      "seconds": 0.359
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A113167",
+     "keywords": [
+      "nonn",
+      "tabl",
+      "easy"
+     ],
+     "truth": [
+      67,
+      71,
+      73,
+      7,
+      79
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "(((t * 3) - (t % 2)) + -13)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.245
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A113530",
+     "keywords": [
+      "easy",
+      "nonn"
+     ],
+     "truth": [
+      12481,
+      12871,
+      14077,
+      14491,
+      15769
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.483
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A114003",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      7,
+      7,
+      11,
+      3,
+      15
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "x[t-2]",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.223
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A114012",
+     "keywords": [
+      "base",
+      "nonn"
+     ],
+     "truth": [
+      8829,
+      1130,
+      6731,
+      9432,
+      1233
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.417
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A114338",
+     "keywords": [
+      "easy",
+      "nonn"
+     ],
+     "truth": [
+      2880,
+      3456,
+      4320,
+      5616,
+      8640
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-2] + x[t-2])",
+      "predicted": [
+       3456,
+       3312,
+       6912,
+       6624,
+       13824
+      ],
+      "solved": false,
+      "seconds": 0.294
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A114493",
+     "keywords": [
+      "nonn",
+      "cons",
+      "easy"
+     ],
+     "truth": [
+      8,
+      9,
+      4,
+      4,
+      8
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "((t + -7) % 10)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.224
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A116067",
+     "keywords": [
+      "nonn",
+      "base"
+     ],
+     "truth": [
+      942,
+      970,
+      982,
+      983,
+      1100
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.321
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A117407",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      19,
+      20,
+      8,
+      21,
+      22
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-4] + 3)",
+      "predicted": [
+       19,
+       20,
+       21,
+       10,
+       22
+      ],
+      "solved": false,
+      "seconds": 0.305
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A117843",
+     "keywords": [
+      "nonn",
+      "uned"
+     ],
+     "truth": [
+      63773,
+      93287,
+      157229,
+      213539,
+      235447
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.341
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A119910",
+     "keywords": [
+      "sign",
+      "easy"
+     ],
+     "truth": [
+      3,
+      2,
+      -1,
+      -3,
+      -2
+     ],
+     "genesis": {
+      "status": "validated",
+      "rule": "(x[t-1] - x[t-2])",
+      "predicted": [
+       3,
+       2,
+       -1,
+       -3,
+       -2
+      ],
+      "solved": true,
+      "seconds": 0.185
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": true
+     }
+    },
+    {
+     "id": "A120116",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      131072,
+      262140,
+      370986,
+      393216,
+      524280
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.343
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A121593",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      24996636,
+      38555216,
+      59025820,
+      89728900,
+      135486960
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.429
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A122146",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      105,
+      110,
+      114,
+      115,
+      116
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-2] + 7)",
+      "predicted": [
+       109,
+       111,
+       116,
+       118,
+       123
+      ],
+      "solved": false,
+      "seconds": 0.319
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A122290",
+     "keywords": [
+      "nonn",
+      "tabl"
+     ],
+     "truth": [
+      2,
+      1,
+      0,
+      7,
+      6
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "(x[t-1] + -1)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.196
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A122508",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      12072960,
+      25344361,
+      47310126,
+      97782121,
+      199376292
+     ],
+     "genesis": {
+      "status": "validated",
+      "rule": "(x[t-2] + (x[t-3] * 6))",
+      "predicted": [
+       12072960,
+       25344361,
+       47310126,
+       97782121,
+       199376292
+      ],
+      "solved": true,
+      "seconds": 0.19
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": true
+     }
+    },
+    {
+     "id": "A124138",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      19813,
+      18371,
+      57277,
+      113473,
+      128063
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.302
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A130357",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      48,
+      49,
+      50,
+      44,
+      47
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + -1)",
+      "predicted": [
+       45,
+       44,
+       43,
+       42,
+       41
+      ],
+      "solved": false,
+      "seconds": 0.249
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A130575",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      55,
+      61,
+      62,
+      63,
+      64
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + 1)",
+      "predicted": [
+       55,
+       56,
+       57,
+       58,
+       59
+      ],
+      "solved": false,
+      "seconds": 0.205
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A130780",
+     "keywords": [
+      "easy",
+      "nonn"
+     ],
+     "truth": [
+      1448,
+      1797,
+      2224,
+      2738,
+      3368
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": "((x[t-2] + x[t-2]) + ((x[t-1] % 4) % 3))",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.316
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A131149",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      25,
+      26,
+      27,
+      35,
+      36
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + 1)",
+      "predicted": [
+       25,
+       26,
+       27,
+       28,
+       29
+      ],
+      "solved": false,
+      "seconds": 0.266
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A131449",
+     "keywords": [
+      "nonn",
+      "more",
+      "tabf"
+     ],
+     "truth": [
+      60,
+      60,
+      60,
+      40,
+      40
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] - (x[t-2] % 2))",
+      "predicted": [
+       60,
+       60,
+       60,
+       60,
+       60
+      ],
+      "solved": false,
+      "seconds": 0.242
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A132883",
+     "keywords": [
+      "nonn",
+      "tabf"
+     ],
+     "truth": [
+      55,
+      474,
+      1022,
+      700,
+      126
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.277
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A133481",
+     "keywords": [
+      "nonn",
+      "look",
+      "nice"
+     ],
+     "truth": [
+      264,
+      168,
+      120,
+      297,
+      189
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": "(8 + (t * 4))",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.336
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A134145",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      15,
+      9,
+      3,
+      1,
+      135135
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "((x[t-1] * 7) % 20)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.321
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A135997",
+     "keywords": [
+      "sign",
+      "tabf",
+      "less",
+      "easy"
+     ],
+     "truth": [
+      -6,
+      -7,
+      9,
+      -7,
+      -8
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "((x[t-3] - ((x[t-1] + x[t-2]) % 3)) + 1)",
+      "predicted": [
+       -6,
+       -7,
+       7,
+       -5,
+       -8
+      ],
+      "solved": false,
+      "seconds": 0.297
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A140874",
+     "keywords": [
+      "easy",
+      "tabl",
+      "sign"
+     ],
+     "truth": [
+      -154,
+      -104,
+      -43,
+      17,
+      3
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.3
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A142110",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      1831,
+      1867,
+      2011,
+      2083,
+      2371
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + 36)",
+      "predicted": [
+       1795,
+       1831,
+       1867,
+       1903,
+       1939
+      ],
+      "solved": false,
+      "seconds": 0.394
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A148036",
+     "keywords": [
+      "nonn",
+      "walk"
+     ],
+     "truth": [
+      1123653233699,
+      4796820059745,
+      17327386969144,
+      74532011152878,
+      272468321876405
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.265
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A151420",
+     "keywords": [
+      "nonn",
+      "walk"
+     ],
+     "truth": [
+      1966124324293,
+      7630970742790,
+      29734868078582,
+      116292627615997,
+      456375717434690
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.35
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A152012",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      33,
+      34,
+      35,
+      36,
+      38
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + 1)",
+      "predicted": [
+       33,
+       34,
+       35,
+       36,
+       37
+      ],
+      "solved": false,
+      "seconds": 0.337
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A155002",
+     "keywords": [
+      "eigen",
+      "nonn",
+      "easy",
+      "tabl"
+     ],
+     "truth": [
+      24,
+      29,
+      70,
+      21,
+      13
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "(x[t-3] + (x[t-1] % 2))",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.268
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A156380",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      16,
+      12,
+      5,
+      0,
+      12
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "4",
+      "predicted": [
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "solved": false,
+      "seconds": 0.238
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A158457",
+     "keywords": [
+      "nonn",
+      "base",
+      "less"
+     ],
+     "truth": [
+      9,
+      16,
+      15,
+      15,
+      16
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": "((x[t-1] % 10) + (t % 10))",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.302
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A160158",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      352,
+      384,
+      440,
+      508,
+      560
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + 8)",
+      "predicted": [
+       336,
+       344,
+       352,
+       360,
+       368
+      ],
+      "solved": false,
+      "seconds": 0.315
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A161343",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      343,
+      343,
+      2401,
+      343,
+      2401
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "((x[t-1] % 294) * ((x[t-2] * x[t-3]) % 48))",
+      "predicted": [
+       343,
+       49,
+       343,
+       343,
+       343
+      ],
+      "solved": false,
+      "seconds": 0.294
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A162308",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      37,
+      39,
+      39,
+      39,
+      41
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "x[t-1]",
+      "predicted": [
+       37,
+       37,
+       37,
+       37,
+       37
+      ],
+      "solved": false,
+      "seconds": 0.34
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A164118",
+     "keywords": [
+      "sign",
+      "easy"
+     ],
+     "truth": [
+      -2,
+      -1,
+      0,
+      0,
+      1
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-5] * -1)",
+      "predicted": [
+       -2,
+       -1,
+       0,
+       0,
+       1
+      ],
+      "solved": true,
+      "seconds": 0.228
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A164496",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      3966724,
+      6580367,
+      10916098,
+      18108619,
+      30040197
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.478
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A165287",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      503,
+      523,
+      547,
+      571,
+      593
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": "((x[t-1] - (x[t-1] % 10)) + 19)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.409
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A165332",
+     "keywords": [
+      "dead"
+     ],
+     "truth": [
+      32,
+      33,
+      34,
+      35,
+      36
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + 1)",
+      "predicted": [
+       31,
+       32,
+       33,
+       34,
+       35
+      ],
+      "solved": false,
+      "seconds": 0.284
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A166974",
+     "keywords": [
+      "nice",
+      "nonn"
+     ],
+     "truth": [
+      2,
+      2,
+      4,
+      6,
+      1
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(2 - (t % 2))",
+      "predicted": [
+       1,
+       2,
+       1,
+       2,
+       1
+      ],
+      "solved": false,
+      "seconds": 0.274
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A167821",
+     "keywords": [
+      "easy",
+      "nonn"
+     ],
+     "truth": [
+      66716028,
+      133582106,
+      267406998,
+      535206832,
+      1071049286
+     ],
+     "genesis": {
+      "status": "validated",
+      "rule": "(((x[t-1] * 3) - x[t-3]) - (x[t-2] + x[t-3]))",
+      "predicted": [
+       66716028,
+       133582106,
+       267406998,
+       535206832,
+       1071049286
+      ],
+      "solved": true,
+      "seconds": 0.208
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": true
+     }
+    },
+    {
+     "id": "A168623",
+     "keywords": [
+      "nonn",
+      "tabl"
+     ],
+     "truth": [
+      135,
+      54,
+      1,
+      1,
+      63
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "1",
+      "predicted": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "solved": false,
+      "seconds": 0.341
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A171565",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      7,
+      3,
+      23,
+      5,
+      2
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "((x[t-2] * (x[t-2] - t)) % 4)",
+      "predicted": [
+       2,
+       3,
+       2,
+       1,
+       2
+      ],
+      "solved": false,
+      "seconds": 0.284
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A171814",
+     "keywords": [
+      "nonn",
+      "tabl"
+     ],
+     "truth": [
+      150,
+      18,
+      1,
+      6435,
+      12012
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.337
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A172359",
+     "keywords": [
+      "nonn",
+      "tabl",
+      "less"
+     ],
+     "truth": [
+      45,
+      9,
+      1,
+      1,
+      25
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "x[t-1]",
+      "predicted": [
+       225,
+       225,
+       225,
+       225,
+       225
+      ],
+      "solved": false,
+      "seconds": 0.316
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A173816",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      136,
+      128,
+      134,
+      136,
+      154
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-2] + 6)",
+      "predicted": [
+       126,
+       134,
+       132,
+       140,
+       138
+      ],
+      "solved": false,
+      "seconds": 0.251
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A173898",
+     "keywords": [
+      "cons",
+      "nonn"
+     ],
+     "truth": [
+      4,
+      2,
+      9,
+      7,
+      1
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": "(t % 10)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.281
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A175610",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      9294582,
+      9717063,
+      10139544,
+      10562025,
+      10984506
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "((x[t-1] - (x[t-1] % 422481)) + 422481)",
+      "predicted": [
+       9294582,
+       9717063,
+       10139544,
+       10562025,
+       10984506
+      ],
+      "solved": true,
+      "seconds": 0.279
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A175773",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      289,
+      374,
+      483,
+      625,
+      808
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(((x[t-1] + x[t-3]) + x[t-4]) - x[t-2])",
+      "predicted": [
+       287,
+       369,
+       477,
+       618,
+       797
+      ],
+      "solved": false,
+      "seconds": 0.324
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A178593",
+     "keywords": [
+      "cons",
+      "nonn"
+     ],
+     "truth": [
+      4,
+      0,
+      2,
+      2,
+      1
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "(9 - (t % 10))",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.279
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A179761",
+     "keywords": [
+      "nonn",
+      "tabf"
+     ],
+     "truth": [
+      1,
+      1,
+      0,
+      1,
+      0
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "x[t-2]",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.253
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A179887",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      214,
+      217,
+      226,
+      230,
+      235
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + 3)",
+      "predicted": [
+       208,
+       211,
+       214,
+       217,
+       220
+      ],
+      "solved": false,
+      "seconds": 0.342
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A182693",
+     "keywords": [
+      "nonn",
+      "base"
+     ],
+     "truth": [
+      0,
+      900,
+      960,
+      0,
+      720
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(106 * (x[t-1] % 2))",
+      "predicted": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "solved": false,
+      "seconds": 0.278
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A182711",
+     "keywords": [
+      "nonn",
+      "tabf"
+     ],
+     "truth": [
+      8,
+      6,
+      2,
+      5,
+      3
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "2",
+      "predicted": [
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "solved": false,
+      "seconds": 0.253
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A183302",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      29,
+      30,
+      31,
+      32,
+      33
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + 1)",
+      "predicted": [
+       29,
+       30,
+       31,
+       32,
+       33
+      ],
+      "solved": true,
+      "seconds": 0.317
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A184656",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      41,
+      43,
+      44,
+      46,
+      48
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-5] + 8)",
+      "predicted": [
+       41,
+       43,
+       44,
+       46,
+       47
+      ],
+      "solved": false,
+      "seconds": 0.276
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A185087",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      631718606,
+      1537737567,
+      3749440151,
+      9156561590,
+      22394270034
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.326
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A187504",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      1169,
+      1329,
+      2498,
+      3366,
+      3828
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + x[t-2])",
+      "predicted": [
+       1330,
+       2198,
+       3528,
+       5726,
+       9254
+      ],
+      "solved": false,
+      "seconds": 0.212
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A188015",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      48,
+      50,
+      51,
+      53,
+      55
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-3] + 5)",
+      "predicted": [
+       47,
+       48,
+       50,
+       52,
+       53
+      ],
+      "solved": false,
+      "seconds": 0.264
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A188981",
+     "keywords": [
+      "nonn",
+      "tabl"
+     ],
+     "truth": [
+      12838276,
+      71865,
+      24,
+      45,
+      640513
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.309
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A189594",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      83926690,
+      178622780,
+      380165386,
+      809106324,
+      1722001443
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.24
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A190507",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      69,
+      72,
+      73,
+      77,
+      80
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-5] + 14)",
+      "predicted": [
+       69,
+       72,
+       76,
+       77,
+       80
+      ],
+      "solved": false,
+      "seconds": 0.207
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A192437",
+     "keywords": [
+      "sign",
+      "tabf",
+      "hard"
+     ],
+     "truth": [
+      3190117800,
+      -1910146160,
+      795862790,
+      -235146480,
+      49715240
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.336
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A195874",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      64,
+      317,
+      28,
+      38,
+      62
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": "((t - (t % 2)) + 6)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.334
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A196845",
+     "keywords": [
+      "nonn",
+      "easy",
+      "tabl"
+     ],
+     "truth": [
+      12154,
+      24552,
+      20160,
+      1,
+      42
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": "((11 * (x[t-1] % 3)) + 1)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.276
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A200630",
+     "keywords": [
+      "nonn",
+      "cons"
+     ],
+     "truth": [
+      4,
+      7,
+      6,
+      5,
+      5
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "((x[t-2] + t) % 4)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.251
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A202189",
+     "keywords": [
+      "sign",
+      "tabl"
+     ],
+     "truth": [
+      210,
+      0,
+      1,
+      -6720,
+      -8736
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "((t % 13) % 2)",
+      "predicted": [
+       0,
+       0,
+       1,
+       0,
+       1
+      ],
+      "solved": false,
+      "seconds": 0.3
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A203298",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      20826,
+      23961,
+      27321,
+      31145,
+      35225
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.377
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A206967",
+     "keywords": [
+      "nonn",
+      "tabl"
+     ],
+     "truth": [
+      480085367,
+      11296321,
+      12793,
+      48694,
+      163660849
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.294
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A210459",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      28544,
+      36794,
+      47184,
+      60185,
+      76736
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.318
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A211067",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      141578,
+      159917,
+      190592,
+      213496,
+      251370
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.432
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A217941",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      153584626,
+      307169622,
+      614343808,
+      1228687618,
+      2457384892
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "(x[t-1] + (x[t-1] + 2))",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.364
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A219521",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      5427784,
+      7237618,
+      9559936,
+      12515745,
+      16249279
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.435
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A222299",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      2484,
+      58,
+      30,
+      32,
+      2484
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] % 154)",
+      "predicted": [
+       32,
+       32,
+       32,
+       32,
+       32
+      ],
+      "solved": false,
+      "seconds": 0.314
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A226690",
+     "keywords": [
+      "nonn",
+      "tabf"
+     ],
+     "truth": [
+      3,
+      4,
+      1,
+      0,
+      1
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "1",
+      "predicted": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "solved": false,
+      "seconds": 0.272
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A227962",
+     "keywords": [
+      "nonn",
+      "tabf"
+     ],
+     "truth": [
+      10,
+      11,
+      2,
+      4,
+      8
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": "(x[t-3] % 3)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.279
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A229269",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      110,
+      111,
+      114,
+      122,
+      123
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + ((4 - x[t-2]) % 8))",
+      "predicted": [
+       107,
+       113,
+       114,
+       117,
+       119
+      ],
+      "solved": false,
+      "seconds": 0.34
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A230112",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      576000,
+      580800,
+      640000,
+      844800,
+      979776
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.392
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A232881",
+     "keywords": [
+      "nonn",
+      "base"
+     ],
+     "truth": [
+      2237,
+      2309,
+      2381,
+      2687,
+      3119
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-2] + 180)",
+      "predicted": [
+       2291,
+       2309,
+       2471,
+       2489,
+       2651
+      ],
+      "solved": false,
+      "seconds": 0.341
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A233034",
+     "keywords": [
+      "sign"
+     ],
+     "truth": [
+      -432,
+      -2346,
+      3540,
+      -801,
+      -4320
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.321
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A239312",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      271,
+      317,
+      376,
+      445,
+      520
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": "(x[t-1] + (x[t-3] % 10))",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.291
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A244896",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      29270220,
+      58540440,
+      113716680,
+      227433360,
+      440389320
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + x[t-1])",
+      "predicted": [
+       29951040,
+       59902080,
+       119804160,
+       239608320,
+       479216640
+      ],
+      "solved": false,
+      "seconds": 0.327
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A245208",
+     "keywords": [
+      "nonn",
+      "base"
+     ],
+     "truth": [
+      11263,
+      11362,
+      11372,
+      11441,
+      11452
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.414
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A246364",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      39,
+      43,
+      42,
+      38,
+      30
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": "((x[t-3] + (t + 1)) % 14)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.295
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A247134",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      6,
+      6,
+      6,
+      6,
+      6
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "x[t-1]",
+      "predicted": [
+       7,
+       7,
+       7,
+       7,
+       7
+      ],
+      "solved": false,
+      "seconds": 0.284
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A248029",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      5,
+      14,
+      1,
+      6,
+      1
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "1",
+      "predicted": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "solved": false,
+      "seconds": 0.3
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A248790",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      16890,
+      17220,
+      18180,
+      18270,
+      18750
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.408
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A248937",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      14,
+      33,
+      8,
+      29,
+      5
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(t + 1)",
+      "predicted": [
+       26,
+       27,
+       28,
+       29,
+       30
+      ],
+      "solved": false,
+      "seconds": 0.263
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A255011",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      2806036,
+      3275800,
+      3810088,
+      4307520,
+      5298768
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.468
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A255193",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      127103,
+      134698,
+      134699,
+      141220,
+      142203
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.477
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A255869",
+     "keywords": [
+      "nonn",
+      "hard"
+     ],
+     "truth": [
+      872,
+      3,
+      92,
+      1,
+      392
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "1",
+      "predicted": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "solved": false,
+      "seconds": 0.322
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A257441",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      175286,
+      256889,
+      376484,
+      551759,
+      808637
+     ],
+     "genesis": {
+      "status": "validated",
+      "rule": "((x[t-1] + x[t-3]) + -11)",
+      "predicted": [
+       175286,
+       256889,
+       376484,
+       551759,
+       808637
+      ],
+      "solved": true,
+      "seconds": 0.259
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A257538",
+     "keywords": [
+      "nonn",
+      "mult"
+     ],
+     "truth": [
+      2319,
+      1331,
+      747,
+      23563,
+      4191
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.363
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A258435",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      141793,
+      143263,
+      190573,
+      208393,
+      230929
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.475
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A261304",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      36,
+      35,
+      34,
+      33,
+      32
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "((x[t-1] + -1) % 60)",
+      "predicted": [
+       36,
+       35,
+       34,
+       33,
+       32
+      ],
+      "solved": true,
+      "seconds": 0.2
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A263776",
+     "keywords": [
+      "nonn",
+      "tabf"
+     ],
+     "truth": [
+      352,
+      140,
+      42,
+      9,
+      1
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.305
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A266227",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "genesis": {
+      "status": "validated",
+      "rule": "x[t-1]",
+      "predicted": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "solved": true,
+      "seconds": 0.179
+     },
+     "baselines": {
+      "repeat_last": true,
+      "differences": true,
+      "linear_recurrence": true
+     }
+    },
+    {
+     "id": "A266470",
+     "keywords": [
+      "nonn",
+      "tabl"
+     ],
+     "truth": [
+      67,
+      29,
+      8,
+      2,
+      9
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-2] + (t % 3))",
+      "predicted": [
+       29,
+       68,
+       29,
+       69,
+       31
+      ],
+      "solved": false,
+      "seconds": 0.274
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A269521",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      300412927,
+      387155903,
+      473154943,
+      539527199,
+      760401839
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.425
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A271367",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      229,
+      251,
+      257,
+      281,
+      283
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-3] + 30)",
+      "predicted": [
+       229,
+       253,
+       257,
+       259,
+       283
+      ],
+      "solved": false,
+      "seconds": 0.325
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A272074",
+     "keywords": [
+      "nonn",
+      "less"
+     ],
+     "truth": [
+      34,
+      35,
+      37,
+      43,
+      44
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + 1)",
+      "predicted": [
+       33,
+       34,
+       35,
+       36,
+       37
+      ],
+      "solved": false,
+      "seconds": 0.187
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A272880",
+     "keywords": [
+      "nonn",
+      "changed"
+     ],
+     "truth": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "1",
+      "predicted": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "solved": true,
+      "seconds": 0.256
+     },
+     "baselines": {
+      "repeat_last": true,
+      "differences": true,
+      "linear_recurrence": true
+     }
+    },
+    {
+     "id": "A273037",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      59,
+      59,
+      59,
+      59,
+      107
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "x[t-1]",
+      "predicted": [
+       59,
+       59,
+       59,
+       59,
+       59
+      ],
+      "solved": false,
+      "seconds": 0.267
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A273459",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      1367858,
+      1407842,
+      1414562,
+      1468898,
+      1659842
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.488
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A273972",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      35652128,
+      71304256,
+      134744072,
+      269488144,
+      572662306
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(((x[t-1] * 2) + (x[t-3] * 8)) - (x[t-2] * 4))",
+      "predicted": [
+       35790848,
+       71581696,
+       134219776,
+       268439552,
+       572653568
+      ],
+      "solved": false,
+      "seconds": 0.266
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A278404",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      4036993,
+      4570438,
+      4552391,
+      7879282,
+      4417843
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.422
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A278666",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      52778324,
+      108352852,
+      206918996,
+      408245588,
+      844453204
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "((x[t-4] * 16) + 20)",
+      "predicted": [
+       52778324,
+       108352852,
+       206918996,
+       408245588,
+       844453204
+      ],
+      "solved": true,
+      "seconds": 0.337
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A279794",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      2,
+      3,
+      2,
+      2,
+      2
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "x[t-1]",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.243
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A280339",
+     "keywords": [
+      "sign"
+     ],
+     "truth": [
+      270,
+      11,
+      -130,
+      37,
+      -360
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.274
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A284069",
+     "keywords": [
+      "nonn",
+      "base"
+     ],
+     "truth": [
+      9998,
+      88888,
+      88889,
+      88898,
+      88899
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": "(x[t-2] + 10)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.372
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A286677",
+     "keywords": [
+      "nonn",
+      "frac"
+     ],
+     "truth": [
+      123921,
+      389951,
+      117046,
+      741068,
+      33424
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(t + 3)",
+      "predicted": [
+       28,
+       29,
+       30,
+       31,
+       32
+      ],
+      "solved": false,
+      "seconds": 0.27
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A287770",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      33,
+      34,
+      35,
+      37,
+      38
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-4] + 5)",
+      "predicted": [
+       33,
+       34,
+       35,
+       36,
+       38
+      ],
+      "solved": false,
+      "seconds": 0.294
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A289094",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      643,
+      10241,
+      1095,
+      28209,
+      3879
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": "(x[t-2] + (x[t-2] + (x[t-1] % 4)))",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.3
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A289432",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      849,
+      1185,
+      1655,
+      2312,
+      3231
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + x[t-4])",
+      "predicted": [
+       830,
+       1141,
+       1576,
+       2184,
+       3014
+      ],
+      "solved": false,
+      "seconds": 0.288
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A289866",
+     "keywords": [
+      "nonn",
+      "base"
+     ],
+     "truth": [
+      1487,
+      1499,
+      1523,
+      1571,
+      1601
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + 6)",
+      "predicted": [
+       1445,
+       1451,
+       1457,
+       1463,
+       1469
+      ],
+      "solved": false,
+      "seconds": 0.341
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A291093",
+     "keywords": [
+      "nonn",
+      "frac",
+      "base"
+     ],
+     "truth": [
+      39,
+      49,
+      98,
+      99,
+      101
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "(11 + (x[t-1] % 10))",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.405
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A291316",
+     "keywords": [
+      "sign"
+     ],
+     "truth": [
+      1,
+      1,
+      2,
+      -2,
+      2
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": "2",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.259
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A292658",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      56,
+      58,
+      60,
+      62,
+      65
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(((x[t-3] + x[t-4]) - x[t-1]) + 13)",
+      "predicted": [
+       55,
+       58,
+       60,
+       62,
+       64
+      ],
+      "solved": false,
+      "seconds": 0.212
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A298108",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      37,
+      39,
+      41,
+      42,
+      44
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "((x[t-1] + (t % 2)) + 1)",
+      "predicted": [
+       38,
+       39,
+       41,
+       42,
+       44
+      ],
+      "solved": false,
+      "seconds": 0.375
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A299561",
+     "keywords": [
+      "nonn",
+      "tabl"
+     ],
+     "truth": [
+      21,
+      65,
+      1,
+      1,
+      130
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "1",
+      "predicted": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "solved": false,
+      "seconds": 0.289
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A300647",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      2,
+      1514,
+      2,
+      2,
+      42
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "2",
+      "predicted": [
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "solved": false,
+      "seconds": 0.272
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A301196",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      1081,
+      1162,
+      1260,
+      1362,
+      1449
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.425
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A301343",
+     "keywords": [
+      "nonn",
+      "tabl"
+     ],
+     "truth": [
+      1,
+      1,
+      0,
+      1,
+      3
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "1",
+      "predicted": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "solved": false,
+      "seconds": 0.244
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A301567",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      3,
+      10,
+      11,
+      4,
+      0
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "x[t-5]",
+      "predicted": [
+       2,
+       7,
+       7,
+       2,
+       0
+      ],
+      "solved": false,
+      "seconds": 0.231
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A303373",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      1332,
+      1395,
+      1458,
+      1729,
+      1792
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.366
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A303916",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      2148120,
+      2604420,
+      3135132,
+      3749004,
+      4455444
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.402
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A305973",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      4,
+      2,
+      4,
+      4,
+      2
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "2",
+      "predicted": [
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "solved": false,
+      "seconds": 0.274
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A307640",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      1953792,
+      103968,
+      24128,
+      2739920699392,
+      30096
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.413
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A310341",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      108,
+      110,
+      116,
+      120,
+      124
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-2] + 8)",
+      "predicted": [
+       108,
+       110,
+       116,
+       118,
+       124
+      ],
+      "solved": false,
+      "seconds": 0.277
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A311023",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      91,
+      96,
+      98,
+      102,
+      103
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(((x[t-1] + x[t-5]) - x[t-4]) + 7)",
+      "predicted": [
+       90,
+       95,
+       97,
+       101,
+       103
+      ],
+      "solved": false,
+      "seconds": 0.329
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A311373",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      104,
+      108,
+      118,
+      120,
+      126
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-2] + 8)",
+      "predicted": [
+       110,
+       108,
+       118,
+       116,
+       126
+      ],
+      "solved": false,
+      "seconds": 0.288
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A311829",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      104,
+      112,
+      116,
+      123,
+      124
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-2] + 8)",
+      "predicted": [
+       106,
+       112,
+       114,
+       120,
+       122
+      ],
+      "solved": false,
+      "seconds": 0.215
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A312481",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      118,
+      114,
+      118,
+      122,
+      127
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-2] + 8)",
+      "predicted": [
+       102,
+       120,
+       110,
+       128,
+       118
+      ],
+      "solved": false,
+      "seconds": 0.236
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A313348",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      131,
+      139,
+      144,
+      154,
+      160
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + 6)",
+      "predicted": [
+       138,
+       144,
+       150,
+       156,
+       162
+      ],
+      "solved": false,
+      "seconds": 0.308
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A313815",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      140,
+      142,
+      150,
+      157,
+      160
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "((x[t-3] - (x[t-2] % 2)) + 17)",
+      "predicted": [
+       139,
+       144,
+       148,
+       156,
+       161
+      ],
+      "solved": false,
+      "seconds": 0.364
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A318388",
+     "keywords": [
+      "sign",
+      "look"
+     ],
+     "truth": [
+      63,
+      -36,
+      147,
+      -118,
+      -187
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "(t + (1 - x[t-1]))",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.235
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A318586",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      1,
+      4,
+      5,
+      1,
+      5
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "x[t-4]",
+      "predicted": [
+       2,
+       1,
+       5,
+       2,
+       2
+      ],
+      "solved": false,
+      "seconds": 0.247
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A319131",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      30,
+      9,
+      29,
+      29,
+      40
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(t + 1)",
+      "predicted": [
+       26,
+       27,
+       28,
+       29,
+       30
+      ],
+      "solved": false,
+      "seconds": 0.284
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A319534",
+     "keywords": [
+      "nonn",
+      "mult"
+     ],
+     "truth": [
+      10,
+      9,
+      8,
+      26,
+      2
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "4",
+      "predicted": [
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "solved": false,
+      "seconds": 0.276
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A323055",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      98,
+      99,
+      104,
+      108,
+      112
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "((x[t-1] - (x[t-1] % 4)) + 4)",
+      "predicted": [
+       100,
+       104,
+       108,
+       112,
+       116
+      ],
+      "solved": false,
+      "seconds": 0.252
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A323163",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      1,
+      1,
+      2,
+      1,
+      1
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "1",
+      "predicted": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "solved": false,
+      "seconds": 0.227
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A324177",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      288,
+      300,
+      324,
+      351,
+      364
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": "(x[t-1] + (t - 1))",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.308
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A325468",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      89,
+      88,
+      111,
+      119,
+      150
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-2] + 1)",
+      "predicted": [
+       73,
+       67,
+       74,
+       68,
+       75
+      ],
+      "solved": false,
+      "seconds": 0.232
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A326147",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      2,
+      2,
+      26,
+      28,
+      4
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "t",
+      "predicted": [
+       25,
+       26,
+       27,
+       28,
+       29
+      ],
+      "solved": false,
+      "seconds": 0.284
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A326319",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      15803,
+      15959,
+      16019,
+      16201,
+      16241
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.479
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A326659",
+     "keywords": [
+      "nonn",
+      "tabl"
+     ],
+     "truth": [
+      10440,
+      4320,
+      720,
+      1,
+      13699
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": "((-5 - (x[t-1] * t)) % 3)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.292
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A326797",
+     "keywords": [
+      "sign",
+      "tabl",
+      "look"
+     ],
+     "truth": [
+      7702695,
+      -28314,
+      13,
+      -1,
+      15015
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.297
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A327753",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      439,
+      449,
+      479,
+      499,
+      509
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "((x[t-1] + (x[t-1] % 15)) + 6)",
+      "predicted": [
+       439,
+       449,
+       469,
+       479,
+       499
+      ],
+      "solved": false,
+      "seconds": 0.329
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A328249",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      677,
+      692,
+      702,
+      730,
+      736
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.501
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A328680",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "x[t-2]",
+      "predicted": [
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "solved": true,
+      "seconds": 0.209
+     },
+     "baselines": {
+      "repeat_last": true,
+      "differences": true,
+      "linear_recurrence": true
+     }
+    },
+    {
+     "id": "A330123",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      71,
+      75,
+      77,
+      79,
+      84
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "((x[t-1] + (x[t-1] % 2)) + 1)",
+      "predicted": [
+       71,
+       73,
+       75,
+       77,
+       79
+      ],
+      "solved": false,
+      "seconds": 0.23
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A330466",
+     "keywords": [
+      "nonn",
+      "tabf"
+     ],
+     "truth": [
+      1,
+      0,
+      0,
+      1,
+      2
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "1",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.252
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A330949",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      169,
+      171,
+      175,
+      183,
+      185
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-2] + 14)",
+      "predicted": [
+       173,
+       175,
+       187,
+       189,
+       201
+      ],
+      "solved": false,
+      "seconds": 0.263
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A333035",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      3337781,
+      3888917,
+      4505277,
+      5191557,
+      5952313
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.477
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A333769",
+     "keywords": [
+      "nonn",
+      "tabf"
+     ],
+     "truth": [
+      1,
+      1,
+      1,
+      1,
+      2
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "1",
+      "predicted": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "solved": false,
+      "seconds": 0.246
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A333832",
+     "keywords": [
+      "base",
+      "nonn",
+      "fini",
+      "tabf",
+      "look"
+     ],
+     "truth": [
+      14,
+      25,
+      36,
+      78,
+      90
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + (x[t-1] - x[t-2]))",
+      "predicted": [
+       80,
+       91,
+       102,
+       113,
+       124
+      ],
+      "solved": false,
+      "seconds": 0.27
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A334985",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      7098,
+      29160,
+      32928,
+      870,
+      405000
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.452
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A335959",
+     "keywords": [
+      "nonn",
+      "cons"
+     ],
+     "truth": [
+      4,
+      2,
+      7,
+      8,
+      6
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": "(x[t-2] % 2)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.279
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A338101",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      6,
+      2,
+      4,
+      10,
+      2
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-3] % 3)",
+      "predicted": [
+       0,
+       2,
+       0,
+       0,
+       2
+      ],
+      "solved": false,
+      "seconds": 0.26
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A339153",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      11020414,
+      24068945,
+      52685541,
+      115555511,
+      253933732
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.291
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A339427",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      441192,
+      779422,
+      1376752,
+      2431772,
+      4295678
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.3
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A339721",
+     "keywords": [
+      "sign"
+     ],
+     "truth": [
+      30,
+      -26,
+      -60,
+      -6,
+      -114
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "((36 * (t % 2)) + -6)",
+      "predicted": [
+       30,
+       -6,
+       30,
+       -6,
+       30
+      ],
+      "solved": false,
+      "seconds": 0.26
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A341307",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      8,
+      9,
+      9,
+      10,
+      10
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "(x[t-2] + (x[t-3] % 2))",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.286
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A341937",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      329627,
+      419927,
+      437113,
+      472133,
+      606997
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.435
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A343409",
+     "keywords": [
+      "nonn",
+      "easy",
+      "changed"
+     ],
+     "truth": [
+      210,
+      216,
+      231,
+      253,
+      276
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "((x[t-1] + (x[t-1] - x[t-2])) + 1)",
+      "predicted": [
+       219,
+       235,
+       252,
+       270,
+       289
+      ],
+      "solved": false,
+      "seconds": 0.342
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A344009",
+     "keywords": [
+      "nonn",
+      "tabl"
+     ],
+     "truth": [
+      29,
+      31,
+      39,
+      22,
+      24
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "t",
+      "predicted": [
+       25,
+       26,
+       27,
+       28,
+       29
+      ],
+      "solved": false,
+      "seconds": 0.274
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A345012",
+     "keywords": [
+      "base",
+      "nonn"
+     ],
+     "truth": [
+      44,
+      30,
+      46,
+      48,
+      13
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-2] + 1)",
+      "predicted": [
+       30,
+       42,
+       31,
+       43,
+       32
+      ],
+      "solved": false,
+      "seconds": 0.268
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A345266",
+     "keywords": [
+      "nonn",
+      "look",
+      "changed"
+     ],
+     "truth": [
+      2,
+      3,
+      3,
+      1,
+      3
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "2",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.191
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A346759",
+     "keywords": [
+      "nonn",
+      "look"
+     ],
+     "truth": [
+      212,
+      204,
+      262,
+      210,
+      324
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "((x[t-2] - (x[t-2] % 10)) + 12)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.288
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A346825",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      2666901,
+      3342939,
+      4170146,
+      5178386,
+      6402733
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.434
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A347787",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      472,
+      490,
+      504,
+      532,
+      544
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.333
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A347792",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      39,
+      41,
+      42,
+      44,
+      46
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-2] + 3)",
+      "predicted": [
+       39,
+       41,
+       42,
+       44,
+       45
+      ],
+      "solved": false,
+      "seconds": 0.276
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A348334",
+     "keywords": [
+      "nonn",
+      "walk",
+      "tabl"
+     ],
+     "truth": [
+      36,
+      12,
+      4,
+      8748,
+      2916
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "((x[t-1] - (x[t-1] * 325)) % 973)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.37
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A349320",
+     "keywords": [
+      "sign"
+     ],
+     "truth": [
+      10,
+      9,
+      9,
+      8,
+      7
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-3] + 2)",
+      "predicted": [
+       12,
+       13,
+       13,
+       14,
+       15
+      ],
+      "solved": false,
+      "seconds": 0.29
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A349621",
+     "keywords": [
+      "sign"
+     ],
+     "truth": [
+      -2,
+      3,
+      -3,
+      1,
+      3
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "1",
+      "predicted": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "solved": false,
+      "seconds": 0.176
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A351572",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      0,
+      0,
+      4,
+      0,
+      0
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "0",
+      "predicted": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "solved": false,
+      "seconds": 0.316
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A353020",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      74,
+      75,
+      76,
+      77,
+      78
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + 1)",
+      "predicted": [
+       74,
+       75,
+       76,
+       77,
+       78
+      ],
+      "solved": true,
+      "seconds": 0.335
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A353032",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      0,
+      10871232294189453124,
+      532899,
+      0,
+      0
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "0",
+      "predicted": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "solved": false,
+      "seconds": 0.397
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A358694",
+     "keywords": [
+      "nonn",
+      "tabl"
+     ],
+     "truth": [
+      101,
+      16,
+      1,
+      0,
+      5040
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "((x[t-1] + -4) % 3)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.302
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A359198",
+     "keywords": [
+      "nonn",
+      "easy",
+      "changed"
+     ],
+     "truth": [
+      133,
+      139,
+      141,
+      143,
+      145
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "(x[t-1] + 2)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.305
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A359233",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      1,
+      1,
+      1,
+      4,
+      1
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "1",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.249
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A359283",
+     "keywords": [
+      "nonn",
+      "cons",
+      "easy"
+     ],
+     "truth": [
+      2,
+      8,
+      5,
+      8,
+      8
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "(x[t-2] % 2)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.265
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A360434",
+     "keywords": [
+      "nonn",
+      "base"
+     ],
+     "truth": [
+      25,
+      34,
+      36,
+      35,
+      37
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "t",
+      "predicted": [
+       25,
+       26,
+       27,
+       28,
+       29
+      ],
+      "solved": false,
+      "seconds": 0.288
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A361323",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      62,
+      50,
+      36,
+      40,
+      16
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": "((x[t-3] % 16) + ((x[t-2] + x[t-3]) % 9))",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.311
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A363228",
+     "keywords": [
+      "nonn",
+      "easy",
+      "mult"
+     ],
+     "truth": [
+      2,
+      1,
+      2,
+      1,
+      2
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "x[t-2]",
+      "predicted": [
+       3,
+       1,
+       3,
+       1,
+       3
+      ],
+      "solved": false,
+      "seconds": 0.196
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A363966",
+     "keywords": [
+      "nonn",
+      "cons"
+     ],
+     "truth": [
+      4,
+      3,
+      6,
+      3,
+      4
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "(t % 3)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.291
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A366141",
+     "keywords": [
+      "nonn",
+      "tabl"
+     ],
+     "truth": [
+      58514700,
+      23128233,
+      3781503,
+      1138779265,
+      8051910805
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.29
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A366320",
+     "keywords": [
+      "nonn",
+      "tabf"
+     ],
+     "truth": [
+      17,
+      17,
+      20,
+      20,
+      24
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "x[t-1]",
+      "predicted": [
+       9,
+       9,
+       9,
+       9,
+       9
+      ],
+      "solved": false,
+      "seconds": 0.269
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A366808",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      4,
+      16,
+      16,
+      16,
+      8
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "x[t-3]",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.244
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A368737",
+     "keywords": [
+      "nonn",
+      "mult",
+      "easy"
+     ],
+     "truth": [
+      75,
+      189,
+      104,
+      57,
+      243
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(t + (t + 1))",
+      "predicted": [
+       51,
+       53,
+       55,
+       57,
+       59
+      ],
+      "solved": false,
+      "seconds": 0.322
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A369138",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      57,
+      61,
+      63,
+      66,
+      67
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + 1)",
+      "predicted": [
+       55,
+       56,
+       57,
+       58,
+       59
+      ],
+      "solved": false,
+      "seconds": 0.33
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A371955",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      810,
+      840,
+      900,
+      972,
+      1000
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.452
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A373353",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      16500577556487,
+      99166469633984,
+      612564931889099,
+      3885636053023492,
+      25288452931575498
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": "((x[t-1] + t) + (x[t-2] * (t - 4)))",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.328
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A378106",
+     "keywords": [
+      "nonn",
+      "base"
+     ],
+     "truth": [
+      15,
+      30,
+      60,
+      120,
+      240
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "((x[t-1] + x[t-1]) % 183)",
+      "predicted": [
+       137,
+       91,
+       182,
+       181,
+       179
+      ],
+      "solved": false,
+      "seconds": 0.196
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A379162",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      1790,
+      1834,
+      1902,
+      1946,
+      2054
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.406
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A379291",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      171,
+      173,
+      177,
+      179,
+      183
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(x[t-1] + 2)",
+      "predicted": [
+       163,
+       165,
+       167,
+       169,
+       171
+      ],
+      "solved": false,
+      "seconds": 0.319
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A379704",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      2,
+      4,
+      1,
+      2,
+      1
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "x[t-4]",
+      "predicted": [
+       1,
+       4,
+       1,
+       2,
+       1
+      ],
+      "solved": false,
+      "seconds": 0.198
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A381493",
+     "keywords": [
+      "nonn",
+      "base"
+     ],
+     "truth": [
+      601,
+      237,
+      2593,
+      29,
+      233
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.412
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A384239",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      2,
+      1,
+      3,
+      2,
+      6
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "1",
+      "predicted": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "solved": false,
+      "seconds": 0.256
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A386071",
+     "keywords": [
+      "nonn",
+      "base",
+      "easy"
+     ],
+     "truth": [
+      40949,
+      44059,
+      44449,
+      44549,
+      44909
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": "((x[t-1] - (x[t-1] % 100)) + 99)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.379
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A386745",
+     "keywords": [
+      "nonn",
+      "mult",
+      "easy"
+     ],
+     "truth": [
+      406875,
+      574600,
+      597780,
+      823200,
+      708122
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.478
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A388220",
+     "keywords": [
+      "nonn",
+      "cons"
+     ],
+     "truth": [
+      6,
+      6,
+      0,
+      9,
+      6
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "5",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.273
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A388826",
+     "keywords": [
+      "nonn",
+      "cons"
+     ],
+     "truth": [
+      2,
+      8,
+      7,
+      2,
+      3
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "(9 - x[t-2])",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.272
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A391186",
+     "keywords": [
+      "nonn",
+      "mult",
+      "easy"
+     ],
+     "truth": [
+      2,
+      27,
+      4,
+      1,
+      6
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "(t + 1)",
+      "predicted": [
+       26,
+       27,
+       28,
+       29,
+       30
+      ],
+      "solved": false,
+      "seconds": 0.247
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A391280",
+     "keywords": [
+      "easy",
+      "nonn",
+      "tabl"
+     ],
+     "truth": [
+      1,
+      1,
+      1,
+      4,
+      2
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "1",
+      "predicted": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "solved": false,
+      "seconds": 0.203
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A391866",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      6762,
+      7050,
+      7942,
+      7950,
+      8526
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.388
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A392423",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      149769,
+      164025,
+      178929,
+      180625,
+      210681
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.475
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A392844",
+     "keywords": [
+      "nonn",
+      "easy"
+     ],
+     "truth": [
+      140301,
+      157145,
+      175285,
+      194769,
+      215645
+     ],
+     "genesis": {
+      "status": "validated",
+      "rule": "((x[t-2] + ((t * t) * 48)) + -8)",
+      "predicted": [
+       140301,
+       157145,
+       175285,
+       194769,
+       215645
+      ],
+      "solved": true,
+      "seconds": 0.217
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": true,
+      "linear_recurrence": true
+     }
+    },
+    {
+     "id": "A393435",
+     "keywords": [
+      "sign",
+      "base"
+     ],
+     "truth": [
+      -1,
+      1,
+      -1,
+      -1,
+      -1
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "-1",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.221
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A394561",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      1,
+      2,
+      2,
+      0,
+      1
+     ],
+     "genesis": {
+      "status": "unknown",
+      "rule": "(t % 5)",
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.225
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A396335",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      2248117,
+      2340721,
+      2490997,
+      2568389,
+      2813249
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.401
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A397961",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      3769545810,
+      9639818556,
+      24619129243,
+      62798209003,
+      160005557801
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.296
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A400021",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      2783,
+      1074,
+      3493,
+      344,
+      5475
+     ],
+     "genesis": {
+      "status": "unpredictable",
+      "rule": null,
+      "predicted": [],
+      "solved": false,
+      "seconds": 0.425
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    },
+    {
+     "id": "A400850",
+     "keywords": [
+      "nonn"
+     ],
+     "truth": [
+      2960,
+      3120,
+      3249,
+      3280,
+      3440
+     ],
+     "genesis": {
+      "status": "candidate",
+      "rule": "((x[t-1] + ((1505 - x[t-1]) % 160)) + 15)",
+      "predicted": [
+       2800,
+       2960,
+       3120,
+       3280,
+       3440
+      ],
+      "solved": false,
+      "seconds": 0.413
+     },
+     "baselines": {
+      "repeat_last": false,
+      "differences": false,
+      "linear_recurrence": false
+     }
+    }
+   ],
+   "summary": {
+    "genesis": {
+     "solved": 26,
+     "of": 305,
+     "rate": 0.0852
+    },
+    "baselines": {
+     "repeat_last": {
+      "solved": 4,
+      "of": 305,
+      "rate": 0.0131
+     },
+     "differences": {
+      "solved": 6,
+      "of": 305,
+      "rate": 0.0197
+     },
+     "linear_recurrence": {
+      "solved": 11,
+      "of": 305,
+      "rate": 0.0361
+     }
+    },
+    "genesis_status": {
+     "unpredictable": 104,
+     "unknown": 42,
+     "validated": 13,
+     "candidate": 146
+    },
+    "genesis_only": 15,
+    "baselines_only": 0,
+    "genesis_on_easy": {
+     "solved": 15,
+     "of": 77,
+     "rate": 0.1948
+    },
+    "genesis_on_nice": {
+     "solved": 1,
+     "of": 11,
+     "rate": 0.0909
+    },
+    "genesis_on_hard": {
+     "solved": 0,
+     "of": 2,
+     "rate": 0.0
+    }
+   },
+   "dataset": {
+    "path": "~/.genesis/bench/oeisdata",
+    "commit": "faa633fea89877e0ae9f325dad0f9609bc33431e",
+    "licence": "CC BY-SA 4.0 (OEIS Foundation)"
+   }
+  }
+ }
+}

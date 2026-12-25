@@ -67,3 +67,57 @@ Branche `eval/01-public-bench`, posée sur `main`. Rapports complets :
    corriger, avant même d'élargir le langage.
 3. **ARC et bAbI donnent le point zéro.** Les scores de ces deux suites montreront l'effet du lecteur de prose et
    du module de grilles du plan.
+
+## Étape 2 : sources exactes et récurrences plus longues (26 décembre 2026)
+
+Branche `eval/02-validation`, posée sur `eval/01-public-bench`. Rapports :
+[`eval-2026-12-26.json`](../results/eval-2026-12-26.json) et
+[`eval-2026-12-26-shown25.json`](../results/eval-2026-12-26-shown25.json).
+
+**Ce qui a changé.**
+
+- **Validation sur une source exacte.** Une suite tapée par une personne ou publiée n'est jamais corrompue : une
+  règle qui rate un de ses termes est fausse, pas bruitée. Sur une telle source (`InductionConfig.exact_source`,
+  activé pour les suites du chat et donc du banc), une règle n'est validée que si tous ses ratés tombent dans le
+  premier tiers des observations, car beaucoup de suites publiées commencent par quelques termes irréguliers.
+  Les règles restent proposées, notées et utilisées pour prédire comme avant.
+- **Récurrences plus longues.** Sur une source exacte, le solveur linéaire voit aussi `x[t-4]` et `x[t-5]`, avec
+  des coefficients jusqu'à 256 (par exemple 10ⁿ − 5ⁿ = 15·a(n−1) − 50·a(n−2)). La recherche énumérée ne change
+  pas. Le choix est gardé avec l'état de chaque règle, donc il survit à un redémarrage.
+- **Rien ne change pour les flux qui peuvent être corrompus.** Les mondes de `docs/RESULTS.md` gardent leurs
+  réglages : la version rapide de `genesis benchmark` (graines 100 à 109) donne des résultats identiques avant et
+  après, hors temps de calcul.
+
+| Mesure (échantillon de test, graine 2026) | Avant | Après |
+|---|---:|---:|
+| Suites prédites, 14 termes montrés | 32/410 (7,8 %) | **37/410 (9,0 %)** |
+| Suites prédites, mot-clé `easy` | 24/115 | **29/115** |
+| Règles validées qui prédisent juste, 14 termes | 23/39 (59 %) | **21/22 (95 %)** |
+| Suites prédites, 25 termes montrés | 24/305 | **26/305** |
+| Règles validées qui prédisent juste, 25 termes | 17/49 (35 %) | **13/13 (100 %)** |
+| Suites que seul un témoin résout | 2 | **0** |
+
+Le temps reste sous 0,6 s par suite. La seule règle validée encore fausse, `2 − x[t-2]` sur A330466, colle à
+tous les termes montrés : un préfixe fini ne force pas la suite.
+
+**Méthode.** Chaque réglage a été choisi sur un échantillon de développement séparé (500 autres suites, graine 7,
+aucune en commun avec le test), puis l'échantillon de test n'a servi qu'à la mesure finale. Sur le développement,
+les suites prédites passent de 31/398 à 40/398, et les règles validées justes de 28/51 à 27/31.
+
+**Essayé et écarté, sur le développement.**
+
+| Piste | Suites prédites (développement) | Décision |
+|---|---:|---|
+| Validation exacte seule | 31 | gardée (précision) |
+| + `x[t-4]`, `x[t-5]` pour le solveur linéaire | 37 | gardée |
+| + coefficients jusqu'à 256 | **40** | gardée |
+| + 5 termes linéaires au lieu de 4 | 37 | écartée |
+| Retards jusqu'à `x[t-7]` au lieu de `x[t-5]` | 37 | écartée : moins d'observations utilisables |
+| Conditions `si … alors … sinon` sur les suites | 31 | écartée : aucun gain, validations moins sûres |
+| Somme des termes précédents comme variable | +0 (estimé hors de Genesis) | écartée |
+| Division entière (formes `⌊p(n)/d⌋`, `a(n−1) + ⌊(n+c)/d⌋`) | +1 (estimé hors de Genesis) | écartée |
+
+La division et le test de divisibilité ne sont pas ajoutés : le gain estimé est d'une suite sur 398, et un
+nouvel opérateur change le manifeste inné, donc toute mémoire déjà créée refuserait de démarrer (« innate
+manifest changed since birth ») sans un chemin de mise à niveau dédié. Les suites encore ratées demandent surtout
+des boucles (nombres premiers, diviseurs), des chiffres (mot-clé `base`) ou la lecture de triangles (`tabl`).
