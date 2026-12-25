@@ -1,5 +1,5 @@
 """Command line: ``python -m genesis {init,start,demo,benchmark,vision,grounded,inspect,improve,approve,rollback,
-dashboard,chat}``
+dashboard,chat,eval}``
 and administration: ``python -m genesis {admin,audit,corpus,lm}`` (see :mod:`genesis.cli_admin`)."""
 
 from __future__ import annotations
@@ -124,9 +124,14 @@ def main(argv=None) -> int:
     ch.add_argument("--terminal", action="store_true", help="chat in the terminal instead of the browser")
     ch.add_argument("--allow-host", action="append", default=[], help="extra accepted Host header (repeatable)")
     ch.add_argument("--admin-pub", help="expected admin public key (file or hex); refuse to start otherwise")
+    from .bench.run import add_parser as add_eval_parser
+    add_eval_parser(sub)
     from .cli_admin import add_parsers, run as run_admin
     add_parsers(sub)
     args = ap.parse_args(argv)
+    if args.cmd == "eval":
+        from .bench.run import main as run_eval
+        return run_eval(args)
     if args.cmd in ("admin", "audit", "corpus", "lm"):
         return run_admin(args)
     if getattr(args, "db", None) and args.cmd in ("improve", "approve", "rollback", "dashboard") \

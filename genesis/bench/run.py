@@ -1,0 +1,107 @@
+"""``python -m genesis eval``: fetch the public test sets, run the suites, write one report per run."""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+
+from . import arc, babi, oeis, sources
+from .common import environment, git_commit
+
+SUITES = ("oeis", "arc", "babi")
+
+
+def _paths(root: str) -> dict:
+    return {"oeis": os.path.join(root, "oeisdata"), "arc": os.path.join(root, "ARC-AGI"),
+            "babi": os.path.join(root, "babi", "tasks_1-20_v1-2")}
+
+
+def run_suites(root: str, suites=SUITES, workers: int = 1, oeis_n: int = 500, seed: int = 2026,
+               shown: int = oeis.SHOWN, babi_questions: int = 100, timeout: float = 60.0,
+               quiet: bool = False) -> dict:
+    paths = _paths(root)
+
+    def progress(done, total, res):
+        if not quiet and (done == total or done % 25 == 0):
+            print(f"  {done}/{total}", file=sys.stderr, flush=True)
+
+    report = {"environment": environment(), "suites": {}}
+    for s in suites:
+        p = paths[s]
+        if not os.path.isdir(p):
+            report["suites"][s] = {"status": "missing", "hint": f"python -m genesis eval fetch --suite {s}"}
+            continue
+        if not quiet:
+            print(f"{s} …", file=sys.stderr, flush=True)
+        if s == "oeis":
+            res = oeis.run(p, n=oeis_n, seed=seed, shown=shown, timeout=timeout, workers=workers,
+                           progress=progress)
+        elif s == "arc":
+            res = arc.run(p)
+        else:
+            res = babi.run(p, questions_per_task=babi_questions, timeout=2 * timeout, workers=workers,
+                           progress=progress)
+        res["dataset"] = {"path": p, "commit": git_commit(p), "licence": sources.SOURCES[s]["licence"]}
+        report["suites"][s] = res
+    return report
+
+
+def summary_lines(report: dict) -> list:
+    """A short human summary; the JSON report keeps every item."""
+    lines = []
+    for name, res in report["suites"].items():
+        if res.get("status") == "missing":
+            lines.append(f"{name}: data missing ({res['hint']})")
+            continue
+        s = res["summary"]
+        if name == "oeis":
+            g = s["genesis"]
+            base = ", ".join(f"{b} {v['solved']}" for b, v in s["baselines"].items())
+            lines.append(f"oeis: GENESIS {g['solved']}/{g['of']} sequences, next {res['asked']} terms exact "
+                         f"after {res['shown']} shown (baselines: {base})")
+        elif name == "arc":
+            g = s["genesis"]
+            base = ", ".join(f"{b} {v['solved']}" for b, v in s["baselines"].items())
+            lines.append(f"arc-agi-1 ({res['split']}): GENESIS {g['solved']}/{g['of']} [{g['status']}] "
+                         f"(baselines: {base})")
+        else:
+            lines.append(f"babi: GENESIS {s['genesis_correct']}/{s['questions']} correct, "
+                         f"{s['genesis_answered']} answered (majority baseline {s['majority_correct']})")
+    return lines
+
+
+def add_parser(sub) -> None:
+    ev = sub.add_parser("eval", help="public benchmarks (OEIS, ARC-AGI-1, bAbI): fetch the data, then run")
+    esub = ev.add_subparsers(dest="eval_cmd", required=True)
+    f = esub.add_parser("fetch", help="download the test sets from their official sources")
+    f.add_argument("--data", default=sources.DEFAULT_DIR)
+    f.add_argument("--suite", default="all", choices=("all",) + SUITES)
+    f.add_argument("--oeis-n", type=int, default=500)
+    f.add_argument("--seed", type=int, default=2026)
+    f.add_argument("--babi-archive", default=None, help="use an already downloaded tasks_1-20_v1-2.tar.gz")
+    r = esub.add_parser("run", help="run the suites and write a JSON report")
+    r.add_argument("--data", default=sources.DEFAULT_DIR)
+    r.add_argument("--suite", default="all", choices=("all",) + SUITES)
+    r.add_argument("--out", required=True)
+    r.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
+    r.add_argument("--oeis-n", type=int, default=500)
+    r.add_argument("--seed", type=int, default=2026)
+    r.add_argument("--shown", type=int, default=oeis.SHOWN, help="OEIS terms shown before predicting")
+    r.add_argument("--babi-questions", type=int, default=100, help="questions per bAbI task")
+    r.add_argument("--timeout", type=float, default=60.0, help="seconds per item before it is stopped")
+
+
+def main(args) -> int:
+    suites = SUITES if args.suite == "all" else (args.suite,)
+    if args.eval_cmd == "fetch":
+        res = sources.fetch(args.data, suites, args.oeis_n, args.seed, args.babi_archive)
+        print(json.dumps(res, indent=2))
+        return 0 if not any("error" in v for v in res.values()) else 1
+    report = run_suites(args.data, suites, args.workers, args.oeis_n, args.seed, args.shown,
+                        args.babi_questions, args.timeout)
+    os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
+    with open(args.out, "w") as fh:
+        json.dump(report, fh, indent=1, default=str)
+    print("\n".join(summary_lines(report)))
+    return 0
