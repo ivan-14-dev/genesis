@@ -27,7 +27,7 @@ import re
 from typing import Callable, Optional
 
 from .adapters import EXACT_LAGS, SEQ_VARS, Outcome, Query, Situation
-from . import governance, language
+from . import family, governance, language
 from .curiosity import Curiosity
 from .governance import PolicyDenied
 from .language import FUNCTION, INT_RE, Parse
@@ -269,7 +269,7 @@ class ChatEngine:
                 reply, meta = self.respond(cid, text, lang)
             except PolicyDenied as exc:
                 reply, meta = self.denied(exc, lang)
-        meta = {"lang": lang, **meta}
+        meta = {"lang": lang, **meta, "module": family.label(family.module_for(meta.get("intent")))}
         bot = self.ltm.add_message(cid, "genesis", reply, meta)
         self.ltm.update_conversation(cid, lang=lang, title=conv["title"] or user["text"][:60])
         self.ltm.commit()

@@ -89,6 +89,8 @@ def environment() -> dict:
         ver = version("genesis")
     except Exception:
         ver = None
-    return {"genesis_commit": git_commit(here), "genesis_version": ver, "python": sys.version.split()[0],
+    from .. import family
+    return {"genesis_commit": git_commit(here), "genesis_version": ver,
+            "family": {m.name: m.version for m in family.MODULES}, "python": sys.version.split()[0],
             "platform": platform.platform(), "cpus": os.cpu_count(),
             "measured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}

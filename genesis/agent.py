@@ -21,7 +21,7 @@ from typing import Optional
 
 from .adapters import (EXACT_LAGS, SEQ_WINDOW, LabAdapter, PassiveLabAdapter, PixelLabAdapter, PixelPassiveAdapter, SequenceAdapter,
                        sequence_rollout_probes)
-from . import library
+from . import family, library
 from . import language
 from .attention import Attention
 from .consolidation import Consolidation
@@ -145,6 +145,7 @@ class Genesis:
         self.ltm.set_meta("innate_language", {**language.faculty_manifest(), "installed_session": 0})
         self.ltm.set_meta("innate_grounding", grounding.manifest())
         self.ltm.set_meta("innate_vision", vision.manifest())
+        self.ltm.set_meta("family", family.manifest())
         self.ltm.set_meta("safety_policy_digest", self.safety.digest())
         self.ltm.set_meta("session", 0)
         self.ltm.set_meta("interactions", 0)
@@ -196,6 +197,7 @@ class Genesis:
         self._check_language_faculty()
         grounding.register(self.ltm, self.session)
         vision.register(self.ltm, self.session)
+        family.register(self.ltm, self.session)
         self.reviews = self.ltm.get_meta("reviews") or {}
         self.resolution_costs = self.ltm.get_meta("resolution_costs") or {}
         self.context_obs = {r[0]: r[1] for r in self.ltm.db.execute(

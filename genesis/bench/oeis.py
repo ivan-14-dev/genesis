@@ -224,6 +224,8 @@ def summarize(rows: list) -> dict:
            "genesis_status": statuses,
            "genesis_only": sum(1 for r in rows if r["genesis"].get("solved") and not any(r["baselines"].values())),
            "baselines_only": sum(1 for r in rows if not r["genesis"].get("solved") and any(r["baselines"].values()))}
+    valid = [r for r in rows if r["genesis"].get("status") == "validated"]
+    out["validated_right"] = {"right": sum(1 for r in valid if r["genesis"].get("solved")), "of": len(valid)}
     for kw in ("easy", "nice", "hard"):
         sub = [r for r in rows if kw in r["keywords"]]
         if sub:
