@@ -43,7 +43,8 @@ MODULES = (
            ("grounding.py", "grounded_language.py", "constructions.py"), ("internal",)),
     Module("language", "1.0.0", "innate FR/EN faculty, learned words and the in-house language model",
            ("language.py", "lexicon.py", "lm/ngram.py", "lm/bpe.py", "lm/registry.py"), ()),
-    Module("grids", "0.0.0", "abstraction on coloured grids (not built yet)", (), ("arc",)),
+    Module("grids", "1.0.0", "abstraction on coloured grids: programs that explain every example",
+           ("grids.py",), ("arc",)),
 )
 BY_NAME = {m.name: m for m in MODULES}
 

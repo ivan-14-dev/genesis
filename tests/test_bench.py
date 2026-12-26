@@ -98,9 +98,10 @@ def _arc_dir(tmp_path):
     return str(tmp_path)
 
 
-def test_arc_suite_is_honest_about_genesis_and_runs_baselines(tmp_path):
+def test_arc_suite_scores_genesis_grid_programs_and_baselines(tmp_path):
     rep = arc.run(_arc_dir(tmp_path))
-    assert rep["summary"]["genesis"] == {"solved": 0, "of": 1, "rate": 0.0, "status": "unsupported"}
+    assert rep["summary"]["genesis"] == {"solved": 1, "of": 1, "rate": 1.0, "status": "attempted", "answered": 1}
+    assert rep["items"][0]["genesis"]["status"] == "answered"
     assert rep["summary"]["baselines"]["symmetry"]["solved"] == 1
     assert rep["summary"]["baselines"]["identity"]["solved"] == 0
 
@@ -142,5 +143,5 @@ def test_babi_suite_and_cli_write_one_report(tmp_path):
     out = tmp_path / "report.json"
     assert main(["eval", "run", "--data", str(tmp_path), "--suite", "arc", "--out", str(out)]) == 0
     report = json.loads(out.read_text())
-    assert report["suites"]["arc"]["summary"]["genesis"]["status"] == "unsupported"
+    assert report["suites"]["arc"]["summary"]["genesis"]["solved"] == 1
     assert "genesis_commit" in report["environment"]

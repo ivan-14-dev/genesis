@@ -63,8 +63,8 @@ def summary_lines(report: dict) -> list:
         elif name == "arc":
             g = s["genesis"]
             base = ", ".join(f"{b} {v['solved']}" for b, v in s["baselines"].items())
-            lines.append(f"arc-agi-1 ({res['split']}): GENESIS {g['solved']}/{g['of']} [{g['status']}] "
-                         f"(baselines: {base})")
+            lines.append(f"arc-agi-1 ({res['split']}): GENESIS {g['solved']}/{g['of']} [{g['status']}, "
+                         f"{g.get('answered', 0)} answered, 3 attempts] (baselines, 1 attempt: {base})")
         else:
             lines.append(f"babi: GENESIS {s['genesis_correct']}/{s['questions']} correct, "
                          f"{s['genesis_answered']} answered (majority baseline {s['majority_correct']})")

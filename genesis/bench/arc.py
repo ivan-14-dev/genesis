@@ -1,9 +1,8 @@
 """ARC-AGI-1: abstraction from two to five example grids (https://github.com/fchollet/ARC-AGI, Apache 2.0).
 
 Each task gives input/output grid pairs and one or more test inputs; the answer is the exact output grid. The
-official scoring allows up to 3 attempts per test input. GENESIS has no grid perception yet: this suite records
-that honestly as ``unsupported`` (score 0) and reports simple baselines, so the day a grid module exists its
-score lands next to the same references, on the same 400 evaluation tasks.
+official scoring allows up to 3 attempts per test input, which GENESIS's grid module (genesis.grids) uses; the
+baselines get one. A task where GENESIS finds no program that fits every example is counted as abstained.
 """
 
 from __future__ import annotations
@@ -79,8 +78,9 @@ BASELINES: dict = {"identity": baseline_identity, "constant_output": baseline_co
 
 
 def genesis_solver() -> Optional[Callable]:
-    """GENESIS's grid solver, once one exists (``None`` today: no grid module, nothing is guessed)."""
-    return None
+    """GENESIS's grid module (genesis.grids): ``task -> [[candidate grids] per test input]``, at most three each."""
+    from .. import grids
+    return lambda task: [[a["grid"] for a in outs] for outs in grids.solve(task)]
 
 
 def run(data_dir: str, split: str = "evaluation") -> dict:
@@ -94,9 +94,15 @@ def run(data_dir: str, split: str = "evaluation") -> dict:
             # A task counts when every test input gets the exact grid.
             return all(out is not None and fn(t, inp) == out for inp, out in tests)
 
-        rows.append({"id": t["id"], "tests": len(tests),
-                     "genesis": {"status": "unsupported" if solver is None else "attempted",
-                                 "solved": False if solver is None else solved(solver)},
+        if solver is None:
+            g = {"status": "unsupported", "solved": False}
+        else:
+            attempts = solver(t)
+            answered = all(attempts)
+            g = {"status": "answered" if answered else "abstained",
+                 "solved": answered and all(out is not None and out in cand
+                                            for cand, (_, out) in zip(attempts, tests))}
+        rows.append({"id": t["id"], "tests": len(tests), "genesis": g,
                      "baselines": {name: solved(fn) for name, fn in BASELINES.items()}})
     n = len(rows)
 
@@ -104,9 +110,10 @@ def run(data_dir: str, split: str = "evaluation") -> dict:
         k = sum(1 for r in rows if pred(r))
         return {"solved": k, "of": n, "rate": round(k / n, 4) if n else None}
 
-    return {"suite": "arc-agi-1", "split": split, "attempts_per_test": 1,
+    return {"suite": "arc-agi-1", "split": split, "attempts_per_test": {"genesis": 3, "baselines": 1},
             "task_ids_sha256": hashlib.sha256("\n".join(r["id"] for r in rows).encode()).hexdigest(),
             "items": rows,
             "summary": {"genesis": {**rate(lambda r: r["genesis"]["solved"]),
-                                    "status": "unsupported" if solver is None else "attempted"},
+                                    "status": "unsupported" if solver is None else "attempted",
+                                    "answered": sum(1 for r in rows if r["genesis"]["status"] == "answered")},
                         "baselines": {b: rate(lambda r, b=b: r["baselines"][b]) for b in BASELINES}}}
