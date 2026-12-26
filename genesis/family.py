@@ -42,7 +42,7 @@ MODULES = (
     Module("grounding", "1.0.0", "object concepts, their words and sentence constructions",
            ("grounding.py", "grounded_language.py", "constructions.py"), ("internal",)),
     Module("language", "1.0.0", "innate FR/EN faculty, learned words and the in-house language model",
-           ("language.py", "lexicon.py", "lm/ngram.py", "lm/bpe.py", "lm/registry.py"), ()),
+           ("language.py", "lexicon.py", "lm/ngram.py", "lm/bpe.py", "lm/registry.py"), ("lm",)),
     Module("grids", "1.0.0", "abstraction on coloured grids: programs that explain every example",
            ("grids.py",), ("arc",)),
     Module("planning", "1.0.0", "action sequences toward one or several goals, through the learned world model",
@@ -139,6 +139,11 @@ def scores(report: dict) -> dict:
             solved, of = (int(x) for x in s["total"]["plan"].split("/"))
             out["planning"] = {"suite": "planning", "solved": solved, "of": of,
                                "score": round(solved / of, 4) if of else None}
+        elif suite == "lm" and not res.get("quick") and res.get("split") == "test":
+            # Bits per byte of French prose by the in-house Transformer: lower is better.
+            bpb = s["gpt_after"]
+            out["language"] = {"suite": "lm", "solved": None, "of": res["bytes"]["test"], "score": bpb,
+                               "lower_is_better": True, "display": f"{bpb} bits/byte"}
         elif suite == "babi":
             n = s["questions"]
             out["reader"] = {"suite": "babi", "solved": s["genesis_correct"], "of": n,
@@ -172,7 +177,7 @@ def compare(before: dict, after: dict, tolerance: float = 0.0) -> dict:
         if x and y and x["suite"] == y["suite"] and x["of"] == y["of"]:
             delta = round(y["score"] - x["score"], 4)
             rows[name] = {"before": x["score"], "after": y["score"], "delta": delta}
-            if delta < -tolerance:
+            if (delta > tolerance) if y.get("lower_is_better") else (delta < -tolerance):
                 regressions.append(name)
         elif x and not y:
             rows[name] = {"before": x["score"], "after": None}

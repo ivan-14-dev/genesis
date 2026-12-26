@@ -14,13 +14,14 @@ import subprocess
 import tarfile
 import urllib.request
 
-from . import oeis
+from . import lm, oeis
 
 SOURCES = {
     "oeis": {"repo": "https://github.com/oeis/oeisdata", "licence": "CC BY-SA 4.0 (OEIS Foundation)"},
     "arc": {"repo": "https://github.com/fchollet/ARC-AGI", "licence": "Apache 2.0"},
     "babi": {"url": "https://dl.fbaipublicfiles.com/babi/tasks_1-20_v1-2.tar.gz",
              "licence": "see https://research.facebook.com/downloads/babi/"},
+    "lm": {"repo": lm.REPO, "licence": "public domain (Project Gutenberg texts, licence header and footer removed)"},
 }
 DEFAULT_DIR = os.path.join(os.path.expanduser("~"), ".genesis", "bench")
 
@@ -80,7 +81,21 @@ def fetch_babi(root: str, url: str = SOURCES["babi"]["url"], archive: str = None
     return {"path": os.path.join(dest, "tasks_1-20_v1-2"), "archive_sha256": digest}
 
 
-def fetch(root: str = DEFAULT_DIR, suites=("oeis", "arc", "babi"), oeis_n: int = 500, seed: int = 2026,
+def fetch_lm(root: str) -> dict:
+    """The five French novels, one shallow clone each; the commit measured is recorded next to the one found."""
+    dest = os.path.join(root, "gutenberg-fr")
+    os.makedirs(dest, exist_ok=True)
+    books = {}
+    for repo, _, measured in lm.BOOKS:
+        path = os.path.join(dest, repo)
+        if not os.path.isdir(os.path.join(path, ".git")):
+            _git("clone", "--depth", "1", lm.REPO.format(repo), path)
+        commit = _git("-C", path, "rev-parse", "--short=7", "HEAD").strip()
+        books[repo] = {"commit": commit, "same_as_measured": commit == measured}
+    return {"path": dest, "books": books}
+
+
+def fetch(root: str = DEFAULT_DIR, suites=("oeis", "arc", "babi", "lm"), oeis_n: int = 500, seed: int = 2026,
           babi_archive: str = None) -> dict:
     os.makedirs(root, exist_ok=True)
     done = {}
@@ -92,6 +107,8 @@ def fetch(root: str = DEFAULT_DIR, suites=("oeis", "arc", "babi"), oeis_n: int =
                 done[s] = fetch_arc(root)
             elif s == "babi":
                 done[s] = fetch_babi(root, archive=babi_archive)
+            elif s == "lm":
+                done[s] = fetch_lm(root)
         except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
             done[s] = {"error": str(exc)}
     return done

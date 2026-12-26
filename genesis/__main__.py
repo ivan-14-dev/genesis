@@ -76,7 +76,8 @@ def _family(args) -> int:
     for m in family.MODULES:
         d = family.digest(m)
         sc = card.get(m.name)
-        score = f"{sc['suite']} {sc['solved']}/{sc['of']} ({sc['report']})" if sc else \
+        score = f"{sc['suite']} {sc.get('display') or str(sc['solved']) + '/' + str(sc['of'])} ({sc['report']})" \
+            if sc else \
             ("no public test yet" if not m.benchmarks or m.benchmarks == ("internal",) else "not measured")
         print(f"{m.name:10s} {m.version:7s} {(d or '-')[:12]:12s} {score:40s} {m.role}")
     return 0

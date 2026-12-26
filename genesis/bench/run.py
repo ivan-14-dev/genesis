@@ -6,15 +6,15 @@ import json
 import os
 import sys
 
-from . import arc, babi, oeis, planning, sources
+from . import arc, babi, lm, oeis, planning, sources
 from .common import environment, git_commit
 
-SUITES = ("oeis", "arc", "babi", "planning")
+SUITES = ("oeis", "arc", "babi", "planning", "lm")
 
 
 def _paths(root: str) -> dict:
     return {"oeis": os.path.join(root, "oeisdata"), "arc": os.path.join(root, "ARC-AGI"),
-            "babi": os.path.join(root, "babi", "tasks_1-20_v1-2")}
+            "babi": os.path.join(root, "babi", "tasks_1-20_v1-2"), "lm": os.path.join(root, "gutenberg-fr")}
 
 
 def run_suites(root: str, suites=SUITES, workers: int = 1, oeis_n: int = 500, seed: int = 2026,
@@ -46,10 +46,13 @@ def run_suites(root: str, suites=SUITES, workers: int = 1, oeis_n: int = 500, se
                            progress=progress)
         elif s == "arc":
             res = arc.run(p)
+        elif s == "lm":  # bit-identical results whatever the thread count; more threads only go faster
+            res = lm.run(p, threads=max(1, min(4, os.cpu_count() or 1)))
         else:
             res = babi.run(p, questions_per_task=babi_questions, timeout=2 * timeout, workers=workers,
                            progress=progress)
-        res["dataset"] = {"path": p, "commit": git_commit(p), "licence": sources.SOURCES[s]["licence"]}
+        commit = None if s == "lm" else git_commit(p)  # lm: one repository per book, commits in fetch's answer
+        res["dataset"] = {"path": p, "commit": commit, "licence": sources.SOURCES[s]["licence"]}
         report["suites"][s] = res
     return report
 
@@ -72,6 +75,10 @@ def summary_lines(report: dict) -> list:
             base = ", ".join(f"{b} {v['solved']}" for b, v in s["baselines"].items())
             lines.append(f"arc-agi-1 ({res['split']}): GENESIS {g['solved']}/{g['of']} [{g['status']}, "
                          f"{g.get('answered', 0)} answered, 3 attempts] (baselines, 1 attempt: {base})")
+        elif name == "lm":
+            lines.append(f"lm (French prose, bits per byte, lower is better): TinyGPT {s['gpt_after']} "
+                         f"(defaults {s['gpt_before']}), n-gram {s['ngram_after']} (defaults {s['ngram_before']}), "
+                         f"unigram {s['unigram']}, zlib {s['zlib']}")
         elif name == "planning":
             parts = ", ".join(f"{k} {v['plan']}" for k, v in s.items() if isinstance(v, dict) and "plan" in v
                               and k != "total")
@@ -85,7 +92,7 @@ def summary_lines(report: dict) -> list:
 
 
 def add_parser(sub) -> None:
-    ev = sub.add_parser("eval", help="benchmarks (OEIS, ARC-AGI-1, bAbI, planning): fetch the data, then run")
+    ev = sub.add_parser("eval", help="benchmarks (OEIS, ARC-AGI-1, bAbI, planning, French LM): fetch the data, then run")
     esub = ev.add_subparsers(dest="eval_cmd", required=True)
     f = esub.add_parser("fetch", help="download the test sets from their official sources")
     f.add_argument("--data", default=sources.DEFAULT_DIR)
