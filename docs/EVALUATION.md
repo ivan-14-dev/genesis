@@ -121,3 +121,68 @@ La division et le test de divisibilité ne sont pas ajoutés : le gain estimé e
 nouvel opérateur change le manifeste inné, donc toute mémoire déjà créée refuserait de démarrer (« innate
 manifest changed since birth ») sans un chemin de mise à niveau dédié. Les suites encore ratées demandent surtout
 des boucles (nombres premiers, diviseurs), des chiffres (mot-clé `base`) ou la lecture de triangles (`tabl`).
+
+## Étape 3 : le lecteur de prose (26 décembre 2026)
+
+Branche `eval/03-reader`, posée sur `eval/02-validation`. Code : `genesis/reader.py`, démonstrations :
+`genesis/reader_demos.py`.
+
+**Ce qui a changé.**
+
+- **Des cadres de phrase appris sur démonstrations.** Une démonstration associe une phrase à son sens
+  (« Mary moved to the bathroom. » → `move(mary, bathroom)`). Les mots des arguments sont alignés et deviennent des
+  emplacements : `$1 moved to the $2`. Une phrase nouvelle n'est lue que si un cadre appris la recouvre mot pour mot
+  autour de ses emplacements ; sinon le lecteur s'abstient. 75 démonstrations, anglaises et quelques françaises,
+  donnent 71 cadres. Un emplacement ne peut pas contenir un mot qui appartient à un cadre (« is », « not »), ce qui
+  évite les lectures abusives.
+- **Des opérateurs innés et déclarés** (`reader.OPERATORS`, `reader.QUESTIONS`) : où se trouve une personne ou un
+  objet au fil du temps, ce qu'une personne tient, qui a donné quoi à qui, l'appartenance à une classe et ce que
+  ses membres partagent, les directions et les tailles avec leurs conséquences transitives, l'ordre « hier, ce
+  matin, cet après-midi, ce soir ». Ils ne contiennent aucune connaissance d'un monde particulier.
+- **Dans le chat**, chaque conversation garde son histoire. Un message de plusieurs phrases qui contient une
+  question est lu dans l'ordre : les affirmations sont enseignées (histoire ou mémoire sémantique), puis les
+  questions reçoivent leur réponse. « Réponds en un mot » est compris comme une consigne de forme, pas comme un
+  fait. Les phrases de la grammaire sémantique (« Zog is a dax ») restent à elle.
+
+| Mesure | Avant | Après |
+|---|---:|---:|
+| R-01, logique en un seul message de prose (`chat/logique-libre`) | 0/6 | **6/6** (3 paires sur 3) |
+| R-01, histoires en français libre dans le chat | 0/16 | 2/16 |
+| bAbI, questions où Genesis donne une réponse structurée | 0 | non mesuré ici |
+
+**Lecture honnête.**
+
+1. **R-01 n'est pas un test à l'aveugle.** Ses cas sont publics dans le dépôt depuis le 29 novembre, et je les ai lus
+   avant d'écrire le lecteur. Le gain vient d'une seule chose : séparer les prémisses de la question et respecter la
+   consigne de forme. Le raisonneur, lui, n'a pas changé.
+2. **Les 2 histoires réussies sont les deux cas sans réponse**, gagnés parce que le lecteur s'abstient sur tout ce
+   qu'il ne sait pas lire. Les 14 autres demandent de suivre des relations inventées (« le pli de Varo contient du
+   jade ») ou de calculer, ce que ses cadres ne couvrent pas. Je n'ai pas ajouté de démonstrations calquées sur ces
+   phrases : ce serait apprendre le test.
+3. **bAbI est le vrai test de ce lecteur**, et il reste à mesurer. Les démonstrations suivent la formulation des
+   histoires bAbI telle que je la connais ; seul le jeu de test réel dira si elle est juste. La commande
+   `python -m genesis eval fetch --suite babi` puis `python -m genesis eval run --suite babi --out results/babi.json`
+   le mesure sur un ordinateur qui accède au site de Facebook, et `--babi-archive` accepte le fichier déjà téléchargé.
+4. **Pas encore de cadres appris dans le chat.** Les démonstrations sont un fichier ; les enseigner en conversation,
+   avec validation sur des phrases nouvelles comme pour `constructions.py`, est la suite logique.
+
+Reproduire la mesure R-01 (les cas sont sur la branche `exp/common-08-portable`) :
+
+```python
+import json, os, tempfile
+from genesis.agent import Genesis
+from genesis.chat import ChatEngine
+cases = json.load(open("docs/science/raisonnement-r01/cas.json"))
+words = {"supported": "oui", "opposed": "non", "unknown": "indéterminé", "conflict": "contradictoire"}
+ok = 0
+for fam in cases["logic"]:
+    for premises, verdict, _ in fam["cases"]:
+        agent = Genesis(os.path.join(tempfile.mkdtemp(), "m.db"))
+        chat = ChatEngine(agent)
+        cid = chat.new_conversation()["id"]
+        prompt = ("Voici les faits. " + ". ".join(premises) + ". " + fam["question"]
+                  + " Réponds en un mot : oui, non, indéterminé ou contradictoire.")
+        ok += chat.send(cid, prompt)["reply"]["text"] == words[verdict]
+        agent.close()
+print(ok, "/ 6")
+```
