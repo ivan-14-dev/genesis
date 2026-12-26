@@ -14,6 +14,7 @@ also let it acquire simple facts from teaching; these external assertions are ne
   [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - Measured results on held-out seeds: [`docs/RESULTS.md`](docs/RESULTS.md)
 - Scores on public benchmarks (OEIS, ARC-AGI-1, bAbI): [`docs/EVALUATION.md`](docs/EVALUATION.md)
+- Modules, versions and their latest scores: `python -m genesis family` (see `genesis/family.py`)
 
 ## Install in one command
 

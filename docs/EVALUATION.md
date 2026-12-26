@@ -186,3 +186,23 @@ for fam in cases["logic"]:
         agent.close()
 print(ok, "/ 6")
 ```
+
+## Étape 4 : la famille Genesis et son chef d'orchestre (26 décembre 2026)
+
+Branche `eval/04-family`, posée sur `eval/03-reader`. Code : `genesis/family.py`.
+
+- **Sept modules versionnés** : `induction` 1.1.0, `logic` 1.0.0, `reader` 1.0.0, `vision` 1.0.0, `grounding`
+  1.0.0, `language` 1.0.0 et `grids` 0.0.0 (pas encore construit). Chacun a un rôle, ses fichiers sources et ses
+  tests publics.
+- **Jamais de changement silencieux.** La mémoire garde la version et l'empreinte du code de chaque module ; au
+  réveil, un module modifié est inscrit dans `family_history` avec la session où il est arrivé, comme les manifestes
+  innés.
+- **Le chef d'orchestre nomme le module de chaque réponse** (`meta["module"]`, par exemple `reader 1.0.0`). Il
+  combine déjà deux modules dans un même message : le lecteur pour l'histoire, la logique pour les classes.
+- **Une porte contre les régressions.** `python -m genesis family` affiche les modules, leur version et leur
+  dernier score public ; `python -m genesis family --compare AVANT.json APRÈS.json` sort en erreur si le score
+  d'un module baisse. Chaque rapport d'évaluation note désormais la version de chaque module.
+
+Mesure : aucun changement de score attendu, et aucun constaté. OEIS 37/410 et ARC 0/400, identiques à l'étape 2
+([`eval-2026-12-26-family.json`](../results/eval-2026-12-26-family.json)) ; `--compare` ne signale aucune
+régression ; 330 tests passent, avec le même échec préexistant sur le test de connexion.
