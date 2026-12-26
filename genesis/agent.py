@@ -21,7 +21,7 @@ from typing import Optional
 
 from .adapters import (EXACT_LAGS, SEQ_WINDOW, LabAdapter, PassiveLabAdapter, PixelLabAdapter, PixelPassiveAdapter, SequenceAdapter,
                        sequence_rollout_probes)
-from . import family, library
+from . import family, library, planner
 from . import language
 from .attention import Attention
 from .consolidation import Consolidation
@@ -578,42 +578,33 @@ class Genesis:
             conf *= pred.confidence
         return nxt, conf
 
-    def plan(self, env_id: str, props: list, actions: list, state: dict, goal: tuple) -> Optional[list]:
-        """Breadth-first search through the agent's learned transition model."""
-        g, v = goal
-        if state[g] == v:
-            return []
-        frontier = deque([(state, [])])
-        seen = {tuple(state[p] for p in props)}
-        while frontier:
-            s, path = frontier.popleft()
-            if len(path) >= self.safety.max_plan_depth:
-                continue
-            for a in actions:
-                nxt, conf = self.predict_transition(env_id, props, s, a)
-                if nxt is None or conf < 0.5:
-                    continue
-                if nxt[g] == v:
-                    return path + [a]
-                sig = tuple(nxt[p] for p in props)
-                if sig not in seen:
-                    seen.add(sig)
-                    frontier.append((nxt, path + [a]))
-        return None
+    def plan_search(self, env_id: str, props: list, actions: list, state: dict, goal) -> tuple:
+        """``(plan, toward)`` through the learned transition model (see :func:`planner.search`)."""
+        return planner.search(lambda s, a: self.predict_transition(env_id, props, s, a), props, actions, state,
+                              goal, self.safety.max_plan_depth)
 
-    def pursue_goal(self, sandbox, task_id: int, strategy: str = "plan", max_steps: int = 8) -> dict:
+    def plan(self, env_id: str, props: list, actions: list, state: dict, goal) -> Optional[list]:
+        """A plan that reaches every goal within the plan depth, or ``None``."""
+        return self.plan_search(env_id, props, actions, state, goal)[0]
+
+    def pursue_goal(self, sandbox, task_id: int, strategy: str = "plan", max_steps: int = 8,
+                    task: Optional[dict] = None) -> dict:
+        """``task``: a task the harness already posed (same shape as ``begin_task``'s answer)."""
         spec = sandbox.call("spec")
         props, actions, env_id = spec["properties"], spec["actions"], sandbox.env_id
-        task = sandbox.call("begin_task", task_id)
-        state, goal = task["state"], tuple(task["goal"])
+        task = task if task is not None else sandbox.call("begin_task", task_id)
+        state, goal = task["state"], planner.goal_pairs(task["goal"])
+        goal_shown = list(goal[0]) if len(goal) == 1 else [list(x) for x in goal]
         steps = replans = 0
         success = False
         first_plan = None
         while steps < max_steps:
             if strategy == "plan":
-                plan = self.plan(env_id, props, actions, state, goal)
+                plan, toward = self.plan_search(env_id, props, actions, state, goal)
                 if first_plan is None:
                     first_plan = plan
+                # Farther than the plan depth: walk toward the closest imagined state and plan again there.
+                plan = plan or toward
                 if not plan:
                     break
                 a = plan[0]
@@ -624,7 +615,7 @@ class Genesis:
             steps += 1
             self.interactions += 1
             eid = self.ltm.record_episode(self.session, env_id, f"{env_id}/{a}", "goal-directed",
-                                          {"action": a, "goal": list(goal)}, state, {"next": res["state"]},
+                                          {"action": a, "goal": goal_shown}, state, {"next": res["state"]},
                                           {"expected": expected}, None, res["reward"], None)
             for p in props:
                 self.learner(f"{env_id}/{a}/{p}", "lab", env_id, props).observe(state, res["state"][p], eid,
@@ -640,7 +631,7 @@ class Genesis:
         self.ltm.record_metric(self.session, "goal_reward", 1.0 if success else 0.0,
                                {"task": task_id, "steps": steps, "strategy": strategy})
         return {"task": task_id, "success": success, "steps": steps, "replans": replans,
-                "plan": first_plan, "goal": list(goal)}
+                "plan": first_plan, "goal": goal_shown}
 
     # --------------------------------------------------------- observability
     def report(self) -> dict:

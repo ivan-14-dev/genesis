@@ -1,8 +1,8 @@
 """The GENESIS family: its modules, their versions, and which one answers each request.
 
 GENESIS is several modules built here and nothing else: induction of rules, symbolic logic, the story reader,
-pixel perception, object grounding and its language faculty. Each has a version and the digest of its source,
-both recorded in long-term memory: a module that changes is logged with the session it arrived in, never
+pixel perception, object grounding, planning and its language faculty. Each has a version and the digest of its
+source, both recorded in long-term memory: a module that changes is logged with the session it arrived in, never
 silently (as the innate manifests are). The orchestrator, in the chat, names the module that produced every
 reply (``meta["module"]``).
 
@@ -45,6 +45,8 @@ MODULES = (
            ("language.py", "lexicon.py", "lm/ngram.py", "lm/bpe.py", "lm/registry.py"), ()),
     Module("grids", "1.0.0", "abstraction on coloured grids: programs that explain every example",
            ("grids.py",), ("arc",)),
+    Module("planning", "1.0.0", "action sequences toward one or several goals, through the learned world model",
+           ("planner.py",), ("planning",)),
 )
 BY_NAME = {m.name: m for m in MODULES}
 
@@ -133,6 +135,10 @@ def scores(report: dict) -> dict:
         elif suite == "arc":
             g = s["genesis"]
             out["grids"] = {"suite": "arc", "solved": g["solved"], "of": g["of"], "score": g["rate"]}
+        elif suite == "planning":
+            solved, of = (int(x) for x in s["total"]["plan"].split("/"))
+            out["planning"] = {"suite": "planning", "solved": solved, "of": of,
+                               "score": round(solved / of, 4) if of else None}
         elif suite == "babi":
             n = s["questions"]
             out["reader"] = {"suite": "babi", "solved": s["genesis_correct"], "of": n,

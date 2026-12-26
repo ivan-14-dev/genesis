@@ -6,10 +6,10 @@ import json
 import os
 import sys
 
-from . import arc, babi, oeis, sources
+from . import arc, babi, oeis, planning, sources
 from .common import environment, git_commit
 
-SUITES = ("oeis", "arc", "babi")
+SUITES = ("oeis", "arc", "babi", "planning")
 
 
 def _paths(root: str) -> dict:
@@ -28,6 +28,13 @@ def run_suites(root: str, suites=SUITES, workers: int = 1, oeis_n: int = 500, se
 
     report = {"environment": environment(), "suites": {}}
     for s in suites:
+        if s == "planning":  # generated from seeds: nothing to fetch
+            if not quiet:
+                print("planning …", file=sys.stderr, flush=True)
+            res = planning.run()
+            res["dataset"] = {"generated": "causal worlds from seeds", "seeds": planning.SEEDS}
+            report["suites"][s] = res
+            continue
         p = paths[s]
         if not os.path.isdir(p):
             report["suites"][s] = {"status": "missing", "hint": f"python -m genesis eval fetch --suite {s}"}
@@ -65,6 +72,12 @@ def summary_lines(report: dict) -> list:
             base = ", ".join(f"{b} {v['solved']}" for b, v in s["baselines"].items())
             lines.append(f"arc-agi-1 ({res['split']}): GENESIS {g['solved']}/{g['of']} [{g['status']}, "
                          f"{g.get('answered', 0)} answered, 3 attempts] (baselines, 1 attempt: {base})")
+        elif name == "planning":
+            parts = ", ".join(f"{k} {v['plan']}" for k, v in s.items() if isinstance(v, dict) and "plan" in v
+                              and k != "total")
+            t = s["total"]
+            lines.append(f"planning: GENESIS {t['plan']} goals reached (random {t['random']}, true-physics "
+                         f"planner {t['oracle']}); {parts}")
         else:
             lines.append(f"babi: GENESIS {s['genesis_correct']}/{s['questions']} correct, "
                          f"{s['genesis_answered']} answered (majority baseline {s['majority_correct']})")
@@ -72,7 +85,7 @@ def summary_lines(report: dict) -> list:
 
 
 def add_parser(sub) -> None:
-    ev = sub.add_parser("eval", help="public benchmarks (OEIS, ARC-AGI-1, bAbI): fetch the data, then run")
+    ev = sub.add_parser("eval", help="benchmarks (OEIS, ARC-AGI-1, bAbI, planning): fetch the data, then run")
     esub = ev.add_subparsers(dest="eval_cmd", required=True)
     f = esub.add_parser("fetch", help="download the test sets from their official sources")
     f.add_argument("--data", default=sources.DEFAULT_DIR)
