@@ -206,3 +206,38 @@ Branche `eval/04-family`, posée sur `eval/03-reader`. Code : `genesis/family.py
 Mesure : aucun changement de score attendu, et aucun constaté. OEIS 37/410 et ARC 0/400, identiques à l'étape 2
 ([`eval-2026-12-26-family.json`](../results/eval-2026-12-26-family.json)) ; `--compare` ne signale aucune
 régression ; 330 tests passent, avec le même échec préexistant sur le test de connexion.
+
+## Étape 5 : recherche plus profonde (26 décembre 2026) — essayée, rien gardé
+
+Sur l'échantillon de développement de l'OEIS, chercher plus loin n'aide pas : énumérer jusqu'à 7 nœuds au lieu de 5
+fait tomber les suites prédites de 40 à 22 (plus de règles fausses qui collent aux premiers termes), approfondir
+jusqu'à 11 nœuds ou commencer les recherches profondes plus tôt les laisse à 40, pour un temps de calcul jusqu'à
+5 fois plus long. Ce qui manque aux suites ratées est un langage plus riche (boucles, chiffres, triangles,
+polynômes à coefficients fractionnaires), pas une recherche plus longue. Aucun code n'a été gardé.
+
+## Étape 6 : le module de grilles (26 décembre 2026)
+
+Branche `eval/06-grids`, posée sur `eval/04-family`. Code : `genesis/grids.py`. Rapport :
+[`eval-2026-12-26-grids.json`](../results/eval-2026-12-26-grids.json).
+
+Genesis cherche, comme pour les suites, un programme composé d'opérations de grille innées et déclarées
+(`grids.OPERATIONS` : symétries, recadrage, objets, agrandissement, pavage, miroir, gravité, trous remplis, moitiés
+combinées case par case, symétrisation, masques d'une couleur, recoloriage ajusté). Les paramètres (couleur de
+remplissage, facteur d'échelle, table des couleurs) sont ajustés sur les exemples de la tâche ; un programme n'est
+gardé que s'il reproduit **tous** les exemples, du plus court au plus long, et Genesis donne au plus trois réponses
+par grille de test, comme le permet le règlement d'ARC. Sans programme qui colle, il ne répond pas.
+
+| ARC-AGI-1 | Avant | Après |
+|---|---:|---:|
+| 400 tâches d'évaluation publique, tâches résolues | 0 | **24 (6,0 %)** |
+| Tâches où Genesis répond | 0 | 25, dont **24 justes** |
+| 400 tâches d'entraînement, tâches résolues | 0 | 56 (14 %) |
+
+**Méthode.** Les opérations ont été choisies en regardant seulement les tâches d'entraînement (45, puis 48, puis
+56 résolues sur 400), puis l'évaluation a été lancée une seule fois. Environ 1,3 s par tâche sur un cœur.
+
+**Lecture honnête.** 6 % reste loin de l'état de l'art sur ARC-AGI-1. De mémoire, les meilleures recherches de
+programmes du concours de 2020 dépassaient 20 % sur les tâches cachées, et les meilleurs systèmes récents vont
+bien au-delà. Le point fort est la prudence : quand Genesis répond, il a raison 24 fois sur 25, parce qu'un
+programme doit expliquer tous les exemples. La suite logique est un langage de grilles plus riche (objets déplacés,
+lignes tracées, comptages) et des programmes plus longs, avec la même règle de validation.
