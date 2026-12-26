@@ -27,6 +27,7 @@ appris sur un élément ne passe au suivant.
 | `oeis` | [oeis/oeisdata](https://github.com/oeis/oeisdata), CC BY-SA 4.0 | Lire les 14 premiers termes un par un, prédire les 5 suivants | Les 5 termes exacts ; seuls les termes et mots-clés sont lus |
 | `arc` | [fchollet/ARC-AGI](https://github.com/fchollet/ARC-AGI), Apache 2.0 | 400 tâches d'évaluation publique : déduire une grille de sortie de 2 à 5 exemples | Grille exacte, un essai |
 | `babi` | tâches bAbI 1 à 20, version 1.2, anglais | Lire une histoire phrase par phrase dans le chat, répondre aux questions | Réponse structurée seulement (voir plus bas) |
+| `planning` | générée à partir de graines, rien à télécharger | Atteindre un ou deux buts dans un monde causal appris (étape 7) | But atteint dans le nombre de pas permis |
 
 Témoins, sur la même entrée et la même notation :
 
@@ -241,3 +242,44 @@ programmes du concours de 2020 dépassaient 20 % sur les tâches cachées, et le
 bien au-delà. Le point fort est la prudence : quand Genesis répond, il a raison 24 fois sur 25, parce qu'un
 programme doit expliquer tous les exemples. La suite logique est un langage de grilles plus riche (objets déplacés,
 lignes tracées, comptages) et des programmes plus longs, avec la même règle de validation.
+
+## Étape 7 : la planification difficile (26 décembre 2026)
+
+Branche `eval/07-planning`, posée sur `eval/06-grids`. Code : `genesis/planner.py` (nouveau module `planning` de la
+famille) et `genesis/bench/planning.py` (`python -m genesis eval run --suite planning`). Rapport :
+[`eval-2026-12-26-planning.json`](../results/eval-2026-12-26-planning.json).
+
+**Pourquoi un nouveau test.** Le test de planification interne posait des buts à 2 à 4 actions au hasard avec 8 pas
+permis : un agent qui agit au hasard en atteignait déjà la plupart. Ici, chaque but est choisi par une recherche sur
+la vraie physique du monde (côté banc, jamais vue par Genesis) : il est atteignable pour la première fois en
+exactement 3 à 8 actions, et Genesis a ce nombre plus 2 pas. Trois mondes : 4 propriétés et 4 actions, 6 et 6, et
+6 et 6 avec 10 % de bruit sur les résultats. Les buts sont seuls ou à deux en même temps. Genesis apprend chaque
+monde comme d'habitude (60 observations, 120 expériences), puis planifie. Graines 0 à 4 ; les graines 10 à 14 ont
+servi aux essais.
+
+**Ce qui a changé.** La recherche reste limitée à 6 actions imaginées par la politique de sécurité, qui n'a pas
+bougé. Mais quand aucun plan n'atteint le but dans cette limite, Genesis marche vers l'état imaginé le plus proche
+du but (moins de buts manqués, puis valeurs les plus proches) et replanifie de là. Et un but peut maintenant être
+une liste de conditions qui doivent toutes tenir en même temps.
+
+| Buts atteints | Avant | Après | Au hasard | Vraie physique |
+|---|---:|---:|---:|---:|
+| 4×4, un but | 48/72 | **71/72** | 1/72 | 72/72 |
+| 6×6, un but | 60/90 | **90/90** | 1/90 | 90/90 |
+| 6×6 avec bruit, un but | 43/90 | **62/90** | 2/90 | 68/90 |
+| 4×4, deux buts | impossible | **74/78** | 3/78 | 78/78 |
+| 6×6, deux buts | impossible | **87/90** | 0/90 | 90/90 |
+| 6×6 avec bruit, deux buts | impossible | **59/90** | 0/90 | 70/90 |
+| **Total** | 151/252 (un but) | **443/510** | 7/510 | 468/510 |
+
+Avant, tous les buts seuls à 7 ou 8 actions étaient ratés (0 sur 54 sans bruit), parce qu'ils dépassent la limite
+de 6. Ils sont maintenant atteints 53 fois sur 54, et 48 fois sur 54 quand il y a deux buts. « Vraie physique » est un planificateur qui connaît les
+règles cachées : c'est le plafond. Avec du bruit, il rate aussi, parce que le monde ne fait pas toujours ce qu'on
+attend ; sur les graines d'essai, Genesis l'égale déjà (128 contre 127 sur 180), donc il reste peu à gagner là.
+
+**Ce qui n'a pas bougé.** L'ancien test interne donne les mêmes résultats au cas près (99,5 % des buts sur 10
+graines). OEIS et ARC sont inchangés, et `genesis family --compare` ne signale aucune régression. Environ 0,2 s de
+calcul par but.
+
+**Lecture honnête.** Ces mondes sont petits et générés. Le résultat montre que Genesis sait enchaîner des actions
+apprises vers un objectif lointain ou double, pas qu'il planifie dans le monde réel.
