@@ -8,8 +8,8 @@ simples, pour qu'un score se reproduise et se compare d'une version à l'autre.
 ## Utilisation
 
 ```bash
-python -m genesis eval fetch                                   # OEIS (échantillon), ARC-AGI-1, bAbI dans ~/.genesis/bench
-python -m genesis eval run --out results/eval-AAAA-MM-JJ.json  # les trois suites, un rapport JSON
+python -m genesis eval fetch                                   # OEIS (échantillon), ARC-AGI-1, bAbI, romans dans ~/.genesis/bench
+python -m genesis eval run --out results/eval-AAAA-MM-JJ.json  # toutes les suites, un rapport JSON
 python -m genesis eval run --suite oeis --shown 25 --out results/eval-oeis-25.json
 python -m genesis eval fetch --suite babi --babi-archive ~/Téléchargements/tasks_1-20_v1-2.tar.gz
 ```
@@ -20,7 +20,7 @@ téléchargement donne exactement le même échantillon qu'un clone complet. `ru
 propre processus, avec une mémoire neuve et une limite de temps (`--timeout`, 60 s par défaut) : rien de ce qui est
 appris sur un élément ne passe au suivant.
 
-## Les trois suites
+## Les suites
 
 | Suite | Source | Tâche | Notation |
 |---|---|---|---|
@@ -28,6 +28,7 @@ appris sur un élément ne passe au suivant.
 | `arc` | [fchollet/ARC-AGI](https://github.com/fchollet/ARC-AGI), Apache 2.0 | 400 tâches d'évaluation publique : déduire une grille de sortie de 2 à 5 exemples | Grille exacte, un essai |
 | `babi` | tâches bAbI 1 à 20, version 1.2, anglais | Lire une histoire phrase par phrase dans le chat, répondre aux questions | Réponse structurée seulement (voir plus bas) |
 | `planning` | générée à partir de graines, rien à télécharger | Atteindre un ou deux buts dans un monde causal appris (étape 7) | But atteint dans le nombre de pas permis |
+| `lm` | 5 romans français du domaine public, [GITenberg](https://github.com/GITenberg) (Project Gutenberg) | Apprendre le français de zéro sur 80 % de chaque livre, prédire les 10 % finaux (étape 8) | Bits par octet de texte, plus bas = mieux |
 
 Témoins, sur la même entrée et la même notation :
 
@@ -283,3 +284,57 @@ calcul par but.
 
 **Lecture honnête.** Ces mondes sont petits et générés. Le résultat montre que Genesis sait enchaîner des actions
 apprises vers un objectif lointain ou double, pas qu'il planifie dans le monde réel.
+
+## Étape 8 : un modèle de langage français, appris de zéro sur processeur (26 décembre 2026)
+
+Branche `eval/08-language`, posée sur `eval/07-planning`. Code : `genesis/bench/lm.py`
+(`python -m genesis eval fetch --suite lm`, puis `python -m genesis eval run --suite lm`). Rapport :
+[`eval-2026-12-26-language.json`](../results/eval-2026-12-26-language.json).
+
+**Corpus.** Cinq romans français du domaine public : *Les Misérables, tome I* (Hugo), *Germinal* (Zola),
+*Madame Bovary* (Flaubert), *Le Comte de Monte-Cristo, tome I* (Dumas) et *Vingt mille lieues sous les mers*
+(Verne), pris sur le miroir GitHub du Project Gutenberg. Seul le texte entre les lignes `*** START` et `*** END` est
+gardé : la licence et la marque Project Gutenberg sont retirées. Chaque livre est coupé en paragraphes, dans
+l'ordre : 80 % pour apprendre (3,2 Mo), 10 % pour choisir les réglages, 10 % pour la mesure finale (381 Ko), lue
+une seule fois.
+
+**Ce qui est mesuré.** Les bits par octet de texte sur la partie finale : combien de bits il faut en moyenne pour
+coder chaque octet du texte qu'aucun modèle n'a vu. Plus bas est mieux. Tous les modèles sont ceux de Genesis,
+entraînés ici de zéro : le découpeur BPE, le modèle n-gramme et le Transformer `TinyGPT` du moteur `genesis.nn`.
+Rien n'est préentraîné, aucune bibliothèque d'apprentissage extérieure n'est utilisée.
+
+| Bits par octet (plus bas = mieux) | Réglages d'origine | Réglages de l'étape 8 |
+|---|---:|---:|
+| Transformer `TinyGPT` | 2,862 | **1,677** |
+| Modèle n-gramme | 1,683 | 1,647 |
+| Les deux mélangés, mot à mot | — | **1,561** |
+| Repères : zlib niveau 9 / modèle unigramme | 2,973 / 2,972 | |
+
+- **Transformer d'origine :** 168 000 paramètres, 300 pas d'apprentissage (14 s). Il n'avait presque rien appris.
+- **Transformer de l'étape 8 :** 1,07 million de paramètres (128 dimensions, 4 couches, 4 têtes, contexte de 128
+  jetons, vocabulaire de 2 000), 4 000 pas de 8 fenêtres, soit environ 4 millions de jetons lus. 32 minutes sur
+  4 cœurs, sans processeur graphique.
+- **n-gramme :** ordre 5 au lieu de 3.
+- **Mélange :** à chaque jeton, la probabilité donnée est la moyenne pondérée de celles des deux modèles, qui
+  partagent le même découpeur. Le poids (0,5) a été choisi sur la partie réglages. Le mélange bat chacun des deux
+  parce qu'ils se trompent différemment : le n-gramme retient les tournures exactes, le Transformer généralise.
+
+Après « Le lendemain matin, », le Transformer d'origine écrivait « que les tures et de la valu. Dun il qui de les
+hincdrer ». Celui de l'étape 8 écrit « sur les oreilles de son mutilité, et qui se plaignaient du premier
+d'énorme.« Monsieur Aronnax, répéta le malheureux. » : des mots presque tous français, une ponctuation de
+dialogue, un personnage de Verne, mais pas encore de sens.
+
+**Méthode.** Réglages essayés sur la partie réglages seulement : n-gramme d'ordre 2 à 5 et vocabulaire de 1 000 à
+4 000 ; Transformer à 1 500 pas (1,927) puis 4 000 pas (1,671) ; poids du mélange de 0,1 à 0,9. La mesure finale a
+été lancée une fois. Les résultats du moteur ne dépendent pas du nombre de cœurs : plus de cœurs vont seulement
+plus vite. OEIS, ARC et la planification sont inchangés, et `genesis family --compare` ne signale aucune régression.
+
+**Lecture honnête.** C'est un petit modèle sur 3 Mo de romans : il ne comprend pas ce qu'il écrit et ne sait pas
+répondre à une question. La courbe montre qu'il apprend encore (1,93 à 1 500 pas, 1,67 à 4 000), donc des heures
+d'apprentissage et plus de textes libres le feraient progresser, sur processeur ou sur un processeur graphique loué.
+Le moteur passe 45 % de son temps dans les produits de matrices en nombres à double précision : passer en simple
+précision ou élargir le bloc de calcul pour l'AVX-512 accélérerait l'apprentissage, au prix d'un travail de fond sur
+les noyaux C. Le banc entraîne ses modèles hors de la mémoire. Pour s'en servir dans le chat, les textes doivent d'abord entrer
+dans le corpus approuvé, en UTF-8 (`genesis corpus add`, puis `genesis corpus approve`), puis le modèle s'entraîne
+avec les mêmes réglages : `genesis lm train --kind gpt --dim 128 --n-layers 4 --n-heads 4 --block-size 128
+--vocab-size 2000 --steps 4000 --batch-size 8`.
