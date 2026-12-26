@@ -122,8 +122,10 @@ def test_babi_stories_are_parsed_and_scored_strictly():
     assert babi.answer_from_reply({"intent": "unknown-topic"}) is None
     first = babi.read_story_with_genesis(stories[0])["answers"]
     assert first == [{"question": "Is Nala an animal?", "expected": "yes", "answer": "yes", "correct": True}]
-    second = babi.read_story_with_genesis(stories[1])["answers"]
-    assert second[0]["answer"] is None and not second[0]["correct"]
+    second = babi.read_story_with_genesis(stories[1])["answers"]  # read by the story reader
+    assert second[0]["answer"] == "bathroom" and second[0]["correct"]
+    assert babi.read_story_with_genesis({"lines": [("s", "The moon whispered to the sea.", None),
+                                                   ("q", "Where is the moon?", "sea")]})["answers"][0]["answer"] is None
 
 
 def test_babi_suite_and_cli_write_one_report(tmp_path):
@@ -134,7 +136,7 @@ def test_babi_suite_and_cli_write_one_report(tmp_path):
     rep = babi.run(str(en.parent), questions_per_task=10, workers=2)
     t = rep["tasks"][0]
     assert t["task"] == 6 and t["questions"] == 2
-    assert t["genesis"] == {"correct": 1, "answered": 1}
+    assert t["genesis"] == {"correct": 2, "answered": 2}
     assert t["majority_baseline"] == {"answer": "yes", "correct": 1}
     _arc_dir(tmp_path / "ARC-AGI")
     out = tmp_path / "report.json"

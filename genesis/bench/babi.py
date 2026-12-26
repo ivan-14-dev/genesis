@@ -3,8 +3,8 @@
 
 A story is a numbered list of sentences with questions interleaved; each question carries its answer. GENESIS
 reads the story through its ordinary chat, one sentence per message, in a fresh memory per story, and answers
-each question when it comes. Only a structured answer counts: a semantic query that GENESIS answers "supported"
-is scored as ``yes`` and "opposed" as ``no``. Anything else (an abstention, an unrecognised sentence, an answer
+each question when it comes. Only a structured answer counts: the answer of the story reader, or a semantic query
+that GENESIS answers "supported" (scored as ``yes``) or "opposed" (``no``). Anything else (an abstention, an unrecognised sentence, an answer
 that is not one word) scores as no answer. This is strict on purpose: the reply text is never searched for the
 expected word, so an echo of the question cannot pass for an answer.
 """
@@ -59,9 +59,12 @@ def majority_answer(stories: list) -> Optional[str]:
 
 
 def answer_from_reply(meta: dict) -> Optional[str]:
-    """The structured answer of one reply (see the module docstring), or None."""
+    """The structured answer of one reply (see the module docstring), or None: a semantic verdict, or the answer
+    the story reader (genesis.reader) gives from what it read."""
     if meta.get("intent") == "semantic-query":
         return {"supported": "yes", "opposed": "no"}.get(meta.get("status"))
+    if meta.get("intent") == "reader-answer":
+        return meta.get("answer")
     return None
 
 
