@@ -755,6 +755,22 @@ class ChatEngine:
                             f"termes (`suite …`).",
                             f"**No conclusion yet.** With {n_total} observation(s), several hypotheses remain"
                             f"{', best so far:' + alt if alt else ''}. Give me more terms (`continue …`)."))
+        if status != "validated":
+            # The sequence analyst looks at the whole sequence at once (exact families, every term explained).
+            whole = [json.loads(r["outcome"])["term"] for r in self.ltm.db.execute(
+                "SELECT outcome FROM episodes WHERE context=? ORDER BY id", (key,))]
+            found = agent.analyse_sequence(whole, 5)
+            if found is not None:
+                future, h = found
+                meta.update(analyst={"family": h.family, "rule": h.describe, "parameters": h.params},
+                            next_terms=future)
+                lines.append(_t(lang,
+                                f"**Analyse de la suite entière :** {h.family}, {h.describe}. Cette règle "
+                                f"explique les {len(whole)} termes avec {h.params} paramètre(s) ajusté(s) ; "
+                                f"c'est une hypothèse, pas une connaissance validée.",
+                                f"**Analysis of the whole sequence:** {h.family}, {h.describe}. This rule "
+                                f"explains all {len(whole)} terms with {h.params} fitted parameter(s); it is a "
+                                f"hypothesis, not validated knowledge."))
         if future and None not in future:
             lines.append(_t(lang, f"Termes suivants prédits : **{', '.join(map(str, future))}**",
                             f"Predicted next terms: **{', '.join(map(str, future))}**"))

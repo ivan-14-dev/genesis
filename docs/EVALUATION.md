@@ -426,3 +426,35 @@ fausses).
 l'entraînement. Parmi les tâches d'entraînement ratées de même taille, 155 n'ont aucune vue cohérente : elles
 demandent de déplacer, copier ou compter des objets, ce qu'une règle case par case ne sait pas faire. Genesis reste
 prudent : il ne se trompe qu'une fois sur 29 réponses.
+
+## Étape 12 : l'analyste de suites (27 décembre 2026)
+
+Branche `eval/12-sequences`, posée sur `main` après la PR #30. Code : `genesis/sequences.py` (module `induction`
+1.2.0), branché dans le chat et dans le banc OEIS. Rapport :
+[`eval-2026-12-27-sequences.json`](../results/eval-2026-12-27-sequences.json).
+
+L'apprenant de règles lit une suite terme par terme, comme l'agent rencontre n'importe quel monde. Quand il n'a
+pas validé de règle, l'analyste regarde maintenant toute la suite d'un coup et essaie quelques familles innées,
+déclarées dans `sequences.FAMILIES`, de la plus simple à la plus riche : suites périodiques (après un ou deux
+termes à part), polynômes en n, récurrences linéaires, récurrences dont les coefficients dépendent de n (nombres
+de Catalan, factorielles, coefficients binomiaux), suites entrelacées, fonctions classiques de n (nombres
+premiers, diviseurs, chiffres), différences et sommes partielles, triangles lus par lignes. Tout le calcul est
+exact, en fractions. Une hypothèse n'est gardée que si elle explique **tous** les termes montrés avec au moins
+4 termes de plus que de paramètres ajustés. Sinon l'analyste ne dit rien. Dans le chat, sa réponse est présentée
+comme une hypothèse, pas comme une connaissance validée.
+
+| OEIS, 410 suites (5 termes exacts après 14) | Étape 2 | Étape 12 |
+|---|---:|---:|
+| Suites prédites | 37 | **50** |
+| dont marquées « faciles » (115) | 24 | 38 |
+| Réponses de l'analyste justes | — | 22 sur 25 |
+| Témoin : meilleure récurrence linéaire simple | 24 | 24 |
+
+**Méthode.** Les familles ont été choisies sur l'échantillon de développement de 398 suites (graine 7, distinct
+de l'échantillon de test) : 40 suites prédites avant, 49 avec les premières familles, 53 avec les triangles et les
+périodes à pré-période. Le test a été lancé une fois.
+
+**Lecture honnête.** Genesis prédit maintenant une suite sur huit, contre une sur onze. Les suites ratées sont
+surtout des développements de fractions rationnelles longues, des suites de chiffres, des fractions continues et
+des suites définies par une propriété (« nombres premiers p tels que… ») : elles demandent des familles plus riches
+ou plus de termes.

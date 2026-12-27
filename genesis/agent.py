@@ -567,6 +567,11 @@ class Genesis:
             t += 1
         return out
 
+    def analyse_sequence(self, terms: list, k: int) -> Optional[tuple]:
+        """The sequence analyst (:mod:`genesis.sequences`) on a whole prefix: ``(next k terms, hypothesis)``."""
+        from . import sequences
+        return sequences.predict(terms, k)
+
     def predict_transition(self, env_id: str, props: list, state: dict, action: str) -> tuple:
         nxt, conf = {}, 1.0
         for p in props:
