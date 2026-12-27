@@ -28,7 +28,7 @@ def test_quick_run_scores_every_model_in_bits_per_byte(tmp_path):
     root = str(tmp_path)
     for repo, number, _ in lm.BOOKS:
         _book(root, repo, number, ["Jean", "Marie"])
-    res = lm.run(root, quick=True)
+    res = lm.run(root, quick=True, extra=False)
     s = res["summary"]
     for k in ("zlib", "unigram", "ngram_before", "ngram_after", "gpt_before", "gpt_after"):
         assert 0 < s[k] < 9, k
@@ -48,3 +48,15 @@ def test_lower_bits_per_byte_is_progress_for_the_family():
                                   "summary": {"gpt_after": bpb}}}}
     assert family.compare(rep(2.0), rep(1.9))["ok"]
     assert family.compare(rep(1.9), rep(2.0))["regressions"] == ["language"]
+
+
+def test_training_only_books_never_reach_the_scored_splits(tmp_path):
+    root = str(tmp_path)
+    for repo, number, _ in lm.BOOKS:
+        _book(root, repo, number, ["Jean"])
+    for repo, number, _ in lm.EXTRA_BOOKS:
+        _book(root, repo, number, ["Zorglub"])
+    base, more = lm.load(root), lm.load(root, extra=True)
+    assert more["dev"] == base["dev"] and more["test"] == base["test"]
+    assert len(more["train"]) == len(base["train"]) + 60 * len(lm.EXTRA_BOOKS)
+    assert not any("Zorglub" in p for p in more["dev"] + more["test"])
