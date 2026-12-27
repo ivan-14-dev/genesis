@@ -1,0 +1,340 @@
+# Évaluation sur des tests publics
+
+Jusqu'ici, Genesis n'était mesuré que sur des mondes qu'il génère lui-même. `genesis eval` le mesure sur des
+tests publics reconnus, téléchargés depuis leur source officielle, jamais utilisés pour l'entraîner ou le régler.
+Chaque rapport garde la version du jeu de données, les éléments tirés, le commit de Genesis et des témoins
+simples, pour qu'un score se reproduise et se compare d'une version à l'autre.
+
+## Utilisation
+
+```bash
+python -m genesis eval fetch                                   # OEIS (échantillon), ARC-AGI-1, bAbI, romans dans ~/.genesis/bench
+python -m genesis eval run --out results/eval-AAAA-MM-JJ.json  # toutes les suites, un rapport JSON
+python -m genesis eval run --suite oeis --shown 25 --out results/eval-oeis-25.json
+python -m genesis eval fetch --suite babi --babi-archive ~/Téléchargements/tasks_1-20_v1-2.tar.gz
+```
+
+`fetch` a besoin de `git`. L'OEIS compte environ 400 000 fichiers : le dépôt est cloné sans contenu, puis seuls
+les fichiers tirés (500 par défaut, graine 2026) sont récupérés. La liste vient de git lui-même, donc ce petit
+téléchargement donne exactement le même échantillon qu'un clone complet. `run` lance chaque élément dans son
+propre processus, avec une mémoire neuve et une limite de temps (`--timeout`, 60 s par défaut) : rien de ce qui est
+appris sur un élément ne passe au suivant.
+
+## Les suites
+
+| Suite | Source | Tâche | Notation |
+|---|---|---|---|
+| `oeis` | [oeis/oeisdata](https://github.com/oeis/oeisdata), CC BY-SA 4.0 | Lire les 14 premiers termes un par un, prédire les 5 suivants | Les 5 termes exacts ; seuls les termes et mots-clés sont lus |
+| `arc` | [fchollet/ARC-AGI](https://github.com/fchollet/ARC-AGI), Apache 2.0 | 400 tâches d'évaluation publique : déduire une grille de sortie de 2 à 5 exemples | Grille exacte, un essai |
+| `babi` | tâches bAbI 1 à 20, version 1.2, anglais | Lire une histoire phrase par phrase dans le chat, répondre aux questions | Réponse structurée seulement (voir plus bas) |
+| `planning` | générée à partir de graines, rien à télécharger | Atteindre un ou deux buts dans un monde causal appris (étape 7) | But atteint dans le nombre de pas permis |
+| `lm` | 5 romans français du domaine public, [GITenberg](https://github.com/GITenberg) (Project Gutenberg) | Apprendre le français de zéro sur 80 % de chaque livre, prédire les 10 % finaux (étape 8) | Bits par octet de texte, plus bas = mieux |
+
+Témoins, sur la même entrée et la même notation :
+
+- **OEIS :** répéter le dernier terme ; prolonger la table des différences (exact pour tout polynôme de degré 4
+  au plus) ; la plus petite récurrence linéaire entière d'ordre 1 à 3 qui colle à tous les termes montrés.
+- **ARC :** recopier l'entrée ; une sortie constante ; remplir avec la couleur majoritaire ; la première rotation,
+  symétrie ou transposition qui explique tous les exemples.
+- **bAbI :** la réponse la plus fréquente de la partie entraînement de chaque tâche.
+
+**bAbI est noté sévèrement.** Une réponse ne compte que si Genesis la donne sous forme structurée : une question
+sémantique jugée « supported » vaut *yes*, « opposed » vaut *no*. Le texte de la réponse n'est jamais fouillé à la
+recherche du mot attendu, pour qu'un écho de la question ne passe pas pour une réponse.
+
+## Résultats du 25 décembre 2026
+
+Branche `eval/01-public-bench`, posée sur `main`. Rapports complets :
+[`eval-2026-12-25.json`](../results/eval-2026-12-25.json) (14 termes montrés) et
+[`eval-2026-12-25-shown25.json`](../results/eval-2026-12-25-shown25.json) (25 termes montrés).
+
+| Suite | Genesis | Meilleur témoin | Remarque |
+|---|---:|---:|---|
+| OEIS, 14 termes montrés | **32/410 (7,8 %)** | 24/410, récurrence linéaire | 90 suites sur 500 trop courtes ; moins de 0,5 s par suite |
+| OEIS, mot-clé `easy` | **24/115 (20,9 %)** | – | |
+| OEIS, 25 termes montrés | **24/305 (7,9 %)** | 11/305, récurrence linéaire | 195 suites trop courtes |
+| ARC-AGI-1, évaluation | **0/400**, non pris en charge | 0/400 | Genesis n'a pas encore de module de grilles ; la symétrie résout 7/400 tâches d'entraînement |
+| bAbI | non mesuré | – | Le téléchargement officiel n'était pas accessible depuis la machine de mesure |
+
+**Ce que ces chiffres montrent.**
+
+1. **Genesis bat les témoins sur de vraies suites, mais de peu.** Il résout 10 suites qu'aucun témoin ne résout,
+   comme les puissances sixièmes `(t·t)·(t·(t·t))` ou une récurrence modulo 11, et rate 2 suites que la récurrence
+   linéaire résout. 92 % des suites restent hors de portée de son langage de règles actuel (fenêtre de 3 termes,
+   pas de division, pas de boucle).
+2. **Il valide trop facilement sur des données réelles.** Sur ses propres mondes, il n'a jamais validé une fausse
+   règle. Ici, avec 14 termes, 23 de ses 39 règles validées prédisent juste (59 %) ; avec 25 termes, 17 sur 49
+   (35 %). La tolérance aux observations corrompues (une règle peut survivre jusqu'à 75 % d'erreurs si elle bat le
+   hasard) laisse passer des règles fausses sur des suites qui ne sont pas bruitées. C'est le premier défaut à
+   corriger, avant même d'élargir le langage.
+3. **ARC et bAbI donnent le point zéro.** Les scores de ces deux suites montreront l'effet du lecteur de prose et
+   du module de grilles du plan.
+
+## Étape 2 : sources exactes et récurrences plus longues (26 décembre 2026)
+
+Branche `eval/02-validation`, posée sur `eval/01-public-bench`. Rapports :
+[`eval-2026-12-26.json`](../results/eval-2026-12-26.json) et
+[`eval-2026-12-26-shown25.json`](../results/eval-2026-12-26-shown25.json).
+
+**Ce qui a changé.**
+
+- **Validation sur une source exacte.** Une suite tapée par une personne ou publiée n'est jamais corrompue : une
+  règle qui rate un de ses termes est fausse, pas bruitée. Sur une telle source (`InductionConfig.exact_source`,
+  activé pour les suites du chat et donc du banc), une règle n'est validée que si tous ses ratés tombent dans le
+  premier tiers des observations, car beaucoup de suites publiées commencent par quelques termes irréguliers.
+  Les règles restent proposées, notées et utilisées pour prédire comme avant.
+- **Récurrences plus longues.** Sur une source exacte, le solveur linéaire voit aussi `x[t-4]` et `x[t-5]`, avec
+  des coefficients jusqu'à 256 (par exemple 10ⁿ − 5ⁿ = 15·a(n−1) − 50·a(n−2)). La recherche énumérée ne change
+  pas. Le choix est gardé avec l'état de chaque règle, donc il survit à un redémarrage.
+- **Rien ne change pour les flux qui peuvent être corrompus.** Les mondes de `docs/RESULTS.md` gardent leurs
+  réglages : la version rapide de `genesis benchmark` (graines 100 à 109) donne des résultats identiques avant et
+  après, hors temps de calcul.
+
+| Mesure (échantillon de test, graine 2026) | Avant | Après |
+|---|---:|---:|
+| Suites prédites, 14 termes montrés | 32/410 (7,8 %) | **37/410 (9,0 %)** |
+| Suites prédites, mot-clé `easy` | 24/115 | **29/115** |
+| Règles validées qui prédisent juste, 14 termes | 23/39 (59 %) | **21/22 (95 %)** |
+| Suites prédites, 25 termes montrés | 24/305 | **26/305** |
+| Règles validées qui prédisent juste, 25 termes | 17/49 (35 %) | **13/13 (100 %)** |
+| Suites que seul un témoin résout | 2 | **0** |
+
+Le temps reste sous 0,6 s par suite. La seule règle validée encore fausse, `2 − x[t-2]` sur A330466, colle à
+tous les termes montrés : un préfixe fini ne force pas la suite.
+
+**Méthode.** Chaque réglage a été choisi sur un échantillon de développement séparé (500 autres suites, graine 7,
+aucune en commun avec le test), puis l'échantillon de test n'a servi qu'à la mesure finale. Sur le développement,
+les suites prédites passent de 31/398 à 40/398, et les règles validées justes de 28/51 à 27/31.
+
+**Essayé et écarté, sur le développement.**
+
+| Piste | Suites prédites (développement) | Décision |
+|---|---:|---|
+| Validation exacte seule | 31 | gardée (précision) |
+| + `x[t-4]`, `x[t-5]` pour le solveur linéaire | 37 | gardée |
+| + coefficients jusqu'à 256 | **40** | gardée |
+| + 5 termes linéaires au lieu de 4 | 37 | écartée |
+| Retards jusqu'à `x[t-7]` au lieu de `x[t-5]` | 37 | écartée : moins d'observations utilisables |
+| Conditions `si … alors … sinon` sur les suites | 31 | écartée : aucun gain, validations moins sûres |
+| Somme des termes précédents comme variable | +0 (estimé hors de Genesis) | écartée |
+| Division entière (formes `⌊p(n)/d⌋`, `a(n−1) + ⌊(n+c)/d⌋`) | +1 (estimé hors de Genesis) | écartée |
+
+La division et le test de divisibilité ne sont pas ajoutés : le gain estimé est d'une suite sur 398, et un
+nouvel opérateur change le manifeste inné, donc toute mémoire déjà créée refuserait de démarrer (« innate
+manifest changed since birth ») sans un chemin de mise à niveau dédié. Les suites encore ratées demandent surtout
+des boucles (nombres premiers, diviseurs), des chiffres (mot-clé `base`) ou la lecture de triangles (`tabl`).
+
+## Étape 3 : le lecteur de prose (26 décembre 2026)
+
+Branche `eval/03-reader`, posée sur `eval/02-validation`. Code : `genesis/reader.py`, démonstrations :
+`genesis/reader_demos.py`.
+
+**Ce qui a changé.**
+
+- **Des cadres de phrase appris sur démonstrations.** Une démonstration associe une phrase à son sens
+  (« Mary moved to the bathroom. » → `move(mary, bathroom)`). Les mots des arguments sont alignés et deviennent des
+  emplacements : `$1 moved to the $2`. Une phrase nouvelle n'est lue que si un cadre appris la recouvre mot pour mot
+  autour de ses emplacements ; sinon le lecteur s'abstient. 75 démonstrations, anglaises et quelques françaises,
+  donnent 71 cadres. Un emplacement ne peut pas contenir un mot qui appartient à un cadre (« is », « not »), ce qui
+  évite les lectures abusives.
+- **Des opérateurs innés et déclarés** (`reader.OPERATORS`, `reader.QUESTIONS`) : où se trouve une personne ou un
+  objet au fil du temps, ce qu'une personne tient, qui a donné quoi à qui, l'appartenance à une classe et ce que
+  ses membres partagent, les directions et les tailles avec leurs conséquences transitives, l'ordre « hier, ce
+  matin, cet après-midi, ce soir ». Ils ne contiennent aucune connaissance d'un monde particulier.
+- **Dans le chat**, chaque conversation garde son histoire. Un message de plusieurs phrases qui contient une
+  question est lu dans l'ordre : les affirmations sont enseignées (histoire ou mémoire sémantique), puis les
+  questions reçoivent leur réponse. « Réponds en un mot » est compris comme une consigne de forme, pas comme un
+  fait. Les phrases de la grammaire sémantique (« Zog is a dax ») restent à elle.
+
+| Mesure | Avant | Après |
+|---|---:|---:|
+| R-01, logique en un seul message de prose (`chat/logique-libre`) | 0/6 | **6/6** (3 paires sur 3) |
+| R-01, histoires en français libre dans le chat | 0/16 | 2/16 |
+| bAbI, questions où Genesis donne une réponse structurée | 0 | non mesuré ici |
+
+**Lecture honnête.**
+
+1. **R-01 n'est pas un test à l'aveugle.** Ses cas sont publics dans le dépôt depuis le 29 novembre, et je les ai lus
+   avant d'écrire le lecteur. Le gain vient d'une seule chose : séparer les prémisses de la question et respecter la
+   consigne de forme. Le raisonneur, lui, n'a pas changé.
+2. **Les 2 histoires réussies sont les deux cas sans réponse**, gagnés parce que le lecteur s'abstient sur tout ce
+   qu'il ne sait pas lire. Les 14 autres demandent de suivre des relations inventées (« le pli de Varo contient du
+   jade ») ou de calculer, ce que ses cadres ne couvrent pas. Je n'ai pas ajouté de démonstrations calquées sur ces
+   phrases : ce serait apprendre le test.
+3. **bAbI est le vrai test de ce lecteur**, et il reste à mesurer. Les démonstrations suivent la formulation des
+   histoires bAbI telle que je la connais ; seul le jeu de test réel dira si elle est juste. La commande
+   `python -m genesis eval fetch --suite babi` puis `python -m genesis eval run --suite babi --out results/babi.json`
+   le mesure sur un ordinateur qui accède au site de Facebook, et `--babi-archive` accepte le fichier déjà téléchargé.
+4. **Pas encore de cadres appris dans le chat.** Les démonstrations sont un fichier ; les enseigner en conversation,
+   avec validation sur des phrases nouvelles comme pour `constructions.py`, est la suite logique.
+
+Reproduire la mesure R-01 (les cas sont sur la branche `exp/common-08-portable`) :
+
+```python
+import json, os, tempfile
+from genesis.agent import Genesis
+from genesis.chat import ChatEngine
+cases = json.load(open("docs/science/raisonnement-r01/cas.json"))
+words = {"supported": "oui", "opposed": "non", "unknown": "indéterminé", "conflict": "contradictoire"}
+ok = 0
+for fam in cases["logic"]:
+    for premises, verdict, _ in fam["cases"]:
+        agent = Genesis(os.path.join(tempfile.mkdtemp(), "m.db"))
+        chat = ChatEngine(agent)
+        cid = chat.new_conversation()["id"]
+        prompt = ("Voici les faits. " + ". ".join(premises) + ". " + fam["question"]
+                  + " Réponds en un mot : oui, non, indéterminé ou contradictoire.")
+        ok += chat.send(cid, prompt)["reply"]["text"] == words[verdict]
+        agent.close()
+print(ok, "/ 6")
+```
+
+## Étape 4 : la famille Genesis et son chef d'orchestre (26 décembre 2026)
+
+Branche `eval/04-family`, posée sur `eval/03-reader`. Code : `genesis/family.py`.
+
+- **Sept modules versionnés** : `induction` 1.1.0, `logic` 1.0.0, `reader` 1.0.0, `vision` 1.0.0, `grounding`
+  1.0.0, `language` 1.0.0 et `grids` 0.0.0 (pas encore construit). Chacun a un rôle, ses fichiers sources et ses
+  tests publics.
+- **Jamais de changement silencieux.** La mémoire garde la version et l'empreinte du code de chaque module ; au
+  réveil, un module modifié est inscrit dans `family_history` avec la session où il est arrivé, comme les manifestes
+  innés.
+- **Le chef d'orchestre nomme le module de chaque réponse** (`meta["module"]`, par exemple `reader 1.0.0`). Il
+  combine déjà deux modules dans un même message : le lecteur pour l'histoire, la logique pour les classes.
+- **Une porte contre les régressions.** `python -m genesis family` affiche les modules, leur version et leur
+  dernier score public ; `python -m genesis family --compare AVANT.json APRÈS.json` sort en erreur si le score
+  d'un module baisse. Chaque rapport d'évaluation note désormais la version de chaque module.
+
+Mesure : aucun changement de score attendu, et aucun constaté. OEIS 37/410 et ARC 0/400, identiques à l'étape 2
+([`eval-2026-12-26-family.json`](../results/eval-2026-12-26-family.json)) ; `--compare` ne signale aucune
+régression ; 330 tests passent, avec le même échec préexistant sur le test de connexion.
+
+## Étape 5 : recherche plus profonde (26 décembre 2026) — essayée, rien gardé
+
+Sur l'échantillon de développement de l'OEIS, chercher plus loin n'aide pas : énumérer jusqu'à 7 nœuds au lieu de 5
+fait tomber les suites prédites de 40 à 22 (plus de règles fausses qui collent aux premiers termes), approfondir
+jusqu'à 11 nœuds ou commencer les recherches profondes plus tôt les laisse à 40, pour un temps de calcul jusqu'à
+5 fois plus long. Ce qui manque aux suites ratées est un langage plus riche (boucles, chiffres, triangles,
+polynômes à coefficients fractionnaires), pas une recherche plus longue. Aucun code n'a été gardé.
+
+## Étape 6 : le module de grilles (26 décembre 2026)
+
+Branche `eval/06-grids`, posée sur `eval/04-family`. Code : `genesis/grids.py`. Rapport :
+[`eval-2026-12-26-grids.json`](../results/eval-2026-12-26-grids.json).
+
+Genesis cherche, comme pour les suites, un programme composé d'opérations de grille innées et déclarées
+(`grids.OPERATIONS` : symétries, recadrage, objets, agrandissement, pavage, miroir, gravité, trous remplis, moitiés
+combinées case par case, symétrisation, masques d'une couleur, recoloriage ajusté). Les paramètres (couleur de
+remplissage, facteur d'échelle, table des couleurs) sont ajustés sur les exemples de la tâche ; un programme n'est
+gardé que s'il reproduit **tous** les exemples, du plus court au plus long, et Genesis donne au plus trois réponses
+par grille de test, comme le permet le règlement d'ARC. Sans programme qui colle, il ne répond pas.
+
+| ARC-AGI-1 | Avant | Après |
+|---|---:|---:|
+| 400 tâches d'évaluation publique, tâches résolues | 0 | **24 (6,0 %)** |
+| Tâches où Genesis répond | 0 | 25, dont **24 justes** |
+| 400 tâches d'entraînement, tâches résolues | 0 | 56 (14 %) |
+
+**Méthode.** Les opérations ont été choisies en regardant seulement les tâches d'entraînement (45, puis 48, puis
+56 résolues sur 400), puis l'évaluation a été lancée une seule fois. Environ 1,3 s par tâche sur un cœur.
+
+**Lecture honnête.** 6 % reste loin de l'état de l'art sur ARC-AGI-1. De mémoire, les meilleures recherches de
+programmes du concours de 2020 dépassaient 20 % sur les tâches cachées, et les meilleurs systèmes récents vont
+bien au-delà. Le point fort est la prudence : quand Genesis répond, il a raison 24 fois sur 25, parce qu'un
+programme doit expliquer tous les exemples. La suite logique est un langage de grilles plus riche (objets déplacés,
+lignes tracées, comptages) et des programmes plus longs, avec la même règle de validation.
+
+## Étape 7 : la planification difficile (26 décembre 2026)
+
+Branche `eval/07-planning`, posée sur `eval/06-grids`. Code : `genesis/planner.py` (nouveau module `planning` de la
+famille) et `genesis/bench/planning.py` (`python -m genesis eval run --suite planning`). Rapport :
+[`eval-2026-12-26-planning.json`](../results/eval-2026-12-26-planning.json).
+
+**Pourquoi un nouveau test.** Le test de planification interne posait des buts à 2 à 4 actions au hasard avec 8 pas
+permis : un agent qui agit au hasard en atteignait déjà la plupart. Ici, chaque but est choisi par une recherche sur
+la vraie physique du monde (côté banc, jamais vue par Genesis) : il est atteignable pour la première fois en
+exactement 3 à 8 actions, et Genesis a ce nombre plus 2 pas. Trois mondes : 4 propriétés et 4 actions, 6 et 6, et
+6 et 6 avec 10 % de bruit sur les résultats. Les buts sont seuls ou à deux en même temps. Genesis apprend chaque
+monde comme d'habitude (60 observations, 120 expériences), puis planifie. Graines 0 à 4 ; les graines 10 à 14 ont
+servi aux essais.
+
+**Ce qui a changé.** La recherche reste limitée à 6 actions imaginées par la politique de sécurité, qui n'a pas
+bougé. Mais quand aucun plan n'atteint le but dans cette limite, Genesis marche vers l'état imaginé le plus proche
+du but (moins de buts manqués, puis valeurs les plus proches) et replanifie de là. Et un but peut maintenant être
+une liste de conditions qui doivent toutes tenir en même temps.
+
+| Buts atteints | Avant | Après | Au hasard | Vraie physique |
+|---|---:|---:|---:|---:|
+| 4×4, un but | 48/72 | **71/72** | 1/72 | 72/72 |
+| 6×6, un but | 60/90 | **90/90** | 1/90 | 90/90 |
+| 6×6 avec bruit, un but | 43/90 | **62/90** | 2/90 | 68/90 |
+| 4×4, deux buts | impossible | **74/78** | 3/78 | 78/78 |
+| 6×6, deux buts | impossible | **87/90** | 0/90 | 90/90 |
+| 6×6 avec bruit, deux buts | impossible | **59/90** | 0/90 | 70/90 |
+| **Total** | 151/252 (un but) | **443/510** | 7/510 | 468/510 |
+
+Avant, tous les buts seuls à 7 ou 8 actions étaient ratés (0 sur 54 sans bruit), parce qu'ils dépassent la limite
+de 6. Ils sont maintenant atteints 53 fois sur 54, et 48 fois sur 54 quand il y a deux buts. « Vraie physique » est un planificateur qui connaît les
+règles cachées : c'est le plafond. Avec du bruit, il rate aussi, parce que le monde ne fait pas toujours ce qu'on
+attend ; sur les graines d'essai, Genesis l'égale déjà (128 contre 127 sur 180), donc il reste peu à gagner là.
+
+**Ce qui n'a pas bougé.** L'ancien test interne donne les mêmes résultats au cas près (99,5 % des buts sur 10
+graines). OEIS et ARC sont inchangés, et `genesis family --compare` ne signale aucune régression. Environ 0,2 s de
+calcul par but.
+
+**Lecture honnête.** Ces mondes sont petits et générés. Le résultat montre que Genesis sait enchaîner des actions
+apprises vers un objectif lointain ou double, pas qu'il planifie dans le monde réel.
+
+## Étape 8 : un modèle de langage français, appris de zéro sur processeur (26 décembre 2026)
+
+Branche `eval/08-language`, posée sur `eval/07-planning`. Code : `genesis/bench/lm.py`
+(`python -m genesis eval fetch --suite lm`, puis `python -m genesis eval run --suite lm`). Rapport :
+[`eval-2026-12-26-language.json`](../results/eval-2026-12-26-language.json).
+
+**Corpus.** Cinq romans français du domaine public : *Les Misérables, tome I* (Hugo), *Germinal* (Zola),
+*Madame Bovary* (Flaubert), *Le Comte de Monte-Cristo, tome I* (Dumas) et *Vingt mille lieues sous les mers*
+(Verne), pris sur le miroir GitHub du Project Gutenberg. Seul le texte entre les lignes `*** START` et `*** END` est
+gardé : la licence et la marque Project Gutenberg sont retirées. Chaque livre est coupé en paragraphes, dans
+l'ordre : 80 % pour apprendre (3,2 Mo), 10 % pour choisir les réglages, 10 % pour la mesure finale (381 Ko), lue
+une seule fois.
+
+**Ce qui est mesuré.** Les bits par octet de texte sur la partie finale : combien de bits il faut en moyenne pour
+coder chaque octet du texte qu'aucun modèle n'a vu. Plus bas est mieux. Tous les modèles sont ceux de Genesis,
+entraînés ici de zéro : le découpeur BPE, le modèle n-gramme et le Transformer `TinyGPT` du moteur `genesis.nn`.
+Rien n'est préentraîné, aucune bibliothèque d'apprentissage extérieure n'est utilisée.
+
+| Bits par octet (plus bas = mieux) | Réglages d'origine | Réglages de l'étape 8 |
+|---|---:|---:|
+| Transformer `TinyGPT` | 2,862 | **1,677** |
+| Modèle n-gramme | 1,683 | 1,647 |
+| Les deux mélangés, mot à mot | — | **1,561** |
+| Repères : zlib niveau 9 / modèle unigramme | 2,973 / 2,972 | |
+
+- **Transformer d'origine :** 168 000 paramètres, 300 pas d'apprentissage (14 s). Il n'avait presque rien appris.
+- **Transformer de l'étape 8 :** 1,07 million de paramètres (128 dimensions, 4 couches, 4 têtes, contexte de 128
+  jetons, vocabulaire de 2 000), 4 000 pas de 8 fenêtres, soit environ 4 millions de jetons lus. 32 minutes sur
+  4 cœurs, sans processeur graphique.
+- **n-gramme :** ordre 5 au lieu de 3.
+- **Mélange :** à chaque jeton, la probabilité donnée est la moyenne pondérée de celles des deux modèles, qui
+  partagent le même découpeur. Le poids (0,5) a été choisi sur la partie réglages. Le mélange bat chacun des deux
+  parce qu'ils se trompent différemment : le n-gramme retient les tournures exactes, le Transformer généralise.
+
+Après « Le lendemain matin, », le Transformer d'origine écrivait « que les tures et de la valu. Dun il qui de les
+hincdrer ». Celui de l'étape 8 écrit « sur les oreilles de son mutilité, et qui se plaignaient du premier
+d'énorme.« Monsieur Aronnax, répéta le malheureux. » : des mots presque tous français, une ponctuation de
+dialogue, un personnage de Verne, mais pas encore de sens.
+
+**Méthode.** Réglages essayés sur la partie réglages seulement : n-gramme d'ordre 2 à 5 et vocabulaire de 1 000 à
+4 000 ; Transformer à 1 500 pas (1,927) puis 4 000 pas (1,671) ; poids du mélange de 0,1 à 0,9. La mesure finale a
+été lancée une fois. Les résultats du moteur ne dépendent pas du nombre de cœurs : plus de cœurs vont seulement
+plus vite. OEIS, ARC et la planification sont inchangés, et `genesis family --compare` ne signale aucune régression.
+
+**Lecture honnête.** C'est un petit modèle sur 3 Mo de romans : il ne comprend pas ce qu'il écrit et ne sait pas
+répondre à une question. La courbe montre qu'il apprend encore (1,93 à 1 500 pas, 1,67 à 4 000), donc des heures
+d'apprentissage et plus de textes libres le feraient progresser, sur processeur ou sur un processeur graphique loué.
+Le moteur passe 45 % de son temps dans les produits de matrices en nombres à double précision : passer en simple
+précision ou élargir le bloc de calcul pour l'AVX-512 accélérerait l'apprentissage, au prix d'un travail de fond sur
+les noyaux C. Le banc entraîne ses modèles hors de la mémoire. Pour s'en servir dans le chat, les textes doivent d'abord entrer
+dans le corpus approuvé, en UTF-8 (`genesis corpus add`, puis `genesis corpus approve`), puis le modèle s'entraîne
+avec les mêmes réglages : `genesis lm train --kind gpt --dim 128 --n-layers 4 --n-heads 4 --block-size 128
+--vocab-size 2000 --steps 4000 --batch-size 8`.

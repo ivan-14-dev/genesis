@@ -1,5 +1,5 @@
 """Command line: ``python -m genesis {init,start,demo,benchmark,vision,grounded,inspect,improve,approve,rollback,
-dashboard,chat}``
+dashboard,chat,eval}``
 and administration: ``python -m genesis {admin,audit,corpus,lm}`` (see :mod:`genesis.cli_admin`)."""
 
 from __future__ import annotations
@@ -60,6 +60,26 @@ def _serve_chat(db: str, host: str, port: int, allow_host, pub=None, open_browse
     except OSError as exc:
         print(f"cannot serve on {host}:{port}: {exc} (already running? try --port)", file=sys.stderr)
         return 1
+    return 0
+
+
+def _family(args) -> int:
+    import glob
+    from . import family
+    if args.compare:
+        with open(args.compare[0]) as a, open(args.compare[1]) as b:
+            res = family.compare(json.load(a), json.load(b))
+        print(json.dumps(res, indent=2))
+        return 0 if res["ok"] else 1
+    reports = args.reports if args.reports is not None else sorted(glob.glob(os.path.join("results", "eval-*.json")))
+    card = family.scorecard(reports) if reports else {}
+    for m in family.MODULES:
+        d = family.digest(m)
+        sc = card.get(m.name)
+        score = f"{sc['suite']} {sc.get('display') or str(sc['solved']) + '/' + str(sc['of'])} ({sc['report']})" \
+            if sc else \
+            ("no public test yet" if not m.benchmarks or m.benchmarks == ("internal",) else "not measured")
+        print(f"{m.name:10s} {m.version:7s} {(d or '-')[:12]:12s} {score:40s} {m.role}")
     return 0
 
 
@@ -124,9 +144,20 @@ def main(argv=None) -> int:
     ch.add_argument("--terminal", action="store_true", help="chat in the terminal instead of the browser")
     ch.add_argument("--allow-host", action="append", default=[], help="extra accepted Host header (repeatable)")
     ch.add_argument("--admin-pub", help="expected admin public key (file or hex); refuse to start otherwise")
+    from .bench.run import add_parser as add_eval_parser
+    add_eval_parser(sub)
+    fam = sub.add_parser("family", help="GENESIS modules, their versions and latest public scores")
+    fam.add_argument("--reports", nargs="*", default=None, help="eval reports (default: results/eval-*.json)")
+    fam.add_argument("--compare", nargs=2, metavar=("BEFORE", "AFTER"),
+                     help="exit 1 if a module's score dropped between two eval reports")
     from .cli_admin import add_parsers, run as run_admin
     add_parsers(sub)
     args = ap.parse_args(argv)
+    if args.cmd == "eval":
+        from .bench.run import main as run_eval
+        return run_eval(args)
+    if args.cmd == "family":
+        return _family(args)
     if args.cmd in ("admin", "audit", "corpus", "lm"):
         return run_admin(args)
     if getattr(args, "db", None) and args.cmd in ("improve", "approve", "rollback", "dashboard") \

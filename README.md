@@ -13,6 +13,8 @@ also let it acquire simple facts from teaching; these external assertions are ne
 - Architecture, scientific rationale, interfaces, memory model, curriculum, roadmap and risks:
   [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - Measured results on held-out seeds: [`docs/RESULTS.md`](docs/RESULTS.md)
+- Scores on public benchmarks (OEIS, ARC-AGI-1, bAbI), harder planning and French language modelling: [`docs/EVALUATION.md`](docs/EVALUATION.md)
+- Modules, versions and their latest scores: `python -m genesis family` (see `genesis/family.py`)
 
 ## Install in one command
 
@@ -74,6 +76,7 @@ python -m venv .venv && .venv/bin/pip install pytest
 .venv/bin/python -m genesis benchmark --seeds 100-109                 # full suite (~15 min, CPU)
 .venv/bin/python -m genesis vision --seeds 100-109                    # phase 5: rules from pixels (~10 min)
 .venv/bin/python -m genesis grounded --seed 100 --db runs/objects.db # new file only; object-concept experiment
+.venv/bin/python -m genesis eval fetch && .venv/bin/python -m genesis eval run --out results/eval.json  # public tests
 .venv/bin/python -m pytest -q
 ```
 
@@ -448,7 +451,8 @@ genesis/
   library.py         wake-sleep library learning: invented primitives (MDL), dreams, recognition model
                      (with reserved noise / random-program classes)
   adapters.py        bridges between the cognitive cycle and each environment
-  agent.py           the 12-step cognitive cycle, persistence, planning
+  agent.py           the 12-step cognitive cycle, persistence, goal pursuit
+  planner.py         plans toward one or several goals through the learned world model
   environments/      sandbox + SequenceWorld + CausalWorld + PixelCausalWorld + ObjectWorld (hidden rules)
   autonomy.py        stage 6: learning-progress allocation across worlds, self-generated objectives
   self_improvement.py stage 7: sandboxed evaluation of config variants, human approval, rollback, limitations

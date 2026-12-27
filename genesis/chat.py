@@ -26,15 +26,17 @@ import json
 import re
 from typing import Callable, Optional
 
-from .adapters import SEQ_VARS, Outcome, Query, Situation
-from . import governance, language
+from .adapters import EXACT_LAGS, SEQ_VARS, Outcome, Query, Situation
+from . import family, governance, language
 from .curiosity import Curiosity
 from .governance import PolicyDenied
 from .language import FUNCTION, INT_RE, Parse
 from .lexicon import ASK_POSTERIOR, Lexicon
 from .metacognition import Metacognition
 from .perception import Perception
-from .semantic import SemanticDialogue
+from .reader import FrameLexicon, Reader, Story
+from .reader_demos import DEMONSTRATIONS
+from .semantic import SemanticDialogue, parse_fact, parse_query
 from .grounded_language import ObjectDialogue
 
 MAX_TEXT = 2000
@@ -113,6 +115,18 @@ def detect_lang(text: str, fallback: Optional[str] = None) -> str:
     return language.parse(text, fallback).lang
 
 
+SENTENCE_RE = re.compile(r"(?<=[.!?])\s+")
+# Requests about the answer's form, not facts ("Voici les faits.", "Réponds en un mot : oui, non...").
+INSTRUCTION_RE = re.compile(r"^(?:voici les faits|here are the facts|reponds|repondez|answer|reply)\b")
+ONE_WORD_RE = re.compile(r"\b(?:en un (?:seul )?mot|in (?:a single|one) word)\b", re.I)
+VERDICT_WORDS = {"supported": ("oui", "yes"), "opposed": ("non", "no"), "unknown": ("indéterminé", "unknown"),
+                 "conflict": ("contradictoire", "contradictory")}
+
+
+def fold_text(text: str) -> str:
+    return language.fold(text).strip()
+
+
 def _t(lang: str, fr: str, en: str) -> str:
     return fr if lang == "fr" else en
 
@@ -150,6 +164,8 @@ class UserSequenceAdapter:
 
     kind = "sequence"
     focusable = False
+    # Typed terms are the sequence itself, not noisy readings of it: a rule that misses one is not validated.
+    exact_source = True
 
     def __init__(self, agent, env_id: str, key: str, terms: list):
         self.agent = agent
@@ -164,7 +180,7 @@ class UserSequenceAdapter:
     def candidates(self) -> list:
         window, t = self.agent.recall_sequence(self.key_)
         if len(window) >= 3:
-            feats = Perception.sequence_features(window, t)
+            feats = Perception.sequence_features(window, t, EXACT_LAGS)
             percept = self.agent.perception.perceive("sequence", feats, self.key_)
             return [Situation({"read": "user term"}, [Query(self.key_, feats)], "user-provided", self.key_, percept)]
         return [Situation({"read": "user term"}, [], "user-provided", self.key_, None, warmup=1.0)]
@@ -193,6 +209,7 @@ class ChatEngine:
         self.guard = guard or governance.Guard(governance.load_policy(self.ltm), self.ltm)
         self.lexicon = Lexicon(self.ltm, TEACHABLE, lambda: agent.session, ignore=YES | NO)
         self.semantic = SemanticDialogue(agent)
+        self.reader = Reader(FrameLexicon(DEMONSTRATIONS))
         self.objects = ObjectDialogue(agent, object_factory)
         self.semantic.require = self.objects.require = self._require
 
@@ -252,7 +269,7 @@ class ChatEngine:
                 reply, meta = self.respond(cid, text, lang)
             except PolicyDenied as exc:
                 reply, meta = self.denied(exc, lang)
-        meta = {"lang": lang, **meta}
+        meta = {"lang": lang, **meta, "module": family.label(family.module_for(meta.get("intent")))}
         bot = self.ltm.add_message(cid, "genesis", reply, meta)
         self.ltm.update_conversation(cid, lang=lang, title=conv["title"] or user["text"][:60])
         self.ltm.commit()
@@ -364,9 +381,15 @@ class ChatEngine:
         gen = GENERATE_RE.match(text)
         if gen:
             return self.generate(gen.group(2).strip(), lang)
+        discourse = self._discourse(cid, text, lang)
+        if discourse is not None:
+            return discourse
         objects = self.objects.respond(cid, text, lang)
         if objects is not None:
             return objects
+        story = self._read_story(cid, text, lang)
+        if story is not None:
+            return story
         semantic = self.semantic.respond(cid, text, lang)
         if semantic is not None:
             return semantic
@@ -378,6 +401,90 @@ class ChatEngine:
                                   f"_(I corrected a probable typo: {fixes}.)_")
             meta = {**meta, "corrected": p.corrected}
         return reply, meta
+
+    # ------------------------------------------------------------ stories and prose
+    def _story(self, cid: int) -> Story:
+        return Story.from_json(self.ltm.get_meta(f"reader/story/{cid}"))
+
+    def _read_story(self, cid: int, text: str, lang: str) -> Optional[tuple]:
+        """A sentence of a story (genesis.reader): an event to remember, or a question answered from the events of
+        this conversation. None when no learned frame reads it, or when it asks about a story never told here."""
+        story = self._story(cid)
+        if parse_fact(text) is not None or parse_query(text) is not None:
+            # The semantic grammar owns its sentences ("Zog is a dax", "Is Zog a mip?"). A class statement is
+            # also kept, silently, in the story, where "What is Gertrude afraid of?" needs it.
+            if not text.rstrip().endswith("?") and self.reader.read(text, story) is not None:
+                self.ltm.set_meta(f"reader/story/{cid}", story.to_json())
+            return None
+        asked = self.reader.ask(text, story)
+        if asked is not None:
+            if not story.events:
+                return None
+            facts = "; ".join(f"`{ev[2]}({', '.join(ev[3])})`" for ev in asked["facts"])
+            if asked["answer"] is None:
+                reply = _t(lang, "L'histoire ne permet pas de répondre.", "The story does not tell.")
+            else:
+                reply = f"**{asked['answer']}**"
+            if facts:
+                reply += "\n\n" + _t(lang, "D'après : ", "From: ") + facts
+            return reply, {"intent": "reader-answer", "answer": asked["answer"], "question_op": asked["op"],
+                           "frame": asked["frame"]}
+        if text.rstrip().endswith("?"):
+            return None
+        got = self.reader.read(text, story)
+        if got is None:
+            return None
+        self.ltm.set_meta(f"reader/story/{cid}", story.to_json())
+        ev = story.events[-1]
+        return _t(lang, f"Noté : `{ev[2]}({', '.join(ev[3])})`.", f"Noted: `{ev[2]}({', '.join(ev[3])})`."), \
+            {"intent": "reader-read", "op": got["op"], "frame": got["frame"]}
+
+    def _discourse(self, cid: int, text: str, lang: str) -> Optional[tuple]:
+        """Several sentences in one message, with at least one question: each statement is read (story or
+        semantic teaching), then each question is answered, in order. An instruction such as "réponds en un mot"
+        is a request about the form of the answer, not a fact. None for anything else (one sentence, no
+        question), which the other readers handle as before."""
+        units = [u.strip() for u in SENTENCE_RE.split(text.strip()) if u.strip()]
+        if len(units) < 2:
+            return None
+        one_word = any(ONE_WORD_RE.search(u) for u in units)
+        units = [u for u in units if not INSTRUCTION_RE.match(fold_text(u))]
+        if not any(u.endswith("?") for u in units) or len(units) < 2:
+            return None
+        answers, unread = [], []
+        for u in units:
+            got = self._read_story(cid, u, lang)
+            if got is None:
+                got = self.semantic.respond(cid, u, lang)
+            meta = got[1] if got else {}
+            if u.endswith("?"):
+                if meta.get("intent") == "reader-answer":
+                    answers.append({"question": u, "answer": meta.get("answer"), "source": "story"})
+                elif meta.get("intent") == "semantic-query":
+                    answers.append({"question": u, "answer": meta.get("status"), "source": "semantic",
+                                    "knowledge_ids": meta.get("knowledge_ids", [])})
+                else:
+                    answers.append({"question": u, "answer": None, "source": None})
+            elif not got or meta.get("intent") in ("refused", "semantic-clarify"):
+                unread.append(u)
+
+        def word(a: dict) -> str:
+            if a["source"] == "semantic":
+                return VERDICT_WORDS[a["answer"]][0 if lang == "fr" else 1]
+            return a["answer"] if a["answer"] is not None else VERDICT_WORDS["unknown"][0 if lang == "fr" else 1]
+
+        if one_word:
+            reply = " ".join(word(a) for a in answers)
+        else:
+            lines = [f"- {a['question']} **{word(a)}**" for a in answers]
+            if unread:
+                lines.append(_t(lang, f"Phrases que je n'ai pas su lire : {len(unread)}.",
+                                f"Sentences I could not read: {len(unread)}."))
+            reply = "\n".join(lines)
+        first = answers[0] if answers else {}
+        return reply, {"intent": "discourse", "answers": answers, "unread": unread, "one_word": one_word,
+                       "answer": first.get("answer") if first.get("source") == "story" else None,
+                       "status": first.get("answer") if first.get("source") == "semantic" else None}
 
     def _respond(self, cid: int, text: str, lang: str) -> tuple:
         p = language.parse(text, lang)

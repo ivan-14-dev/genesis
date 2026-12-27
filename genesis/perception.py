@@ -36,9 +36,9 @@ class Perception:
         self.visits[percept.signature] += 1
 
     @staticmethod
-    def sequence_features(window: list, t: int) -> dict:
-        """window = most recent terms, oldest first; returns lag features x[t-k]."""
-        feats = {f"x[t-{k}]": window[-k] for k in range(1, min(3, len(window)) + 1)}
+    def sequence_features(window: list, t: int, lags: int = 3) -> dict:
+        """window = most recent terms, oldest first; returns lag features x[t-1] ... x[t-lags]."""
+        feats = {f"x[t-{k}]": window[-k] for k in range(1, min(lags, len(window)) + 1)}
         feats["t"] = t
         return feats
 

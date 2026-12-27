@@ -17,6 +17,11 @@ import random
 VALUE_MIN, VALUE_MAX = -50, 50
 
 
+def _goal_pairs(goal) -> list:
+    """``(property, value)`` or a list of such pairs, which must all hold."""
+    return [tuple(goal)] if goal and isinstance(goal[0], str) else [tuple(x) for x in goal]
+
+
 class CausalWorld:
     AGENT_METHODS = ("spec", "passive_observation", "experiment", "begin_task", "act")
 
@@ -53,6 +58,7 @@ class CausalWorld:
         self._task_state = None
         self._task_goal = None
         self._task_steps = 0
+        self._task_max_steps = 8
 
     # ------------------------------------------------------------------ physics
     def _apply(self, state: dict, action: str, rng: random.Random | None = None) -> dict:
@@ -107,6 +113,7 @@ class CausalWorld:
                 g = rng.choice(changed)
                 break
         self._task_state, self._task_goal, self._task_steps = dict(start), (g, s[g]), 0
+        self._task_max_steps = 8
         return {"state": dict(start), "goal": [g, s[g]]}
 
     def act(self, action: str) -> dict:
@@ -114,12 +121,19 @@ class CausalWorld:
             raise RuntimeError("no active task")
         self._task_state = self._apply(self._task_state, action, self._rng)
         self._task_steps += 1
-        g, v = self._task_goal
-        reached = self._task_state[g] == v
-        done = reached or self._task_steps >= 8
+        reached = all(self._task_state[g] == v for g, v in _goal_pairs(self._task_goal))
+        done = reached or self._task_steps >= self._task_max_steps
         return {"state": dict(self._task_state), "reward": 1.0 if reached else 0.0, "done": done}
 
     # ------------------------------------------------------------ harness-only
+    def set_task(self, state: dict, goal: list, max_steps: int) -> dict:
+        """Harness-only: pose a chosen task (a start state and one or several ``(property, value)`` goals that
+        must all hold at once). The agent then sees it through ``begin_task``'s usual answer shape."""
+        self._task_state, self._task_steps, self._task_max_steps = self._validate(state), 0, max_steps
+        pairs = [tuple(x) for x in goal]
+        self._task_goal = pairs[0] if len(pairs) == 1 else pairs
+        return {"state": dict(self._task_state), "goal": list(pairs[0]) if len(pairs) == 1 else [list(x) for x in pairs]}
+
     def _true_next(self, state: dict, action: str) -> dict:
         return self._apply(dict(state), action)
 
