@@ -338,3 +338,35 @@ les noyaux C. Le banc entraîne ses modèles hors de la mémoire. Pour s'en serv
 dans le corpus approuvé, en UTF-8 (`genesis corpus add`, puis `genesis corpus approve`), puis le modèle s'entraîne
 avec les mêmes réglages : `genesis lm train --kind gpt --dim 128 --n-layers 4 --n-heads 4 --block-size 128
 --vocab-size 2000 --steps 4000 --batch-size 8`.
+
+## Étape 9 : plus de romans et un entraînement plus long (27 décembre 2026)
+
+Branche `eval/09-language-more`, posée sur `main` après la PR #28. Rapport :
+[`eval-2026-12-27-language-more.json`](../results/eval-2026-12-27-language-more.json).
+
+Quatorze romans français du domaine public s'ajoutent, pour l'apprentissage seulement : les tomes II à V des
+*Misérables*, les tomes II à IV du *Comte de Monte-Cristo*, *Les Trois Mousquetaires*, *Le Rouge et le Noir*,
+*L'Assommoir*, *Nana*, *Au Bonheur des Dames*, *Le Tour du monde en quatre-vingts jours* et *Voyage au centre de la
+Terre*. Les parties réglages et test restent celles des cinq livres de l'étape 8, donc les scores se comparent. Les
+modèles « après » lisent 13,6 Mo au lieu de 3,2. Une ligne de fin du Project Gutenberg, restée dans certains
+livres, est maintenant retirée : la partie test change de 102 octets sur 381 Ko.
+
+| Bits par octet (plus bas = mieux) | Réglages d'origine | Étape 8 | Étape 9 |
+|---|---:|---:|---:|
+| Transformer `TinyGPT` | 2,877 | 1,677 | **1,521** |
+| Modèle n-gramme d'ordre 5 | 1,681 (ordre 3) | 1,647 | **1,527** |
+| Les deux mélangés, mot à mot | — | 1,561 | **1,435** |
+| Repères : zlib / unigramme | 2,971 / 2,970 | | |
+
+Le Transformer garde sa taille (1,07 million de paramètres) et passe de 4 000 à 12 000 pas, soit 12 millions de
+jetons lus, environ trois passages sur le corpus. 75 minutes sur 4 cœurs, sans processeur graphique. Sur la partie
+réglages, il descendait encore à la fin : 1,91 à 2 000 pas, 1,74 à 4 000, 1,64 à 6 000, 1,57 à 8 000, 1,53 à 10 000,
+1,51 à 12 000. Le poids du mélange choisi sur la partie réglages reste 0,5.
+
+Après « Le lendemain matin, », il écrit maintenant : « comme elle ne le suivait pas. C'était un geste de modeste
+nerveux; mais elle ne s'était plus simple que de cette clairière, elle avait ». Les phrases sont françaises de bout
+en bout, avec des accords justes, mais le sens reste flou.
+
+**Lecture honnête.** Le gain vient surtout des données : le n-gramme, qui ne fait que compter, gagne autant que le
+Transformer. Pour aller plus loin il faut à la fois plus de textes libres et un modèle plus grand, donc beaucoup plus
+de calcul : c'est là que l'accélération du moteur compte.
