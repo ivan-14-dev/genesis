@@ -43,8 +43,8 @@ MODULES = (
            ("grounding.py", "grounded_language.py", "constructions.py"), ("internal",)),
     Module("language", "1.0.0", "innate FR/EN faculty, learned words and the in-house language model",
            ("language.py", "lexicon.py", "lm/ngram.py", "lm/bpe.py", "lm/registry.py"), ("lm",)),
-    Module("grids", "1.0.0", "abstraction on coloured grids: programs that explain every example",
-           ("grids.py",), ("arc",)),
+    Module("grids", "1.1.0", "abstraction on coloured grids: programs and local rules that explain every example",
+           ("grids.py", "grid_rules.py"), ("arc",)),
     Module("planning", "1.0.0", "action sequences toward one or several goals, through the learned world model",
            ("planner.py",), ("planning",)),
 )
