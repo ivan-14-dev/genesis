@@ -14,7 +14,6 @@ reports. ``zlib`` (level 9, on the test text alone) and the unigram model frame 
 
 from __future__ import annotations
 
-import glob
 import math
 import os
 import random
@@ -30,6 +29,24 @@ BOOKS = (  # (GITenberg repository, Project Gutenberg number, commit measured)
     ("Le-comte-de-Monte-Cristo-Tome-I_17989", 17989, "3b61aa0"),
     ("Vingt-mille-Lieues-Sous-Les-Mers---Complete_5097", 5097, "2e34691"),
 )
+# More public-domain French novels, used for training only: the development and test splits stay those of BOOKS,
+# so scores remain comparable with reports made without them.
+EXTRA_BOOKS = (
+    ("Les-mis-rables-Tome-II--13-Cosette_17493", 17493, "86ef8b4"),
+    ("Les-mis-rables-Tome-III--13-Marius_17494", 17494, "788e4a4"),
+    ("Les-mis-rables-Tome-IV--13-L-idylle-rue-Plumet-et-l--pop-e-rue-Saint-Denis_17518", 17518, "09e17ac"),
+    ("Les-mis-rables-Tome-V--13-Jean-Valjean_17519", 17519, "2b70857"),
+    ("Le-comte-de-Monte-Cristo-Tome-II_17990", 17990, "f070c33"),
+    ("Le-comte-de-Monte-Cristo-Tome-III_17991", 17991, "be5ab3b"),
+    ("Le-comte-de-Monte-Cristo-Tome-IV_17992", 17992, "7d14e14"),
+    ("Les-trois-mousquetaires_13951", 13951, "a6a5986"),
+    ("Le-Rouge-et-le-noir--chronique-du-XIXe-si-cle_798", 798, "2db65aa"),
+    ("L-Assommoir_6497", 6497, "b89e91f"),
+    ("Nana_5250", 5250, "0bf54ae"),
+    ("Au-bonheur-des-dames_16852", 16852, "cfe91d8"),
+    ("Le-tour-du-monde-en-quatre-vingts-jours_800", 800, "28573e0"),
+    ("Voyage-au-Centre-de-la-Terre_4791", 4791, "d1e9a0a"),
+)
 REPO = "https://github.com/GITenberg/{}"
 SPLITS = (0.8, 0.9)
 PROMPT = "Le lendemain matin,"
@@ -39,33 +56,43 @@ NGRAM_BEFORE = {"order": 3, "vocab_size": 2000}
 NGRAM_AFTER = {"order": 5, "vocab_size": 2000}
 GPT_BEFORE = {"vocab_size": 1000, "dim": 64, "n_layers": 2, "n_heads": 4, "block_size": 64, "steps": 300,
               "batch_size": 4, "lr": 3e-3}
-GPT_AFTER = {"vocab_size": 2000, "dim": 128, "n_layers": 4, "n_heads": 4, "block_size": 128, "steps": 4000,
+GPT_AFTER = {"vocab_size": 2000, "dim": 128, "n_layers": 4, "n_heads": 4, "block_size": 128, "steps": 12000,
              "batch_size": 8, "lr": 3e-3}
 
 
-def clean(path: str) -> list:
+def book_file(root: str, repo: str, number: int) -> tuple:
+    """The plain-text file of a book and its encoding: ``-8.txt`` is Latin-1, ``-0.txt`` and ``.txt`` UTF-8."""
+    for suffix, encoding in (("-8.txt", "latin-1"), ("-0.txt", "utf-8"), (".txt", "utf-8")):
+        path = os.path.join(root, repo, f"{number}{suffix}")
+        if os.path.exists(path):
+            return path, encoding
+    raise FileNotFoundError(f"{repo}: no text file (python -m genesis eval fetch --suite lm)")
+
+
+def clean(path: str, encoding: str = "latin-1") -> list:
     """Paragraphs of one Project Gutenberg text, without its licence header and footer."""
-    with open(path, encoding="latin-1") as fh:
+    with open(path, encoding=encoding) as fh:
         text = fh.read().replace("\r\n", "\n")
     start = text.index("*** START")
     start = text.index("***", start + 5) + 3
     end = text.index("*** END")
     paras = [re.sub(r"\s+", " ", p).strip() for p in text[start:end].split("\n\n")]
-    return [p for p in paras if len(p) > 40]
+    return [p for p in paras if len(p) > 40 and "Project Gutenberg" not in p]
 
 
-def load(root: str) -> dict:
-    """``{"train", "dev", "test"}`` lists of paragraphs, every book split in reading order."""
+def load(root: str, extra: bool = False) -> dict:
+    """``{"train", "dev", "test"}`` lists of paragraphs, every book split in reading order; with ``extra``, the
+    books of ``EXTRA_BOOKS`` are added whole to the train split."""
     out = {"train": [], "dev": [], "test": []}
     for repo, number, _ in BOOKS:
-        files = glob.glob(os.path.join(root, repo, f"{number}*.txt"))
-        if not files:
-            raise FileNotFoundError(f"{repo}: no text file (python -m genesis eval fetch --suite lm)")
-        paras = clean(sorted(files)[0])
+        paras = clean(*book_file(root, repo, number))
         a, b = int(len(paras) * SPLITS[0]), int(len(paras) * SPLITS[1])
         out["train"] += paras[:a]
         out["dev"] += paras[a:b]
         out["test"] += paras[b:]
+    if extra:
+        for repo, number, _ in EXTRA_BOOKS:
+            out["train"] += clean(*book_file(root, repo, number))
     return out
 
 
@@ -165,17 +192,20 @@ def mixture(gpt_res: dict, ngram_res: dict, dev: list, test: list) -> dict:
             "check_gpt_alone": mix_bpb(tg, tn, 1.0, test), "check_ngram_alone": mix_bpb(tg, tn, 0.0, test)}
 
 
-def run(root: str, split: str = "test", threads=None, quick: bool = False) -> dict:
-    """Train every model on the train split and score it on ``split`` (``"dev"`` to try settings)."""
+def run(root: str, split: str = "test", threads=None, quick: bool = False, extra: bool = True) -> dict:
+    """Train every model on the train split and score it on ``split`` (``"dev"`` to try settings). ``extra``
+    adds the training-only books to the train split of the "after" models; the "before" models keep the shipped
+    settings and the original corpus, as measured on Dec 26, 2026."""
     data = load(root)
+    more = load(root, extra=True)["train"] if extra else data["train"]
     train, test = data["train"], data[split]
     gpt_before, gpt_after = (dict(GPT_BEFORE, steps=20), dict(GPT_AFTER, steps=20)) if quick else \
         (GPT_BEFORE, GPT_AFTER)
     models = {
         "ngram_before": ngram(train, test, **NGRAM_BEFORE),
-        "ngram_after": ngram(train, test, **NGRAM_AFTER),
+        "ngram_after": ngram(more, test, **NGRAM_AFTER),
         "gpt_before": gpt(train, test, gpt_before, threads=threads),
-        "gpt_after": gpt(train, test, gpt_after, threads=threads),
+        "gpt_after": gpt(more, test, gpt_after, threads=threads),
     }
     mixed = mixture(models["gpt_after"], models["ngram_after"], data["dev"], test)
     for m in models.values():
@@ -186,7 +216,9 @@ def run(root: str, split: str = "test", threads=None, quick: bool = False) -> di
                "best": min(scores, key=scores.get)}
     from .common import git_commit
     books = {b[0]: {"gutenberg": b[1], "commit": (git_commit(os.path.join(root, b[0])) or "")[:7],
-                    "measured": b[2]} for b in BOOKS}
-    return {"split": split, "books": books, "bytes": {k: sum(len(t.encode("utf-8")) for t in v)
-                                                      for k, v in data.items()},
+                    "measured": b[2], "role": role} for role, group in (("scored", BOOKS), ("train only", EXTRA_BOOKS))
+             for b in group if role == "scored" or extra}
+    sizes = {k: sum(len(t.encode("utf-8")) for t in v) for k, v in data.items()}
+    sizes["train_after"] = sum(len(t.encode("utf-8")) for t in more)
+    return {"split": split, "books": books, "bytes": sizes, "extra": extra,
             "models": models, "mixture": mixed, "summary": summary, "quick": quick}

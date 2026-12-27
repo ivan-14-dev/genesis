@@ -82,11 +82,12 @@ def fetch_babi(root: str, url: str = SOURCES["babi"]["url"], archive: str = None
 
 
 def fetch_lm(root: str) -> dict:
-    """The five French novels, one shallow clone each; the commit measured is recorded next to the one found."""
+    """The French novels (scored books and training-only books), one shallow clone each; the commit measured is
+    recorded next to the one found."""
     dest = os.path.join(root, "gutenberg-fr")
     os.makedirs(dest, exist_ok=True)
     books = {}
-    for repo, _, measured in lm.BOOKS:
+    for repo, _, measured in lm.BOOKS + lm.EXTRA_BOOKS:
         path = os.path.join(dest, repo)
         if not os.path.isdir(os.path.join(path, ".git")):
             _git("clone", "--depth", "1", lm.REPO.format(repo), path)
