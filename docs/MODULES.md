@@ -1,0 +1,70 @@
+# Les modules de la famille Genesis
+
+Genesis est une famille de modules versionnés (`genesis/family.py`). Le chef d'orchestre choisit le module de
+chaque réponse et le nomme (`meta["module"]`). `python -m genesis family` affiche la liste à jour avec le dernier
+score public de chaque module ; `python -m genesis family --compare AVANT.json APRÈS.json` signale une régression.
+L'historique des changements est dans [`../CHANGELOG.md`](../CHANGELOG.md).
+
+## `induction` 1.2.0 : suites et mondes causaux
+
+- **Rôle.** Trouver la règle d'une suite ou d'un monde à partir de peu d'observations, et l'analyste de suites.
+- **Fichiers.** `induction.py` (apprenant terme par terme, scores bayésiens), `search.py` et `_search.c` (recherche
+  d'expressions), `linear.py`, `expressions.py`, `library.py` (formes déjà vues), `sequences.py` (analyste exact,
+  familles dans `sequences.FAMILIES`).
+- **S'en servir.** Dans le chat, taper une suite ; en Python, `agent.analyse_sequence(termes, k)` ; par HTTP,
+  `POST /api/v1/sequence` (voir [`INTEGRATION.md`](INTEGRATION.md)).
+- **Score.** OEIS, 410 suites : 50 prédites (étape 12).
+
+## `logic` 1.0.0 : classes et relations enseignées
+
+- **Rôle.** Retenir des faits (« un dax est un animal ») et en déduire d'autres en citant les prémisses.
+- **Fichier.** `semantic.py`.
+- **S'en servir.** Dans le chat, énoncer des faits puis poser une question.
+
+## `reader` 1.0.0 : lire des histoires
+
+- **Rôle.** Changer de la prose en faits avec des cadres de phrase appris sur démonstrations, puis répondre.
+- **Fichiers.** `reader.py` (opérateurs dans `reader.OPERATORS`, questions dans `reader.QUESTIONS`),
+  `reader_demos.py`.
+- **S'en servir.** Dans le chat, un message de plusieurs phrases suivi d'une question.
+- **Score.** Cas de logique en prose : 6 sur 6 (étape 3). bAbI se mesure avec `--suite babi` une fois les données
+  téléchargées.
+
+## `vision` 1.0.0 : règles à partir de pixels
+
+- **Fichier.** `vision.py`. **S'en servir.** `python -m genesis vision`. Mesuré sur les mondes internes
+  (`docs/RESULTS.md`).
+
+## `grounding` 1.0.0 : objets, mots et constructions
+
+- **Fichiers.** `grounding.py`, `grounded_language.py`, `constructions.py`. **S'en servir.**
+  `python -m genesis grounded`, et dans le chat pour apprendre des mots à partir d'objets.
+
+## `language` 1.0.0 : la faculté de langage et le modèle maison
+
+- **Rôle.** Comprendre et produire du français et de l'anglais simples ; modèle de langage appris de zéro.
+- **Fichiers.** `language.py`, `lexicon.py`, `lm/ngram.py`, `lm/bpe.py`, `lm/registry.py`, moteur neuronal dans
+  `genesis/nn` (calcul en C, AVX-512 si présent).
+- **S'en servir.** `python -m genesis lm …`, ou `python -m genesis eval run --suite lm` pour le mesurer.
+- **Score.** 1,435 bit par octet sur le texte de test, `TinyGPT` mélangé au n-gramme (étape 9).
+
+## `grids` 1.2.0 : grilles de couleurs (ARC)
+
+- **Rôle.** Déduire la transformation d'une grille à partir de 2 à 5 exemples.
+- **Fichiers.** `grids.py` (programmes globaux, liste dans `grids.OPERATIONS`), `grid_rules.py` (règles locales,
+  vues dans `grid_rules.VIEWS`), `grid_objects.py` (objets, lignes, motifs, blocs, petites réponses, liste dans
+  `grid_objects.OPERATIONS`).
+- **S'en servir.** `grids.solve(task)` donne jusqu'à 3 réponses par grille de test, chacune avec le nom du programme
+  qui l'a produite ; par HTTP, `POST /api/v1/grid`. Genesis ne répond pas quand rien n'explique tous les exemples.
+- **Score.** ARC-AGI-1 évaluation : 36/400, 36 justes sur 39 réponses (étape 15).
+
+## `planning` 1.0.0 : atteindre des buts
+
+- **Fichier.** `planner.py`. **S'en servir.** `python -m genesis eval run --suite planning`.
+- **Score.** 443 buts atteints sur 510 (étape 7).
+
+## Autour de la famille
+
+- `hardware.py` : ce que la machine offre et le profil choisi (`python -m genesis hardware`).
+- `chat_server.py` : le serveur web, le chat et l'API `/api/v1/…`.
+- `genesis/bench` : les bancs publics (`python -m genesis eval`).
