@@ -1,0 +1,608 @@
+"""Objects on grids: move them, let them fall, copy them, count them, pick the one that stands out.
+
+The cell-by-cell programs of ``genesis.grids`` and the local rules of ``genesis.grid_rules`` see cells. Many ARC
+tasks are about objects instead: a shape slides until it touches a wall, every piece of one colour moves by the
+same step, the output is the one shape that differs from the others, or a row as long as the number of objects.
+These operations are innate and declared in ``OPERATIONS``; their parameters (a direction, a colour, a step) are
+fitted on the examples by the same search as the other programs, and kept only if they explain every example.
+"""
+
+from __future__ import annotations
+
+from collections import Counter
+from typing import Optional
+
+from .grids import Grid, _box, background, objects, shape
+
+OPERATIONS = {
+    "slide": "every object moves as one piece in a direction until it meets the border or another object",
+    "shift colour": "every cell of one colour moves by the same step (fitted on the examples)",
+    "extract": "the object that stands out: unique shape, unique colour, most cells, fewest cells, most colours",
+    "count": "a 1 x n row (or n x 1 column) of one colour, n being the number of objects",
+    "copy": "every object of one colour is copied once more, one step further in a direction",
+}
+
+DIRS = {"down": (1, 0), "up": (-1, 0), "left": (0, -1), "right": (0, 1)}
+
+
+def slide(g: Grid, direction: str, diagonal: bool = True) -> Grid:
+    """Objects (8-connected, any colours) fall rigidly in ``direction``, the nearest to the wall first."""
+    bg = background(g)
+    h, w = shape(g)
+    di, dj = DIRS[direction]
+    comps = objects(g, bg, diagonal)
+    key = {"down": lambda c: -max(i for i, _ in c), "up": lambda c: min(i for i, _ in c),
+           "right": lambda c: -max(j for _, j in c), "left": lambda c: min(j for _, j in c)}[direction]
+    out = [[bg] * w for _ in range(h)]
+    for comp in sorted(comps, key=key):
+        cells = [(i, j, g[i][j]) for i, j in comp]
+        k = 0
+        while all(0 <= i + (k + 1) * di < h and 0 <= j + (k + 1) * dj < w
+                  and out[i + (k + 1) * di][j + (k + 1) * dj] == bg for i, j, _ in cells):
+            k += 1
+        for i, j, c in cells:
+            out[i + k * di][j + k * dj] = c
+    return out
+
+
+def shift_colour(g: Grid, colour: int, di: int, dj: int) -> Optional[Grid]:
+    """Cells of ``colour`` move by (di, dj); they must stay inside the grid."""
+    bg = background(g)
+    h, w = shape(g)
+    out = [[bg if c == colour else c for c in row] for row in g]
+    for i in range(h):
+        for j in range(w):
+            if g[i][j] == colour:
+                x, y = i + di, j + dj
+                if not (0 <= x < h and 0 <= y < w):
+                    return None
+                out[x][y] = colour
+    return out
+
+
+def fit_shift(pairs: list) -> list:
+    """(colour, di, dj) steps that are the same in every example: the colour's cells all move by one step."""
+    found = None
+    for p in pairs:
+        a, b = p["input"], p["output"]
+        if shape(a) != shape(b):
+            return []
+        bg = background(a)
+        steps = set()
+        for colour in {c for row in a for c in row} - {bg}:
+            src = [(i, j) for i, row in enumerate(a) for j, c in enumerate(row) if c == colour]
+            dst = [(i, j) for i, row in enumerate(b) for j, c in enumerate(row) if c == colour]
+            if len(src) == len(dst) and src:
+                di, dj = dst[0][0] - src[0][0], dst[0][1] - src[0][1]
+                if (di or dj) and sorted((i + di, j + dj) for i, j in src) == sorted(dst):
+                    steps.add((colour, di, dj))
+        found = steps if found is None else found & steps
+    return sorted(found or [])
+
+
+def _colour_of(g: Grid, comp: list) -> int:
+    return Counter(g[i][j] for i, j in comp).most_common(1)[0][0]
+
+
+def _form(comp: list) -> tuple:
+    i0, j0 = min(i for i, _ in comp), min(j for _, j in comp)
+    return tuple(sorted((i - i0, j - j0) for i, j in comp))
+
+
+def extract(g: Grid, which: str) -> Optional[Grid]:
+    """The bounding box of the one object that stands out by ``which``, or None if no single one does."""
+    bg = background(g)
+    comps = objects(g, bg, True)
+    if len(comps) < 2:
+        return None
+    if which in ("unique_shape", "unique_colour"):
+        keys = [_form(c) if which == "unique_shape" else _colour_of(g, c) for c in comps]
+        counts = Counter(keys)
+        odd = [c for c, k in zip(comps, keys) if counts[k] == 1]
+        return _box(g, odd[0]) if len(odd) == 1 else None
+    score = {"most_cells": len, "fewest_cells": lambda c: -len(c),
+             "most_colours": lambda c: len({g[i][j] for i, j in c})}[which]
+    ranked = sorted(comps, key=score, reverse=True)
+    if score(ranked[0]) == score(ranked[1]):
+        return None
+    return _box(g, ranked[0])
+
+
+def count_row(g: Grid, colour: int, vertical: bool, by_colour: bool) -> Optional[Grid]:
+    n = len(objects(g, background(g), True, by_colour))
+    if not 1 <= n <= 30:
+        return None
+    return [[colour] for _ in range(n)] if vertical else [[colour] * n]
+
+
+def copy_colour(g: Grid, colour: int, di: int, dj: int) -> Optional[Grid]:
+    """Cells of ``colour`` are copied once more at (di, dj), over the background only."""
+    bg = background(g)
+    h, w = shape(g)
+    out = [row[:] for row in g]
+    for i in range(h):
+        for j in range(w):
+            if g[i][j] == colour:
+                x, y = i + di, j + dj
+                if 0 <= x < h and 0 <= y < w and out[x][y] == bg:
+                    out[x][y] = colour
+    return out
+
+
+def candidates(task: dict) -> list:
+    """(name, 1, function) for the object operations whose parameters fit this task."""
+    train = task["train"]
+    out = []
+    for d in DIRS:
+        out.append((f"slide:{d}", 1, lambda g, d=d: slide(g, d)))
+    for colour, di, dj in fit_shift(train):
+        out.append((f"shift_colour:{colour}:{di},{dj}", 1, lambda g, c=colour, a=di, b=dj: shift_colour(g, c, a, b)))
+    for which in ("unique_shape", "unique_colour", "most_cells", "fewest_cells", "most_colours"):
+        out.append((f"extract:{which}", 1, lambda g, w=which: extract(g, w)))
+    out_shapes = {shape(p["output"]) for p in train}
+    if all(h == 1 or w == 1 for h, w in out_shapes):
+        colours = sorted({c for p in train for row in p["output"] for c in row})
+        if len(colours) == 1:
+            c = colours[0]
+            for vertical in (False, True):
+                for by_colour in (False, True):
+                    out.append((f"count:{c}:{'column' if vertical else 'row'}:{'colour' if by_colour else 'any'}",
+                                1, lambda g, c=c, v=vertical, b=by_colour: count_row(g, c, v, b)))
+    if all(shape(p["input"]) == shape(p["output"]) for p in train):
+        colours = sorted({c for p in train for row in p["input"] for c in row})
+        for colour in colours:
+            for di in range(-3, 4):
+                for dj in range(-3, 4):
+                    if di or dj:
+                        out.append((f"copy:{colour}:{di},{dj}", 1,
+                                    lambda g, c=colour, a=di, b=dj: copy_colour(g, c, a, b)))
+    return out + line_candidates(task) + move_candidates(task) + block_candidates(task) + small_candidates(task)
+
+
+# ------------------------------------------------------------------ lines and patterns
+OPERATIONS.update({
+    "rays": "every cell of a colour sends lines in the directions fitted for that colour, over the background",
+    "connect": "two cells of the same colour on one row, column or diagonal are joined by a line of that colour",
+    "complete pattern": "a grid that repeats with a period (rows, columns or diagonals) gets its missing cells back",
+})
+
+RAY_SETS = {
+    "up": ((-1, 0),), "down": ((1, 0),), "left": ((0, -1),), "right": ((0, 1),),
+    "h": ((0, -1), (0, 1)), "v": ((-1, 0), (1, 0)), "hv": ((0, -1), (0, 1), (-1, 0), (1, 0)),
+    "diag": ((-1, -1), (-1, 1), (1, -1), (1, 1)),
+    "all": ((0, -1), (0, 1), (-1, 0), (1, 0), (-1, -1), (-1, 1), (1, -1), (1, 1)),
+    "ul": ((-1, -1),), "ur": ((-1, 1),), "dl": ((1, -1),), "dr": ((1, 1),),
+}
+
+
+def _ray_cells(g: Grid, i: int, j: int, dirs: tuple, stop: bool) -> list:
+    bg = background(g)
+    h, w = shape(g)
+    out = []
+    for di, dj in dirs:
+        x, y = i + di, j + dj
+        while 0 <= x < h and 0 <= y < w:
+            if g[x][y] != bg:
+                if stop:
+                    break
+            else:
+                out.append((x, y))
+            x, y = x + di, y + dj
+    return out
+
+
+def rays(g: Grid, plan: dict, stop: bool, cross: Optional[int]) -> Grid:
+    """``plan`` maps a colour to a key of ``RAY_SETS``. A cell reached by two colours takes ``cross`` if given."""
+    out = [row[:] for row in g]
+    owner: dict = {}
+    for i, row in enumerate(g):
+        for j, c in enumerate(row):
+            if c in plan:
+                for cell in _ray_cells(g, i, j, RAY_SETS[plan[c]], stop):
+                    owner.setdefault(cell, set()).add(c)
+    for (x, y), cs in owner.items():
+        if len(cs) == 1:
+            out[x][y] = next(iter(cs))
+        elif cross is not None:
+            out[x][y] = cross
+        else:
+            out[x][y] = max(cs)
+    return out
+
+
+def fit_rays(pairs: list, stop: bool) -> Optional[dict]:
+    """For every colour, the smallest set of directions whose lines cover what that colour added in each example."""
+    if any(shape(p["input"]) != shape(p["output"]) for p in pairs):
+        return None
+    colours = sorted({c for p in pairs for row in p["input"] for c in row} - {background(pairs[0]["input"])})
+    plan = {}
+    for c in colours:
+        best = None
+        for key in sorted(RAY_SETS, key=lambda k: len(RAY_SETS[k])):
+            ok = True
+            for p in pairs:
+                a, b = p["input"], p["output"]
+                bg = background(a)
+                added = {(i, j) for i, row in enumerate(b) for j, v in enumerate(row) if v == c and a[i][j] == bg}
+                reach = set()
+                for i, row in enumerate(a):
+                    for j, v in enumerate(row):
+                        if v == c:
+                            reach.update(_ray_cells(a, i, j, RAY_SETS[key], stop))
+                if not added <= reach or any(b[x][y] == bg for x, y in reach):
+                    ok = False
+                    break
+            if ok:
+                best = key
+                break
+        added_any = any(v == c and p["input"][i][j] != c for p in pairs
+                        for i, row in enumerate(p["output"]) for j, v in enumerate(row))
+        if best is None:
+            if added_any:
+                return None
+            continue
+        if added_any:
+            plan[c] = best
+    return plan or None
+
+
+def connect(g: Grid, diagonal: bool) -> Grid:
+    """Join every two cells of one colour that face each other with only background between."""
+    bg = background(g)
+    h, w = shape(g)
+    out = [row[:] for row in g]
+    dirs = [(0, 1), (1, 0)] + ([(1, 1), (1, -1)] if diagonal else [])
+    for i in range(h):
+        for j in range(w):
+            c = g[i][j]
+            if c == bg:
+                continue
+            for di, dj in dirs:
+                x, y, path = i + di, j + dj, []
+                while 0 <= x < h and 0 <= y < w and g[x][y] == bg:
+                    path.append((x, y))
+                    x, y = x + di, y + dj
+                if path and 0 <= x < h and 0 <= y < w and g[x][y] == c:
+                    for a, b in path:
+                        out[a][b] = c
+    return out
+
+
+def complete_pattern(g: Grid, unknown: int) -> Optional[Grid]:
+    """Cells of ``unknown`` are filled from the smallest period (rows x columns, or along a diagonal) that every
+    other cell agrees with, and that gives every class a known colour."""
+    h, w = shape(g)
+    if not any(unknown in row for row in g):
+        return None
+    tries = []
+    for p in range(1, h + 1):
+        for q in range(1, w + 1):
+            if p * q < h * w:
+                tries.append((p * q, "rect", p, q))
+    for p in range(2, max(h, w) + 1):
+        tries.append((p, "diag", p, 0))
+        tries.append((p, "anti", p, 0))
+    tries.sort()
+    for _, mode, p, q in tries:
+        key = {"rect": lambda i, j: (i % p, j % q), "diag": lambda i, j: (i + j) % p,
+               "anti": lambda i, j: (i - j) % p}[mode]
+        seen: dict = {}
+        ok = True
+        for i in range(h):
+            for j in range(w):
+                c = g[i][j]
+                if c == unknown:
+                    continue
+                if seen.setdefault(key(i, j), c) != c:
+                    ok = False
+                    break
+            if not ok:
+                break
+        if not ok:
+            continue
+        if any(g[i][j] == unknown and key(i, j) not in seen for i in range(h) for j in range(w)):
+            continue
+        return [[seen[key(i, j)] if g[i][j] == unknown else g[i][j] for j in range(w)] for i in range(h)]
+    return None
+
+
+def line_candidates(task: dict) -> list:
+    train = task["train"]
+    if not all(shape(p["input"]) == shape(p["output"]) for p in train):
+        return []
+    out = []
+    for stop in (True, False):
+        plan = fit_rays(train, stop)
+        if plan:
+            label = ",".join(f"{c}{k}" for c, k in sorted(plan.items()))
+            out.append((f"rays:{label}:{'stop' if stop else 'through'}", 1,
+                        lambda g, pl=plan, s=stop: rays(g, pl, s, None)))
+            colours = sorted({c for p in train for row in p["output"] for c in row})
+            for x in colours:
+                out.append((f"rays:{label}:{'stop' if stop else 'through'}:cross{x}", 1,
+                            lambda g, pl=plan, s=stop, x=x: rays(g, pl, s, x)))
+    for diagonal in (False, True):
+        out.append((f"connect:{'8' if diagonal else '4'}", 1, lambda g, d=diagonal: connect(g, d)))
+    for u in sorted({c for p in train for row in p["input"] for c in row}):
+        out.append((f"complete_pattern:{u}", 1, lambda g, u=u: complete_pattern(g, u)))
+    return out
+
+
+# ------------------------------------------------------------------ moves relative to the grid or to an anchor
+OPERATIONS.update({
+    "shift all": "everything that is not background moves by the same step (fitted on the examples)",
+    "move to anchor": "objects slide toward the object of an anchor colour until they touch it",
+    "align to anchor": "objects move along one axis until their edge lines up with the anchor's",
+})
+
+
+def shift_all(g: Grid, di: int, dj: int) -> Optional[Grid]:
+    bg = background(g)
+    h, w = shape(g)
+    out = [[bg] * w for _ in range(h)]
+    for i in range(h):
+        for j in range(w):
+            if g[i][j] != bg:
+                x, y = i + di, j + dj
+                if not (0 <= x < h and 0 <= y < w):
+                    return None
+                out[x][y] = g[i][j]
+    return out
+
+
+def fit_shift_all(pairs: list) -> Optional[tuple]:
+    step = None
+    for p in pairs:
+        a, b = p["input"], p["output"]
+        if shape(a) != shape(b):
+            return None
+        bg = background(a)
+        src = [(i, j) for i, row in enumerate(a) for j, c in enumerate(row) if c != bg]
+        dst = [(i, j) for i, row in enumerate(b) for j, c in enumerate(row) if c != bg]
+        if not src or len(src) != len(dst):
+            return None
+        s = (dst[0][0] - src[0][0], dst[0][1] - src[0][1])
+        if step not in (None, s) or s == (0, 0):
+            return None
+        step = s
+    return step
+
+
+def _cells_of(comp: list, g: Grid) -> list:
+    return [(i, j, g[i][j]) for i, j in comp]
+
+
+def move_to_anchor(g: Grid, anchor: int) -> Optional[Grid]:
+    bg = background(g)
+    h, w = shape(g)
+    anchor_cells = {(i, j) for i in range(h) for j in range(w) if g[i][j] == anchor}
+    if not anchor_cells:
+        return None
+    ai0, ai1 = min(i for i, _ in anchor_cells), max(i for i, _ in anchor_cells)
+    aj0, aj1 = min(j for _, j in anchor_cells), max(j for _, j in anchor_cells)
+    out = [[anchor if (i, j) in anchor_cells else bg for j in range(w)] for i in range(h)]
+    movers = [c for c in objects(g, bg, True) if not any(g[i][j] == anchor for i, j in c)]
+    for comp in movers:
+        i0, i1 = min(i for i, _ in comp), max(i for i, _ in comp)
+        j0, j1 = min(j for _, j in comp), max(j for _, j in comp)
+        if i1 < ai0:
+            d = (1, 0)
+        elif i0 > ai1:
+            d = (-1, 0)
+        elif j1 < aj0:
+            d = (0, 1)
+        elif j0 > aj1:
+            d = (0, -1)
+        else:
+            d = (0, 0)
+        cells = _cells_of(comp, g)
+        k = 0
+        if d != (0, 0):
+            def free(k):
+                return all(0 <= i + k * d[0] < h and 0 <= j + k * d[1] < w
+                           and out[i + k * d[0]][j + k * d[1]] == bg for i, j, _ in cells)
+            def touches(k):
+                return any((i + k * d[0] + d[0], j + k * d[1] + d[1]) in anchor_cells for i, j, _ in cells)
+            while not touches(k) and free(k + 1):
+                k += 1
+            if not touches(k):
+                return None
+        for i, j, c in cells:
+            out[i + k * d[0]][j + k * d[1]] = c
+    return out
+
+
+def align_to_anchor(g: Grid, anchor: int, axis: str, edge: str) -> Optional[Grid]:
+    """Objects move vertically (axis 'rows') or sideways ('cols') so their first ('start') or last ('end') row or
+    column is the anchor object's."""
+    bg = background(g)
+    h, w = shape(g)
+    anchor_cells = [(i, j) for i in range(h) for j in range(w) if g[i][j] == anchor]
+    if not anchor_cells:
+        return None
+    k = 0 if axis == "rows" else 1
+    target = (min if edge == "start" else max)(c[k] for c in anchor_cells)
+    out = [[bg] * w for _ in range(h)]
+    for comp in objects(g, bg, True):
+        here = (min if edge == "start" else max)(c[k] for c in comp)
+        step = target - here
+        for i, j in comp:
+            x, y = (i + step, j) if k == 0 else (i, j + step)
+            if not (0 <= x < h and 0 <= y < w):
+                return None
+            out[x][y] = g[i][j]
+    return out
+
+
+def move_candidates(task: dict) -> list:
+    train = task["train"]
+    if not all(shape(p["input"]) == shape(p["output"]) for p in train):
+        return []
+    out = []
+    step = fit_shift_all(train)
+    if step:
+        out.append((f"shift_all:{step[0]},{step[1]}", 1, lambda g, s=step: shift_all(g, *s)))
+    colours = set.intersection(*[{c for row in p["input"] for c in row} - {background(p["input"])} for p in train])
+    for a in sorted(colours):
+        out.append((f"move_to_anchor:{a}", 1, lambda g, a=a: move_to_anchor(g, a)))
+        for axis in ("rows", "cols"):
+            for edge in ("start", "end"):
+                out.append((f"align:{a}:{axis}:{edge}", 1,
+                            lambda g, a=a, x=axis, e=edge: align_to_anchor(g, a, x, e)))
+    return out
+
+
+# ------------------------------------------------------------------ grids divided into blocks
+OPERATIONS.update({
+    "pick block": "a grid cut into blocks by full lines: the block that stands out (its colours, its content)",
+    "block count": "a grid cut into blocks: a grid with one cell per block",
+})
+
+
+def partition(g: Grid) -> Optional[list]:
+    """Blocks of a grid cut by full rows and columns of one colour: ``[[block, ...] per band of rows]``."""
+    h, w = shape(g)
+    best = None
+    for d in {c for row in g for c in row}:
+        rows = [i for i in range(h) if all(c == d for c in g[i])]
+        cols = [j for j in range(w) if all(g[i][j] == d for i in range(h))]
+        if (rows or cols) and (best is None or len(rows) + len(cols) > best[0]):
+            best = (len(rows) + len(cols), d, rows, cols)
+    if best is None:
+        return None
+    _, d, rows, cols = best
+
+    def spans(cut, n):
+        out, start = [], 0
+        for k in cut + [n]:
+            if k > start:
+                out.append((start, k))
+            start = k + 1
+        return out
+
+    rs, cs = spans(rows, h), spans(cols, w)
+    if len(rs) * len(cs) < 2:
+        return None
+    return [[[row[c0:c1] for row in g[r0:r1]] for c0, c1 in cs] for r0, r1 in rs]
+
+
+def pick_block(g: Grid, which: str) -> Optional[Grid]:
+    parts = partition(g)
+    if not parts:
+        return None
+    blocks = [b for band in parts for b in band]
+    if which == "unique_colours":
+        keys = [frozenset(c for row in b for c in row) for b in blocks]
+    elif which == "unique_content":
+        keys = [tuple(map(tuple, b)) for b in blocks]
+    elif which == "unique_mask":
+        keys = []
+        for b in blocks:
+            bg = background(b)
+            keys.append(tuple(tuple(c != bg for c in row) for row in b))
+    else:
+        score = {"most_cells": lambda b: sum(c != background(g) for row in b for c in row),
+                 "fewest_cells": lambda b: -sum(c != background(g) for row in b for c in row),
+                 "most_colours": lambda b: len({c for row in b for c in row})}[which]
+        ranked = sorted(blocks, key=score, reverse=True)
+        return ranked[0] if score(ranked[0]) != score(ranked[1]) else None
+    counts = Counter(keys)
+    odd = [b for b, k in zip(blocks, keys) if counts[k] == 1]
+    return odd[0] if len(odd) == 1 else None
+
+
+def block_count(g: Grid, colour: int) -> Optional[Grid]:
+    parts = partition(g)
+    if not parts:
+        return None
+    return [[colour] * len(parts[0]) for _ in parts]
+
+
+def block_candidates(task: dict) -> list:
+    train = task["train"]
+    out = [(f"pick_block:{w}", 1, lambda g, w=w: pick_block(g, w))
+           for w in ("unique_colours", "unique_content", "unique_mask", "most_cells", "fewest_cells", "most_colours")]
+    colours = {c for p in train for row in p["output"] for c in row}
+    if len(colours) == 1:
+        c = next(iter(colours))
+        out.append((f"block_count:{c}", 1, lambda g, c=c: block_count(g, c)))
+    return out
+
+
+# ------------------------------------------------------------------ small answers: a colour or a class
+OPERATIONS.update({
+    "pick colour": "a small grid of one colour, the colour chosen from the input (most or least frequent, ...)",
+    "classify": "a small answer looked up from one property of the input (its form, symmetry, counts), the "
+                "table learned on the examples",
+})
+
+
+def _non_bg_counts(g: Grid) -> Counter:
+    bg = background(g)
+    return Counter(c for row in g for c in row if c != bg)
+
+
+def colour_of(g: Grid, which: str) -> Optional[int]:
+    counts = _non_bg_counts(g)
+    if not counts:
+        return None
+    ranked = counts.most_common()
+    if which == "most":
+        return ranked[0][0] if len(ranked) == 1 or ranked[0][1] != ranked[1][1] else None
+    if which == "least":
+        return ranked[-1][0] if len(ranked) == 1 or ranked[-1][1] != ranked[-2][1] else None
+    comps = objects(g, background(g), True, True)
+    if which == "largest_object":
+        comps.sort(key=len, reverse=True)
+        return _colour_of(g, comps[0]) if len(comps) == 1 or len(comps[0]) != len(comps[1]) else None
+    if which == "most_objects":
+        per = Counter(_colour_of(g, c) for c in comps).most_common()
+        return per[0][0] if len(per) == 1 or per[0][1] != per[1][1] else None
+    return None
+
+
+FEATURES = {
+    "form": lambda g: _form([(i, j) for i, row in enumerate(g) for j, c in enumerate(row) if c != background(g)]),
+    "symmetric": lambda g: (g == [r[::-1] for r in g], g == g[::-1]),
+    "objects": lambda g: len(objects(g, background(g), True)),
+    "colours": lambda g: len(_non_bg_counts(g)),
+    "cells": lambda g: sum(_non_bg_counts(g).values()),
+    "connected": lambda g: len(objects(g, background(g), False)) == 1,
+}
+
+
+def fit_classify(pairs: list, feature: str) -> Optional[dict]:
+    table: dict = {}
+    for p in pairs:
+        try:
+            k = FEATURES[feature](p["input"])
+        except (IndexError, ValueError):
+            return None
+        out = tuple(map(tuple, p["output"]))
+        if table.setdefault(k, out) != out:
+            return None
+    # a table where every example is its own class has learned nothing: ask for one class seen twice at least
+    if len(set(table.values())) < 2 or len(table) >= len(pairs):
+        return None
+    return table
+
+
+def small_candidates(task: dict) -> list:
+    train = task["train"]
+    shapes = {shape(p["output"]) for p in train}
+    if any(h * w > 9 for h, w in shapes):
+        return []
+    out = []
+    if len(shapes) == 1 and all(len({c for row in p["output"] for c in row}) == 1 for p in train):
+        (h, w), = shapes
+        for which in ("most", "least", "largest_object", "most_objects"):
+            out.append((f"pick_colour:{which}", 1,
+                        lambda g, wh=which, h=h, w=w: (lambda c: None if c is None else [[c] * w for _ in range(h)])
+                        (colour_of(g, wh))))
+    for feature in FEATURES:
+        table = fit_classify(train, feature)
+        if table:
+            out.append((f"classify:{feature}", 1,
+                        lambda g, t=table, f=feature: (lambda k: [list(r) for r in t[k]] if k in t else None)
+                        (FEATURES[f](g))))
+    return out
