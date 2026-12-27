@@ -370,3 +370,29 @@ en bout, avec des accords justes, mais le sens reste flou.
 **Lecture honnête.** Le gain vient surtout des données : le n-gramme, qui ne fait que compter, gagne autant que le
 Transformer. Pour aller plus loin il faut à la fois plus de textes libres et un modèle plus grand, donc beaucoup plus
 de calcul : c'est là que l'accélération du moteur compte.
+
+## Étape 10 : un moteur neuronal plus rapide, au bit près (27 décembre 2026)
+
+Branche `eval/10-nn-speed`, posée sur `main` après la PR #28. Code : `genesis/nn/_kernels.c` et
+`genesis/nn/backend.py`.
+
+- **Noyau AVX-512 :** le produit de matrices a un micro-noyau 8 lignes × 8 colonnes en vecteurs de 8 nombres, choisi
+  quand le processeur le permet. Les noyaux AVX, 2 voies et scalaire traitent les mêmes tuiles par groupes de
+  4 lignes.
+- **Cœurs :** le moteur utilise par défaut jusqu'à 4 cœurs au lieu de 2 (`GENESIS_NN_THREADS` le change toujours).
+
+Chaque élément d'un produit est toujours calculé par la même suite d'opérations, dans le même ordre : les poids
+appris sont identiques au bit près à ceux de l'ancien moteur, quel que soit le noyau ou le nombre de cœurs. Le test
+du moteur le vérifie pour les quatre noyaux et 1 à 4 cœurs, et 40 pas d'apprentissage du Transformer de l'étape 9
+donnent la même empreinte de poids avec l'ancien et le nouveau moteur.
+
+| Transformer de l'étape 9 (1,07 million de paramètres), 4 cœurs | Avant | Après |
+|---|---:|---:|
+| Secondes par pas de 8 fenêtres de 128 jetons (médiane de 5 mesures) | 0,377 | **0,328** |
+| Jetons appris par seconde | 2 700 | **3 100** |
+
+**Lecture honnête.** Le gain est de 13 % seulement. Un seul cœur atteint déjà environ 38 milliards d'opérations
+par seconde sur les grands produits, près du maximum de ce processeur sans multiplication-addition fusionnée. Le
+reste vient du partage entre cœurs : sur cette machine, quatre calculs en parallèle ne vont que 2,4 fois plus vite
+qu'un seul. Les deux vrais leviers restants changeraient les résultats au bit près : la multiplication-addition
+fusionnée et le calcul en simple précision, qui pourraient chacun presque doubler la vitesse.

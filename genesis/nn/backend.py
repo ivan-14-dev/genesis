@@ -22,9 +22,10 @@ held and every buffer's type and length is checked first, so C never sees a resi
 buffer.
 
 Selection: env ``GENESIS_NN_BACKEND`` in {``auto`` (default), ``python``, ``c``} or
-:func:`set_backend`. The C matrix product uses a packed, register-tiled micro-kernel (AVX when
-the CPU has it) and splits products of at least ~2M multiply-adds over ``GENESIS_NN_THREADS``
-threads (default ``min(2, cpu_count)``, see :func:`set_threads`; 1 disables threading). Both backends are deterministic, and C results
+:func:`set_backend`. The C matrix product uses a packed, register-tiled micro-kernel (AVX-512 or AVX
+when the CPU has it) and splits products of at least ~2M multiply-adds over ``GENESIS_NN_THREADS``
+threads (default ``min(4, cpu_count)``, see :func:`set_threads`; 1 disables threading). Both backends
+are deterministic, and C results
 do not depend on the SIMD width or the thread count (each output element is computed by one
 thread with a fixed operation order); the two backends may differ from each other in the last
 bits because Python's ``sum``/``sumprod`` round differently.
@@ -463,7 +464,7 @@ def _self_test(c: Kernels) -> None:
     shapes = [(m, k, n, r(m * k), r(k * n)) for m, k, n in ((37, 200, 300), (300, 200, 37))]  # big enough to split
     ref = None
     try:
-        for simd, threads in ((1, 1), (2, 1), (3, 1), (0, 2), (0, 3)):
+        for simd, threads in ((1, 1), (2, 1), (3, 1), (4, 1), (0, 2), (0, 3)):
             _c["set_simd"](simd)
             _c["set_threads"](threads)
             got = [list(c.matmul(a, b, m, k, n, ta, tb)) for m, k, n, a, b in shapes
@@ -527,7 +528,7 @@ def _default_threads() -> int:
     raw = os.environ.get("GENESIS_NN_THREADS", "").strip()
     if raw.isdigit() and int(raw) >= 1:
         return int(raw)
-    return max(1, min(2, os.cpu_count() or 1))
+    return max(1, min(4, os.cpu_count() or 1))
 
 
 def _setup(lib):
@@ -535,7 +536,7 @@ def _setup(lib):
     kern = _c_kernels(lib)
     if _threads is None:
         _threads = _default_threads()
-    _c["simd"] = {1: "scalar", 2: "vec2", 3: "avx"}.get(_c["set_simd"](0), "?")
+    _c["simd"] = {1: "scalar", 2: "vec2", 3: "avx", 4: "avx512"}.get(_c["set_simd"](0), "?")
     _self_test(kern)
     _threads = _c["set_threads"](_threads)
     return kern
@@ -593,7 +594,7 @@ def set_backend(name: str) -> str:
 
 
 def set_threads(n: int | None = None) -> int:
-    """Threads used by large C matrix products (``None``: ``GENESIS_NN_THREADS`` or ``min(2, cpu_count)``).
+    """Threads used by large C matrix products (``None``: ``GENESIS_NN_THREADS`` or ``min(4, cpu_count)``).
 
     Results are bit-identical for any value. Returns the effective count (1 for the Python backend)."""
     global _threads
