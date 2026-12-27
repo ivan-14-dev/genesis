@@ -36,6 +36,7 @@ OPERATIONS = {
     "hollow": "objects keep only their outline",
     "dedupe": "repeated consecutive rows and columns collapse to one",
     "recolor": "a colour-to-colour mapping fitted on the examples, applied after any of the above",
+    "local rules": "each cell's new colour learned from what it sees (see genesis.grid_rules.VIEWS)",
 }
 MAX_ATTEMPTS = 3
 
@@ -391,8 +392,10 @@ def solve(task: dict, max_attempts: int = MAX_ATTEMPTS) -> list:
         if mapping and any(a != b for a, b in mapping.items()):
             found.append((size + 1, f"recolor∘{name}", f, mapping))
     found.sort(key=lambda t: (t[0], t[1]))
+    from . import grid_rules
+    rules = grid_rules.solve(task, max_attempts)
     answers = []
-    for case in task["test"]:
+    for t_index, case in enumerate(task["test"]):
         seen, outs = [], []
         for size, name, f, mapping in found:
             out = _apply(f, case["input"])
@@ -407,5 +410,10 @@ def solve(task: dict, max_attempts: int = MAX_ATTEMPTS) -> list:
                 outs.append({"grid": out, "program": name})
             if len(outs) >= max_attempts:
                 break
+        for name, grids_out in rules:  # local rules after the programs: they are larger hypotheses
+            out = grids_out[t_index]
+            if len(outs) < max_attempts and out not in seen:
+                seen.append(out)
+                outs.append({"grid": out, "program": f"rule:{name}"})
         answers.append(outs)
     return answers
