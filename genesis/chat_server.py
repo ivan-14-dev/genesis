@@ -11,6 +11,13 @@
     GET  /api/conversations/<id>             messages of one of the caller's conversations
     POST /api/conversations/<id>/messages    {"text": "...", "lang": "fr"|"en"} -> agent reply
 
+Stateless skills, for an application that calls GENESIS as a service (nothing is written to memory):
+
+    GET  /api/v1/hardware                    what the machine offers and what GENESIS uses (genesis.hardware)
+    POST /api/v1/sequence                    {"terms": [1, 1, 2, 5, 14, ...], "k": 5} -> next terms and the rule
+    POST /api/v1/grid                        {"train": [{"input", "output"}...], "test": [{"input"}...]}
+                                             -> up to three answers per test grid, each with its program
+
 Unlike the read-only dashboard, this interface *does* let the agent act and learn, so it holds one
 ``Genesis`` instance for the life of the server; requests are served on threads but the engine is used by one
 at a time. Defences, in the order a request meets them:
@@ -50,6 +57,7 @@ from .chat import ChatEngine
 from .metacognition import Metacognition
 
 MAX_BODY = 16 * 1024
+MAX_GRID_BODY = 256 * 1024  # an ARC-style task: up to ten 30 x 30 pairs
 SOCKET_TIMEOUT = 10
 COOKIE = "genesis_token"
 TOKEN_RE = re.compile(r"[A-Za-z0-9_-]{16,128}")
@@ -67,6 +75,49 @@ def status(engine: ChatEngine) -> dict:
             "knowledge": a.ltm.count("knowledge"),
             "validated": len(a.ltm.knowledge(status="validated")), "episodes": a.ltm.count("episodes"),
             "session": a.session}
+
+
+def _is_int(x) -> bool:
+    return isinstance(x, int) and not isinstance(x, bool)
+
+
+def skill_sequence(engine: ChatEngine, guard, data: dict) -> dict:
+    """Next terms of a sequence by the sequence analyst (stateless: nothing is stored)."""
+    terms, k = data.get("terms"), data.get("k", 5)
+    cap = guard.limit("max_terms_per_message")
+    if not isinstance(terms, list) or not 5 <= len(terms) <= cap or not all(_is_int(t) and abs(t) < 10 ** 30
+                                                                           for t in terms):
+        return {"error": f"terms: a list of 5 to {cap} integers"}
+    if not _is_int(k) or not 1 <= k <= 20:
+        return {"error": "k: an integer from 1 to 20"}
+    found = engine.agent.analyse_sequence(terms, k)
+    if found is None:
+        return {"next": None, "rule": None, "note": "no hypothesis explains every term; GENESIS does not guess"}
+    nxt, h = found
+    return {"next": nxt, "rule": {"family": h.family, "description": h.describe, "parameters": h.params},
+            "note": "a hypothesis that explains every term given, not validated knowledge"}
+
+
+def _grid_ok(g) -> bool:
+    return isinstance(g, list) and 1 <= len(g) <= 30 and all(
+        isinstance(r, list) and len(r) == len(g[0]) and 1 <= len(r) <= 30 and all(_is_int(c) and 0 <= c <= 9
+                                                                                 for c in r) for r in g)
+
+
+def skill_grid(engine: ChatEngine, guard, data: dict) -> dict:
+    """Answers for an ARC-style task (stateless): programs and local rules that explain every example."""
+    from . import grids
+    train, test = data.get("train"), data.get("test")
+    if not isinstance(train, list) or not 1 <= len(train) <= 10 or not all(
+            isinstance(p, dict) and _grid_ok(p.get("input")) and _grid_ok(p.get("output")) for p in train):
+        return {"error": "train: 1 to 10 pairs {input, output} of grids (lists of rows of 0-9, at most 30 x 30)"}
+    if not isinstance(test, list) or not 1 <= len(test) <= 5 or not all(
+            isinstance(c, dict) and _grid_ok(c.get("input")) for c in test):
+        return {"error": "test: 1 to 5 objects {input} with a grid"}
+    task = {"train": [{"input": p["input"], "output": p["output"]} for p in train],
+            "test": [{"input": c["input"]} for c in test]}
+    answers = grids.solve(task)
+    return {"answers": answers, "note": "empty when no program explains every example; GENESIS does not guess"}
 
 
 def _hash_source(tag: str) -> str:
@@ -240,6 +291,10 @@ def make_handler(engine: ChatEngine, allow_hosts: Iterable[str] = (), expected_p
                                             "permissions": sorted(a for a in governance.ACTIONS if guard.allowed(a))})
                 if path == "/api/conversations":
                     return self._send(200, self._call(guard, engine.conversations))
+                if path == "/api/v1/hardware":
+                    guard.require("chat.read")
+                    from . import hardware
+                    return self._send(200, hardware.apply())
                 m = re.fullmatch(r"/api/conversations/(\d{1,12})", path)
                 if m:
                     def read():
@@ -254,7 +309,7 @@ def make_handler(engine: ChatEngine, allow_hosts: Iterable[str] = (), expected_p
             self._send(404, {"error": "not found"})
 
         # ------------------------------------------------------------- POST
-        def _body(self) -> Optional[dict]:
+        def _body(self, limit: int = MAX_BODY) -> Optional[dict]:
             if not self.headers.get("Content-Type", "").startswith("application/json"):
                 self._send(415, {"error": "JSON required"})
                 return None
@@ -272,7 +327,7 @@ def make_handler(engine: ChatEngine, allow_hosts: Iterable[str] = (), expected_p
             if n < 0:
                 self._send(400, {"error": "invalid Content-Length"})
                 return None
-            if n > MAX_BODY:
+            if n > limit:
                 self._send(413, {"error": "message too large"})
                 return None
             try:
@@ -312,7 +367,7 @@ def make_handler(engine: ChatEngine, allow_hosts: Iterable[str] = (), expected_p
             if not self._host_ok():
                 return
             url = urlparse(self.path)
-            data = self._body()
+            data = self._body(MAX_GRID_BODY if url.path == "/api/v1/grid" else MAX_BODY)
             if data is None:
                 return
             if url.path == "/api/login":
@@ -326,6 +381,11 @@ def make_handler(engine: ChatEngine, allow_hosts: Iterable[str] = (), expected_p
             try:
                 if path == "/api/conversations":
                     return self._send(200, self._call(guard, engine.new_conversation, data.get("lang")))
+                if path in ("/api/v1/sequence", "/api/v1/grid"):
+                    guard.require("chat.read")
+                    fn = skill_sequence if path.endswith("sequence") else skill_grid
+                    res = self._call(guard, fn, engine, guard, data)
+                    return self._send(400 if "error" in res else 200, res)
                 m = re.fullmatch(r"/api/conversations/(\d{1,12})/messages", path)
                 if m:
                     text = data.get("text")
@@ -347,6 +407,9 @@ def serve(db_path: str, host: str = "127.0.0.1", port: int = 8766,
           world_factory: Optional[Callable] = None, object_factory: Optional[Callable] = None,
           allow_hosts: Iterable[str] = (), expected_pub: Optional[bytes] = None,
           on_ready: Optional[Callable[[str], None]] = None) -> None:
+    from . import hardware
+    hw = hardware.apply()  # threads and budgets that fit this machine
+    print(hardware.describe(hw), flush=True)
     agent = Genesis(db_path, check_same_thread=False)  # used by one request thread at a time (engine lock)
     try:
         governance.load_policy(agent.ltm, expected_pub)  # refuse to start under a tampered policy

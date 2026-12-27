@@ -15,6 +15,7 @@ also let it acquire simple facts from teaching; these external assertions are ne
 - Measured results on held-out seeds: [`docs/RESULTS.md`](docs/RESULTS.md)
 - Scores on public benchmarks (OEIS, ARC-AGI-1, bAbI), harder planning and French language modelling: [`docs/EVALUATION.md`](docs/EVALUATION.md)
 - Modules, versions and their latest scores: `python -m genesis family` (see `genesis/family.py`)
+- Use it anywhere (server API, small devices, chatbots, hardware detection): [`docs/INTEGRATION.md`](docs/INTEGRATION.md)
 
 ## Install in one command
 
@@ -452,6 +453,7 @@ genesis/
                      (with reserved noise / random-program classes)
   adapters.py        bridges between the cognitive cycle and each environment
   agent.py           the 12-step cognitive cycle, persistence, goal pursuit
+  hardware.py        cores, SIMD level, memory and GPU of the machine, and the threads GENESIS uses there
   planner.py         plans toward one or several goals through the learned world model
   environments/      sandbox + SequenceWorld + CausalWorld + PixelCausalWorld + ObjectWorld (hidden rules)
   autonomy.py        stage 6: learning-progress allocation across worlds, self-generated objectives
