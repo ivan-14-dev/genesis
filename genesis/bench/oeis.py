@@ -176,11 +176,16 @@ def solve_with_genesis(item: dict, shown: int = SHOWN, asked: int = ASKED, max_s
             lr = agent.learners.get(key)
             status = lr.status() if lr else "unknown"
             top = lr.best()[0] if lr else None
+            rule = str(top.expr) if top else None
             predicted = agent.rollout_sequence(key, asked) if status in ("validated", "candidate") else []
+            if status != "validated":  # the analyst looks at the whole prefix when the learner is not sure
+                found = agent.analyse_sequence(prefix, asked)
+                if found is not None:
+                    predicted, h = found
+                    status, rule = "analyst", f"{h.family}: {h.describe}"
         finally:
             agent.close()
-    return {"status": status, "rule": str(top.expr) if top else None, "predicted": predicted,
-            "solved": predicted == truth}
+    return {"status": status, "rule": rule, "predicted": predicted, "solved": predicted == truth}
 
 
 def _solve(args):
@@ -226,6 +231,8 @@ def summarize(rows: list) -> dict:
            "baselines_only": sum(1 for r in rows if not r["genesis"].get("solved") and any(r["baselines"].values()))}
     valid = [r for r in rows if r["genesis"].get("status") == "validated"]
     out["validated_right"] = {"right": sum(1 for r in valid if r["genesis"].get("solved")), "of": len(valid)}
+    ana = [r for r in rows if r["genesis"].get("status") == "analyst"]
+    out["analyst_right"] = {"right": sum(1 for r in ana if r["genesis"].get("solved")), "of": len(ana)}
     for kw in ("easy", "nice", "hard"):
         sub = [r for r in rows if kw in r["keywords"]]
         if sub:

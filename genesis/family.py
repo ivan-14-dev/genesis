@@ -32,8 +32,9 @@ class Module:
 
 
 MODULES = (
-    Module("induction", "1.1.0", "rules of sequences and causal worlds, from few observations",
-           ("induction.py", "search.py", "linear.py", "expressions.py", "library.py", "_search.c"), ("oeis",)),
+    Module("induction", "1.2.0", "rules of sequences and causal worlds, from few observations, and the sequence analyst",
+           ("induction.py", "search.py", "linear.py", "expressions.py", "library.py", "_search.c", "sequences.py"),
+           ("oeis",)),
     Module("logic", "1.0.0", "taught classes and relations, deductions that cite their premises",
            ("semantic.py",), ("r01",)),
     Module("reader", "1.0.0", "stories read with frames learned from demonstrations",
