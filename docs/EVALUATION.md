@@ -396,3 +396,33 @@ par seconde sur les grands produits, près du maximum de ce processeur sans mult
 reste vient du partage entre cœurs : sur cette machine, quatre calculs en parallèle ne vont que 2,4 fois plus vite
 qu'un seul. Les deux vrais leviers restants changeraient les résultats au bit près : la multiplication-addition
 fusionnée et le calcul en simple précision, qui pourraient chacun presque doubler la vitesse.
+
+## Étape 11 : des règles locales apprises sur les grilles (27 décembre 2026)
+
+Branche `eval/11-grids-more`, posée sur `main` après la PR #30. Code : `genesis/grid_rules.py` (module `grids`
+1.1.0). Rapport : [`eval-2026-12-27-grid-rules.json`](../results/eval-2026-12-27-grid-rules.json).
+
+Beaucoup de tâches ARC gardent la taille de la grille et changent des cases selon ce qui les entoure. Genesis
+décrit maintenant chaque case par une *vue* innée, de la plus simple à la plus riche : sa couleur seule, ses
+4 ou 8 voisines (vues telles quelles ou par nature : bord, fond, même couleur, autre couleur), la première couleur
+rencontrée dans chaque direction, sa place entre deux couleurs égales, la taille de son objet et son rang, le
+nombre de voisines colorées. Pour chaque vue, il apprend sur les exemples seuls une table « ce que la case voit →
+la couleur qu'elle prend ». Une vue n'est gardée que si sa table ne se contredit sur aucune case d'aucun exemple,
+et elle ne répond que si chaque case du test montre quelque chose que les exemples ont déjà appris. Quand une vue
+riche n'a jamais vu une case, la vue cohérente la plus simple qui l'a vue décide, comme le repli d'un modèle de
+langage.
+
+| ARC-AGI-1 | Étape 6 | Étape 11 |
+|---|---:|---:|
+| 400 tâches d'entraînement, résolues | 56 | 76 (76 justes sur 79 réponses) |
+| 400 tâches d'évaluation, résolues | 24 | **28** (28 justes sur 29 réponses) |
+
+**Méthode.** Les vues ont été choisies sur les tâches d'entraînement seulement ; l'évaluation a été lancée une
+fois. Deux essais n'ont rien apporté et ont été retirés : des vues sur la forme et le bord des objets (aucune tâche
+de plus), et des règles locales appliquées après un premier programme (une tâche de plus, mais quatre réponses
+fausses).
+
+**Lecture honnête.** Le gain est réel mais petit, et il est plus faible sur l'évaluation, plus difficile, que sur
+l'entraînement. Parmi les tâches d'entraînement ratées de même taille, 155 n'ont aucune vue cohérente : elles
+demandent de déplacer, copier ou compter des objets, ce qu'une règle case par case ne sait pas faire. Genesis reste
+prudent : il ne se trompe qu'une fois sur 29 réponses.
