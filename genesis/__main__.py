@@ -146,6 +146,8 @@ def main(argv=None) -> int:
     ch.add_argument("--admin-pub", help="expected admin public key (file or hex); refuse to start otherwise")
     from .bench.run import add_parser as add_eval_parser
     add_eval_parser(sub)
+    hw = sub.add_parser("hardware", help="what this machine offers and what GENESIS will use (cores, SIMD, GPU)")
+    hw.add_argument("--json", action="store_true")
     fam = sub.add_parser("family", help="GENESIS modules, their versions and latest public scores")
     fam.add_argument("--reports", nargs="*", default=None, help="eval reports (default: results/eval-*.json)")
     fam.add_argument("--compare", nargs=2, metavar=("BEFORE", "AFTER"),
@@ -156,6 +158,11 @@ def main(argv=None) -> int:
     if args.cmd == "eval":
         from .bench.run import main as run_eval
         return run_eval(args)
+    if args.cmd == "hardware":
+        from . import hardware
+        rep = hardware.apply()
+        print(json.dumps(rep, indent=2) if args.json else hardware.describe(rep))
+        return 0
     if args.cmd == "family":
         return _family(args)
     if args.cmd in ("admin", "audit", "corpus", "lm"):
