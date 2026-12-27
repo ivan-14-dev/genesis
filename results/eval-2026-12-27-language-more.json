@@ -1,0 +1,255 @@
+{
+ "environment": {
+  "genesis_commit": "f1bfdd21cda4cac04dfa67ee05c48c25bd898578",
+  "genesis_version": null,
+  "family": {
+   "induction": "1.1.0",
+   "logic": "1.0.0",
+   "reader": "1.0.0",
+   "vision": "1.0.0",
+   "grounding": "1.0.0",
+   "language": "1.0.0",
+   "grids": "1.0.0",
+   "planning": "1.0.0"
+  },
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "cpus": 4,
+  "measured_at": "2026-12-27T11:51:25Z"
+ },
+ "suites": {
+  "lm": {
+   "split": "test",
+   "books": {
+    "Les-mis-rables-Tome-I--13-Fantine_17489": {
+     "gutenberg": 17489,
+     "commit": "4ce250e",
+     "measured": "4ce250e",
+     "role": "scored"
+    },
+    "Germinal_5711": {
+     "gutenberg": 5711,
+     "commit": "f0adaf5",
+     "measured": "f0adaf5",
+     "role": "scored"
+    },
+    "Madame-Bovary_14155": {
+     "gutenberg": 14155,
+     "commit": "defa45e",
+     "measured": "defa45e",
+     "role": "scored"
+    },
+    "Le-comte-de-Monte-Cristo-Tome-I_17989": {
+     "gutenberg": 17989,
+     "commit": "3b61aa0",
+     "measured": "3b61aa0",
+     "role": "scored"
+    },
+    "Vingt-mille-Lieues-Sous-Les-Mers---Complete_5097": {
+     "gutenberg": 5097,
+     "commit": "2e34691",
+     "measured": "2e34691",
+     "role": "scored"
+    },
+    "Les-mis-rables-Tome-II--13-Cosette_17493": {
+     "gutenberg": 17493,
+     "commit": "86ef8b4",
+     "measured": "86ef8b4",
+     "role": "train only"
+    },
+    "Les-mis-rables-Tome-III--13-Marius_17494": {
+     "gutenberg": 17494,
+     "commit": "788e4a4",
+     "measured": "788e4a4",
+     "role": "train only"
+    },
+    "Les-mis-rables-Tome-IV--13-L-idylle-rue-Plumet-et-l--pop-e-rue-Saint-Denis_17518": {
+     "gutenberg": 17518,
+     "commit": "09e17ac",
+     "measured": "09e17ac",
+     "role": "train only"
+    },
+    "Les-mis-rables-Tome-V--13-Jean-Valjean_17519": {
+     "gutenberg": 17519,
+     "commit": "2b70857",
+     "measured": "2b70857",
+     "role": "train only"
+    },
+    "Le-comte-de-Monte-Cristo-Tome-II_17990": {
+     "gutenberg": 17990,
+     "commit": "f070c33",
+     "measured": "f070c33",
+     "role": "train only"
+    },
+    "Le-comte-de-Monte-Cristo-Tome-III_17991": {
+     "gutenberg": 17991,
+     "commit": "be5ab3b",
+     "measured": "be5ab3b",
+     "role": "train only"
+    },
+    "Le-comte-de-Monte-Cristo-Tome-IV_17992": {
+     "gutenberg": 17992,
+     "commit": "7d14e14",
+     "measured": "7d14e14",
+     "role": "train only"
+    },
+    "Les-trois-mousquetaires_13951": {
+     "gutenberg": 13951,
+     "commit": "a6a5986",
+     "measured": "a6a5986",
+     "role": "train only"
+    },
+    "Le-Rouge-et-le-noir--chronique-du-XIXe-si-cle_798": {
+     "gutenberg": 798,
+     "commit": "2db65aa",
+     "measured": "2db65aa",
+     "role": "train only"
+    },
+    "L-Assommoir_6497": {
+     "gutenberg": 6497,
+     "commit": "b89e91f",
+     "measured": "b89e91f",
+     "role": "train only"
+    },
+    "Nana_5250": {
+     "gutenberg": 5250,
+     "commit": "0bf54ae",
+     "measured": "0bf54ae",
+     "role": "train only"
+    },
+    "Au-bonheur-des-dames_16852": {
+     "gutenberg": 16852,
+     "commit": "cfe91d8",
+     "measured": "cfe91d8",
+     "role": "train only"
+    },
+    "Le-tour-du-monde-en-quatre-vingts-jours_800": {
+     "gutenberg": 800,
+     "commit": "28573e0",
+     "measured": "28573e0",
+     "role": "train only"
+    },
+    "Voyage-au-Centre-de-la-Terre_4791": {
+     "gutenberg": 4791,
+     "commit": "d1e9a0a",
+     "measured": "d1e9a0a",
+     "role": "train only"
+    }
+   },
+   "bytes": {
+    "train": 3189495,
+    "dev": 372409,
+    "test": 381548,
+    "train_after": 13557004
+   },
+   "extra": true,
+   "models": {
+    "ngram_before": {
+     "config": {
+      "order": 3,
+      "vocab_size": 2000
+     },
+     "bits_per_byte": 1.681,
+     "unigram_bits_per_byte": 2.9696,
+     "train_seconds": 3.7,
+     "ngrams": [
+      1827,
+      128288,
+      479914
+     ],
+     "sample": "Le lendemain matin, servir de rancune beau\u00e9 que lui cachait \u00e0 coquinzeuses continuellement luisants dans des cot de dess\u00e9chez \u00e9t\u00e9 le Canadien. sol Cr\u00e9ateur"
+    },
+    "ngram_after": {
+     "config": {
+      "order": 5,
+      "vocab_size": 2000
+     },
+     "bits_per_byte": 1.5267,
+     "unigram_bits_per_byte": 3.01,
+     "train_seconds": 24.4,
+     "ngrams": [
+      1842,
+      246087,
+      1353536,
+      2635747,
+      3447508
+     ],
+     "sample": "Le lendemain matin, pouvait sembler \u00e0 Bourras: cette grande Angleterre; et quand Cosette rentrer \u00e0 Paris pour \u00eatre bien d'autres habitants avait des balles, avec un sacri"
+    },
+    "gpt_before": {
+     "config": {
+      "vocab_size": 1000,
+      "dim": 64,
+      "n_layers": 2,
+      "n_heads": 4,
+      "block_size": 64,
+      "steps": 300,
+      "batch_size": 4,
+      "lr": 0.003
+     },
+     "params": 168192,
+     "bits_per_byte": 2.8774,
+     "unigram_bits_per_byte": 3.2337,
+     "train_seconds": 10.3,
+     "final_train_loss": 5.1739,
+     "backend": "c",
+     "threads": 4,
+     "sample": "Le lendemain matin, que j'enes.------Etait au couvant qu''ilon un je faclisc, les taler"
+    },
+    "gpt_after": {
+     "config": {
+      "vocab_size": 2000,
+      "dim": 128,
+      "n_layers": 4,
+      "n_heads": 4,
+      "block_size": 128,
+      "steps": 12000,
+      "batch_size": 8,
+      "lr": 0.003
+     },
+     "params": 1065728,
+     "bits_per_byte": 1.521,
+     "unigram_bits_per_byte": 3.01,
+     "train_seconds": 4521.2,
+     "final_train_loss": 3.1356,
+     "backend": "c",
+     "threads": 4,
+     "sample": "Le lendemain matin, comme elle ne le suivait pas. C'\u00e9tait un geste de modeste nerveux; mais elle ne s'\u00e9tait plus simple que de cette clairi\u00e8re, elle avait"
+    }
+   },
+   "mixture": {
+    "weight_gpt": 0.5,
+    "dev_bits_per_byte": {
+     "0.1": 1.4724,
+     "0.2": 1.4513,
+     "0.3": 1.4378,
+     "0.4": 1.4295,
+     "0.5": 1.4255,
+     "0.6": 1.4256,
+     "0.7": 1.43,
+     "0.8": 1.4399,
+     "0.9": 1.4588
+    },
+    "bits_per_byte": 1.4347,
+    "check_gpt_alone": 1.521,
+    "check_ngram_alone": 1.5267
+   },
+   "summary": {
+    "zlib": 2.9711,
+    "unigram": 2.9696,
+    "ngram_before": 1.681,
+    "ngram_after": 1.5267,
+    "gpt_before": 2.8774,
+    "gpt_after": 1.521,
+    "mixed_after": 1.4347,
+    "best": "mixed_after"
+   },
+   "quick": false,
+   "dataset": {
+    "path": "~/.genesis/bench/gutenberg-fr",
+    "commit": null,
+    "licence": "public domain (Project Gutenberg texts, licence header and footer removed)"
+   }
+  }
+ }
+}
