@@ -175,15 +175,15 @@ def test_matmul_bits_independent_of_simd_and_threads(ck):
         backend._c["set_simd"](1)
         backend.set_threads(1)
         ref = run()
-        for simd in (2, 3, 0):
-            for threads in (1, 2, 3):
+        for simd in (2, 3, 4, 0):
+            for threads in (1, 2, 3, 4):
                 backend._c["set_simd"](simd)
                 backend.set_threads(threads)
                 assert run() == ref, (simd, threads)
     finally:
         backend._c["set_simd"](0)
         backend.set_threads(prev)
-    assert backend.backend_info()["simd"] in ("scalar", "vec2", "avx")
+    assert backend.backend_info()["simd"] in ("scalar", "vec2", "avx", "avx512")
 
 
 def _gradcheck(fn, inputs, eps=1e-6, tol=1e-5):

@@ -228,7 +228,7 @@ dataset, and no dependency beyond the standard library:
 - `lm/ngram.py`: n-gram language model with interpolated Kneser–Ney smoothing (+ unigram baseline);
 - `nn/`: tensors with reverse-mode autograd, AdamW, a decoder-only Transformer (`TinyGPT`: learned positions,
   causal self-attention, LayerNorm, GELU MLP, tied input/output embeddings), deterministic training loops, a
-  pickle-free weight format, and C kernels (`nn/_kernels.c`: tiled/AVX matmul with optional 2-thread split,
+  pickle-free weight format, and C kernels (`nn/_kernels.c`: tiled AVX-512/AVX matmul split over up to 4 threads,
   attention, layer norm, GELU, cross-entropy, AdamW) compiled locally on first use, self-tested against a
   pure-Python fallback, bit-for-bit deterministic whatever the SIMD level or thread count
   (`GENESIS_NN_THREADS`);

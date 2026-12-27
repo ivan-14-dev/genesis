@@ -17,7 +17,7 @@
 #include <string.h>
 
 /* ---------------------------------------------------------------- gemm */
-#define GN_MR 4               /* micro-tile rows */
+#define GN_MR 8               /* micro-tile rows (two groups of 4 for the 2-wide and AVX kernels) */
 #define GN_NR 8               /* micro-tile columns */
 #define GN_KC 256             /* depth of a packed block */
 #define GN_MC 64              /* rows of a packed A block */
@@ -53,13 +53,14 @@ static void gn_micro_scalar(size_t kb, const double *a, const double *b, double 
 #if defined(__GNUC__)
 typedef double gn_v2 __attribute__((vector_size(16)));
 
-/* Two 4x4 halves so the 8 accumulators fit in SSE2 / NEON registers. */
+/* Two 4x4 halves so the 8 accumulators fit in SSE2 / NEON registers, for each group of 4 rows. */
 static void gn_micro_v2(size_t kb, const double *a, const double *b, double *c, size_t ldc)
 {
-    size_t h, p;
+    size_t g, h, p;
+    for (g = 0; g < GN_MR; g += 4)
     for (h = 0; h < GN_NR; h += 4) {
-        double *c0 = c + h, *c1 = c0 + ldc, *c2 = c1 + ldc, *c3 = c2 + ldc;
-        const double *ap = a, *bp = b + h;
+        double *c0 = c + g * ldc + h, *c1 = c0 + ldc, *c2 = c1 + ldc, *c3 = c2 + ldc;
+        const double *ap = a + g, *bp = b + h;
         gn_v2 x00, x01, x10, x11, x20, x21, x30, x31, b0, b1, s;
         memcpy(&x00, c0, 16); memcpy(&x01, c0 + 2, 16);
         memcpy(&x10, c1, 16); memcpy(&x11, c1 + 2, 16);
@@ -85,38 +86,71 @@ static void gn_micro_v2(size_t kb, const double *a, const double *b, double *c, 
 #define GN_HAVE_AVX 1
 typedef double gn_v4 __attribute__((vector_size(32)));
 
-/* Same arithmetic with 4-wide AVX vectors; only called if the CPU and OS support AVX. */
+/* Same arithmetic with 4-wide AVX vectors, one group of 4 rows at a time; only called if the CPU and OS
+ * support AVX. */
 __attribute__((target("avx"))) static void gn_micro_avx(size_t kb, const double *a, const double *b,
                                                         double *c, size_t ldc)
 {
-    double *c0 = c, *c1 = c0 + ldc, *c2 = c1 + ldc, *c3 = c2 + ldc;
-    gn_v4 x00, x01, x10, x11, x20, x21, x30, x31, b0, b1, s;
-    size_t p;
-    memcpy(&x00, c0, 32); memcpy(&x01, c0 + 4, 32);
-    memcpy(&x10, c1, 32); memcpy(&x11, c1 + 4, 32);
-    memcpy(&x20, c2, 32); memcpy(&x21, c2 + 4, 32);
-    memcpy(&x30, c3, 32); memcpy(&x31, c3 + 4, 32);
-    for (p = 0; p < kb; p++, a += GN_MR, b += GN_NR) {
-        memcpy(&b0, b, 32);
-        memcpy(&b1, b + 4, 32);
-        s = (gn_v4){a[0], a[0], a[0], a[0]}; x00 += s * b0; x01 += s * b1;
-        s = (gn_v4){a[1], a[1], a[1], a[1]}; x10 += s * b0; x11 += s * b1;
-        s = (gn_v4){a[2], a[2], a[2], a[2]}; x20 += s * b0; x21 += s * b1;
-        s = (gn_v4){a[3], a[3], a[3], a[3]}; x30 += s * b0; x31 += s * b1;
+    size_t g, p;
+    for (g = 0; g < GN_MR; g += 4) {
+        double *c0 = c + g * ldc, *c1 = c0 + ldc, *c2 = c1 + ldc, *c3 = c2 + ldc;
+        const double *ap = a + g, *bp = b;
+        gn_v4 x00, x01, x10, x11, x20, x21, x30, x31, b0, b1, s;
+        memcpy(&x00, c0, 32); memcpy(&x01, c0 + 4, 32);
+        memcpy(&x10, c1, 32); memcpy(&x11, c1 + 4, 32);
+        memcpy(&x20, c2, 32); memcpy(&x21, c2 + 4, 32);
+        memcpy(&x30, c3, 32); memcpy(&x31, c3 + 4, 32);
+        for (p = 0; p < kb; p++, ap += GN_MR, bp += GN_NR) {
+            memcpy(&b0, bp, 32);
+            memcpy(&b1, bp + 4, 32);
+            s = (gn_v4){ap[0], ap[0], ap[0], ap[0]}; x00 += s * b0; x01 += s * b1;
+            s = (gn_v4){ap[1], ap[1], ap[1], ap[1]}; x10 += s * b0; x11 += s * b1;
+            s = (gn_v4){ap[2], ap[2], ap[2], ap[2]}; x20 += s * b0; x21 += s * b1;
+            s = (gn_v4){ap[3], ap[3], ap[3], ap[3]}; x30 += s * b0; x31 += s * b1;
+        }
+        memcpy(c0, &x00, 32); memcpy(c0 + 4, &x01, 32);
+        memcpy(c1, &x10, 32); memcpy(c1 + 4, &x11, 32);
+        memcpy(c2, &x20, 32); memcpy(c2 + 4, &x21, 32);
+        memcpy(c3, &x30, 32); memcpy(c3 + 4, &x31, 32);
     }
-    memcpy(c0, &x00, 32); memcpy(c0 + 4, &x01, 32);
-    memcpy(c1, &x10, 32); memcpy(c1 + 4, &x11, 32);
-    memcpy(c2, &x20, 32); memcpy(c2 + 4, &x21, 32);
-    memcpy(c3, &x30, 32); memcpy(c3 + 4, &x31, 32);
+}
+
+typedef double gn_v8 __attribute__((vector_size(64)));
+
+/* Same arithmetic with 8-wide AVX-512 vectors: one vector per row, 8 independent accumulators. */
+__attribute__((target("avx512f"))) static void gn_micro_avx512(size_t kb, const double *a, const double *b,
+                                                               double *c, size_t ldc)
+{
+    gn_v8 x0, x1, x2, x3, x4, x5, x6, x7, b0;
+    size_t p;
+    memcpy(&x0, c, 64); memcpy(&x1, c + ldc, 64); memcpy(&x2, c + 2 * ldc, 64); memcpy(&x3, c + 3 * ldc, 64);
+    memcpy(&x4, c + 4 * ldc, 64); memcpy(&x5, c + 5 * ldc, 64); memcpy(&x6, c + 6 * ldc, 64);
+    memcpy(&x7, c + 7 * ldc, 64);
+    for (p = 0; p < kb; p++, a += GN_MR, b += GN_NR) {
+        memcpy(&b0, b, 64);
+        x0 += (gn_v8){a[0], a[0], a[0], a[0], a[0], a[0], a[0], a[0]} * b0;
+        x1 += (gn_v8){a[1], a[1], a[1], a[1], a[1], a[1], a[1], a[1]} * b0;
+        x2 += (gn_v8){a[2], a[2], a[2], a[2], a[2], a[2], a[2], a[2]} * b0;
+        x3 += (gn_v8){a[3], a[3], a[3], a[3], a[3], a[3], a[3], a[3]} * b0;
+        x4 += (gn_v8){a[4], a[4], a[4], a[4], a[4], a[4], a[4], a[4]} * b0;
+        x5 += (gn_v8){a[5], a[5], a[5], a[5], a[5], a[5], a[5], a[5]} * b0;
+        x6 += (gn_v8){a[6], a[6], a[6], a[6], a[6], a[6], a[6], a[6]} * b0;
+        x7 += (gn_v8){a[7], a[7], a[7], a[7], a[7], a[7], a[7], a[7]} * b0;
+    }
+    memcpy(c, &x0, 64); memcpy(c + ldc, &x1, 64); memcpy(c + 2 * ldc, &x2, 64); memcpy(c + 3 * ldc, &x3, 64);
+    memcpy(c + 4 * ldc, &x4, 64); memcpy(c + 5 * ldc, &x5, 64); memcpy(c + 6 * ldc, &x6, 64);
+    memcpy(c + 7 * ldc, &x7, 64);
 }
 #endif
 
-static int gn_simd = 0;       /* 0 = best available, 1 = scalar, 2 = 2-wide, 3 = AVX */
+static int gn_simd = 0;       /* 0 = best available, 1 = scalar, 2 = 2-wide, 3 = AVX, 4 = AVX-512 */
 static int gn_threads = 1;
 
 static int gn_best_simd(void)
 {
 #ifdef GN_HAVE_AVX
+    if (__builtin_cpu_supports("avx512f"))
+        return 4;
     if (__builtin_cpu_supports("avx"))
         return 3;
 #endif
@@ -145,6 +179,7 @@ static gn_micro gn_pick_micro(void)
 {
     switch (gn_simd ? gn_simd : gn_best_simd()) {
 #ifdef GN_HAVE_AVX
+    case 4: return gn_micro_avx512;
     case 3: return gn_micro_avx;
 #endif
 #if defined(__GNUC__)
