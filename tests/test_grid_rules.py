@@ -30,3 +30,17 @@ def test_a_rule_that_contradicts_an_example_is_dropped():
     task = {"train": [{"input": [[1]], "output": [[2]]}, {"input": [[1]], "output": [[3]]}],
             "test": [{"input": [[1]]}]}
     assert grid_rules.learn(task, grid_rules.VIEWS[0][1]) is None
+
+
+def test_a_rule_read_by_roles_holds_for_colours_never_seen_together():
+    # a dot takes the colour of the cell on its right, whatever the two colours are
+    def make(pairs, h=5, w=6):
+        g = [[0] * w for _ in range(h)]
+        out = [[0] * w for _ in range(h)]
+        for (i, j), a, b in pairs:
+            g[i][j], g[i][j + 1] = a, b
+            out[i][j], out[i][j + 1] = b, b
+        return {"input": g, "output": out}
+    task = {"train": [make([((1, 1), 1, 2), ((3, 3), 3, 4)]), make([((0, 2), 5, 6), ((4, 0), 2, 1)])],
+            "test": [make([((2, 2), 7, 8)])]}  # colours 7 and 8 never appear in the examples
+    assert task["test"][0]["output"] in [o[0] for _, o in grid_rules.solve(task)]
