@@ -8,6 +8,18 @@ Les modules sont décrits dans [`docs/MODULES.md`](docs/MODULES.md).
 Règle commune à toutes les étapes : les réglages sont choisis sur des données d'entraînement ou de développement,
 et le test public n'est lancé qu'une fois, à la fin. Rien n'est préentraîné et aucun autre modèle n'est utilisé.
 
+## Étape 19 : motifs tamponnés et objets recoloriés selon une propriété (28 décembre 2026)
+
+Branche `eval/19-stamps`.
+
+- **Quoi.** Dans `genesis/grid_objects.py`, module `grids` 1.6.0 : un motif appris par couleur autour de chaque case
+  de cette couleur (jusqu'à deux cases de distance) ; des objets recoloriés selon une propriété (le plus grand, le
+  plus petit, au bord, symétrique, rectangle plein, taille exacte).
+- **Pourquoi.** Ces deux règles reviennent dans beaucoup de tâches où la sortie ajoute ou recolore des cases.
+- **S'en servir.** Automatique dans `grids.solve` ; étiquettes `stamps:…` et `recolour_by:<propriété>:<oui>/<non>`.
+- **Mesures.** ARC-AGI-1 évaluation : 50 → **52/400**, 52 justes sur 53 réponses. Entraînement : 111 → 118/400.
+  366 tests passent.
+
 ## Étape 18 : réparer les symétries (28 décembre 2026)
 
 Branche `eval/18-symmetry`.

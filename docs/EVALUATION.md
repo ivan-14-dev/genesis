@@ -620,3 +620,32 @@ copie figée du code.
 
 **Lecture honnête.** Une tâche d'évaluation sur huit est résolue, avec une seule réponse fausse sur 51. Les
 symétries sont un thème fréquent d'ARC, d'où ce gain. Il reste 350 tâches ratées.
+
+## Étape 19 : motifs tamponnés et objets recoloriés selon une propriété (28 décembre 2026)
+
+Branche `eval/19-stamps`, posée sur `eval/18-symmetry`. Code : `genesis/grid_objects.py` (module `grids` 1.6.0).
+Rapport : [`eval-2026-12-28-grid-stamps.json`](../results/eval-2026-12-28-grid-stamps.json).
+
+**Ce qui a changé.**
+
+- **Tampons appris par couleur.** Dans beaucoup de tâches, chaque case d'une couleur dessine le même petit motif
+  autour d'elle (une croix, des coins). Genesis apprend, pour chaque couleur, quelles cases voisines (jusqu'à deux
+  cases de distance) prennent quelle couleur. Une case voisine n'entre dans le motif que si elle a pris la même
+  couleur à chaque fois, au moins deux fois, et pour une couleur vue au moins deux fois : une seule fois peut être
+  la case d'un autre tampon. Deux tampons qui veulent deux couleurs différentes sur une même case font abandonner.
+- **Objets recoloriés selon une propriété.** Chaque objet prend une couleur quand une propriété est vraie et une
+  autre sinon : le plus grand, le plus petit, il touche le bord, il est symétrique, c'est un rectangle plein, ou il
+  a exactement tant de cases.
+
+| ARC-AGI-1, tâches résolues (3 essais) | Étape 18 | Étape 19 |
+|---|---:|---:|
+| 400 tâches d'évaluation publique | 50 | **52 (13,0 %)** |
+| Tâches où Genesis répond | 51, dont 50 justes | 53, dont **52 justes** |
+| 400 tâches d'entraînement | 111 | 118 |
+
+**Méthode.** Réglé sur l'entraînement : 111, puis 117 avec deux réponses fausses de plus, dues à des tampons vus
+une seule fois ; la règle « au moins deux fois » donne 118 avec une seule réponse fausse de plus. Évaluation lancée
+une fois, depuis une copie figée du code.
+
+**Lecture honnête.** Le gain sur l'évaluation est plus petit que sur l'entraînement (+2 contre +7) : ces
+opérations sont fréquentes dans les tâches d'entraînement, moins dans celles d'évaluation.
