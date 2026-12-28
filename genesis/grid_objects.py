@@ -156,7 +156,9 @@ def candidates(task: dict) -> list:
                     if di or dj:
                         out.append((f"copy:{colour}:{di},{dj}", 1,
                                     lambda g, c=colour, a=di, b=dj: copy_colour(g, c, a, b)))
-    return out + line_candidates(task) + move_candidates(task) + block_candidates(task) + small_candidates(task)
+    return out + line_candidates(task) + move_candidates(task) + block_candidates(task) + small_candidates(task) \
+        + symmetry_candidates(task) + property_candidates(task) + tiling_candidates(task) \
+        + box_candidates(task) + block_fill_candidates(task) + per_object_candidates(task)
 
 
 # ------------------------------------------------------------------ lines and patterns
@@ -605,4 +607,572 @@ def small_candidates(task: dict) -> list:
             out.append((f"classify:{feature}", 1,
                         lambda g, t=table, f=feature: (lambda k: [list(r) for r in t[k]] if k in t else None)
                         (FEATURES[f](g))))
+    return out
+
+
+# ------------------------------------------------------------------ symmetry: repair a grid, complete an object
+OPERATIONS.update({
+    "repair symmetry": "cells of a hiding colour are filled from their mirror cells, about axes found in the grid "
+                       "(not always its centre): left-right, top-bottom, both, or the diagonal",
+    "symmetric objects": "every object is completed into a shape symmetric inside its own box",
+})
+
+
+def _mirror_maps(h: int, w: int) -> list:
+    """(name, cell -> mirror cell or None) for mirror axes at every position: rows, columns and the diagonal."""
+    maps = []
+    for s in range(h - 1, 2 * h - 2 + 1):  # row i mirrors to s - i ; s = h - 1 is the centre
+        for t in [s] + ([2 * (h - 1) - s] if s != h - 1 else []):
+            maps.append((f"rows@{t}", lambda i, j, t=t: (t - i, j) if 0 <= t - i < h else None))
+    for s in range(w - 1, 2 * w - 2 + 1):
+        for t in [s] + ([2 * (w - 1) - s] if s != w - 1 else []):
+            maps.append((f"cols@{t}", lambda i, j, t=t: (i, t - j) if 0 <= t - j < w else None))
+    if h == w:
+        maps.append(("diagonal", lambda i, j: (j, i)))
+        maps.append(("antidiagonal", lambda i, j: (h - 1 - j, w - 1 - i)))
+    return maps
+
+
+def repair_symmetry(g: Grid, hidden: int) -> Optional[Grid]:
+    """Fill every ``hidden`` cell from mirror cells, using every mirror that all visible cells agree with (at least
+    one mirror per axis family must hold over most of the grid). None if a hidden cell stays unknown."""
+    h, w = shape(g)
+    if not any(hidden in row for row in g):
+        return None
+    good = []
+    for name, m in _mirror_maps(h, w):
+        pairs = agree = 0
+        ok = True
+        for i in range(h):
+            for j in range(w):
+                p = m(i, j)
+                if p is None:
+                    continue
+                a, b = g[i][j], g[p[0]][p[1]]
+                if a == hidden or b == hidden:
+                    continue
+                pairs += 1
+                if a != b:
+                    ok = False
+                    break
+                agree += 1
+            if not ok:
+                break
+        if ok and pairs >= (h * w) // 2:  # the mirror must cover most of the grid, not a thin strip
+            good.append(m)
+    if not good:
+        return None
+    out = [row[:] for row in g]
+    changed = True
+    while changed:  # mirrors can be chained: a cell filled by one mirror can fill another cell
+        changed = False
+        for i in range(h):
+            for j in range(w):
+                if out[i][j] != hidden:
+                    continue
+                for m in good:
+                    p = m(i, j)
+                    if p is not None and out[p[0]][p[1]] != hidden:
+                        out[i][j] = out[p[0]][p[1]]
+                        changed = True
+                        break
+    if any(hidden in row for row in out):
+        return None
+    return out
+
+
+def extract_hidden(g: Grid, hidden: int) -> Optional[Grid]:
+    """What the hidden rectangle covers, once the symmetry is repaired."""
+    fixed = repair_symmetry(g, hidden)
+    if fixed is None:
+        return None
+    cells = [(i, j) for i, row in enumerate(g) for j, c in enumerate(row) if c == hidden]
+    i0, i1 = min(i for i, _ in cells), max(i for i, _ in cells)
+    j0, j1 = min(j for _, j in cells), max(j for _, j in cells)
+    if len(cells) != (i1 - i0 + 1) * (j1 - j0 + 1):
+        return None
+    return [row[j0:j1 + 1] for row in fixed[i0:i1 + 1]]
+
+
+def symmetric_objects(g: Grid, mode: str) -> Grid:
+    """Each object (8-connected, any colours) is mirrored inside its own box, over the background only."""
+    bg = background(g)
+    out = [row[:] for row in g]
+    for comp in objects(g, bg, True):
+        i0, i1 = min(i for i, _ in comp), max(i for i, _ in comp)
+        j0, j1 = min(j for _, j in comp), max(j for _, j in comp)
+        for i, j in comp:
+            images = []
+            if mode in ("h", "both"):
+                images.append((i, j0 + j1 - j))
+            if mode in ("v", "both"):
+                images.append((i0 + i1 - i, j))
+            if mode == "both":
+                images.append((i0 + i1 - i, j0 + j1 - j))
+            for x, y in images:
+                if out[x][y] == bg:
+                    out[x][y] = g[i][j]
+    return out
+
+
+def symmetry_candidates(task: dict) -> list:
+    train = task["train"]
+    out = []
+    # a hiding colour is in every input and in no output
+    in_every = set.intersection(*[{c for row in p["input"] for c in row} for p in train])
+    out_colours = {c for p in train for row in p["output"] for c in row}
+    same = all(shape(p["input"]) == shape(p["output"]) for p in train)
+    for c in sorted(in_every - out_colours):
+        if same:
+            out.append((f"repair_symmetry:{c}", 1, lambda g, c=c: repair_symmetry(g, c)))
+        else:
+            out.append((f"extract_hidden:{c}", 1, lambda g, c=c: extract_hidden(g, c)))
+    if same:
+        for mode in ("h", "v", "both"):
+            out.append((f"symmetric_objects:{mode}", 1, lambda g, m=mode: symmetric_objects(g, m)))
+    return out
+
+
+# ------------------------------------------------------------------ stamps and objects recoloured by a property
+OPERATIONS.update({
+    "stamps": "every cell of a colour paints a fixed pattern of cells around it (learned per colour, radius 2)",
+    "recolour by property": "objects take one colour when a property holds (a size, the largest, the smallest, "
+                            "touching the border, symmetric) and another when it does not",
+})
+
+
+def fit_stamps(pairs: list, radius: int = 2) -> Optional[dict]:
+    """colour -> {(di, dj): colour painted}, the same in every example; None if the examples disagree."""
+    if any(shape(p["input"]) != shape(p["output"]) for p in pairs):
+        return None
+    votes: dict = {}
+    for p in pairs:
+        a, b = p["input"], p["output"]
+        bg = background(a)
+        h, w = shape(a)
+        for i in range(h):
+            for j in range(w):
+                c = a[i][j]
+                if c == bg:
+                    continue
+                for di in range(-radius, radius + 1):
+                    for dj in range(-radius, radius + 1):
+                        x, y = i + di, j + dj
+                        if (di or dj) and 0 <= x < h and 0 <= y < w and a[x][y] == bg:
+                            votes.setdefault((c, di, dj), []).append(b[x][y])
+    # a colour seen only once teaches nothing about what it paints: it may sit next to another colour's stamp
+    instances = Counter(c for p in pairs for row in p["input"] for c in row)
+    bg_seen = {background(p["input"]) for p in pairs}
+    plan: dict = {}
+    for (c, di, dj), seen in votes.items():
+        # the same colour every time, painted, and seen twice at least: once may be another stamp's cell
+        if len(set(seen)) == 1 and seen[0] not in bg_seen and len(seen) >= 2 and instances[c] >= 2:
+            plan.setdefault(c, {})[(di, dj)] = seen[0]
+    return plan or None
+
+
+def stamp(g: Grid, plan: dict) -> Optional[Grid]:
+    bg = background(g)
+    h, w = shape(g)
+    out = [row[:] for row in g]
+    for i in range(h):
+        for j in range(w):
+            for (di, dj), c in plan.get(g[i][j], {}).items():
+                x, y = i + di, j + dj
+                if 0 <= x < h and 0 <= y < w and g[x][y] == bg:
+                    if out[x][y] not in (bg, c):
+                        return None  # two stamps disagree on a cell
+                    out[x][y] = c
+    return out
+
+
+def _object_props(g: Grid, comps: list) -> list:
+    """For every object, a dict of yes/no properties and its size."""
+    h, w = shape(g)
+    sizes = [len(c) for c in comps]
+    props = []
+    for comp, n in zip(comps, sizes):
+        i0, i1 = min(i for i, _ in comp), max(i for i, _ in comp)
+        j0, j1 = min(j for _, j in comp), max(j for _, j in comp)
+        cells = set(comp)
+        props.append({
+            "largest": n == max(sizes) and sizes.count(n) == 1,
+            "smallest": n == min(sizes) and sizes.count(n) == 1,
+            "border": any(i in (0, h - 1) or j in (0, w - 1) for i, j in comp),
+            "symmetric": all((i, j0 + j1 - j) in cells for i, j in comp),
+            "rectangle": n == (i1 - i0 + 1) * (j1 - j0 + 1),
+            "size": n,
+        })
+    return props
+
+
+def _predicates(task: dict) -> list:
+    names = ["largest", "smallest", "border", "symmetric", "rectangle"]
+    sizes = sorted({len(c) for p in task["train"] for c in objects(p["input"], background(p["input"]), False, True)})
+    return [(n, lambda pr, n=n: pr[n]) for n in names] + \
+        [(f"size={k}", lambda pr, k=k: pr["size"] == k) for k in sizes[:12]]
+
+
+def fit_recolour_by(pairs: list, predicate) -> Optional[tuple]:
+    """(colour if true, colour if false) that recolours every object of the examples, or None."""
+    yes = no = None
+    any_change = False
+    for p in pairs:
+        a, b = p["input"], p["output"]
+        if shape(a) != shape(b):
+            return None
+        bg = background(a)
+        comps = objects(a, bg, False, True)
+        for comp, pr in zip(comps, _object_props(a, comps)):
+            got = {b[i][j] for i, j in comp}
+            if len(got) != 1:
+                return None
+            c = next(iter(got))
+            any_change |= c != a[comp[0][0]][comp[0][1]]
+            if predicate(pr):
+                if yes not in (None, c):
+                    return None
+                yes = c
+            else:
+                if no not in (None, c):
+                    return None
+                no = c
+        for i, row in enumerate(a):
+            for j, v in enumerate(row):
+                if v == bg and b[i][j] != bg:
+                    return None
+    if yes is None or no is None or yes == no or not any_change:
+        return None
+    return yes, no
+
+
+def recolour_by(g: Grid, predicate, yes: int, no: int) -> Grid:
+    bg = background(g)
+    out = [row[:] for row in g]
+    comps = objects(g, bg, False, True)
+    for comp, pr in zip(comps, _object_props(g, comps)):
+        for i, j in comp:
+            out[i][j] = yes if predicate(pr) else no
+    return out
+
+
+def property_candidates(task: dict) -> list:
+    train = task["train"]
+    if not all(shape(p["input"]) == shape(p["output"]) for p in train):
+        return []
+    out = []
+    plan = fit_stamps(train)
+    if plan:
+        label = ";".join(f"{c}:{len(v)}" for c, v in sorted(plan.items()))
+        out.append((f"stamps:{label}", 1, lambda g, pl=plan: stamp(g, pl)))
+    for name, pred in _predicates(task):
+        fit = fit_recolour_by(train, pred)
+        if fit:
+            out.append((f"recolour_by:{name}:{fit[0]}/{fit[1]}", 1,
+                        lambda g, pr=pred, f=fit: recolour_by(g, pr, f[0], f[1])))
+    return out
+
+
+# ------------------------------------------------------------------ tilings with turns, patterns carried on
+OPERATIONS.update({
+    "tile with turns": "the output is made of copies of the input, each block turned or mirrored its own way",
+    "carry on a pattern": "a grid that repeats is carried on to the size of the output",
+})
+
+
+def fit_tile_turns(pairs: list) -> Optional[tuple]:
+    """(k, l, [[symmetry name per block]]) the same in every example, or None."""
+    from .grids import SYMMETRIES
+    ratios = set()
+    for p in pairs:
+        (h, w), (H, W) = shape(p["input"]), shape(p["output"])
+        if H % h or W % w:
+            return None
+        ratios.add((H // h, W // w))
+    if len(ratios) != 1:
+        return None
+    (k, l), = ratios
+    if (k, l) == (1, 1) or k * l > 16:
+        return None
+    names = ["identity"] + list(SYMMETRIES)
+    funcs = {"identity": lambda g: g, **SYMMETRIES}
+    plan = []
+    for a in range(k):
+        row = []
+        for b in range(l):
+            ok = None
+            for n in names:
+                if all(_block(p["output"], a, b, shape(p["input"])) == funcs[n](p["input"]) for p in pairs):
+                    ok = n
+                    break
+            if ok is None:
+                return None
+            row.append(ok)
+        plan.append(row)
+    return k, l, plan
+
+
+def _block(g: Grid, a: int, b: int, size: tuple) -> Grid:
+    h, w = size
+    return [row[b * w:(b + 1) * w] for row in g[a * h:(a + 1) * h]]
+
+
+def tile_turns(g: Grid, plan: list) -> Optional[Grid]:
+    from .grids import SYMMETRIES
+    funcs = {"identity": lambda x: x, **SYMMETRIES}
+    blocks = [[funcs[n](g) for n in row] for row in plan]
+    h = len(blocks[0][0])
+    if any(len(bl) != h or len(bl[0]) != len(g[0]) for row in blocks for bl in row):
+        return None  # a turned block of a non-square grid does not fit
+    return [sum((bl[i] for bl in row), []) for row in blocks for i in range(h)]
+
+
+def carry_on(g: Grid, H: int, W: int) -> Optional[Grid]:
+    """The smallest period (rows, columns) that the whole grid repeats, carried on to H x W."""
+    h, w = shape(g)
+    p = next(p for p in range(1, h + 1) if all(g[i] == g[i % p] for i in range(h)))
+    q = next(q for q in range(1, w + 1) if all(row[j] == row[j % q] for row in g for j in range(w)))
+    if (p, q) == (h, w) and (H > h or W > w):
+        return None  # nothing repeats: there is no pattern to carry on
+    return [[g[i % p][j % q] for j in range(W)] for i in range(H)]
+
+
+def tiling_candidates(task: dict) -> list:
+    train = task["train"]
+    out = []
+    fit = fit_tile_turns(train)
+    if fit:
+        k, l, plan = fit
+        out.append((f"tile_turns:{k}x{l}:" + "/".join(",".join(r) for r in plan), 1,
+                    lambda g, pl=plan: tile_turns(g, pl)))
+    shapes = {shape(p["output"]) for p in train}
+    if len(shapes) == 1 and any(shape(p["input"]) != shape(p["output"]) for p in train):
+        (H, W), = shapes
+        out.append((f"carry_on:{H}x{W}", 1, lambda g, H=H, W=W: carry_on(g, H, W)))
+    ratios = {(shape(p["output"])[0] / shape(p["input"])[0], shape(p["output"])[1] / shape(p["input"])[1])
+              for p in train}
+    if len(ratios) == 1:
+        (rh, rw), = ratios
+        if rh >= 1 and rw >= 1 and (rh, rw) != (1, 1):
+            out.append((f"carry_on:x{rh:g},x{rw:g}", 1,
+                        lambda g, a=rh, b=rw: carry_on(g, round(len(g) * a), round(len(g[0]) * b))))
+    return out
+
+
+# ------------------------------------------------------------------ boxes
+OPERATIONS.update({
+    "fill boxes": "the empty cells of each object's box take a colour (fitted), or the box of all the cells of a "
+                  "colour is filled with that colour",
+})
+
+
+def fill_object_boxes(g: Grid, colour: Optional[int], diagonal: bool) -> Grid:
+    """Background cells inside each object's bounding box take ``colour`` (the object's own colour if None)."""
+    bg = background(g)
+    out = [row[:] for row in g]
+    for comp in objects(g, bg, diagonal):
+        i0, i1 = min(i for i, _ in comp), max(i for i, _ in comp)
+        j0, j1 = min(j for _, j in comp), max(j for _, j in comp)
+        c = colour if colour is not None else _colour_of(g, comp)
+        for i in range(i0, i1 + 1):
+            for j in range(j0, j1 + 1):
+                if out[i][j] == bg:
+                    out[i][j] = c
+    return out
+
+
+def fill_colour_boxes(g: Grid) -> Optional[Grid]:
+    """Each colour fills the box spanned by all of its cells (boxes of two colours must not overlap)."""
+    bg = background(g)
+    out = [row[:] for row in g]
+    for c in sorted({v for row in g for v in row} - {bg}):
+        cells = [(i, j) for i, row in enumerate(g) for j, v in enumerate(row) if v == c]
+        i0, i1 = min(i for i, _ in cells), max(i for i, _ in cells)
+        j0, j1 = min(j for _, j in cells), max(j for _, j in cells)
+        for i in range(i0, i1 + 1):
+            for j in range(j0, j1 + 1):
+                if out[i][j] not in (bg, c):
+                    return None
+                out[i][j] = c
+    return out
+
+
+def box_candidates(task: dict) -> list:
+    train = task["train"]
+    if not all(shape(p["input"]) == shape(p["output"]) for p in train):
+        return []
+    out = [("fill_colour_boxes", 1, fill_colour_boxes)]
+    for diagonal in (False, True):
+        out.append((f"fill_object_boxes:own:{'8' if diagonal else '4'}", 1,
+                    lambda g, d=diagonal: fill_object_boxes(g, None, d)))
+        for c in sorted({v for p in train for row in p["output"] for v in row}):
+            out.append((f"fill_object_boxes:{c}:{'8' if diagonal else '4'}", 1,
+                        lambda g, c=c, d=diagonal: fill_object_boxes(g, c, d)))
+    return out
+
+
+def fill_blocks_most(g: Grid, colour: Optional[int], clear: Optional[int]) -> Optional[Grid]:
+    """In a grid cut into blocks, the blocks holding the most cells of ``colour`` are filled with it, the others
+    are cleared to ``clear``; the dividing lines stay."""
+    h, w = shape(g)
+    best = None
+    for d in {c for row in g for c in row}:
+        rows = [i for i in range(h) if all(c == d for c in g[i])]
+        cols = [j for j in range(w) if all(g[i][j] == d for i in range(h))]
+        if rows or cols:
+            if best is None or len(rows) + len(cols) > best[0]:
+                best = (len(rows) + len(cols), d, rows, cols)
+    if best is None:
+        return None
+    _, d, rows, cols = best
+
+    def spans(cut, n):
+        out, start = [], 0
+        for k in cut + [n]:
+            if k > start:
+                out.append((start, k))
+            start = k + 1
+        return out
+    blocks = [(r, c) for r in spans(rows, h) for c in spans(cols, w)]
+    if colour is None:  # the one colour, other than the lines and the background, found inside the blocks
+        bg = background(g)
+        inside = Counter(g[i][j] for (r0, r1), (c0, c1) in blocks for i in range(r0, r1) for j in range(c0, c1))
+        others = [c for c in inside if c not in (d, bg)]
+        if len(others) != 1:
+            return None
+        colour, clear = others[0], bg
+    counts = [sum(g[i][j] == colour for i in range(r0, r1) for j in range(c0, c1)) for (r0, r1), (c0, c1) in blocks]
+    if len(blocks) < 2 or max(counts) == 0:
+        return None
+    out = [row[:] for row in g]
+    for ((r0, r1), (c0, c1)), n in zip(blocks, counts):
+        for i in range(r0, r1):
+            for j in range(c0, c1):
+                out[i][j] = colour if n == max(counts) else clear
+    return out
+
+
+def block_fill_candidates(task: dict) -> list:
+    train = task["train"]
+    if not all(shape(p["input"]) == shape(p["output"]) for p in train):
+        return []
+    colours = sorted({c for p in train for row in p["input"] for c in row})
+    return [("fill_blocks_most:its colour", 1, lambda g: fill_blocks_most(g, None, None))] + \
+        [(f"fill_blocks_most:{c}:{z}", 1, lambda g, c=c, z=z: fill_blocks_most(g, c, z))
+         for c in colours for z in colours if z != c]
+
+
+# ------------------------------------------------------------------ what each object becomes
+OPERATIONS.update({
+    "per object": "each object of the input is changed inside its own box (turned, mirrored, recoloured, removed or "
+                  "kept), the change chosen from one property of the object by a table learned on the examples",
+})
+
+OBJECT_CHANGES = ("keep", "remove", "flip_h", "flip_v", "rot180", "transpose", "fill_box")
+
+
+def _change(g: Grid, comp: list, change, bg: int) -> Optional[dict]:
+    """The cells (absolute position -> colour) of one object after a change, inside its own box."""
+    i0, i1 = min(i for i, _ in comp), max(i for i, _ in comp)
+    j0, j1 = min(j for _, j in comp), max(j for _, j in comp)
+    cells = {(i, j): g[i][j] for i, j in comp}
+    if change == "keep":
+        return cells
+    if change == "remove":
+        return {}
+    if change == "flip_h":
+        return {(i, j0 + j1 - j): c for (i, j), c in cells.items()}
+    if change == "flip_v":
+        return {(i0 + i1 - i, j): c for (i, j), c in cells.items()}
+    if change == "rot180":
+        return {(i0 + i1 - i, j0 + j1 - j): c for (i, j), c in cells.items()}
+    if change == "transpose":
+        if i1 - i0 != j1 - j0:
+            return None
+        return {(i0 + (j - j0), j0 + (i - i0)): c for (i, j), c in cells.items()}
+    if change == "fill_box":
+        own = _colour_of(g, comp)
+        return {(i, j): own for i in range(i0, i1 + 1) for j in range(j0, j1 + 1)}
+    if isinstance(change, tuple) and change[0] == "recolour":
+        return {p: change[1] for p in cells}
+    return None
+
+
+PER_OBJECT_KEYS = {
+    "all": lambda g, comp, comps: "all",
+    "colour": lambda g, comp, comps: _colour_of(g, comp),
+    "size": lambda g, comp, comps: len(comp),
+    "form": lambda g, comp, comps: _form(comp),
+    "largest": lambda g, comp, comps: len(comp) == max(len(c) for c in comps),
+    "smallest": lambda g, comp, comps: len(comp) == min(len(c) for c in comps),
+}
+
+
+def _box_of(comp: list) -> tuple:
+    return (min(i for i, _ in comp), max(i for i, _ in comp), min(j for _, j in comp), max(j for _, j in comp))
+
+
+def fit_per_object(pairs: list, key: str, by_colour: bool) -> Optional[dict]:
+    """key value -> change, the same in every example, such that every object's box in the output is what the
+    change paints on the background."""
+    colours = sorted({c for p in pairs for row in p["output"] for c in row})
+    changes = list(OBJECT_CHANGES) + [("recolour", c) for c in colours]
+    table: dict = {}
+    for p in pairs:
+        a, b = p["input"], p["output"]
+        if shape(a) != shape(b):
+            return None
+        bg = background(a)
+        comps = objects(a, bg, True, by_colour)
+        if not comps or len(comps) > 30:
+            return None
+        for comp in comps:
+            i0, i1, j0, j1 = _box_of(comp)
+            ok = set()
+            for ch in changes:
+                cells = _change(a, comp, ch, bg)
+                if cells is None:
+                    continue
+                if all(b[i][j] == cells.get((i, j), bg) for i in range(i0, i1 + 1) for j in range(j0, j1 + 1)):
+                    ok.add(ch)
+            k = PER_OBJECT_KEYS[key](a, comp, comps)
+            table[k] = table.get(k, set(changes)) & ok
+            if not table[k]:
+                return None
+    plan = {k: sorted(v, key=lambda ch: changes.index(ch))[0] for k, v in table.items()}
+    if all(ch == "keep" for ch in plan.values()):
+        return None
+    return plan
+
+
+def per_object(g: Grid, key: str, by_colour: bool, plan: dict) -> Optional[Grid]:
+    bg = background(g)
+    comps = objects(g, bg, True, by_colour)
+    h, w = shape(g)
+    out = [[bg] * w for _ in range(h)]
+    for comp in comps:
+        k = PER_OBJECT_KEYS[key](g, comp, comps)
+        if k not in plan:
+            return None
+        cells = _change(g, comp, plan[k], bg)
+        if cells is None:
+            return None
+        for (i, j), c in cells.items():
+            if out[i][j] not in (bg, c):
+                return None
+            out[i][j] = c
+    return out
+
+
+def per_object_candidates(task: dict) -> list:
+    train = task["train"]
+    if not all(shape(p["input"]) == shape(p["output"]) for p in train):
+        return []
+    out = []
+    for by_colour in (False, True):
+        for key in PER_OBJECT_KEYS:
+            plan = fit_per_object(train, key, by_colour)
+            if plan:
+                out.append((f"per_object:{key}:{'colour' if by_colour else 'any'}", 1,
+                            lambda g, k=key, b=by_colour, pl=plan: per_object(g, k, b, pl)))
     return out

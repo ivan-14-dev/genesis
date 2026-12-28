@@ -48,9 +48,19 @@ def shape(g: Grid) -> tuple:
     return (len(g), len(g[0]) if g else 0)
 
 
+_BG_CACHE: dict = {}  # id(grid) -> (grid, background): the same grid is asked for its background many times
+
+
 def background(g: Grid) -> int:
+    hit = _BG_CACHE.get(id(g))
+    if hit is not None and hit[0] is g:
+        return hit[1]
     counts = Counter(c for row in g for c in row)
-    return 0 if counts.get(0, 0) * 3 >= sum(counts.values()) or not counts else counts.most_common(1)[0][0]
+    bg = 0 if counts.get(0, 0) * 3 >= sum(counts.values()) or not counts else counts.most_common(1)[0][0]
+    if len(_BG_CACHE) > 4096:
+        _BG_CACHE.clear()
+    _BG_CACHE[id(g)] = (g, bg)  # keeping the grid itself makes a reused id impossible while the entry lives
+    return bg
 
 
 def _rot(g: Grid) -> Grid:
@@ -243,9 +253,10 @@ def symmetrize(g: Grid, mode: str) -> Grid:
     return out
 
 
-def self_tile(g: Grid, inverse: bool) -> Grid:
-    """Each cell becomes a copy of the whole grid if it is coloured (or if it is background, ``inverse``)."""
-    bg = background(g)
+def self_tile(g: Grid, inverse: bool, zero: bool = False) -> Grid:
+    """Each cell becomes a copy of the whole grid if it is coloured (or if it is background, ``inverse``). With
+    ``zero``, black is the background even where another colour covers more cells."""
+    bg = 0 if zero else background(g)
     h, w = shape(g)
     blank = [[bg] * w for _ in range(h)]
     rows = []
@@ -285,6 +296,21 @@ def hollow(g: Grid) -> Grid:
             if c != bg and g[i - 1][j] == g[i + 1][j] == g[i][j - 1] == g[i][j + 1] == c:
                 out[i][j] = bg
     return out
+
+
+def part_of(g: Grid, part: str) -> Optional[Grid]:
+    """A half or the top-left quarter of the grid (the middle row or column goes with the first half)."""
+    h, w = shape(g)
+    hh, hw = (h + 1) // 2, (w + 1) // 2
+    if part == "top":
+        return g[:hh] if h > 1 else None
+    if part == "bottom":
+        return g[h - hh:] if h > 1 else None
+    if part == "left":
+        return [r[:hw] for r in g] if w > 1 else None
+    if part == "right":
+        return [r[w - hw:] for r in g] if w > 1 else None
+    return [r[:hw] for r in g[:hh]] if h > 1 and w > 1 else None
 
 
 def dedupe(g: Grid) -> Grid:
@@ -329,9 +355,12 @@ def _candidates(task: dict, compose: bool = True) -> list:
                                 for p in train):
         base.append(("self_tile", 1, lambda g: self_tile(g, False)))
         base.append(("self_tile:inverse", 1, lambda g: self_tile(g, True)))
+        base.append(("self_tile:zero", 1, lambda g: self_tile(g, False, True)))
     base.append(("keep_largest", 1, keep_largest))
     base.append(("hollow", 1, hollow))
     base.append(("dedupe", 1, dedupe))
+    for part in ("top", "bottom", "left", "right", "top_left"):
+        base.append((f"part:{part}", 1, lambda g, p=part: part_of(g, p)))
     in_colours = sorted({c for p in train for row in p["input"] for c in row})
     for c in in_colours:
         base.append((f"only_colour:{c}", 1, lambda g, c=c: only_colour(g, c, True)))
@@ -378,6 +407,13 @@ def _with_tools(task: dict, tools: list) -> list:
     single = _candidates(task, compose=False)
     by_name = {n: f for n, _, f in single}
     found = []
+    firsts = []  # each first step's results on the examples, computed once for every tool
+    if tools:
+        for n1, _, f1 in single:
+            if n1 != "identity":
+                outs1 = [_apply(f1, p["input"]) for p in train]
+                if all(o is not None for o in outs1):
+                    firsts.append((n1, f1, outs1))
     for chain in tools:
         tool = grid_tools.build(chain, by_name)
         if tool is None:
@@ -396,13 +432,18 @@ def _with_tools(task: dict, tools: list) -> list:
                     g = (lambda x, t=tool, f2=f2: (lambda y: f2(y) if y is not None else None)(_apply(t, x)))
                     found.append((3 if fit[0] else 4, f"{n2}∘{label}" if fit[0] else f"recolor∘{n2}∘{label}", g,
                                   fit[1]))
-        for n1, _, f1 in single:
-            if n1 == "identity":
-                continue
+        for n1, f1, outs1 in firsts:
+            produced = [_apply(tool, o) for o in outs1]
+            pairs = list(zip(produced, [p["output"] for p in train]))
+            if all(a is not None and a == b for a, b in pairs):
+                exact, mapping = True, None
+            else:
+                mapping = _fit_recolor(pairs)
+                if not mapping or all(a == b for a, b in mapping.items()):
+                    continue
+                exact = False
             g = (lambda x, t=tool, f1=f1: (lambda y: t(y) if y is not None else None)(_apply(f1, x)))
-            fit = _fits(g, train)
-            if fit:
-                found.append((3 if fit[0] else 4, f"{label}∘{n1}" if fit[0] else f"recolor∘{label}∘{n1}", g, fit[1]))
+            found.append((3 if exact else 4, f"{label}∘{n1}" if exact else f"recolor∘{label}∘{n1}", g, mapping))
     return found
 
 

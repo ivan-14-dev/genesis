@@ -590,3 +590,136 @@ plus en mesure croisée, sans aucune réponse fausse. Ils n'aident pas encore su
 plus variées : aucun des 12 outils n'y ouvre une tâche nouvelle. Le mécanisme reste, parce qu'il ne coûte rien en
 justesse et que la boîte grandit chaque fois que Genesis résout de nouvelles tâches d'entraînement. Il ne grandit
 pas pendant l'usage normal (chat, API), où la bonne réponse n'est pas connue.
+
+## Étape 18 : réparer les symétries (28 décembre 2026)
+
+Branche `eval/18-symmetry`, posée sur `main` après la PR #35. Code : `genesis/grid_objects.py` (module `grids`
+1.5.0). Rapport : [`eval-2026-12-28-grid-symmetry.json`](../results/eval-2026-12-28-grid-symmetry.json).
+
+**Ce qui a changé.**
+
+- **Réparer une grille symétrique.** Beaucoup de tâches montrent un motif symétrique dont un morceau est caché
+  sous une couleur. Genesis cherche les miroirs que toutes les cases visibles respectent : gauche-droite,
+  haut-bas, les deux diagonales, avec un axe qui n'est pas forcément au centre de la grille. Un miroir doit couvrir
+  au moins la moitié de la grille. Les cases cachées sont remplies depuis leurs cases miroirs, en enchaînant les
+  miroirs si besoin. Quand la sortie est plus petite, Genesis rend ce qui était caché sous le rectangle.
+- **Compléter un objet symétrique.** Chaque objet est complété en forme symétrique dans sa propre boîte
+  (gauche-droite, haut-bas ou les deux), sur le fond seulement.
+- **Plus rapide.** Le fond d'une grille est gardé en mémoire au lieu d'être recompté, et l'essai des outils de
+  l'étape 17 calcule une seule fois le premier pas de chaque programme. Mêmes réponses, 343 s au lieu de 464 s pour
+  les 400 tâches d'entraînement sur une machine de 4 cœurs.
+
+| ARC-AGI-1, tâches résolues (3 essais) | Étape 17 | Étape 18 |
+|---|---:|---:|
+| 400 tâches d'évaluation publique | 43 | **50 (12,5 %)** |
+| Tâches où Genesis répond | 45, dont 43 justes | 51, dont **50 justes** |
+| 400 tâches d'entraînement | 103 | 111 |
+
+**Méthode.** Réglé sur l'entraînement (103 → 111, aucune tâche perdue), évaluation lancée une fois, depuis une
+copie figée du code.
+
+**Lecture honnête.** Une tâche d'évaluation sur huit est résolue, avec une seule réponse fausse sur 51. Les
+symétries sont un thème fréquent d'ARC, d'où ce gain. Il reste 350 tâches ratées.
+
+## Étape 19 : motifs tamponnés et objets recoloriés selon une propriété (28 décembre 2026)
+
+Branche `eval/19-stamps`, posée sur `eval/18-symmetry`. Code : `genesis/grid_objects.py` (module `grids` 1.6.0).
+Rapport : [`eval-2026-12-28-grid-stamps.json`](../results/eval-2026-12-28-grid-stamps.json).
+
+**Ce qui a changé.**
+
+- **Tampons appris par couleur.** Dans beaucoup de tâches, chaque case d'une couleur dessine le même petit motif
+  autour d'elle (une croix, des coins). Genesis apprend, pour chaque couleur, quelles cases voisines (jusqu'à deux
+  cases de distance) prennent quelle couleur. Une case voisine n'entre dans le motif que si elle a pris la même
+  couleur à chaque fois, au moins deux fois, et pour une couleur vue au moins deux fois : une seule fois peut être
+  la case d'un autre tampon. Deux tampons qui veulent deux couleurs différentes sur une même case font abandonner.
+- **Objets recoloriés selon une propriété.** Chaque objet prend une couleur quand une propriété est vraie et une
+  autre sinon : le plus grand, le plus petit, il touche le bord, il est symétrique, c'est un rectangle plein, ou il
+  a exactement tant de cases.
+
+| ARC-AGI-1, tâches résolues (3 essais) | Étape 18 | Étape 19 |
+|---|---:|---:|
+| 400 tâches d'évaluation publique | 50 | **52 (13,0 %)** |
+| Tâches où Genesis répond | 51, dont 50 justes | 53, dont **52 justes** |
+| 400 tâches d'entraînement | 111 | 118 |
+
+**Méthode.** Réglé sur l'entraînement : 111, puis 117 avec deux réponses fausses de plus, dues à des tampons vus
+une seule fois ; la règle « au moins deux fois » donne 118 avec une seule réponse fausse de plus. Évaluation lancée
+une fois, depuis une copie figée du code.
+
+**Lecture honnête.** Le gain sur l'évaluation est plus petit que sur l'entraînement (+2 contre +7) : ces
+opérations sont fréquentes dans les tâches d'entraînement, moins dans celles d'évaluation.
+
+## Étape 20 : pavages avec rotations, motifs prolongés, moitiés et quarts (28 décembre 2026)
+
+Branche `eval/20-tilings`, posée sur `eval/19-stamps`. Code : `genesis/grids.py` et `genesis/grid_objects.py`
+(module `grids` 1.7.0). Rapport : [`eval-2026-12-28-grid-tilings.json`](../results/eval-2026-12-28-grid-tilings.json).
+
+**Ce qui a changé.**
+
+- **Pavage avec rotations.** La sortie est faite de copies de l'entrée, chaque bloc tourné ou retourné à sa façon
+  (par exemple l'entrée, puis l'entrée tournée d'un quart de tour, à côté). Genesis trouve la transformation de
+  chaque bloc sur les exemples.
+- **Motif prolongé.** Une grille qui se répète est prolongée à la taille de la sortie (une taille fixe, ou un
+  multiple de l'entrée), avec la plus petite période qui l'explique.
+- **Moitiés et quart.** La moitié haute, basse, gauche, droite ou le quart en haut à gauche d'une grille, par
+  exemple après un recadrage.
+- **Pavage d'une grille par elle-même**, avec le noir comme fond même quand une autre couleur couvre plus de cases.
+
+| ARC-AGI-1, tâches résolues (3 essais) | Étape 19 | Étape 20 |
+|---|---:|---:|
+| 400 tâches d'évaluation publique | 52 | **56 (14,0 %)** |
+| Tâches où Genesis répond | 53, dont 52 justes | 58, dont **56 justes** |
+| 400 tâches d'entraînement | 118 | 125 |
+
+**Méthode.** Réglé sur l'entraînement (118 → 125, aucune tâche perdue), évaluation lancée une fois, depuis une
+copie figée du code.
+
+## Étape 21 : boîtes d'objets et blocs les plus remplis (28 décembre 2026)
+
+Branche `eval/21-boxes`, posée sur `eval/20-tilings`. Code : `genesis/grid_objects.py` et `genesis/grid_rules.py`
+(module `grids` 1.8.0). Rapport : [`eval-2026-12-28-grid-boxes.json`](../results/eval-2026-12-28-grid-boxes.json).
+
+**Ce qui a changé.** Les cases vides de la boîte de chaque objet prennent une couleur ajustée (ou celle de
+l'objet) ; la boîte de toutes les cases d'une couleur se remplit de cette couleur ; dans une grille coupée en
+blocs, les blocs qui contiennent le plus d'une couleur se remplissent et les autres se vident ; une nouvelle vue de
+règle locale regarde si la ligne ou la colonne d'une case est d'une seule couleur, quelle qu'elle soit.
+
+| ARC-AGI-1, tâches résolues (3 essais) | Étape 20 | Étape 21 |
+|---|---:|---:|
+| 400 tâches d'évaluation publique | 56 | **56** (inchangé) |
+| Tâches où Genesis répond | 58, dont 56 justes | 58, dont 56 justes |
+| 400 tâches d'entraînement | 125 | 131 |
+
+**Lecture honnête.** Six tâches d'entraînement de plus, aucune d'évaluation. Ces opérations ont été choisies en
+regardant des tâches d'entraînement précises, et elles ne reviennent pas dans l'évaluation. C'est le signe que
+l'ajout d'opérations une par une commence à moins rapporter. Le code est gardé parce qu'il n'ajoute aucune réponse
+fausse.
+
+## Étape 22 : symétries complètes et tampons sans couleur nommée (28 décembre 2026) — essayée, rien gardé
+
+Compléter chaque objet par toutes les symétries de son carré, et des tampons appris sans nommer les couleurs
+(« la case voisine prend la couleur de la case »), n'ont ouvert aucune tâche d'entraînement. Ils ont été retirés
+sans mesurer l'évaluation : garder ce qui n'aide pas l'entraînement reviendrait à choisir en regardant
+l'évaluation.
+
+## Étape 23 : ce que devient chaque objet (28 décembre 2026)
+
+Branche `eval/23-per-object`, posée sur `eval/21-boxes`. Code : `genesis/grid_objects.py` (module `grids` 1.9.0).
+Rapport : [`eval-2026-12-28-grid-per-object.json`](../results/eval-2026-12-28-grid-per-object.json).
+
+**Ce qui a changé.** Chaque objet de l'entrée change dans sa propre boîte : il reste, disparaît, se retourne,
+tourne d'un demi-tour, se transpose, remplit sa boîte ou change de couleur. Le changement est choisi d'après une
+propriété de l'objet (sa couleur, sa taille, sa forme, être le plus grand ou le plus petit, ou rien), par une table
+apprise sur les exemples ; un objet dont la propriété n'a jamais été vue fait abandonner.
+
+| ARC-AGI-1, tâches résolues (3 essais) | Étape 21 | Étape 23 |
+|---|---:|---:|
+| 400 tâches d'évaluation publique | 56 | **56** (inchangé) |
+| Tâches où Genesis répond | 58, dont 56 justes | 58, dont 56 justes |
+| 400 tâches d'entraînement | 131 | 134, avec une réponse fausse de moins |
+
+**Lecture honnête.** Deux étapes d'affilée n'ont rien ajouté sur l'évaluation, alors qu'elles aident
+l'entraînement. Les tâches d'évaluation demandent le plus souvent plusieurs idées à la fois : un seul pas, même plus
+riche, ne suffit plus. La prochaine marche est une recherche plus profonde, de trois ou quatre pas, assez rapide
+pour rester sous la limite de temps, ce qui demande de passer cette recherche en C.

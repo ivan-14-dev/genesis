@@ -8,6 +8,67 @@ Les modules sont décrits dans [`docs/MODULES.md`](docs/MODULES.md).
 Règle commune à toutes les étapes : les réglages sont choisis sur des données d'entraînement ou de développement,
 et le test public n'est lancé qu'une fois, à la fin. Rien n'est préentraîné et aucun autre modèle n'est utilisé.
 
+## Étape 23 : ce que devient chaque objet (28 décembre 2026)
+
+Branche `eval/23-per-object`.
+
+- **Quoi.** Module `grids` 1.9.0 : chaque objet reste, disparaît, se retourne, tourne, remplit sa boîte ou change de
+  couleur, selon une table apprise sur une de ses propriétés (couleur, taille, forme, le plus grand, le plus petit).
+- **Pourquoi.** Beaucoup de tâches traitent les objets un par un selon ce qu'ils sont.
+- **S'en servir.** Automatique ; étiquette `per_object:<propriété>:…`.
+- **Mesures.** ARC-AGI-1 évaluation : **56/400, inchangé**. Entraînement : 131 → 134/400, une réponse fausse de
+  moins. 372 tests passent.
+- **Étape 22, écartée.** Symétries complètes des objets et tampons sans couleur nommée : aucun gain sur
+  l'entraînement, retirés.
+
+## Étape 21 : boîtes d'objets et blocs les plus remplis (28 décembre 2026)
+
+Branche `eval/21-boxes`.
+
+- **Quoi.** Module `grids` 1.8.0 : boîte de chaque objet remplie, boîte de chaque couleur remplie, blocs les plus
+  remplis d'une couleur remplis et les autres vidés, vue « ligne ou colonne d'une seule couleur ».
+- **Pourquoi.** Des tâches d'entraînement ratées demandaient ces opérations.
+- **S'en servir.** Automatique ; étiquettes `fill_object_boxes:…`, `fill_colour_boxes`, `fill_blocks_most:…`.
+- **Mesures.** ARC-AGI-1 évaluation : **56/400, inchangé**. Entraînement : 125 → 131/400. 371 tests passent.
+
+## Étape 20 : pavages avec rotations, motifs prolongés, moitiés et quarts (28 décembre 2026)
+
+Branche `eval/20-tilings`.
+
+- **Quoi.** Module `grids` 1.7.0 : pavage dont chaque bloc est l'entrée tournée ou retournée à sa façon ; motif
+  répété prolongé à la taille de la sortie ; moitiés et quart d'une grille (`grids.part_of`) ; pavage par
+  elle-même avec le noir comme fond.
+- **Pourquoi.** Beaucoup de tâches dont la sortie change de taille demandent de paver, prolonger ou couper.
+- **S'en servir.** Automatique dans `grids.solve` ; étiquettes `tile_turns:…`, `carry_on:…`, `part:<partie>`,
+  `self_tile:zero`.
+- **Mesures.** ARC-AGI-1 évaluation : 52 → **56/400**, 56 justes sur 58 réponses. Entraînement : 118 → 125/400.
+  369 tests passent.
+
+## Étape 19 : motifs tamponnés et objets recoloriés selon une propriété (28 décembre 2026)
+
+Branche `eval/19-stamps`.
+
+- **Quoi.** Dans `genesis/grid_objects.py`, module `grids` 1.6.0 : un motif appris par couleur autour de chaque case
+  de cette couleur (jusqu'à deux cases de distance) ; des objets recoloriés selon une propriété (le plus grand, le
+  plus petit, au bord, symétrique, rectangle plein, taille exacte).
+- **Pourquoi.** Ces deux règles reviennent dans beaucoup de tâches où la sortie ajoute ou recolore des cases.
+- **S'en servir.** Automatique dans `grids.solve` ; étiquettes `stamps:…` et `recolour_by:<propriété>:<oui>/<non>`.
+- **Mesures.** ARC-AGI-1 évaluation : 50 → **52/400**, 52 justes sur 53 réponses. Entraînement : 111 → 118/400.
+  366 tests passent.
+
+## Étape 18 : réparer les symétries (28 décembre 2026)
+
+Branche `eval/18-symmetry`.
+
+- **Quoi.** Dans `genesis/grid_objects.py`, module `grids` 1.5.0 : réparer une grille symétrique dont un morceau est
+  caché (axes trouvés dans la grille, pas forcément au centre), rendre ce qui était caché, compléter chaque objet en
+  forme symétrique ; fond des grilles gardé en mémoire et essai des outils plus rapide.
+- **Pourquoi.** Les symétries reviennent souvent dans ARC et aucune opération ne savait réparer un motif caché.
+- **S'en servir.** Automatique dans `grids.solve` ; la réponse porte l'étiquette `repair_symmetry:<couleur>`,
+  `extract_hidden:<couleur>` ou `symmetric_objects:<sens>`.
+- **Mesures.** ARC-AGI-1 évaluation : 43 → **50/400**, 50 justes sur 51 réponses. Entraînement : 103 → 111/400.
+  364 tests passent.
+
 ## Étape 17 : Genesis fabrique ses propres outils (28 décembre 2026)
 
 Branche `eval/17-tools`.
