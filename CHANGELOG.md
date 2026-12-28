@@ -8,6 +8,19 @@ Les modules sont décrits dans [`docs/MODULES.md`](docs/MODULES.md).
 Règle commune à toutes les étapes : les réglages sont choisis sur des données d'entraînement ou de développement,
 et le test public n'est lancé qu'une fois, à la fin. Rien n'est préentraîné et aucun autre modèle n'est utilisé.
 
+## Étape 20 : pavages avec rotations, motifs prolongés, moitiés et quarts (28 décembre 2026)
+
+Branche `eval/20-tilings`.
+
+- **Quoi.** Module `grids` 1.7.0 : pavage dont chaque bloc est l'entrée tournée ou retournée à sa façon ; motif
+  répété prolongé à la taille de la sortie ; moitiés et quart d'une grille (`grids.part_of`) ; pavage par
+  elle-même avec le noir comme fond.
+- **Pourquoi.** Beaucoup de tâches dont la sortie change de taille demandent de paver, prolonger ou couper.
+- **S'en servir.** Automatique dans `grids.solve` ; étiquettes `tile_turns:…`, `carry_on:…`, `part:<partie>`,
+  `self_tile:zero`.
+- **Mesures.** ARC-AGI-1 évaluation : 52 → **56/400**, 56 justes sur 58 réponses. Entraînement : 118 → 125/400.
+  369 tests passent.
+
 ## Étape 19 : motifs tamponnés et objets recoloriés selon une propriété (28 décembre 2026)
 
 Branche `eval/19-stamps`.

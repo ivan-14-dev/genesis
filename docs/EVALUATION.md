@@ -649,3 +649,28 @@ une fois, depuis une copie figée du code.
 
 **Lecture honnête.** Le gain sur l'évaluation est plus petit que sur l'entraînement (+2 contre +7) : ces
 opérations sont fréquentes dans les tâches d'entraînement, moins dans celles d'évaluation.
+
+## Étape 20 : pavages avec rotations, motifs prolongés, moitiés et quarts (28 décembre 2026)
+
+Branche `eval/20-tilings`, posée sur `eval/19-stamps`. Code : `genesis/grids.py` et `genesis/grid_objects.py`
+(module `grids` 1.7.0). Rapport : [`eval-2026-12-28-grid-tilings.json`](../results/eval-2026-12-28-grid-tilings.json).
+
+**Ce qui a changé.**
+
+- **Pavage avec rotations.** La sortie est faite de copies de l'entrée, chaque bloc tourné ou retourné à sa façon
+  (par exemple l'entrée, puis l'entrée tournée d'un quart de tour, à côté). Genesis trouve la transformation de
+  chaque bloc sur les exemples.
+- **Motif prolongé.** Une grille qui se répète est prolongée à la taille de la sortie (une taille fixe, ou un
+  multiple de l'entrée), avec la plus petite période qui l'explique.
+- **Moitiés et quart.** La moitié haute, basse, gauche, droite ou le quart en haut à gauche d'une grille, par
+  exemple après un recadrage.
+- **Pavage d'une grille par elle-même**, avec le noir comme fond même quand une autre couleur couvre plus de cases.
+
+| ARC-AGI-1, tâches résolues (3 essais) | Étape 19 | Étape 20 |
+|---|---:|---:|
+| 400 tâches d'évaluation publique | 52 | **56 (14,0 %)** |
+| Tâches où Genesis répond | 53, dont 52 justes | 58, dont **56 justes** |
+| 400 tâches d'entraînement | 118 | 125 |
+
+**Méthode.** Réglé sur l'entraînement (118 → 125, aucune tâche perdue), évaluation lancée une fois, depuis une
+copie figée du code.
