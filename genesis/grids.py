@@ -488,6 +488,14 @@ def solve(task: dict, max_attempts: int = MAX_ATTEMPTS, tools: Optional[list] = 
     rules = grid_rules.solve(task, max_attempts)
     if not found and not rules:  # nothing in one step: try Genesis's own tools
         found = _with_tools(task, grid_tools.load() if tools is None else tools)
+    if not found and not rules:  # still nothing: chains of up to three operations, searched in C
+        from . import grid_search
+        for steps in grid_search.search(task):
+            f = grid_search.chain(steps)
+            fit = _fits(f, train)
+            if fit:
+                name = grid_search.label(steps)
+                found.append((len(steps) + (0 if fit[0] else 1), name if fit[0] else f"recolor∘{name}", f, fit[1]))
     found.sort(key=lambda t: (t[0], t[1]))
     answers = []
     for t_index, case in enumerate(task["test"]):
