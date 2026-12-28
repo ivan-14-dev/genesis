@@ -37,6 +37,8 @@ OPERATIONS = {
     "dedupe": "repeated consecutive rows and columns collapse to one",
     "recolor": "a colour-to-colour mapping fitted on the examples, applied after any of the above",
     "local rules": "each cell's new colour learned from what it sees (see genesis.grid_rules.VIEWS)",
+    "objects, lines and patterns": "moves, copies, counts, lines, periodic patterns, blocks and small answers "
+                                   "(see genesis.grid_objects.OPERATIONS)",
 }
 MAX_ATTEMPTS = 3
 
@@ -351,7 +353,8 @@ def _candidates(task: dict) -> list:
              or n in SYMMETRIES]
     second = [(f"{n2}∘{n1}", 2, lambda g, f1=f1, f2=f2: (lambda x: f2(x) if x is not None else None)(f1(g)))
               for n1, f1 in first for n2, _, f2 in base if n2 != "identity" and n2 != n1]
-    return base + second
+    from . import grid_objects  # objects moved, copied, counted or picked as a whole: innate, size 1
+    return base + grid_objects.candidates(task) + second
 
 
 def _apply(f: Callable, g: Grid) -> Optional[Grid]:

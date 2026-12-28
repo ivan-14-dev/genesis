@@ -1,0 +1,110 @@
+# Journal des changements
+
+Chaque étape d'amélioration de Genesis, dans l'ordre : ce qui a changé, pourquoi, comment s'en servir et ce qui a
+été mesuré avant et après. Les mesures complètes, la méthode et les pistes écartées sont dans
+[`docs/EVALUATION.md`](docs/EVALUATION.md), une section par étape ; les rapports JSON sont dans `results/`.
+Les modules sont décrits dans [`docs/MODULES.md`](docs/MODULES.md).
+
+Règle commune à toutes les étapes : les réglages sont choisis sur des données d'entraînement ou de développement,
+et le test public n'est lancé qu'une fois, à la fin. Rien n'est préentraîné et aucun autre modèle n'est utilisé.
+
+## Étape 15 : objets, lignes, motifs et blocs sur les grilles (27 décembre 2026)
+
+Branche `eval/15-objects`.
+
+- **Quoi.** Nouveau fichier `genesis/grid_objects.py`, module `grids` 1.2.0. Opérations nouvelles : glisser,
+  décaler, avancer vers une ancre, s'aligner, extraire l'objet qui se distingue, compter, copier, tracer des
+  rayons par couleur, relier deux cases, compléter un motif périodique, choisir un bloc, petites réponses
+  (couleur choisie, table de classes).
+- **Pourquoi.** Les règles case par case de l'étape 11 ne voient pas les objets entiers ; c'était le plus gros
+  manque mesuré sur les tâches ratées.
+- **S'en servir.** Rien à changer : `grids.solve(task)` et `POST /api/v1/grid` les essaient d'eux-mêmes. La
+  réponse nomme l'opération utilisée (par exemple `rays:2v,3h:stop`, `complete_pattern:0`).
+- **Mesures.** ARC-AGI-1 évaluation : 28 → **36/400**, 36 justes sur 39 réponses. Entraînement : 76 → 99/400.
+  358 tests passent.
+
+## Étape 14 : Genesis utilisable partout (27 décembre 2026)
+
+PR #33.
+
+- **Quoi.** `genesis/hardware.py` (détection des cœurs, de la mémoire, des instructions AVX/AVX2/AVX-512 et d'une
+  carte NVIDIA), profils `device`, `desktop`, `server` ; API sans état `GET /api/v1/hardware`,
+  `POST /api/v1/sequence`, `POST /api/v1/grid` ; exemples `examples/iot_sensor.py` et
+  `examples/chatbot_bridge.py` ; guide [`docs/INTEGRATION.md`](docs/INTEGRATION.md).
+- **Pourquoi.** Brancher Genesis sur un objet connecté, un serveur d'application ou un chatbot, et qu'il utilise
+  au mieux la machine où il tourne.
+- **S'en servir.** `python -m genesis hardware` affiche ce qui est détecté et utilisé. `GENESIS_NN_THREADS` fixe
+  le nombre de fils de calcul. Les appels HTTP demandent la permission `chat.read` et n'écrivent rien en mémoire.
+- **Mesures.** Pas de changement de score. Les deux exemples ont été testés de bout en bout contre un serveur
+  local. La carte graphique est signalée mais pas encore utilisée.
+
+## Étape 13 : réutiliser d'une tâche à l'autre (27 décembre 2026) — essayée, rien gardé
+
+Une bibliothèque de programmes de grilles apprise sur 200 tâches d'entraînement n'a rien apporté sur les 200
+autres (37/200 avec ou sans). Aucun code gardé.
+
+## Étape 12 : l'analyste de suites (27 décembre 2026)
+
+PR #32.
+
+- **Quoi.** `genesis/sequences.py`, module `induction` 1.2.0 : familles exactes (périodique, polynôme, récurrence
+  linéaire, récurrence à coefficients polynomiaux, fonctions arithmétiques, triangles, suites entrelacées,
+  différences, sommes partielles), calcul en fractions, 4 termes de marge.
+- **Pourquoi.** L'apprenant terme par terme ne couvrait pas beaucoup de suites classiques.
+- **S'en servir.** Dans le chat, une ligne « Analyse de la suite entière » apparaît quand l'apprenant ne valide pas
+  de règle ; en Python, `agent.analyse_sequence(termes, k)` ; par HTTP, `POST /api/v1/sequence`.
+- **Mesures.** OEIS, 410 suites : 37 → **50** prédites ; l'analyste a 22 bonnes réponses sur 25 ; faciles :
+  24 → 38 sur 115.
+
+## Étape 11 : règles locales sur les grilles (27 décembre 2026)
+
+PR #31.
+
+- **Quoi.** `genesis/grid_rules.py`, module `grids` 1.1.0 : la nouvelle couleur de chaque case apprise d'après ce
+  qu'elle voit (voisins, rayons, taille de l'objet, parité…), avec la vue la plus simple qui ne contredit aucun
+  exemple.
+- **Pourquoi.** Beaucoup de tâches ARC changent des cases selon leur entourage, ce que les programmes globaux ne
+  savent pas faire.
+- **S'en servir.** Automatique dans `grids.solve` ; la réponse porte l'étiquette `rule:<vue>`.
+- **Mesures.** ARC évaluation : 24 → **28/400**, 28 justes sur 29 réponses. Entraînement : 56 → 76/400.
+
+## Étape 10 : un moteur neuronal plus rapide, au bit près (27 décembre 2026)
+
+PR #30.
+
+- **Quoi.** Produit de matrices AVX-512 dans `genesis/nn/_kernels.c`, 4 cœurs par défaut.
+- **Pourquoi.** Entraîner le modèle de langage plus vite sur processeur.
+- **S'en servir.** Automatique ; `GENESIS_NN_THREADS` pour changer le nombre de fils.
+- **Mesures.** Un pas d'entraînement : 0,377 → **0,328 s** (13 %), poids identiques au bit près.
+
+## Étape 9 : plus de romans et un entraînement plus long (27 décembre 2026)
+
+PR #29.
+
+- **Quoi.** 14 romans français du domaine public de plus, pour l'apprentissage seulement ; 12 000 pas au lieu de
+  4 000.
+- **Pourquoi.** Le modèle progressait encore à la fin de l'étape 8.
+- **S'en servir.** `python -m genesis eval fetch --suite lm`, puis `python -m genesis eval run --suite lm`.
+- **Mesures.** Bits par octet sur le texte de test (plus bas = mieux) : `TinyGPT` 1,677 → **1,521** ; mélangé au
+  n-gramme 1,561 → **1,435**.
+
+## Étapes 1 à 8 (25 et 26 décembre 2026)
+
+PR #28.
+
+- **Étape 1, bancs publics.** `python -m genesis eval fetch` puis `eval run` : OEIS, ARC-AGI-1, bAbI et rapports
+  reproductibles. Point de départ : OEIS 32/410, ARC 0/400.
+- **Étape 2, validation exacte.** Sur une source exacte (suite tapée ou publiée), une règle qui rate un terme est
+  fausse, pas bruitée ; récurrences jusqu'à 5 termes en arrière. OEIS 32 → 37/410, règles validées justes
+  23/39 → 21/22.
+- **Étape 3, lecteur de prose.** `genesis/reader.py` : des cadres de phrase appris sur 75 démonstrations, avec des
+  opérateurs innés (lieux, possession, classes, directions, temps). Cas de logique écrits en prose : 0/6 → 6/6.
+- **Étape 4, famille Genesis.** `genesis/family.py` : modules versionnés, chaque réponse nomme son module,
+  `python -m genesis family` et `--compare AVANT.json APRÈS.json` contre les régressions.
+- **Étape 5, recherche plus profonde.** Essayée, rien gardé (moins de suites prédites).
+- **Étape 6, module de grilles.** `genesis/grids.py` : programmes d'opérations innées ajustés sur les exemples.
+  ARC 0 → 24/400.
+- **Étape 7, planification.** `genesis/planner.py` et `--suite planning` : buts lointains et buts multiples.
+  443 buts atteints sur 510.
+- **Étape 8, modèle de langage français.** Corpus libre de cinq romans, `TinyGPT` du moteur maison :
+  2,862 → 1,677 bit par octet, 1,561 mélangé au n-gramme.

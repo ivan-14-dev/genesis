@@ -458,3 +458,65 @@ périodes à pré-période. Le test a été lancé une fois.
 surtout des développements de fractions rationnelles longues, des suites de chiffres, des fractions continues et
 des suites définies par une propriété (« nombres premiers p tels que… ») : elles demandent des familles plus riches
 ou plus de termes.
+
+## Étape 13 : réutiliser d'une tâche à l'autre (27 décembre 2026) — essayée, rien gardé
+
+Idée : garder les programmes de grilles qui ont résolu des tâches et les essayer en premier sur les tâches
+suivantes, comme une bibliothèque qui grandit. Mesure sur ARC : bibliothèque apprise sur 200 tâches
+d'entraînement, essayée sur les 200 autres. Résultat : 37 tâches sur 200 avec ou sans bibliothèque. Les
+programmes qui marchent sont déjà courts, et la recherche les trouve sans aide. Aucun code n'a été gardé. Ce qui
+manque est un vocabulaire plus riche, ce que fait l'étape 15.
+
+## Étape 14 : Genesis utilisable partout (27 décembre 2026)
+
+Pas de changement de score : cette étape rend Genesis utilisable sur un serveur, un petit appareil ou derrière un
+chatbot. Détails et exemples dans [`INTEGRATION.md`](INTEGRATION.md). 354 tests passent après fusion (PR #33).
+
+## Étape 15 : objets, lignes, motifs et blocs sur les grilles (27 décembre 2026)
+
+Branche `eval/15-objects`, posée sur `main` après la PR #33. Code : `genesis/grid_objects.py` (module `grids`
+1.2.0), branché dans `grids._candidates`. Rapport :
+[`eval-2026-12-27-grid-objects.json`](../results/eval-2026-12-27-grid-objects.json).
+
+**Pourquoi.** Après l'étape 11, les tâches d'entraînement ratées se rangeaient ainsi : 118 de même taille où la
+sortie **ajoute** des cases (lignes, motifs à compléter), 52 où elle mélange ajout et retrait, 25 de recoloriage,
+16 où des objets **bougent**, 102 où la sortie change de taille (un bloc à extraire, une petite réponse). Les
+règles case par case ne voient pas les objets entiers.
+
+**Ce qui a changé.** De nouvelles opérations innées, déclarées dans `grid_objects.OPERATIONS`, dont les
+paramètres (une direction, une couleur, un pas, une couleur d'ancre) sont ajustés sur les exemples par la même
+recherche que les autres programmes, et gardées seulement si elles reproduisent **tous** les exemples :
+
+- **Objets qui bougent** : glisser d'un seul bloc jusqu'au bord ou à un autre objet ; tout décaler d'un même pas ;
+  une couleur qui se décale ; des objets qui avancent vers un objet d'ancre jusqu'à le toucher, ou qui s'alignent
+  sur son bord.
+- **Objets choisis ou comptés** : l'objet qui se distingue (forme unique, couleur unique, le plus grand, le plus
+  petit, le plus de couleurs) ; une rangée aussi longue que le nombre d'objets ; une copie de plus dans une
+  direction.
+- **Lignes** : des rayons tirés depuis chaque case d'une couleur, dans les directions apprises **pour cette
+  couleur** (une couleur trace à l'horizontale, une autre à la verticale), avec une couleur au croisement si les
+  exemples en montrent une ; deux cases de même couleur face à face reliées par une ligne.
+- **Motifs à compléter** : une grille qui se répète (par lignes et colonnes, ou le long des diagonales) retrouve
+  ses cases manquantes, avec la plus petite période qui s'accorde à toutes les cases connues.
+- **Grilles en blocs** : une grille coupée par des lignes pleines donne le bloc qui se distingue, ou une grille
+  d'une case par bloc.
+- **Petites réponses** : une couleur choisie dans l'entrée (la plus fréquente, la plus rare, celle du plus grand
+  objet), ou une classe lue dans une table apprise sur les exemples (forme, symétrie, nombre d'objets…). Une table
+  où chaque exemple est sa propre classe n'a rien appris : elle est refusée tant qu'aucune classe n'est vue deux fois.
+
+| ARC-AGI-1, tâches résolues (3 essais) | Étape 11 | Étape 15 |
+|---|---:|---:|
+| 400 tâches d'évaluation publique | 28 | **36 (9,0 %)** |
+| Tâches où Genesis répond | 29, dont 28 justes | 39, dont **36 justes** |
+| 400 tâches d'entraînement | 76 | 99 |
+
+**Méthode.** Les opérations ont été ajoutées une famille à la fois en regardant seulement les tâches
+d'entraînement : 76, puis 77 (objets), 88 (lignes et motifs), 92 (mouvements vers une ancre), 94 (blocs), 99
+(petites réponses). La première version des tables de classes donnait 13 réponses fausses sur 112 à
+l'entraînement ; la règle « une classe vue deux fois » les a ramenées à 5 sur 104. L'évaluation a été lancée une
+seule fois, à la fin.
+
+**Lecture honnête.** Genesis résout maintenant une tâche d'évaluation sur onze, au lieu d'une sur quatorze, et
+reste prudent : 3 réponses fausses sur 39. C'est encore loin des meilleurs systèmes sur ARC-AGI-1. Les tâches
+ratées demandent surtout de combiner plusieurs de ces opérations, ou des notions qui manquent encore (compter puis
+dessiner, symétrie d'un objet par rapport à un autre, objets qui se réparent).

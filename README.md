@@ -14,7 +14,8 @@ also let it acquire simple facts from teaching; these external assertions are ne
   [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - Measured results on held-out seeds: [`docs/RESULTS.md`](docs/RESULTS.md)
 - Scores on public benchmarks (OEIS, ARC-AGI-1, bAbI), harder planning and French language modelling: [`docs/EVALUATION.md`](docs/EVALUATION.md)
-- Modules, versions and their latest scores: `python -m genesis family` (see `genesis/family.py`)
+- Modules, versions and their latest scores: `python -m genesis family`, described in [`docs/MODULES.md`](docs/MODULES.md)
+- Every improvement step, why it was made, how to use it and its measures: [`CHANGELOG.md`](CHANGELOG.md)
 - Use it anywhere (server API, small devices, chatbots, hardware detection): [`docs/INTEGRATION.md`](docs/INTEGRATION.md)
 
 ## Install in one command
