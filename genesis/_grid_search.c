@@ -382,7 +382,7 @@ int gs_search(int n, int n_train, const unsigned char *grids, const unsigned cha
     unpack(wanted, n_train, want);
     Node *nodes = malloc(sizeof(Node) * (max_states + 1));
     unsigned char *arena = malloc(arena_bytes);
-    long cap = max_states * 2 + 1;
+    long cap = max_states * 8 + 1;  /* states seen, kept or not: several times the states kept */
     uint64_t *seen = calloc(cap, sizeof(uint64_t));
     if (!nodes || !arena || !seen) { free(nodes); free(arena); free(seen); return -2; }
     long n_nodes = 1, used = packed_size(start, n);
@@ -390,7 +390,7 @@ int gs_search(int n, int n_train, const unsigned char *grids, const unsigned cha
     pack(start, n, arena);
     nodes[0] = (Node){-1, -1, hash_grids(start, n), 0};
     seen_add(seen, cap, nodes[0].hash);
-    long level_start = 0, level_end = 1;
+    long level_start = 0, level_end = 1, n_seen = 1;
     int found = 0;
     *explored = 0;
     for (int depth = 1; depth <= max_depth && !found; depth++) {
@@ -403,7 +403,9 @@ int gs_search(int n, int n_train, const unsigned char *grids, const unsigned cha
                 if (!ok) continue;
                 (*explored)++;
                 uint64_t h = hash_grids(next, n);
+                if (n_seen * 4 >= cap * 3) goto done;  /* the table of seen states is full: stop here */
                 if (!seen_add(seen, cap, h)) continue;
+                n_seen++;
                 int g = goal(next, n_train, want);
                 if (g) {
                     int len = depth, p = (int)s, path[MAXLEN];
