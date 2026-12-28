@@ -61,3 +61,15 @@ def test_object_operations_in_the_kernel_match_their_python_twins_on_ties():
             continue
         found = grid_search.search({"train": [{"input": g, "output": want}], "test": []}, max_depth=1, max_out=64)
         assert any(grid_search.chain(steps)(g) == want for steps in found), name
+
+
+def test_attempts_left_are_filled_by_deeper_programs():
+    # one step explains the examples, but the attempts left are still offered to deeper programs
+    def make(g):
+        return {"input": g, "output": grids.upscale(grids.SYMMETRIES["rot90"](grids.crop(g)), 2, 2)}
+    task = _task(make, [[[0, 0, 0, 0], [0, 1, 2, 0], [0, 3, 0, 0], [0, 0, 0, 0]],
+                        [[0, 0, 0, 0, 0], [0, 0, 4, 5, 0], [0, 0, 0, 6, 0], [0, 0, 0, 0, 0]]],
+                 [[7, 8, 0], [0, 9, 0], [0, 0, 0]])
+    answers = grids.solve(task)[0]
+    assert 1 <= len(answers) <= grids.MAX_ATTEMPTS
+    assert len({str(a["grid"]) for a in answers}) == len(answers)
