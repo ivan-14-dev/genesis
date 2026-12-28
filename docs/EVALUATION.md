@@ -520,3 +520,37 @@ seule fois, à la fin.
 reste prudent : 3 réponses fausses sur 39. C'est encore loin des meilleurs systèmes sur ARC-AGI-1. Les tâches
 ratées demandent surtout de combiner plusieurs de ces opérations, ou des notions qui manquent encore (compter puis
 dessiner, symétrie d'un objet par rapport à un autre, objets qui se réparent).
+
+## Étape 16 : des règles lues par rôles, sans nommer les couleurs (28 décembre 2026)
+
+Branche `eval/16-compose`, posée sur `main` après la PR #34. Code : `genesis/grid_rules.py` (module `grids`
+1.3.0). Rapport : [`eval-2026-12-28-grid-roles.json`](../results/eval-2026-12-28-grid-roles.json).
+
+**Premier essai, écarté : enchaîner deux opérations.** Quand aucun programme d'un pas n'explique les exemples,
+Genesis essayait un premier pas qui donne la bonne taille, puis un second pas ajusté sur ce que le premier
+produit. Sur les 301 tâches d'entraînement ratées : aucun enchaînement trouvé avec 24 premiers pas ; avec 400,
+9 enchaînements trouvés mais 1 seul juste, pour 4,5 s de plus par tâche. Deux pas collent trop facilement à
+quelques exemples. Le code a été retiré.
+
+**Ce qui est gardé : lire une règle par rôles.** Une règle locale apprise à l'étape 11 parle de couleurs précises
+(« une case 3 à côté d'un 1 devient 1 »). Elle ne sert à rien quand la grille de test montre d'autres couleurs.
+Pour les vues qui ne contiennent que des couleurs (voisins, rayons, couleur la plus proche…), Genesis apprend
+maintenant aussi la même règle **par rôles** : la couleur de la case, le fond, le bord, la première autre couleur,
+la deuxième… La sortie est dite de la même façon : « garde sa couleur », « devient le fond », « prend la couleur
+de tel voisin ». Une règle apprise sur du rouge et du bleu vaut alors pour du vert et du jaune. Le fond doit être
+de la même couleur dans tous les exemples et dans le test, car c'est par rapport à lui que les rôles se lisent.
+Une vue nouvelle aide ces règles : la couleur différente la plus proche de chaque case.
+
+| ARC-AGI-1, tâches résolues (3 essais) | Étape 15 | Étape 16 |
+|---|---:|---:|
+| 400 tâches d'évaluation publique | 36 | **43 (10,8 %)** |
+| Tâches où Genesis répond | 39, dont 36 justes | 45, dont **43 justes** |
+| 400 tâches d'entraînement | 99 | 103 |
+
+**Méthode.** Réglé sur l'entraînement : 99, puis 104 avec les rôles, puis 103 en exigeant le même fond partout
+(une tâche perdue, mais une règle plus sûre). Une vue « l'objet touche le bord » n'a rien apporté et a été retirée.
+L'évaluation a été lancée une fois, à la fin.
+
+**Lecture honnête.** Le gain est plus grand sur l'évaluation (+7) que sur l'entraînement (+4) : les tâches
+d'évaluation changent plus souvent de couleurs entre exemples et test, et c'est exactement ce que les rôles
+traitent. Genesis reste prudent, avec 2 réponses fausses sur 45.

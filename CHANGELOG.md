@@ -8,6 +8,19 @@ Les modules sont décrits dans [`docs/MODULES.md`](docs/MODULES.md).
 Règle commune à toutes les étapes : les réglages sont choisis sur des données d'entraînement ou de développement,
 et le test public n'est lancé qu'une fois, à la fin. Rien n'est préentraîné et aucun autre modèle n'est utilisé.
 
+## Étape 16 : règles lues par rôles (28 décembre 2026)
+
+Branche `eval/16-compose`.
+
+- **Quoi.** Dans `genesis/grid_rules.py`, module `grids` 1.3.0 : les vues faites de couleurs s'apprennent aussi
+  par rôles (sa couleur, le fond, la première autre couleur…), avec une sortie dite par rôle (« garde sa couleur »,
+  « prend la couleur de tel voisin ») ; nouvelle vue « couleur différente la plus proche ».
+- **Pourquoi.** Une règle apprise sur des couleurs précises ne servait plus quand le test en montrait d'autres.
+- **S'en servir.** Automatique dans `grids.solve` ; la réponse porte l'étiquette `rule:<vue> by roles`.
+- **Mesures.** ARC-AGI-1 évaluation : 36 → **43/400**, 43 justes sur 45 réponses. Entraînement : 99 → 103/400.
+  359 tests passent.
+- **Écarté.** Enchaîner deux opérations : 1 juste sur 9 enchaînements trouvés à l'entraînement, retiré.
+
 ## Étape 15 : objets, lignes, motifs et blocs sur les grilles (27 décembre 2026)
 
 Branche `eval/15-objects`.
