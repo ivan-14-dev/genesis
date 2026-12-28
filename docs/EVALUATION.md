@@ -815,3 +815,35 @@ la même grille en C et en Python.
 **Lecture honnête.** Le moteur trouve maintenant des chaînes comme « enlever les lignes répétées, remplir les
 boîtes des objets, recommencer », mais le gain reste d'une tâche en évaluation. La recherche par tâche prend aussi
 environ deux fois plus de temps, toujours dans la limite fixée.
+
+## Étape 27 (écartée) : un automate de règles locales, puis choisir un objet par propriété (28 décembre 2026)
+
+Deux pistes essayées sur les tâches d'entraînement, aucune gardée.
+
+- **Automate de règles locales répétées.** Apprendre une règle de voisinage (4 ou 8 voisins, leurs couleurs,
+  leur nombre) qui, répétée jusqu'à ce que plus rien ne change, mène de l'entrée à la sortie. La règle s'ajuste
+  sur 219 tâches d'entraînement, mais ne donne la bonne réponse que sur 2 tâches déjà résolues : elle apprend par
+  cœur au lieu de comprendre. Rien n'a été mesuré sur l'évaluation.
+- **Choisir un objet ou une couleur selon 9 propriétés** (cases, aire de la boîte, trous, couleurs, densité,
+  position), 144 réglages ajustés sur les exemples. Entraînement 140 → 143, mais évaluation 60 → **59** : un
+  réglage qui colle aux exemples par hasard empêche la recherche plus profonde de tourner. Mesuré deux fois (la
+  seconde en les rangeant après les programmes d'un pas), 59 les deux fois. Écarté.
+
+## Étape 28 : utiliser les trois essais (28 décembre 2026)
+
+Branche `eval/28-fill-attempts`, posée sur l'étape 26. Code : `genesis/grids.py`. Rapport :
+[`eval-2026-12-28-grid-fill.json`](../results/eval-2026-12-28-grid-fill.json).
+
+**Ce qui change.** ARC accepte trois réponses par grille de test. Avant, Genesis ne lançait ses outils et la
+recherche en C que si rien d'autre ne collait, même quand il ne proposait qu'une réponse. Maintenant, tant que
+les programmes simples et les règles locales donnent moins de trois réponses différentes, il lance aussi ses
+outils, puis la recherche en C, et leurs réponses prennent les essais restants, après les autres.
+
+| ARC-AGI-1, tâches résolues (3 essais) | Étape 26 | Étape 28 |
+|---|---:|---:|
+| 400 tâches d'évaluation publique | 60 | **62 (15,5 %)** |
+| Tâches où Genesis répond | 63, dont 60 justes | 65, dont **62 justes** |
+| 400 tâches d'entraînement | 140 | 143 |
+
+**Coût.** La recherche en C tourne plus souvent, donc le banc complet prend environ un tiers de temps en plus,
+toujours dans la limite par tâche.

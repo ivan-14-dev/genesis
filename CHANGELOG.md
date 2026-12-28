@@ -8,6 +8,23 @@ Les modules sont décrits dans [`docs/MODULES.md`](docs/MODULES.md).
 Règle commune à toutes les étapes : les réglages sont choisis sur des données d'entraînement ou de développement,
 et le test public n'est lancé qu'une fois, à la fin. Rien n'est préentraîné et aucun autre modèle n'est utilisé.
 
+## Étape 28 : utiliser les trois essais (28 décembre 2026)
+
+Branche `eval/28-fill-attempts`.
+
+- **Quoi.** Tant que les programmes simples et les règles locales donnent moins de trois réponses différentes,
+  Genesis lance aussi ses outils puis la recherche en C, et leurs réponses prennent les essais restants.
+- **Pourquoi.** ARC accepte trois réponses ; Genesis n'en utilisait souvent qu'une.
+- **S'en servir.** Automatique dans `grids.solve`.
+- **Mesures.** ARC-AGI-1 évaluation : 60 → **62/400**, 62 justes sur 65 réponses. Entraînement : 140 → 143/400.
+  377 tests passent.
+
+## Étape 27 (écartée) : automate de règles locales, choix d'un objet par propriété (28 décembre 2026)
+
+- **Quoi.** Deux pistes essayées : une règle de voisinage répétée jusqu'à stabilité (apprend par cœur, aucune
+  tâche nouvelle), et 144 façons de choisir un objet ou une couleur (évaluation 60 → 59). Aucune n'est gardée ;
+  le détail est dans `docs/EVALUATION.md`.
+
 ## Étape 26 : opérations sur les objets dans le moteur en C (28 décembre 2026)
 
 Branche `eval/26-object-search`.

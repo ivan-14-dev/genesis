@@ -58,7 +58,7 @@ L'historique des changements est dans [`../CHANGELOG.md`](../CHANGELOG.md).
   (chaînes d'opérations sur la grille et sur ses objets cherchées en C : toutes jusqu'à 3 pas, puis une recherche guidée jusqu'à 1000 pas).
 - **S'en servir.** `grids.solve(task)` donne jusqu'à 3 réponses par grille de test, chacune avec le nom du programme
   qui l'a produite ; par HTTP, `POST /api/v1/grid`. Genesis ne répond pas quand rien n'explique tous les exemples.
-- **Score.** ARC-AGI-1 évaluation : 60/400, 60 justes sur 63 réponses (étape 26).
+- **Score.** ARC-AGI-1 évaluation : 62/400, 62 justes sur 65 réponses (étape 28).
 
 ## `planning` 1.0.0 : atteindre des buts
 
