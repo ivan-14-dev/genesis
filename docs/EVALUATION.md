@@ -757,3 +757,33 @@ rapport est identique.
 **Lecture honnête.** La recherche profonde ouvre peu de tâches avec ces opérations globales : ce qui manque aux
 tâches ratées, ce sont surtout des opérations qui travaillent objet par objet. Elle est maintenant en place pour
 que ces opérations y entrent ensuite.
+
+## Étape 25 : une recherche guidée aussi profonde que le temps le permet (28 décembre 2026)
+
+Branche `eval/25-guided-search`, posée sur `main` après la PR #37. Code : `genesis/_grid_search.c` (`gs_beam`),
+`genesis/grid_search.py` et `genesis/grid_tools.py` (module `grids` 2.1.0). Rapport :
+[`eval-2026-12-28-grid-guided.json`](../results/eval-2026-12-28-grid-guided.json).
+
+**Pourquoi guidée.** Essayer toutes les chaînes devient impossible très vite : avec environ 55 opérations, il y a
+plus de 10¹⁷ chaînes de 10 pas. Après la recherche complète jusqu'à 3 pas, Genesis lance donc une recherche en
+faisceau : à chaque pas, il ne garde que les 500 états les plus proches des sorties attendues (part des cases qui
+diffèrent, ou écart de taille et accord du coin commun quand la taille n'est pas la bonne), et il continue tant
+qu'il se rapproche, jusqu'à 1000 pas, dans les 8 s de calcul permises par tâche. Les états déjà vus à n'importe
+quelle profondeur sont sautés. Chaque état garde le lien vers son parent, donc une solution trouvée au pas 300
+vient avec ses 300 opérations.
+
+**Garder les chemins.** Les chaînes trouvées ainsi sur les tâches d'entraînement entrent dans la boîte à outils de
+l'étape 17 (`python -m genesis tools learn`, maintenant sur plusieurs cœurs). La boîte livrée contient deux chemins
+venus de la recherche en C, dont un de six opérations. Sur une tâche nouvelle, ils sont essayés avant toute
+recherche.
+
+| ARC-AGI-1, tâches résolues (3 essais) | Étape 24 | Étape 25 |
+|---|---:|---:|
+| 400 tâches d'évaluation publique | 58 | **59 (14,75 %)** |
+| Tâches où Genesis répond | 61, dont 58 justes | 62, dont **59 justes** |
+| 400 tâches d'entraînement | 135 | 137 (138 une fois les outils réappris) |
+
+**Lecture honnête.** La recherche guidée trouve des chemins de 5 et 6 opérations que la recherche complète ne
+pouvait pas atteindre, mais les tâches d'ARC demandent rarement de longues chaînes des mêmes opérations globales.
+Une longue chaîne qui colle à deux ou trois exemples est aussi plus souvent un hasard : une réponse fausse de plus
+à l'entraînement. Ce qui manque toujours, ce sont des opérations objet par objet dans ce moteur.

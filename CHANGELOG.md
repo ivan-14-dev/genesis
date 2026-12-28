@@ -8,6 +8,20 @@ Les modules sont décrits dans [`docs/MODULES.md`](docs/MODULES.md).
 Règle commune à toutes les étapes : les réglages sont choisis sur des données d'entraînement ou de développement,
 et le test public n'est lancé qu'une fois, à la fin. Rien n'est préentraîné et aucun autre modèle n'est utilisé.
 
+## Étape 25 : recherche guidée aussi profonde que le temps le permet (28 décembre 2026)
+
+Branche `eval/25-guided-search`.
+
+- **Quoi.** Module `grids` 2.1.0 : après la recherche complète jusqu'à 3 pas, une recherche en faisceau en C
+  (`gs_beam`) garde à chaque pas les 500 états les plus proches des sorties et va jusqu'à 1000 pas dans le temps
+  permis ; chaque solution garde son chemin. Les chemins trouvés entrent dans la boîte à outils, réapprise en
+  parallèle (`python -m genesis tools learn --workers 4`).
+- **Pourquoi.** Enchaîner bien plus que 4 opérations sans essayer toutes les combinaisons.
+- **S'en servir.** Automatique quand rien d'autre ne colle ; étiquette `deep[…]`, ou `tool[…]` pour un chemin
+  déjà gardé.
+- **Mesures.** ARC-AGI-1 évaluation : 58 → **59/400**, 59 justes sur 62 réponses. Entraînement : 135 → 137/400.
+  375 tests passent.
+
 ## Étape 24 : chaînes de quatre opérations cherchées en C (28 décembre 2026)
 
 Branche `eval/24-deep-search`.
