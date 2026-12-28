@@ -847,3 +847,27 @@ outils, puis la recherche en C, et leurs réponses prennent les essais restants,
 
 **Coût.** La recherche en C tourne plus souvent, donc le banc complet prend environ un tiers de temps en plus,
 toujours dans la limite par tâche.
+
+## Étape 29 : rayons depuis la pointe des objets, priorité aux croisements (28 décembre 2026)
+
+Branche `eval/29-rays`, posée sur l'étape 28. Code : `genesis/grid_objects.py`. Rapport :
+[`eval-2026-12-28-grid-rays.json`](../results/eval-2026-12-28-grid-rays.json).
+
+**Essayé d'abord, écarté.** Le choix d'un objet par propriété de l'étape 27, remis par-dessus l'étape 28 :
+entraînement 143 → 145, mais évaluation 62 → 61. Écarté pour de bon.
+
+**Ce qui est gardé.** Deux ajouts aux rayons (lignes tirées depuis les cases d'une couleur) :
+
+- **Depuis la pointe.** Un rayon peut partir seulement de la case de chaque objet qui est la plus avancée dans sa
+  direction, au lieu de toutes ses cases. Un carré de 2 × 2 tire ainsi une seule diagonale depuis son coin.
+- **Priorité aux croisements.** Quand des rayons de couleurs différentes se croisent, Genesis apprend dans les
+  exemples quelle couleur passe par-dessus laquelle, et en déduit un ordre.
+
+| ARC-AGI-1, tâches résolues (3 essais) | Étape 28 | Étape 29 |
+|---|---:|---:|
+| 400 tâches d'évaluation publique | 62 | 62 |
+| Tâches où Genesis répond | 65, dont 62 justes | 65, dont 62 justes |
+| 400 tâches d'entraînement | 143 | **145** |
+
+**Lecture honnête.** Deux tâches d'entraînement de plus, sans réponse fausse de plus, mais rien de nouveau sur
+l'évaluation. Gardé parce que ça ne coûte rien et généralise une opération existante.

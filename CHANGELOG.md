@@ -8,6 +8,18 @@ Les modules sont décrits dans [`docs/MODULES.md`](docs/MODULES.md).
 Règle commune à toutes les étapes : les réglages sont choisis sur des données d'entraînement ou de développement,
 et le test public n'est lancé qu'une fois, à la fin. Rien n'est préentraîné et aucun autre modèle n'est utilisé.
 
+## Étape 29 : rayons depuis la pointe des objets, priorité aux croisements (28 décembre 2026)
+
+Branche `eval/29-rays`.
+
+- **Quoi.** Les rayons peuvent partir seulement de la pointe de chaque objet dans leur direction, et l'ordre des
+  couleurs aux croisements est appris dans les exemples. Le choix d'un objet par propriété, réessayé, reste écarté
+  (évaluation 62 → 61).
+- **Pourquoi.** Beaucoup de tâches ratées ajoutent des lignes qui partent d'un coin ou qui se croisent.
+- **S'en servir.** Automatique ; étiquettes `rays:…:tips` et `rays:…:order…`.
+- **Mesures.** ARC-AGI-1 évaluation : 62/400 inchangé, 62 justes sur 65. Entraînement : 143 → 145/400.
+  378 tests passent.
+
 ## Étape 28 : utiliser les trois essais (28 décembre 2026)
 
 Branche `eval/28-fill-attempts`.
