@@ -30,3 +30,20 @@ def test_every_kernel_operation_matches_its_python_twin():
             continue
         found = grid_search.search({"train": [{"input": g, "output": want}], "test": []}, max_depth=1, max_out=8)
         assert any(name in [n for n, _ in steps] or grid_search.chain(steps)(g) == want for steps in found), name
+
+
+def test_the_guided_search_goes_deeper_than_the_exhaustive_one():
+    # five steps: crop, turn, keep the top half, scale by two, then mirror below
+    def make(g):
+        x = grids.part_of(grids.SYMMETRIES["rot90"](grids.crop(g)), "top")
+        x = grids.upscale(x, 2, 2)
+        return {"input": g, "output": x + grids.SYMMETRIES["flip_v"](x)}
+    task = _task(make, [[[0, 0, 0, 0, 0], [0, 1, 2, 0, 0], [0, 3, 4, 0, 0], [0, 5, 6, 0, 0]],
+                        [[0, 0, 0, 0], [0, 0, 7, 8], [0, 0, 9, 1], [0, 0, 2, 3]]],
+                 [[4, 5, 0], [6, 7, 0], [8, 9, 0]])
+    if not grid_search.available():
+        return
+    found = grid_search.search(task, max_depth=2)  # too shallow for the exhaustive search: the guided one runs
+    assert grid_search.LAST["guided"]
+    want = task["test"][0]["output"]
+    assert any(grid_search.chain(steps)(task["test"][0]["input"]) == want for steps in found)

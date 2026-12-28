@@ -2,12 +2,23 @@
  "tools": [
   [
    "dedupe",
+   "gravity:up",
+   "gravity:right",
+   "crop",
+   "flip_h"
+  ],
+  [
+   "crop",
+   "part:top_left"
+  ],
+  [
+   "dedupe",
    "crop"
   ],
   [
    "dedupe",
    "crop",
-   "self_tile"
+   "self_tile:zero"
   ],
   [
    "dedupe",
@@ -17,10 +28,6 @@
   [
    "flip_h",
    "crop"
-  ],
-  [
-   "flip_v",
-   "mirror_below:flip_v"
   ],
   [
    "keep_largest",
@@ -40,16 +47,18 @@
    "object:largest:any"
   ],
   [
+   "part:top",
    "only_colour:1",
-   "only_colour:0"
+   "gravity:right",
+   "part:top_left",
+   "part:bottom",
+   "part:top"
   ],
   [
-   "rot180",
-   "tile:3x2:mirror"
-  ],
-  [
-   "without_colour:4",
-   "symmetrize:both"
+   "rot270",
+   "part:top_left",
+   "part:top_left",
+   "rot90"
   ]
  ]
 }

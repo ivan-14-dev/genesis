@@ -13,14 +13,18 @@ from __future__ import annotations
 
 import ctypes
 import os
+import time
 from typing import Optional
 
 from . import grids, native
 
 KERNEL_SOURCE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_grid_search.c")
 MAXLEN = 6  # as in the kernel
-MAX_DEPTH = 4
-MAX_SECONDS = 8.0
+MAX_DEPTH = 3         # exhaustive search first: every chain of up to three steps
+MAX_SECONDS = 8.0     # in all, per task
+GUIDED_DEPTH = 1000   # then a guided search, as deep as the time left allows
+BEAM = 500            # states kept at every depth of the guided search
+PATIENCE = 12         # depths without getting closer before the guided search gives up
 MAX_STATES = 400_000
 ARENA_BYTES = 256 * 2**20
 
@@ -92,14 +96,19 @@ def _setup(lib):
     fn.argtypes = [I, I, ctypes.c_char_p, ctypes.c_char_p, I, P(I), I, ctypes.c_double, ctypes.c_long,
                    ctypes.c_long, I, P(I), P(I), P(I), P(ctypes.c_long)]
     fn.restype = I
-    return fn
+    beam = lib.gs_beam
+    beam.argtypes = [I, I, ctypes.c_char_p, ctypes.c_char_p, I, P(I), I, I, I, ctypes.c_double, I, P(I), P(I),
+                     P(I), P(ctypes.c_long), P(I)]
+    beam.restype = I
+    return fn, beam
 
 
 def available() -> bool:
     if not _c["tried"]:
         _c["tried"] = True
         info = native.load(KERNEL_SOURCE, "gn_grid_search", _setup)
-        _c.update(fn=info["handle"], failure=info["failure"])
+        handles = info["handle"] or (None, None)
+        _c.update(fn=handles[0], beam=handles[1], failure=info["failure"])
     return _c["fn"] is not None
 
 
@@ -110,9 +119,15 @@ def _pack(gs: list) -> bytes:
     return bytes(out)
 
 
-def search(task: dict, max_depth: int = MAX_DEPTH, max_seconds: float = MAX_SECONDS, max_out: int = 8) -> list:
-    """Programs found by the kernel, as lists of (name, function), shortest first. Empty if the kernel is missing,
-    the task has too many grids, or a grid is larger than 30 x 30."""
+LAST: dict = {}  # what the last search did: states explored, depth reached, whether the guided search ran
+
+
+def search(task: dict, max_depth: int = MAX_DEPTH, max_seconds: float = MAX_SECONDS, max_out: int = 8,
+           guided_depth: int = GUIDED_DEPTH) -> list:
+    """Programs found by the kernel, as lists of (name, function), shortest first: every chain of up to
+    ``max_depth`` steps first, then, if none fits, a guided search of up to ``guided_depth`` steps in the time left.
+    Empty if the kernel is missing, the task has too many grids, or a grid is larger than 30 x 30."""
+    t0 = time.monotonic()
     train, tests = task["train"], task["test"]
     inputs = [p["input"] for p in train] + [c["input"] for c in tests]
     if not available() or len(inputs) > 16 or any(not g or not g[0] or len(g) > 30 or len(g[0]) > 30
@@ -130,6 +145,21 @@ def search(task: dict, max_depth: int = MAX_DEPTH, max_seconds: float = MAX_SECO
     programs = []
     for k in range(max(n, 0)):
         steps = [ops[found_ops[k * MAXLEN + s]] for s in range(found_len[k])]
+        programs.append([_python_op(op, p) for op, p in steps])
+    LAST["explored"], LAST["depth"], LAST["guided"] = explored.value, max_depth, False
+    if programs or guided_depth <= max_depth:
+        return programs
+    left = max_seconds - (time.monotonic() - t0)
+    if left <= 0.2:
+        return programs
+    found_ops = (ctypes.c_int * (max_out * guided_depth))()
+    reached = ctypes.c_int()
+    n = _c["beam"](len(inputs), len(train), _pack(inputs), _pack([p["output"] for p in train]), len(ops), flat,
+                   guided_depth, BEAM, PATIENCE, left, max_out, found_ops, found_len, found_exact,
+                   ctypes.byref(explored), ctypes.byref(reached))
+    LAST["explored"], LAST["depth"], LAST["guided"] = LAST["explored"] + explored.value, reached.value, True
+    for k in range(max(n, 0)):
+        steps = [ops[found_ops[k * guided_depth + s]] for s in range(found_len[k])]
         programs.append([_python_op(op, p) for op, p in steps])
     return programs
 

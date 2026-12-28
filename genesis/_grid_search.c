@@ -431,3 +431,138 @@ done:
     free(nodes); free(arena); free(seen);
     return found;
 }
+
+/* ------------------------------------------------------------------ guided search, as deep as time allows
+ * Beam search: at every depth, only the `beam` states closest to the expected outputs are kept and expanded.
+ * Closeness: for each example, the share of cells that differ when the sizes match, or 1 plus the size gap when
+ * they do not. States already seen at any depth are skipped, so the search never walks in circles. The path of
+ * every kept state is remembered through parent links, so a solution found at depth 300 comes with its 300 steps.
+ */
+typedef struct { int parent, op; double score; } BNode;
+
+static double distance(const Grid *gs, int n_train, const Grid *want) {
+    double d = 0;
+    for (int t = 0; t < n_train; t++) {
+        if (gs[t].h != want[t].h || gs[t].w != want[t].w) {
+            /* other size: a fixed step, the size gap, and how much the common corner already agrees */
+            int h = gs[t].h < want[t].h ? gs[t].h : want[t].h, w = gs[t].w < want[t].w ? gs[t].w : want[t].w;
+            int same = 0;
+            for (int i = 0; i < h; i++)
+                for (int j = 0; j < w; j++) same += AT(&gs[t], i, j) == AT(&want[t], i, j);
+            d += 1.0 + (abs(gs[t].h - want[t].h) + abs(gs[t].w - want[t].w)) / 60.0
+                 + 0.5 * (1.0 - (double)same / (want[t].h * want[t].w));
+            continue;
+        }
+        int diff = 0, n = gs[t].h * gs[t].w;
+        for (int q = 0; q < n; q++) diff += gs[t].c[q] != want[t].c[q];
+        d += (double)diff / n;
+    }
+    return d;
+}
+
+typedef struct { double score; int node; } Cand;
+
+/* A max-heap on score of at most `beam` candidates: the worst kept one is on top, ready to be replaced. Each
+ * candidate owns one slot of state data, which moves with it. */
+static void heap_down(Cand *h, int *slot, int n, int i) {
+    for (;;) {
+        int l = 2 * i + 1, r = l + 1, m = i;
+        if (l < n && h[l].score > h[m].score) m = l;
+        if (r < n && h[r].score > h[m].score) m = r;
+        if (m == i) return;
+        Cand t = h[i]; h[i] = h[m]; h[m] = t;
+        int u = slot[i]; slot[i] = slot[m]; slot[m] = u;
+        i = m;
+    }
+}
+
+static void heap_up(Cand *h, int *slot, int i) {
+    while (i > 0) {
+        int p = (i - 1) / 2;
+        if (h[p].score >= h[i].score) return;
+        Cand t = h[i]; h[i] = h[p]; h[p] = t;
+        int u = slot[i]; slot[i] = slot[p]; slot[p] = u;
+        i = p;
+    }
+}
+
+/* Same inputs as gs_search, plus beam (states kept per depth) and patience (depths without a closer state before
+ * stopping). found_ops holds max_out programs of up to max_depth steps each (row stride max_depth). */
+int gs_beam(int n, int n_train, const unsigned char *grids, const unsigned char *wanted, int n_ops,
+            const int *ops, int max_depth, int beam, int patience, double max_seconds, int max_out,
+            int *found_ops, int *found_len, int *found_exact, long *explored, int *depth_reached) {
+    if (n > MAXN || beam < 1 || max_depth < 1) return -1;
+    double t0 = now();
+    Grid start[MAXN], want[MAXN], cur[MAXN], next[MAXN];
+    unpack(grids, n, start);
+    unpack(wanted, n_train, want);
+    long state_bytes = (long)n * (2 + MAXD * MAXD);
+    long max_nodes = (long)beam * 400 + 1;  /* every state admitted to a beam keeps a node: its path */
+    long cap = max_nodes * 2 + 1;
+    BNode *nodes = malloc(sizeof(BNode) * max_nodes);
+    unsigned char *level = malloc(state_bytes * beam), *heapdata = malloc(state_bytes * beam);
+    Cand *heap = malloc(sizeof(Cand) * beam);
+    int *slot = malloc(sizeof(int) * beam), *ids = malloc(sizeof(int) * beam);
+    uint64_t *seen = calloc(cap, sizeof(uint64_t));
+    if (!nodes || !level || !heapdata || !heap || !slot || !ids || !seen) {
+        free(nodes); free(level); free(heapdata); free(heap); free(slot); free(ids); free(seen); return -2;
+    }
+    long n_nodes = 1, n_seen = 1;
+    nodes[0] = (BNode){-1, -1, distance(start, n_train, want)};
+    pack(start, n, level);
+    seen_add(seen, cap, hash_grids(start, n));
+    int n_level = 1, found = 0, stale = 0;
+    ids[0] = 0;
+    double best = nodes[0].score;
+    *explored = 0;
+    *depth_reached = 0;
+    for (int depth = 1; depth <= max_depth && found == 0; depth++) {
+        int n_heap = 0;
+        for (int k = 0; k < beam; k++) slot[k] = k;
+        for (int s = 0; s < n_level; s++) {
+            if (now() - t0 > max_seconds) goto done;
+            unpack(level + (long)s * state_bytes, n, cur);
+            for (int o = 0; o < n_ops; o++) {
+                int ok = 1;
+                for (int k = 0; k < n && ok; k++) ok = apply(ops[2 * o], ops[2 * o + 1], &cur[k], &next[k]);
+                if (!ok) continue;
+                (*explored)++;
+                uint64_t h = hash_grids(next, n);
+                if (n_seen * 4 >= cap * 3 || n_nodes >= max_nodes) goto done;
+                if (!seen_add(seen, cap, h)) continue;
+                n_seen++;
+                double score = distance(next, n_train, want);
+                int g = goal(next, n_train, want);
+                if (!g && n_heap == beam && score >= heap[0].score) continue;  /* not among the best: drop */
+                long node = n_nodes++;
+                nodes[node] = (BNode){ids[s], o, score};
+                if (g && found < max_out) {
+                    int len = depth;
+                    long p = node;
+                    for (int k = len - 1; k >= 0; k--) { found_ops[found * max_depth + k] = nodes[p].op; p = nodes[p].parent; }
+                    found_len[found] = len;
+                    found_exact[found] = g == 2;
+                    found++;
+                    continue;
+                }
+                int at;
+                if (n_heap < beam) { at = n_heap++; heap[at] = (Cand){score, (int)node}; pack(next, n, heapdata + (long)slot[at] * state_bytes); heap_up(heap, slot, at); }
+                else { heap[0] = (Cand){score, (int)node}; pack(next, n, heapdata + (long)slot[0] * state_bytes); heap_down(heap, slot, n_heap, 0); }
+            }
+        }
+        *depth_reached = depth;
+        if (found || n_heap == 0) break;
+        double level_best = heap[0].score;
+        for (int k = 0; k < n_heap; k++) {
+            memcpy(level + (long)k * state_bytes, heapdata + (long)slot[k] * state_bytes, state_bytes);
+            ids[k] = heap[k].node;
+            if (heap[k].score < level_best) level_best = heap[k].score;
+        }
+        n_level = n_heap;
+        if (level_best < best - 1e-12) { best = level_best; stale = 0; }
+        else if (++stale >= patience) break;
+    }
+done:
+    free(nodes); free(level); free(heapdata); free(heap); free(slot); free(ids); free(seen);
+    return found;
+}

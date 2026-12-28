@@ -406,6 +406,11 @@ def _with_tools(task: dict, tools: list) -> list:
     train = task["train"]
     single = _candidates(task, compose=False)
     by_name = {n: f for n, _, f in single}
+    if any(not all(step in by_name for step in chain) for chain in tools):  # steps that came from the C search
+        from . import grid_search
+        for op, p in grid_search.operations(task):
+            name, f = grid_search._python_op(op, p)
+            by_name.setdefault(name, f)
     found = []
     firsts = []  # each first step's results on the examples, computed once for every tool
     if tools:
