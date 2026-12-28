@@ -8,6 +8,18 @@ Les modules sont décrits dans [`docs/MODULES.md`](docs/MODULES.md).
 Règle commune à toutes les étapes : les réglages sont choisis sur des données d'entraînement ou de développement,
 et le test public n'est lancé qu'une fois, à la fin. Rien n'est préentraîné et aucun autre modèle n'est utilisé.
 
+## Étape 26 : opérations sur les objets dans le moteur en C (28 décembre 2026)
+
+Branche `eval/26-object-search`.
+
+- **Quoi.** Module `grids` 2.2.0 : 16 opérations objet par objet entrent dans la recherche en C (extraire l'objet
+  qui se distingue, faire glisser, relier, symétriser chaque objet, remplir sa boîte), avec le même parcours des
+  cases que Python pour que les égalités tombent pareil.
+- **Pourquoi.** Les tâches ratées demandent surtout d'enchaîner des opérations sur les objets.
+- **S'en servir.** Automatique ; ces étapes apparaissent dans les étiquettes `deep[…]`.
+- **Mesures.** ARC-AGI-1 évaluation : 59 → **60/400**, 60 justes sur 63 réponses. Entraînement : 137 → 140/400.
+  376 tests passent.
+
 ## Étape 25 : recherche guidée aussi profonde que le temps le permet (28 décembre 2026)
 
 Branche `eval/25-guided-search`.

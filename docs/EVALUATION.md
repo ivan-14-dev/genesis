@@ -787,3 +787,31 @@ recherche.
 pouvait pas atteindre, mais les tâches d'ARC demandent rarement de longues chaînes des mêmes opérations globales.
 Une longue chaîne qui colle à deux ou trois exemples est aussi plus souvent un hasard : une réponse fausse de plus
 à l'entraînement. Ce qui manque toujours, ce sont des opérations objet par objet dans ce moteur.
+
+## Étape 26 : les opérations sur les objets dans le moteur en C (28 décembre 2026)
+
+Branche `eval/26-object-search`, posée sur `main` après la PR #38. Code : `genesis/_grid_search.c` et
+`genesis/grid_search.py` (module `grids` 2.2.0). Rapport :
+[`eval-2026-12-28-grid-objects-c.json`](../results/eval-2026-12-28-grid-objects-c.json).
+
+**Ce qui change.** Le moteur en C ne connaissait que des opérations sur la grille entière. Il connaît maintenant
+16 opérations objet par objet, écrites comme leurs jumelles de `genesis/grid_objects.py` : extraire l'objet qui se
+distingue (forme unique, couleur unique, le plus grand, le plus petit, le plus de couleurs), faire glisser chaque
+objet dans une direction, relier les cases d'une même couleur, rendre chaque objet symétrique dans sa boîte et
+remplir la boîte de chaque objet. Elles s'enchaînent avec les autres dans la recherche complète comme dans la
+recherche guidée.
+
+**Mêmes résultats qu'en Python.** Quand deux couleurs sont à égalité dans un objet, ou que deux cases miroirs
+tombent au même endroit, le résultat dépend de l'ordre dans lequel Python parcourt les cases. Le noyau suit
+exactement ce parcours. Sur 300 grilles tirées au hasard, soit environ 3 300 essais, les 16 opérations donnent
+la même grille en C et en Python.
+
+| ARC-AGI-1, tâches résolues (3 essais) | Étape 25 | Étape 26 |
+|---|---:|---:|
+| 400 tâches d'évaluation publique | 59 | **60 (15 %)** |
+| Tâches où Genesis répond | 62, dont 59 justes | 63, dont **60 justes** |
+| 400 tâches d'entraînement | 137 | 140 |
+
+**Lecture honnête.** Le moteur trouve maintenant des chaînes comme « enlever les lignes répétées, remplir les
+boîtes des objets, recommencer », mais le gain reste d'une tâche en évaluation. La recherche par tâche prend aussi
+environ deux fois plus de temps, toujours dans la limite fixée.
