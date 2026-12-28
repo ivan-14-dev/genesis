@@ -723,3 +723,37 @@ apprise sur les exemples ; un objet dont la propriété n'a jamais été vue fai
 l'entraînement. Les tâches d'évaluation demandent le plus souvent plusieurs idées à la fois : un seul pas, même plus
 riche, ne suffit plus. La prochaine marche est une recherche plus profonde, de trois ou quatre pas, assez rapide
 pour rester sous la limite de temps, ce qui demande de passer cette recherche en C.
+
+## Étape 24 : chaînes de quatre opérations cherchées en C (28 décembre 2026)
+
+Branche `eval/24-deep-search`, posée sur `main` après la PR #36. Code : `genesis/_grid_search.c` et
+`genesis/grid_search.py` (module `grids` 2.0.0). Rapport : [`eval-2026-12-28-grid-deep.json`](../results/eval-2026-12-28-grid-deep.json).
+
+**Ce qui a changé.**
+
+- **Recherche profonde en C.** Quand rien d'autre ne colle, un noyau C cherche en largeur des chaînes de jusqu'à
+  quatre opérations de grille (symétries, recadrage, gravité, masques d'une couleur, agrandissement, moitiés,
+  doublons, miroirs, plus grand objet, contours, trous remplis, pavage, symétrisation), appliquées à la fois à toutes
+  les entrées d'exemple et de test ; les états déjà vus sont sautés. Un état dont les grilles d'exemple sont les
+  sorties attendues, exactement ou après un recoloriage cohérent, est une solution. Le noyau ne fait que proposer :
+  chaque programme est refait en Python avec les mêmes opérations et gardé seulement s'il reproduit tous les
+  exemples. Un test vérifie que chaque opération du noyau donne la même grille que sa jumelle en Python. Sans
+  compilateur C, cette recherche est simplement sautée. Limite : 8 s de calcul par tâche.
+- **Banc ARC plus rapide et plus strict.** `python -m genesis eval run --suite arc --workers 4` répartit
+  maintenant les tâches sur plusieurs processus (même rapport, au détail près, que sur un seul : vérifié), et les
+  réponses des grilles de test sont retirées avant que la tâche soit donnée à Genesis.
+
+| ARC-AGI-1, tâches résolues (3 essais) | Étape 23 | Étape 24 |
+|---|---:|---:|
+| 400 tâches d'évaluation publique | 56 | **58 (14,5 %)** |
+| Tâches où Genesis répond | 58, dont 56 justes | 61, dont **58 justes** |
+| 400 tâches d'entraînement | 134 | 135 |
+
+**Méthode.** Profondeur 3 sur l'entraînement : aucune tâche de plus ; profondeur 4 : une de plus. Une première
+mesure de l'évaluation s'est bloquée sur une boucle sans fin du noyau quand sa table d'états était pleine ; corrigé
+(table plus grande, arrêt à 75 %), puis mesuré une fois, et une seconde fois en parallèle pour vérifier que le
+rapport est identique.
+
+**Lecture honnête.** La recherche profonde ouvre peu de tâches avec ces opérations globales : ce qui manque aux
+tâches ratées, ce sont surtout des opérations qui travaillent objet par objet. Elle est maintenant en place pour
+que ces opérations y entrent ensuite.
