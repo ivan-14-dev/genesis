@@ -22,7 +22,8 @@ USER = os.path.join(os.path.expanduser("~"), ".genesis", "grid_tools.json")
 
 def steps_of(program: str) -> list:
     """The steps of a program name, first step first: 'recolor∘crop∘dedupe' -> ['dedupe', 'crop', 'recolor']."""
-    flat = program.replace("tool[", "").replace("]", "")  # a tool used inside a program counts as its steps
+    # a tool used inside a program, or a chain found by the search in C, counts as its steps
+    flat = program.replace("tool[", "").replace("deep[", "").replace("]", "")
     return list(reversed(flat.split("∘")))
 
 
@@ -68,20 +69,30 @@ def build(chain: list, by_name: dict) -> Optional[Callable]:
     return run
 
 
-def wake_sleep(tasks: list, rounds: int = 2, tools: Optional[list] = None, log=print) -> tuple:
+def _solve_one(args):
+    from . import grids
+    t, tools = args
+    answers = grids.solve(t, tools=tools)
+    if all(answers) and all(c.get("output") in [a["grid"] for a in outs] for c, outs in zip(t["test"], answers)):
+        return next(a["program"] for a in answers[0] if a["grid"] == t["test"][0]["output"])
+    return None
+
+
+def wake_sleep(tasks: list, rounds: int = 2, tools: Optional[list] = None, log=print, workers: int = 1) -> tuple:
     """Solve every task with the current tools (wake), then make the tools again from every program that solved a
     task (sleep); repeat. A task counts as solved only if its test answers are right, so only tasks with known
     answers (training tasks) may be used here. Returns (tools, solved per round)."""
-    from . import grids
     tools = list(tools or [])
     history = []
     for r in range(rounds):
-        programs = []
-        for t in tasks:
-            answers = grids.solve(t, tools=tools)
-            if all(answers) and all(c.get("output") in [a["grid"] for a in outs]
-                                    for c, outs in zip(t["test"], answers)):
-                programs.append(next(a["program"] for a in answers[0] if a["grid"] == t["test"][0]["output"]))
+        jobs = [(t, tools) for t in tasks]
+        if workers > 1 and hasattr(os, "fork"):
+            import multiprocessing as mp
+            with mp.get_context("fork").Pool(workers) as pool:
+                found = pool.map(_solve_one, jobs, chunksize=1)
+        else:
+            found = [_solve_one(j) for j in jobs]
+        programs = [p for p in found if p]
         history.append(len(programs))
         tools = learn(programs)
         log(f"round {r + 1}: {len(programs)}/{len(tasks)} tasks solved, {len(tools)} tools")
@@ -94,6 +105,7 @@ def add_parser(sub) -> None:
     p.add_argument("--data", default=os.path.join(os.path.expanduser("~"), ".genesis", "bench"),
                    help="folder holding ARC-AGI (python -m genesis eval fetch --suite arc)")
     p.add_argument("--rounds", type=int, default=2)
+    p.add_argument("--workers", type=int, default=max(1, min(4, os.cpu_count() or 1)))
     p.add_argument("--out", default=USER, help=f"where to save the tools (default {USER})")
 
 
@@ -109,7 +121,8 @@ def main(args) -> int:
     if not os.path.isdir(root):
         print("ARC-AGI missing: python -m genesis eval fetch --suite arc")
         return 1
-    tools, _ = wake_sleep(arc.load(root, "training"), args.rounds, load())  # training tasks only: answers known
+    # training tasks only: their answers are known
+    tools, _ = wake_sleep(arc.load(root, "training"), args.rounds, load(), workers=args.workers)
     save(tools, args.out)
     print(f"{len(tools)} tools saved to {args.out}")
     return 0
