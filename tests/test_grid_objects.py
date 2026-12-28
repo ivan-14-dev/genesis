@@ -115,3 +115,16 @@ def test_parts_of_a_grid():
     g = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
     assert grids.part_of(g, "top_left") == [[1, 2], [4, 5]]
     assert grids.part_of(g, "bottom") == [[4, 5, 6], [7, 8, 9]]
+
+
+def test_the_box_of_each_object_is_filled():
+    g = _grid(5, 5, {(1, 1): 8, (2, 1): 8, (2, 2): 8})
+    assert grid_objects.fill_object_boxes(g, 1, False) == _grid(5, 5, {(1, 1): 8, (2, 1): 8, (2, 2): 8, (1, 2): 1})
+    two = _grid(5, 5, {(0, 1): 3, (2, 3): 3})
+    assert grid_objects.fill_colour_boxes(two) == _grid(5, 5, {(i, j): 3 for i in range(3) for j in range(1, 4)})
+
+
+def test_the_fullest_block_is_filled_and_the_others_cleared():
+    g = [[1, 0, 5, 0, 0], [0, 0, 5, 1, 1], [5, 5, 5, 5, 5], [0, 0, 5, 0, 1], [0, 0, 5, 0, 0]]
+    assert grid_objects.fill_blocks_most(g, None, None) == \
+        [[0, 0, 5, 1, 1], [0, 0, 5, 1, 1], [5, 5, 5, 5, 5], [0, 0, 5, 0, 0], [0, 0, 5, 0, 0]]

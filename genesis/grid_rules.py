@@ -130,6 +130,8 @@ VIEWS: tuple = (
     ("colour+count of coloured neighbours",
      lambda x, i, j: (x.g[i][j], sum(v not in (OUT, x.bg) for v in x.n8(i, j)))),
     ("colour+nearest other colour", lambda x, i, j: (x.g[i][j], x.nearest_other(i, j))),
+    ("row or column of one colour, whatever the colour",
+     lambda x, i, j: ("any", len(set(x.g[i])) == 1, len({x.g[a][j] for a in range(x.h)}) == 1)),
 )
 
 

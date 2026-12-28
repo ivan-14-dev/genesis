@@ -157,7 +157,8 @@ def candidates(task: dict) -> list:
                         out.append((f"copy:{colour}:{di},{dj}", 1,
                                     lambda g, c=colour, a=di, b=dj: copy_colour(g, c, a, b)))
     return out + line_candidates(task) + move_candidates(task) + block_candidates(task) + small_candidates(task) \
-        + symmetry_candidates(task) + property_candidates(task) + tiling_candidates(task)
+        + symmetry_candidates(task) + property_candidates(task) + tiling_candidates(task) \
+        + box_candidates(task) + block_fill_candidates(task)
 
 
 # ------------------------------------------------------------------ lines and patterns
@@ -956,3 +957,106 @@ def tiling_candidates(task: dict) -> list:
             out.append((f"carry_on:x{rh:g},x{rw:g}", 1,
                         lambda g, a=rh, b=rw: carry_on(g, round(len(g) * a), round(len(g[0]) * b))))
     return out
+
+
+# ------------------------------------------------------------------ boxes
+OPERATIONS.update({
+    "fill boxes": "the empty cells of each object's box take a colour (fitted), or the box of all the cells of a "
+                  "colour is filled with that colour",
+})
+
+
+def fill_object_boxes(g: Grid, colour: Optional[int], diagonal: bool) -> Grid:
+    """Background cells inside each object's bounding box take ``colour`` (the object's own colour if None)."""
+    bg = background(g)
+    out = [row[:] for row in g]
+    for comp in objects(g, bg, diagonal):
+        i0, i1 = min(i for i, _ in comp), max(i for i, _ in comp)
+        j0, j1 = min(j for _, j in comp), max(j for _, j in comp)
+        c = colour if colour is not None else _colour_of(g, comp)
+        for i in range(i0, i1 + 1):
+            for j in range(j0, j1 + 1):
+                if out[i][j] == bg:
+                    out[i][j] = c
+    return out
+
+
+def fill_colour_boxes(g: Grid) -> Optional[Grid]:
+    """Each colour fills the box spanned by all of its cells (boxes of two colours must not overlap)."""
+    bg = background(g)
+    out = [row[:] for row in g]
+    for c in sorted({v for row in g for v in row} - {bg}):
+        cells = [(i, j) for i, row in enumerate(g) for j, v in enumerate(row) if v == c]
+        i0, i1 = min(i for i, _ in cells), max(i for i, _ in cells)
+        j0, j1 = min(j for _, j in cells), max(j for _, j in cells)
+        for i in range(i0, i1 + 1):
+            for j in range(j0, j1 + 1):
+                if out[i][j] not in (bg, c):
+                    return None
+                out[i][j] = c
+    return out
+
+
+def box_candidates(task: dict) -> list:
+    train = task["train"]
+    if not all(shape(p["input"]) == shape(p["output"]) for p in train):
+        return []
+    out = [("fill_colour_boxes", 1, fill_colour_boxes)]
+    for diagonal in (False, True):
+        out.append((f"fill_object_boxes:own:{'8' if diagonal else '4'}", 1,
+                    lambda g, d=diagonal: fill_object_boxes(g, None, d)))
+        for c in sorted({v for p in train for row in p["output"] for v in row}):
+            out.append((f"fill_object_boxes:{c}:{'8' if diagonal else '4'}", 1,
+                        lambda g, c=c, d=diagonal: fill_object_boxes(g, c, d)))
+    return out
+
+
+def fill_blocks_most(g: Grid, colour: Optional[int], clear: Optional[int]) -> Optional[Grid]:
+    """In a grid cut into blocks, the blocks holding the most cells of ``colour`` are filled with it, the others
+    are cleared to ``clear``; the dividing lines stay."""
+    h, w = shape(g)
+    best = None
+    for d in {c for row in g for c in row}:
+        rows = [i for i in range(h) if all(c == d for c in g[i])]
+        cols = [j for j in range(w) if all(g[i][j] == d for i in range(h))]
+        if rows or cols:
+            if best is None or len(rows) + len(cols) > best[0]:
+                best = (len(rows) + len(cols), d, rows, cols)
+    if best is None:
+        return None
+    _, d, rows, cols = best
+
+    def spans(cut, n):
+        out, start = [], 0
+        for k in cut + [n]:
+            if k > start:
+                out.append((start, k))
+            start = k + 1
+        return out
+    blocks = [(r, c) for r in spans(rows, h) for c in spans(cols, w)]
+    if colour is None:  # the one colour, other than the lines and the background, found inside the blocks
+        bg = background(g)
+        inside = Counter(g[i][j] for (r0, r1), (c0, c1) in blocks for i in range(r0, r1) for j in range(c0, c1))
+        others = [c for c in inside if c not in (d, bg)]
+        if len(others) != 1:
+            return None
+        colour, clear = others[0], bg
+    counts = [sum(g[i][j] == colour for i in range(r0, r1) for j in range(c0, c1)) for (r0, r1), (c0, c1) in blocks]
+    if len(blocks) < 2 or max(counts) == 0:
+        return None
+    out = [row[:] for row in g]
+    for ((r0, r1), (c0, c1)), n in zip(blocks, counts):
+        for i in range(r0, r1):
+            for j in range(c0, c1):
+                out[i][j] = colour if n == max(counts) else clear
+    return out
+
+
+def block_fill_candidates(task: dict) -> list:
+    train = task["train"]
+    if not all(shape(p["input"]) == shape(p["output"]) for p in train):
+        return []
+    colours = sorted({c for p in train for row in p["input"] for c in row})
+    return [("fill_blocks_most:its colour", 1, lambda g: fill_blocks_most(g, None, None))] + \
+        [(f"fill_blocks_most:{c}:{z}", 1, lambda g, c=c, z=z: fill_blocks_most(g, c, z))
+         for c in colours for z in colours if z != c]
