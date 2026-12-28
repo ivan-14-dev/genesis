@@ -45,7 +45,7 @@ def run_suites(root: str, suites=SUITES, workers: int = 1, oeis_n: int = 500, se
             res = oeis.run(p, n=oeis_n, seed=seed, shown=shown, timeout=timeout, workers=workers,
                            progress=progress)
         elif s == "arc":
-            res = arc.run(p)
+            res = arc.run(p, workers=workers)
         elif s == "lm":  # bit-identical results whatever the thread count; more threads only go faster
             res = lm.run(p, threads=max(1, min(4, os.cpu_count() or 1)))
         else:
