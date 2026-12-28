@@ -20,7 +20,7 @@ genesis = "genesis.__main__:main"
 include = ["genesis*"]
 
 [tool.setuptools.package-data]
-"genesis" = ["_search.c"]
+"genesis" = ["_search.c", "data/*.json"]
 "genesis.nn" = ["_kernels.c"]
 
 [tool.pytest.ini_options]

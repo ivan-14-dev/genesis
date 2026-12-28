@@ -296,7 +296,7 @@ def dedupe(g: Grid) -> Grid:
 
 
 # ------------------------------------------------------------------ the search
-def _candidates(task: dict) -> list:
+def _candidates(task: dict, compose: bool = True) -> list:
     """(name, size, function) for every parameter-free or shape-derived program of size 1, then size 2."""
     train = task["train"]
     ratios = {(len(p["output"]) / len(p["input"]), len(p["output"][0]) / len(p["input"][0])) for p in train}
@@ -354,7 +354,56 @@ def _candidates(task: dict) -> list:
     second = [(f"{n2}∘{n1}", 2, lambda g, f1=f1, f2=f2: (lambda x: f2(x) if x is not None else None)(f1(g)))
               for n1, f1 in first for n2, _, f2 in base if n2 != "identity" and n2 != n1]
     from . import grid_objects  # objects moved, copied, counted or picked as a whole: innate, size 1
+    if not compose:
+        return base + grid_objects.candidates(task)
     return base + grid_objects.candidates(task) + second
+
+
+def _fits(f: Callable, pairs: list) -> Optional[tuple]:
+    """(True, None) if a program reproduces every example, (False, mapping) if it does after a recolouring."""
+    outs = [_apply(f, p["input"]) for p in pairs]
+    if all(o is not None and o == p["output"] for o, p in zip(outs, pairs)):
+        return True, None
+    mapping = _fit_recolor(list(zip(outs, [p["output"] for p in pairs])))
+    if mapping and any(a != b for a, b in mapping.items()):
+        return False, mapping
+    return None
+
+
+def _with_tools(task: dict, tools: list) -> list:
+    """Programs that use one of Genesis's own tools (see ``genesis.grid_tools``): the tool alone, the tool then one
+    step fitted on what the tool produced, or one step then the tool. Tried only when nothing in one step fits."""
+    from . import grid_tools
+    train = task["train"]
+    single = _candidates(task, compose=False)
+    by_name = {n: f for n, _, f in single}
+    found = []
+    for chain in tools:
+        tool = grid_tools.build(chain, by_name)
+        if tool is None:
+            continue
+        label = "tool[" + "∘".join(reversed(chain)) + "]"
+        fit = _fits(tool, train)
+        if fit:
+            found.append((2 if fit[0] else 3, label if fit[0] else f"recolor∘{label}", tool, fit[1]))
+            continue
+        outs = [_apply(tool, p["input"]) for p in train]
+        if all(o is not None for o in outs):
+            inter = {"train": [{"input": o, "output": p["output"]} for o, p in zip(outs, train)]}
+            for n2, _, f2 in _candidates(inter, compose=False):
+                fit = _fits(f2, inter["train"]) if n2 != "identity" else None
+                if fit:
+                    g = (lambda x, t=tool, f2=f2: (lambda y: f2(y) if y is not None else None)(_apply(t, x)))
+                    found.append((3 if fit[0] else 4, f"{n2}∘{label}" if fit[0] else f"recolor∘{n2}∘{label}", g,
+                                  fit[1]))
+        for n1, _, f1 in single:
+            if n1 == "identity":
+                continue
+            g = (lambda x, t=tool, f1=f1: (lambda y: t(y) if y is not None else None)(_apply(f1, x)))
+            fit = _fits(g, train)
+            if fit:
+                found.append((3 if fit[0] else 4, f"{label}∘{n1}" if fit[0] else f"recolor∘{label}∘{n1}", g, fit[1]))
+    return found
 
 
 def _apply(f: Callable, g: Grid) -> Optional[Grid]:
@@ -380,7 +429,7 @@ def _fit_recolor(pairs: list) -> Optional[dict]:
     return mapping
 
 
-def solve(task: dict, max_attempts: int = MAX_ATTEMPTS) -> list:
+def solve(task: dict, max_attempts: int = MAX_ATTEMPTS, tools: Optional[list] = None) -> list:
     """Up to ``max_attempts`` distinct answers for each test input: ``[[grid, ...] per test input]``, each from a
     program that reproduces every example; shortest programs first. Also returns nothing for an input when no
     program fits."""
@@ -394,9 +443,11 @@ def solve(task: dict, max_attempts: int = MAX_ATTEMPTS) -> list:
         mapping = _fit_recolor(list(zip(outs, [p["output"] for p in train])))
         if mapping and any(a != b for a, b in mapping.items()):
             found.append((size + 1, f"recolor∘{name}", f, mapping))
-    found.sort(key=lambda t: (t[0], t[1]))
-    from . import grid_rules
+    from . import grid_rules, grid_tools
     rules = grid_rules.solve(task, max_attempts)
+    if not found and not rules:  # nothing in one step: try Genesis's own tools
+        found = _with_tools(task, grid_tools.load() if tools is None else tools)
+    found.sort(key=lambda t: (t[0], t[1]))
     answers = []
     for t_index, case in enumerate(task["test"]):
         seen, outs = [], []
