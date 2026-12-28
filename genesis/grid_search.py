@@ -1,4 +1,4 @@
-"""Deeper programs on grids: chains of up to four operations, searched in C.
+"""Deeper programs on grids: chains of operations on whole grids and on their objects, searched in C.
 
 ``grids.solve`` tries every program of one step, a few of two steps and Genesis's own tools. Tasks that need three
 or four steps (crop, then turn, then scale, then recolour...) are out of its reach in Python within the time
@@ -35,6 +35,8 @@ GRAVITY = ("down", "left", "up", "right")
 PARTS = ("top", "bottom", "left", "right", "top_left")
 TILES = ((1, 2), (2, 1), (2, 2))
 SYMMETRIZE = ("h", "v", "both")
+EXTRACT = ("unique_shape", "unique_colour", "most_cells", "fewest_cells", "most_colours")
+SLIDE = ("down", "up", "left", "right")
 
 
 def _python_op(op: int, p: int):
@@ -75,6 +77,17 @@ def _python_op(op: int, p: int):
             else None
     if op == 14:
         return f"symmetrize:{SYMMETRIZE[p]}", lambda x: g.symmetrize(x, SYMMETRIZE[p])
+    from . import grid_objects as o
+    if op == 15:
+        return f"extract:{EXTRACT[p]}", lambda x: o.extract(x, EXTRACT[p])
+    if op == 16:
+        return f"slide:{SLIDE[p]}", lambda x: o.slide(x, SLIDE[p])
+    if op == 17:
+        return f"connect:{8 if p else 4}", lambda x: o.connect(x, bool(p))
+    if op == 18:
+        return f"symmetric_objects:{SYMMETRIZE[p]}", lambda x: o.symmetric_objects(x, SYMMETRIZE[p])
+    if op == 19:
+        return f"fill_object_boxes:{8 if p else 4}", lambda x: o.fill_object_boxes(x, None, bool(p))
     raise ValueError(op)
 
 
@@ -87,6 +100,8 @@ def operations(task: dict) -> list:
     ops += [(3, c) for c in in_colours] + [(4, c) for c in in_colours]
     ops += [(5, 2), (5, 3)] + [(6, k) for k in range(5)] + [(7, 0), (8, 0), (8, 1), (9, 0), (10, 0)]
     ops += [(11, c) for c in out_colours] + [(12, 0)] + [(13, k) for k in range(3)] + [(14, k) for k in range(3)]
+    ops += [(15, k) for k in range(5)] + [(16, k) for k in range(4)] + [(17, 0), (17, 1)]  # objects
+    ops += [(18, k) for k in range(3)] + [(19, 0), (19, 1)]
     return ops
 
 

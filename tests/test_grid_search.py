@@ -47,3 +47,17 @@ def test_the_guided_search_goes_deeper_than_the_exhaustive_one():
     assert grid_search.LAST["guided"]
     want = task["test"][0]["output"]
     assert any(grid_search.chain(steps)(task["test"][0]["input"]) == want for steps in found)
+
+
+def test_object_operations_in_the_kernel_match_their_python_twins_on_ties():
+    # two colours tie inside one object, and mirrored cells collide: the kernel must follow Python's order
+    if not grid_search.available():
+        return
+    g = [[0, 1, 2, 0, 0], [0, 2, 1, 0, 3], [0, 0, 0, 0, 3], [4, 4, 0, 0, 0]]
+    for op, k in ((19, 0), (19, 1), (18, 2), (15, 1), (16, 0), (17, 1)):
+        name, f = grid_search._python_op(op, k)
+        want = f(g)
+        if want is None or want == g:
+            continue
+        found = grid_search.search({"train": [{"input": g, "output": want}], "test": []}, max_depth=1, max_out=64)
+        assert any(grid_search.chain(steps)(g) == want for steps in found), name
