@@ -554,3 +554,39 @@ L'évaluation a été lancée une fois, à la fin.
 **Lecture honnête.** Le gain est plus grand sur l'évaluation (+7) que sur l'entraînement (+4) : les tâches
 d'évaluation changent plus souvent de couleurs entre exemples et test, et c'est exactement ce que les rôles
 traitent. Genesis reste prudent, avec 2 réponses fausses sur 45.
+
+## Étape 17 : Genesis fabrique ses propres outils (28 décembre 2026)
+
+Branche `eval/17-tools`, posée sur `eval/16-compose`. Code : `genesis/grid_tools.py`, outils livrés dans
+`genesis/data/grid_tools.json` (module `grids` 1.4.0). Rapport :
+[`eval-2026-12-28-grid-tools.json`](../results/eval-2026-12-28-grid-tools.json).
+
+**Ce qui a changé.** Genesis se fabrique des outils à partir de ses propres solutions, sur l'idée de DreamCoder
+(une bibliothèque qui grandit avec les tâches résolues), en restant petit et exact :
+
+1. **Éveil.** Il résout les tâches d'entraînement, dont les réponses sont connues, avec les outils qu'il a déjà.
+2. **Sommeil.** Il découpe chaque programme qui a résolu une tâche en ses étapes. Chaque enchaînement de deux
+   étapes ou plus devient un outil nommé, par exemple `crop∘dedupe` (enlever les lignes répétées, puis recadrer).
+   Un outil déjà utilisé dans une solution compte pour ses étapes, donc les outils peuvent s'allonger d'un tour à
+   l'autre.
+3. **Usage.** Sur une tâche nouvelle, quand rien ne colle en un pas, Genesis essaie chaque outil seul, puis suivi
+   ou précédé d'un pas ordinaire, ajusté sur les exemples comme d'habitude. Un programme de trois étapes devient
+   ainsi accessible sans chercher toutes les combinaisons de trois, ce qui avait trop collé aux exemples à
+   l'étape 16.
+
+`python -m genesis tools learn` refait la boîte à partir des tâches d'entraînement (deux tours par défaut) et
+l'enregistre dans `~/.genesis/grid_tools.json` ; `python -m genesis tools list` l'affiche. Sans fichier
+personnel, Genesis utilise celle livrée avec le code : 12 outils appris en deux tours (103, puis 106 tâches
+d'entraînement résolues, chiffre mesuré sur les tâches qui ont servi à fabriquer les outils, donc trop optimiste).
+
+| ARC-AGI-1 | Étape 16 | Étape 17 |
+|---|---:|---:|
+| Mesure croisée : outils appris sur 200 tâches d'entraînement, essayés sur les 200 autres | 46 et 57 | **47 et 59** (+3, aucune réponse fausse de plus) |
+| 400 tâches d'évaluation publique | 43 | **43** (inchangé) |
+| Tâches où Genesis répond | 45, dont 43 justes | 45, dont 43 justes |
+
+**Lecture honnête.** Les outils aident sur des tâches qui ressemblent à celles d'où ils viennent : trois tâches de
+plus en mesure croisée, sans aucune réponse fausse. Ils n'aident pas encore sur l'évaluation, dont les tâches sont
+plus variées : aucun des 12 outils n'y ouvre une tâche nouvelle. Le mécanisme reste, parce qu'il ne coûte rien en
+justesse et que la boîte grandit chaque fois que Genesis résout de nouvelles tâches d'entraînement. Il ne grandit
+pas pendant l'usage normal (chat, API), où la bonne réponse n'est pas connue.

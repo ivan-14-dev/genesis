@@ -8,6 +8,21 @@ Les modules sont décrits dans [`docs/MODULES.md`](docs/MODULES.md).
 Règle commune à toutes les étapes : les réglages sont choisis sur des données d'entraînement ou de développement,
 et le test public n'est lancé qu'une fois, à la fin. Rien n'est préentraîné et aucun autre modèle n'est utilisé.
 
+## Étape 17 : Genesis fabrique ses propres outils (28 décembre 2026)
+
+Branche `eval/17-tools`.
+
+- **Quoi.** `genesis/grid_tools.py` et `genesis/data/grid_tools.json`, module `grids` 1.4.0 : après avoir résolu
+  des tâches, Genesis découpe ses programmes gagnants en enchaînements d'étapes et en fait des outils (12 pour
+  l'instant, comme `crop∘dedupe`). Sur une tâche nouvelle, il essaie chaque outil seul, suivi ou précédé d'un pas.
+- **Pourquoi.** Atteindre des programmes de trois étapes sans chercher toutes les combinaisons, ce qui collait
+  trop aux exemples à l'étape 16.
+- **S'en servir.** `python -m genesis tools list` affiche les outils ; `python -m genesis tools learn` les refait
+  à partir des tâches d'entraînement ARC et les garde dans `~/.genesis/grid_tools.json`. `grids.solve(task,
+  tools=[...])` accepte une autre boîte.
+- **Mesures.** Mesure croisée sur l'entraînement (outils appris sur une moitié, essayés sur l'autre) : +3 tâches,
+  aucune réponse fausse de plus. ARC-AGI-1 évaluation : **43/400, inchangé**. 362 tests passent.
+
 ## Étape 16 : règles lues par rôles (28 décembre 2026)
 
 Branche `eval/16-compose`.
