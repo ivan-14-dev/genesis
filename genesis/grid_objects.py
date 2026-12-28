@@ -157,7 +157,7 @@ def candidates(task: dict) -> list:
                         out.append((f"copy:{colour}:{di},{dj}", 1,
                                     lambda g, c=colour, a=di, b=dj: copy_colour(g, c, a, b)))
     return out + line_candidates(task) + move_candidates(task) + block_candidates(task) + small_candidates(task) \
-        + symmetry_candidates(task)
+        + symmetry_candidates(task) + property_candidates(task)
 
 
 # ------------------------------------------------------------------ lines and patterns
@@ -731,3 +731,142 @@ def symmetry_candidates(task: dict) -> list:
             out.append((f"symmetric_objects:{mode}", 1, lambda g, m=mode: symmetric_objects(g, m)))
     return out
 
+
+# ------------------------------------------------------------------ stamps and objects recoloured by a property
+OPERATIONS.update({
+    "stamps": "every cell of a colour paints a fixed pattern of cells around it (learned per colour, radius 2)",
+    "recolour by property": "objects take one colour when a property holds (a size, the largest, the smallest, "
+                            "touching the border, symmetric) and another when it does not",
+})
+
+
+def fit_stamps(pairs: list, radius: int = 2) -> Optional[dict]:
+    """colour -> {(di, dj): colour painted}, the same in every example; None if the examples disagree."""
+    if any(shape(p["input"]) != shape(p["output"]) for p in pairs):
+        return None
+    votes: dict = {}
+    for p in pairs:
+        a, b = p["input"], p["output"]
+        bg = background(a)
+        h, w = shape(a)
+        for i in range(h):
+            for j in range(w):
+                c = a[i][j]
+                if c == bg:
+                    continue
+                for di in range(-radius, radius + 1):
+                    for dj in range(-radius, radius + 1):
+                        x, y = i + di, j + dj
+                        if (di or dj) and 0 <= x < h and 0 <= y < w and a[x][y] == bg:
+                            votes.setdefault((c, di, dj), []).append(b[x][y])
+    # a colour seen only once teaches nothing about what it paints: it may sit next to another colour's stamp
+    instances = Counter(c for p in pairs for row in p["input"] for c in row)
+    bg_seen = {background(p["input"]) for p in pairs}
+    plan: dict = {}
+    for (c, di, dj), seen in votes.items():
+        # the same colour every time, painted, and seen twice at least: once may be another stamp's cell
+        if len(set(seen)) == 1 and seen[0] not in bg_seen and len(seen) >= 2 and instances[c] >= 2:
+            plan.setdefault(c, {})[(di, dj)] = seen[0]
+    return plan or None
+
+
+def stamp(g: Grid, plan: dict) -> Optional[Grid]:
+    bg = background(g)
+    h, w = shape(g)
+    out = [row[:] for row in g]
+    for i in range(h):
+        for j in range(w):
+            for (di, dj), c in plan.get(g[i][j], {}).items():
+                x, y = i + di, j + dj
+                if 0 <= x < h and 0 <= y < w and g[x][y] == bg:
+                    if out[x][y] not in (bg, c):
+                        return None  # two stamps disagree on a cell
+                    out[x][y] = c
+    return out
+
+
+def _object_props(g: Grid, comps: list) -> list:
+    """For every object, a dict of yes/no properties and its size."""
+    h, w = shape(g)
+    sizes = [len(c) for c in comps]
+    props = []
+    for comp, n in zip(comps, sizes):
+        i0, i1 = min(i for i, _ in comp), max(i for i, _ in comp)
+        j0, j1 = min(j for _, j in comp), max(j for _, j in comp)
+        cells = set(comp)
+        props.append({
+            "largest": n == max(sizes) and sizes.count(n) == 1,
+            "smallest": n == min(sizes) and sizes.count(n) == 1,
+            "border": any(i in (0, h - 1) or j in (0, w - 1) for i, j in comp),
+            "symmetric": all((i, j0 + j1 - j) in cells for i, j in comp),
+            "rectangle": n == (i1 - i0 + 1) * (j1 - j0 + 1),
+            "size": n,
+        })
+    return props
+
+
+def _predicates(task: dict) -> list:
+    names = ["largest", "smallest", "border", "symmetric", "rectangle"]
+    sizes = sorted({len(c) for p in task["train"] for c in objects(p["input"], background(p["input"]), False, True)})
+    return [(n, lambda pr, n=n: pr[n]) for n in names] + \
+        [(f"size={k}", lambda pr, k=k: pr["size"] == k) for k in sizes[:12]]
+
+
+def fit_recolour_by(pairs: list, predicate) -> Optional[tuple]:
+    """(colour if true, colour if false) that recolours every object of the examples, or None."""
+    yes = no = None
+    any_change = False
+    for p in pairs:
+        a, b = p["input"], p["output"]
+        if shape(a) != shape(b):
+            return None
+        bg = background(a)
+        comps = objects(a, bg, False, True)
+        for comp, pr in zip(comps, _object_props(a, comps)):
+            got = {b[i][j] for i, j in comp}
+            if len(got) != 1:
+                return None
+            c = next(iter(got))
+            any_change |= c != a[comp[0][0]][comp[0][1]]
+            if predicate(pr):
+                if yes not in (None, c):
+                    return None
+                yes = c
+            else:
+                if no not in (None, c):
+                    return None
+                no = c
+        for i, row in enumerate(a):
+            for j, v in enumerate(row):
+                if v == bg and b[i][j] != bg:
+                    return None
+    if yes is None or no is None or yes == no or not any_change:
+        return None
+    return yes, no
+
+
+def recolour_by(g: Grid, predicate, yes: int, no: int) -> Grid:
+    bg = background(g)
+    out = [row[:] for row in g]
+    comps = objects(g, bg, False, True)
+    for comp, pr in zip(comps, _object_props(g, comps)):
+        for i, j in comp:
+            out[i][j] = yes if predicate(pr) else no
+    return out
+
+
+def property_candidates(task: dict) -> list:
+    train = task["train"]
+    if not all(shape(p["input"]) == shape(p["output"]) for p in train):
+        return []
+    out = []
+    plan = fit_stamps(train)
+    if plan:
+        label = ";".join(f"{c}:{len(v)}" for c, v in sorted(plan.items()))
+        out.append((f"stamps:{label}", 1, lambda g, pl=plan: stamp(g, pl)))
+    for name, pred in _predicates(task):
+        fit = fit_recolour_by(train, pred)
+        if fit:
+            out.append((f"recolour_by:{name}:{fit[0]}/{fit[1]}", 1,
+                        lambda g, pr=pred, f=fit: recolour_by(g, pr, f[0], f[1])))
+    return out

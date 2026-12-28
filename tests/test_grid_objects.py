@@ -60,3 +60,33 @@ def test_a_hidden_patch_is_repaired_from_the_mirror_cells():
 def test_an_object_is_completed_into_a_symmetric_shape():
     g = _grid(4, 5, {(1, 1): 3, (1, 2): 3, (2, 1): 3})
     assert grid_objects.symmetric_objects(g, "h") == _grid(4, 5, {(1, 1): 3, (1, 2): 3, (2, 1): 3, (2, 2): 3})
+
+
+def test_a_stamp_is_learned_per_colour():
+    # every 2 paints 4 on its four diagonals; 5 paints nothing
+    def make(points):
+        g = _grid(7, 7, points)
+        out = [row[:] for row in g]
+        for (i, j), c in points.items():
+            if c == 2:
+                for a, b in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
+                    if 0 <= i + a < 7 and 0 <= j + b < 7 and g[i + a][j + b] == 0:
+                        out[i + a][j + b] = 4
+        return {"input": g, "output": out}
+    train = [make({(1, 1): 2, (5, 5): 5}), make({(4, 2): 2, (1, 5): 2, (6, 0): 5})]
+    plan = grid_objects.fit_stamps(train)
+    assert plan == {2: {(-1, -1): 4, (-1, 1): 4, (1, -1): 4, (1, 1): 4}}
+    test = make({(3, 3): 2, (0, 6): 5})
+    assert grid_objects.stamp(test["input"], plan) == test["output"]
+
+
+def test_objects_are_recoloured_by_a_property():
+    # the largest object becomes 1, the others 2
+    def make(objs):
+        g = _grid(8, 8, {cell: 5 for o in objs for cell in o})
+        big = max(objs, key=len)
+        out = _grid(8, 8, {cell: (1 if o is big else 2) for o in objs for cell in o})
+        return {"input": g, "output": out}
+    train = [make([[(0, 0), (0, 1), (0, 2)], [(4, 4)]]), make([[(2, 2)], [(6, 1), (6, 2), (7, 1), (7, 2)]])]
+    largest = dict(grid_objects._predicates({"train": train}))["largest"]
+    assert grid_objects.fit_recolour_by(train, largest) == (1, 2)
