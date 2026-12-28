@@ -8,6 +8,19 @@ Les modules sont décrits dans [`docs/MODULES.md`](docs/MODULES.md).
 Règle commune à toutes les étapes : les réglages sont choisis sur des données d'entraînement ou de développement,
 et le test public n'est lancé qu'une fois, à la fin. Rien n'est préentraîné et aucun autre modèle n'est utilisé.
 
+## Étape 23 : ce que devient chaque objet (28 décembre 2026)
+
+Branche `eval/23-per-object`.
+
+- **Quoi.** Module `grids` 1.9.0 : chaque objet reste, disparaît, se retourne, tourne, remplit sa boîte ou change de
+  couleur, selon une table apprise sur une de ses propriétés (couleur, taille, forme, le plus grand, le plus petit).
+- **Pourquoi.** Beaucoup de tâches traitent les objets un par un selon ce qu'ils sont.
+- **S'en servir.** Automatique ; étiquette `per_object:<propriété>:…`.
+- **Mesures.** ARC-AGI-1 évaluation : **56/400, inchangé**. Entraînement : 131 → 134/400, une réponse fausse de
+  moins. 372 tests passent.
+- **Étape 22, écartée.** Symétries complètes des objets et tampons sans couleur nommée : aucun gain sur
+  l'entraînement, retirés.
+
 ## Étape 21 : boîtes d'objets et blocs les plus remplis (28 décembre 2026)
 
 Branche `eval/21-boxes`.

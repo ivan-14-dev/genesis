@@ -695,3 +695,31 @@ règle locale regarde si la ligne ou la colonne d'une case est d'une seule coule
 regardant des tâches d'entraînement précises, et elles ne reviennent pas dans l'évaluation. C'est le signe que
 l'ajout d'opérations une par une commence à moins rapporter. Le code est gardé parce qu'il n'ajoute aucune réponse
 fausse.
+
+## Étape 22 : symétries complètes et tampons sans couleur nommée (28 décembre 2026) — essayée, rien gardé
+
+Compléter chaque objet par toutes les symétries de son carré, et des tampons appris sans nommer les couleurs
+(« la case voisine prend la couleur de la case »), n'ont ouvert aucune tâche d'entraînement. Ils ont été retirés
+sans mesurer l'évaluation : garder ce qui n'aide pas l'entraînement reviendrait à choisir en regardant
+l'évaluation.
+
+## Étape 23 : ce que devient chaque objet (28 décembre 2026)
+
+Branche `eval/23-per-object`, posée sur `eval/21-boxes`. Code : `genesis/grid_objects.py` (module `grids` 1.9.0).
+Rapport : [`eval-2026-12-28-grid-per-object.json`](../results/eval-2026-12-28-grid-per-object.json).
+
+**Ce qui a changé.** Chaque objet de l'entrée change dans sa propre boîte : il reste, disparaît, se retourne,
+tourne d'un demi-tour, se transpose, remplit sa boîte ou change de couleur. Le changement est choisi d'après une
+propriété de l'objet (sa couleur, sa taille, sa forme, être le plus grand ou le plus petit, ou rien), par une table
+apprise sur les exemples ; un objet dont la propriété n'a jamais été vue fait abandonner.
+
+| ARC-AGI-1, tâches résolues (3 essais) | Étape 21 | Étape 23 |
+|---|---:|---:|
+| 400 tâches d'évaluation publique | 56 | **56** (inchangé) |
+| Tâches où Genesis répond | 58, dont 56 justes | 58, dont 56 justes |
+| 400 tâches d'entraînement | 131 | 134, avec une réponse fausse de moins |
+
+**Lecture honnête.** Deux étapes d'affilée n'ont rien ajouté sur l'évaluation, alors qu'elles aident
+l'entraînement. Les tâches d'évaluation demandent le plus souvent plusieurs idées à la fois : un seul pas, même plus
+riche, ne suffit plus. La prochaine marche est une recherche plus profonde, de trois ou quatre pas, assez rapide
+pour rester sous la limite de temps, ce qui demande de passer cette recherche en C.
