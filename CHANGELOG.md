@@ -8,6 +8,34 @@ Les modules sont décrits dans [`docs/MODULES.md`](docs/MODULES.md).
 Règle commune à toutes les étapes : les réglages sont choisis sur des données d'entraînement ou de développement,
 et le test public n'est lancé qu'une fois, à la fin. Rien n'est préentraîné et aucun autre modèle n'est utilisé.
 
+## Étape 17 : Genesis fabrique ses propres outils (28 décembre 2026)
+
+Branche `eval/17-tools`.
+
+- **Quoi.** `genesis/grid_tools.py` et `genesis/data/grid_tools.json`, module `grids` 1.4.0 : après avoir résolu
+  des tâches, Genesis découpe ses programmes gagnants en enchaînements d'étapes et en fait des outils (12 pour
+  l'instant, comme `crop∘dedupe`). Sur une tâche nouvelle, il essaie chaque outil seul, suivi ou précédé d'un pas.
+- **Pourquoi.** Atteindre des programmes de trois étapes sans chercher toutes les combinaisons, ce qui collait
+  trop aux exemples à l'étape 16.
+- **S'en servir.** `python -m genesis tools list` affiche les outils ; `python -m genesis tools learn` les refait
+  à partir des tâches d'entraînement ARC et les garde dans `~/.genesis/grid_tools.json`. `grids.solve(task,
+  tools=[...])` accepte une autre boîte.
+- **Mesures.** Mesure croisée sur l'entraînement (outils appris sur une moitié, essayés sur l'autre) : +3 tâches,
+  aucune réponse fausse de plus. ARC-AGI-1 évaluation : **43/400, inchangé**. 362 tests passent.
+
+## Étape 16 : règles lues par rôles (28 décembre 2026)
+
+Branche `eval/16-compose`.
+
+- **Quoi.** Dans `genesis/grid_rules.py`, module `grids` 1.3.0 : les vues faites de couleurs s'apprennent aussi
+  par rôles (sa couleur, le fond, la première autre couleur…), avec une sortie dite par rôle (« garde sa couleur »,
+  « prend la couleur de tel voisin ») ; nouvelle vue « couleur différente la plus proche ».
+- **Pourquoi.** Une règle apprise sur des couleurs précises ne servait plus quand le test en montrait d'autres.
+- **S'en servir.** Automatique dans `grids.solve` ; la réponse porte l'étiquette `rule:<vue> by roles`.
+- **Mesures.** ARC-AGI-1 évaluation : 36 → **43/400**, 43 justes sur 45 réponses. Entraînement : 99 → 103/400.
+  359 tests passent.
+- **Écarté.** Enchaîner deux opérations : 1 juste sur 9 enchaînements trouvés à l'entraînement, retiré.
+
 ## Étape 15 : objets, lignes, motifs et blocs sur les grilles (27 décembre 2026)
 
 Branche `eval/15-objects`.

@@ -520,3 +520,73 @@ seule fois, à la fin.
 reste prudent : 3 réponses fausses sur 39. C'est encore loin des meilleurs systèmes sur ARC-AGI-1. Les tâches
 ratées demandent surtout de combiner plusieurs de ces opérations, ou des notions qui manquent encore (compter puis
 dessiner, symétrie d'un objet par rapport à un autre, objets qui se réparent).
+
+## Étape 16 : des règles lues par rôles, sans nommer les couleurs (28 décembre 2026)
+
+Branche `eval/16-compose`, posée sur `main` après la PR #34. Code : `genesis/grid_rules.py` (module `grids`
+1.3.0). Rapport : [`eval-2026-12-28-grid-roles.json`](../results/eval-2026-12-28-grid-roles.json).
+
+**Premier essai, écarté : enchaîner deux opérations.** Quand aucun programme d'un pas n'explique les exemples,
+Genesis essayait un premier pas qui donne la bonne taille, puis un second pas ajusté sur ce que le premier
+produit. Sur les 301 tâches d'entraînement ratées : aucun enchaînement trouvé avec 24 premiers pas ; avec 400,
+9 enchaînements trouvés mais 1 seul juste, pour 4,5 s de plus par tâche. Deux pas collent trop facilement à
+quelques exemples. Le code a été retiré.
+
+**Ce qui est gardé : lire une règle par rôles.** Une règle locale apprise à l'étape 11 parle de couleurs précises
+(« une case 3 à côté d'un 1 devient 1 »). Elle ne sert à rien quand la grille de test montre d'autres couleurs.
+Pour les vues qui ne contiennent que des couleurs (voisins, rayons, couleur la plus proche…), Genesis apprend
+maintenant aussi la même règle **par rôles** : la couleur de la case, le fond, le bord, la première autre couleur,
+la deuxième… La sortie est dite de la même façon : « garde sa couleur », « devient le fond », « prend la couleur
+de tel voisin ». Une règle apprise sur du rouge et du bleu vaut alors pour du vert et du jaune. Le fond doit être
+de la même couleur dans tous les exemples et dans le test, car c'est par rapport à lui que les rôles se lisent.
+Une vue nouvelle aide ces règles : la couleur différente la plus proche de chaque case.
+
+| ARC-AGI-1, tâches résolues (3 essais) | Étape 15 | Étape 16 |
+|---|---:|---:|
+| 400 tâches d'évaluation publique | 36 | **43 (10,8 %)** |
+| Tâches où Genesis répond | 39, dont 36 justes | 45, dont **43 justes** |
+| 400 tâches d'entraînement | 99 | 103 |
+
+**Méthode.** Réglé sur l'entraînement : 99, puis 104 avec les rôles, puis 103 en exigeant le même fond partout
+(une tâche perdue, mais une règle plus sûre). Une vue « l'objet touche le bord » n'a rien apporté et a été retirée.
+L'évaluation a été lancée une fois, à la fin.
+
+**Lecture honnête.** Le gain est plus grand sur l'évaluation (+7) que sur l'entraînement (+4) : les tâches
+d'évaluation changent plus souvent de couleurs entre exemples et test, et c'est exactement ce que les rôles
+traitent. Genesis reste prudent, avec 2 réponses fausses sur 45.
+
+## Étape 17 : Genesis fabrique ses propres outils (28 décembre 2026)
+
+Branche `eval/17-tools`, posée sur `eval/16-compose`. Code : `genesis/grid_tools.py`, outils livrés dans
+`genesis/data/grid_tools.json` (module `grids` 1.4.0). Rapport :
+[`eval-2026-12-28-grid-tools.json`](../results/eval-2026-12-28-grid-tools.json).
+
+**Ce qui a changé.** Genesis se fabrique des outils à partir de ses propres solutions, sur l'idée de DreamCoder
+(une bibliothèque qui grandit avec les tâches résolues), en restant petit et exact :
+
+1. **Éveil.** Il résout les tâches d'entraînement, dont les réponses sont connues, avec les outils qu'il a déjà.
+2. **Sommeil.** Il découpe chaque programme qui a résolu une tâche en ses étapes. Chaque enchaînement de deux
+   étapes ou plus devient un outil nommé, par exemple `crop∘dedupe` (enlever les lignes répétées, puis recadrer).
+   Un outil déjà utilisé dans une solution compte pour ses étapes, donc les outils peuvent s'allonger d'un tour à
+   l'autre.
+3. **Usage.** Sur une tâche nouvelle, quand rien ne colle en un pas, Genesis essaie chaque outil seul, puis suivi
+   ou précédé d'un pas ordinaire, ajusté sur les exemples comme d'habitude. Un programme de trois étapes devient
+   ainsi accessible sans chercher toutes les combinaisons de trois, ce qui avait trop collé aux exemples à
+   l'étape 16.
+
+`python -m genesis tools learn` refait la boîte à partir des tâches d'entraînement (deux tours par défaut) et
+l'enregistre dans `~/.genesis/grid_tools.json` ; `python -m genesis tools list` l'affiche. Sans fichier
+personnel, Genesis utilise celle livrée avec le code : 12 outils appris en deux tours (103, puis 106 tâches
+d'entraînement résolues, chiffre mesuré sur les tâches qui ont servi à fabriquer les outils, donc trop optimiste).
+
+| ARC-AGI-1 | Étape 16 | Étape 17 |
+|---|---:|---:|
+| Mesure croisée : outils appris sur 200 tâches d'entraînement, essayés sur les 200 autres | 46 et 57 | **47 et 59** (+3, aucune réponse fausse de plus) |
+| 400 tâches d'évaluation publique | 43 | **43** (inchangé) |
+| Tâches où Genesis répond | 45, dont 43 justes | 45, dont 43 justes |
+
+**Lecture honnête.** Les outils aident sur des tâches qui ressemblent à celles d'où ils viennent : trois tâches de
+plus en mesure croisée, sans aucune réponse fausse. Ils n'aident pas encore sur l'évaluation, dont les tâches sont
+plus variées : aucun des 12 outils n'y ouvre une tâche nouvelle. Le mécanisme reste, parce qu'il ne coûte rien en
+justesse et que la boîte grandit chaque fois que Genesis résout de nouvelles tâches d'entraînement. Il ne grandit
+pas pendant l'usage normal (chat, API), où la bonne réponse n'est pas connue.

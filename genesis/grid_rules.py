@@ -74,6 +74,37 @@ class _Context:
         c = self.g[i][j]
         return tuple(self.kind(v, c) for v in self.n8(i, j))
 
+    def _dist(self):
+        """Distance (in 4-steps over any cell) from every cell to the nearest cell of each non-background colour."""
+        if not hasattr(self, "_d"):
+            from collections import deque
+            self._d = {}
+            for colour in {c for row in self.g for c in row} - {self.bg}:
+                d = [[None] * self.w for _ in range(self.h)]
+                q = deque()
+                for a in range(self.h):
+                    for b in range(self.w):
+                        if self.g[a][b] == colour:
+                            d[a][b] = 0
+                            q.append((a, b))
+                while q:
+                    a, b = q.popleft()
+                    for da, db in DIRS4:
+                        x, y = a + da, b + db
+                        if 0 <= x < self.h and 0 <= y < self.w and d[x][y] is None:
+                            d[x][y] = d[a][b] + 1
+                            q.append((x, y))
+                self._d[colour] = d
+        return self._d
+
+    def nearest_other(self, i, j):
+        """The one other colour nearest to the cell (None when two are equally near)."""
+        c = self.g[i][j]
+        best = sorted((d[i][j], colour) for colour, d in self._dist().items() if colour != c and d[i][j] is not None)
+        if not best or (len(best) > 1 and best[0][0] == best[1][0]):
+            return None
+        return best[0][1]
+
     def between(self, i, j):
         """Whether the cell lies between two equal colours along its row, its column, or a diagonal."""
         r = self.rays8(i, j)
@@ -98,6 +129,7 @@ VIEWS: tuple = (
     ("colour+between two equal colours", lambda x, i, j: (x.g[i][j],) + x.between(i, j)),
     ("colour+count of coloured neighbours",
      lambda x, i, j: (x.g[i][j], sum(v not in (OUT, x.bg) for v in x.n8(i, j)))),
+    ("colour+nearest other colour", lambda x, i, j: (x.g[i][j], x.nearest_other(i, j))),
 )
 
 
@@ -132,6 +164,73 @@ def apply(table: dict, view: Callable, g: Grid) -> Optional[Grid]:
     return rows
 
 
+# Views whose key holds only colours (or None): they can also be read without naming the colours.
+COLOUR_VIEWS = ("colour+4 neighbours", "colour+rays in 4 directions", "colour+8 neighbours",
+                "colour+rays in 8 directions", "colour+4 neighbours+rays in 4 directions",
+                "colour+between two equal colours", "colour+nearest other colour")
+
+
+def _roles(x: "_Context", key: tuple) -> tuple:
+    """The key with colours replaced by roles: the cell's own colour, the background, outside, or the first,
+    second... other colour met. So a rule learned on red and blue also holds for green and yellow."""
+    c = key[0]
+    others: list = []
+    out = ["bg" if c == x.bg else "fg"]
+    for v in key[1:]:
+        if v is None or v == OUT:
+            out.append(v)
+        elif v == x.bg:
+            out.append("bg")
+        elif v == c:
+            out.append("self")
+        else:
+            if v not in others:
+                others.append(v)
+            out.append(f"other{others.index(v)}")
+    return tuple(out)
+
+
+def _role_value(x: "_Context", key: tuple, colour: int):
+    """The output colour said by role when it can be: keep, background, or the colour of a key's component."""
+    if colour == key[0]:
+        return "keep"
+    if colour == x.bg:
+        return "bg"
+    for k, v in enumerate(key[1:], start=1):
+        if v == colour:
+            return ("component", k)
+    return ("colour", colour)
+
+
+def learn_roles(task: dict, view: Callable) -> Optional[dict]:
+    table: dict = {}
+    for p in task["train"]:
+        x, out = _Context(p["input"]), p["output"]
+        for i in range(x.h):
+            for j in range(x.w):
+                key = view(x, i, j)
+                if table.setdefault(_roles(x, key), _role_value(x, key, out[i][j])) != _role_value(x, key, out[i][j]):
+                    return None
+    if all(v == "keep" for v in table.values()):
+        return None
+    return table
+
+
+def apply_roles(table: dict, view: Callable, g: Grid) -> Optional[Grid]:
+    x = _Context(g)
+    rows = []
+    for i in range(x.h):
+        row = []
+        for j in range(x.w):
+            key = view(x, i, j)
+            v = table.get(_roles(x, key))
+            if v is None:
+                return None
+            row.append(key[0] if v == "keep" else x.bg if v == "bg" else key[v[1]] if v[0] == "component" else v[1])
+        rows.append(row)
+    return rows
+
+
 def solve(task: dict, max_answers: int = 3) -> list:
     """``[(view name, [grid per test input])]`` for the views whose table explains every example, changes
     something, and covers every test cell; simplest views first."""
@@ -151,6 +250,20 @@ def _solve_same_shape(task: dict, max_answers: int) -> list:
         outs = [apply(table, view, case["input"]) for case in task["test"]]
         if all(o is not None for o in outs):
             found.append((name, outs))
+        if len(found) >= max_answers:
+            return found
+    # The same views read by roles, for tasks whose test shows colours the examples never used together. The
+    # background must stay the same colour everywhere: it is what the roles are read against.
+    backgrounds = {background(p["input"]) for p in task["train"]} | {background(c["input"]) for c in task["test"]}
+    for name, view in VIEWS:
+        if name not in COLOUR_VIEWS or len(backgrounds) != 1:
+            continue
+        table = learn_roles(task, view)
+        if table is None:
+            continue
+        outs = [apply_roles(table, view, case["input"]) for case in task["test"]]
+        if all(o is not None for o in outs) and all(o not in [f[1][k] for f in found] for k, o in enumerate(outs)):
+            found.append((f"{name} by roles", outs))
         if len(found) >= max_answers:
             return found
     # Back-off, as a language model does: where a view has never seen what a test cell shows, the simplest other

@@ -146,6 +146,8 @@ def main(argv=None) -> int:
     ch.add_argument("--admin-pub", help="expected admin public key (file or hex); refuse to start otherwise")
     from .bench.run import add_parser as add_eval_parser
     add_eval_parser(sub)
+    from .grid_tools import add_parser as add_tools_parser
+    add_tools_parser(sub)
     hw = sub.add_parser("hardware", help="what this machine offers and what GENESIS will use (cores, SIMD, GPU)")
     hw.add_argument("--json", action="store_true")
     fam = sub.add_parser("family", help="GENESIS modules, their versions and latest public scores")
@@ -158,6 +160,9 @@ def main(argv=None) -> int:
     if args.cmd == "eval":
         from .bench.run import main as run_eval
         return run_eval(args)
+    if args.cmd == "tools":
+        from .grid_tools import main as run_tools
+        return run_tools(args)
     if args.cmd == "hardware":
         from . import hardware
         rep = hardware.apply()
