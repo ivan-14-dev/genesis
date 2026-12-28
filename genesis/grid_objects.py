@@ -156,7 +156,8 @@ def candidates(task: dict) -> list:
                     if di or dj:
                         out.append((f"copy:{colour}:{di},{dj}", 1,
                                     lambda g, c=colour, a=di, b=dj: copy_colour(g, c, a, b)))
-    return out + line_candidates(task) + move_candidates(task) + block_candidates(task) + small_candidates(task)
+    return out + line_candidates(task) + move_candidates(task) + block_candidates(task) + small_candidates(task) \
+        + symmetry_candidates(task)
 
 
 # ------------------------------------------------------------------ lines and patterns
@@ -606,3 +607,127 @@ def small_candidates(task: dict) -> list:
                         lambda g, t=table, f=feature: (lambda k: [list(r) for r in t[k]] if k in t else None)
                         (FEATURES[f](g))))
     return out
+
+
+# ------------------------------------------------------------------ symmetry: repair a grid, complete an object
+OPERATIONS.update({
+    "repair symmetry": "cells of a hiding colour are filled from their mirror cells, about axes found in the grid "
+                       "(not always its centre): left-right, top-bottom, both, or the diagonal",
+    "symmetric objects": "every object is completed into a shape symmetric inside its own box",
+})
+
+
+def _mirror_maps(h: int, w: int) -> list:
+    """(name, cell -> mirror cell or None) for mirror axes at every position: rows, columns and the diagonal."""
+    maps = []
+    for s in range(h - 1, 2 * h - 2 + 1):  # row i mirrors to s - i ; s = h - 1 is the centre
+        for t in [s] + ([2 * (h - 1) - s] if s != h - 1 else []):
+            maps.append((f"rows@{t}", lambda i, j, t=t: (t - i, j) if 0 <= t - i < h else None))
+    for s in range(w - 1, 2 * w - 2 + 1):
+        for t in [s] + ([2 * (w - 1) - s] if s != w - 1 else []):
+            maps.append((f"cols@{t}", lambda i, j, t=t: (i, t - j) if 0 <= t - j < w else None))
+    if h == w:
+        maps.append(("diagonal", lambda i, j: (j, i)))
+        maps.append(("antidiagonal", lambda i, j: (h - 1 - j, w - 1 - i)))
+    return maps
+
+
+def repair_symmetry(g: Grid, hidden: int) -> Optional[Grid]:
+    """Fill every ``hidden`` cell from mirror cells, using every mirror that all visible cells agree with (at least
+    one mirror per axis family must hold over most of the grid). None if a hidden cell stays unknown."""
+    h, w = shape(g)
+    if not any(hidden in row for row in g):
+        return None
+    good = []
+    for name, m in _mirror_maps(h, w):
+        pairs = agree = 0
+        ok = True
+        for i in range(h):
+            for j in range(w):
+                p = m(i, j)
+                if p is None:
+                    continue
+                a, b = g[i][j], g[p[0]][p[1]]
+                if a == hidden or b == hidden:
+                    continue
+                pairs += 1
+                if a != b:
+                    ok = False
+                    break
+                agree += 1
+            if not ok:
+                break
+        if ok and pairs >= (h * w) // 2:  # the mirror must cover most of the grid, not a thin strip
+            good.append(m)
+    if not good:
+        return None
+    out = [row[:] for row in g]
+    changed = True
+    while changed:  # mirrors can be chained: a cell filled by one mirror can fill another cell
+        changed = False
+        for i in range(h):
+            for j in range(w):
+                if out[i][j] != hidden:
+                    continue
+                for m in good:
+                    p = m(i, j)
+                    if p is not None and out[p[0]][p[1]] != hidden:
+                        out[i][j] = out[p[0]][p[1]]
+                        changed = True
+                        break
+    if any(hidden in row for row in out):
+        return None
+    return out
+
+
+def extract_hidden(g: Grid, hidden: int) -> Optional[Grid]:
+    """What the hidden rectangle covers, once the symmetry is repaired."""
+    fixed = repair_symmetry(g, hidden)
+    if fixed is None:
+        return None
+    cells = [(i, j) for i, row in enumerate(g) for j, c in enumerate(row) if c == hidden]
+    i0, i1 = min(i for i, _ in cells), max(i for i, _ in cells)
+    j0, j1 = min(j for _, j in cells), max(j for _, j in cells)
+    if len(cells) != (i1 - i0 + 1) * (j1 - j0 + 1):
+        return None
+    return [row[j0:j1 + 1] for row in fixed[i0:i1 + 1]]
+
+
+def symmetric_objects(g: Grid, mode: str) -> Grid:
+    """Each object (8-connected, any colours) is mirrored inside its own box, over the background only."""
+    bg = background(g)
+    out = [row[:] for row in g]
+    for comp in objects(g, bg, True):
+        i0, i1 = min(i for i, _ in comp), max(i for i, _ in comp)
+        j0, j1 = min(j for _, j in comp), max(j for _, j in comp)
+        for i, j in comp:
+            images = []
+            if mode in ("h", "both"):
+                images.append((i, j0 + j1 - j))
+            if mode in ("v", "both"):
+                images.append((i0 + i1 - i, j))
+            if mode == "both":
+                images.append((i0 + i1 - i, j0 + j1 - j))
+            for x, y in images:
+                if out[x][y] == bg:
+                    out[x][y] = g[i][j]
+    return out
+
+
+def symmetry_candidates(task: dict) -> list:
+    train = task["train"]
+    out = []
+    # a hiding colour is in every input and in no output
+    in_every = set.intersection(*[{c for row in p["input"] for c in row} for p in train])
+    out_colours = {c for p in train for row in p["output"] for c in row}
+    same = all(shape(p["input"]) == shape(p["output"]) for p in train)
+    for c in sorted(in_every - out_colours):
+        if same:
+            out.append((f"repair_symmetry:{c}", 1, lambda g, c=c: repair_symmetry(g, c)))
+        else:
+            out.append((f"extract_hidden:{c}", 1, lambda g, c=c: extract_hidden(g, c)))
+    if same:
+        for mode in ("h", "v", "both"):
+            out.append((f"symmetric_objects:{mode}", 1, lambda g, m=mode: symmetric_objects(g, m)))
+    return out
+

@@ -48,9 +48,19 @@ def shape(g: Grid) -> tuple:
     return (len(g), len(g[0]) if g else 0)
 
 
+_BG_CACHE: dict = {}  # id(grid) -> (grid, background): the same grid is asked for its background many times
+
+
 def background(g: Grid) -> int:
+    hit = _BG_CACHE.get(id(g))
+    if hit is not None and hit[0] is g:
+        return hit[1]
     counts = Counter(c for row in g for c in row)
-    return 0 if counts.get(0, 0) * 3 >= sum(counts.values()) or not counts else counts.most_common(1)[0][0]
+    bg = 0 if counts.get(0, 0) * 3 >= sum(counts.values()) or not counts else counts.most_common(1)[0][0]
+    if len(_BG_CACHE) > 4096:
+        _BG_CACHE.clear()
+    _BG_CACHE[id(g)] = (g, bg)  # keeping the grid itself makes a reused id impossible while the entry lives
+    return bg
 
 
 def _rot(g: Grid) -> Grid:
@@ -378,6 +388,13 @@ def _with_tools(task: dict, tools: list) -> list:
     single = _candidates(task, compose=False)
     by_name = {n: f for n, _, f in single}
     found = []
+    firsts = []  # each first step's results on the examples, computed once for every tool
+    if tools:
+        for n1, _, f1 in single:
+            if n1 != "identity":
+                outs1 = [_apply(f1, p["input"]) for p in train]
+                if all(o is not None for o in outs1):
+                    firsts.append((n1, f1, outs1))
     for chain in tools:
         tool = grid_tools.build(chain, by_name)
         if tool is None:
@@ -396,13 +413,18 @@ def _with_tools(task: dict, tools: list) -> list:
                     g = (lambda x, t=tool, f2=f2: (lambda y: f2(y) if y is not None else None)(_apply(t, x)))
                     found.append((3 if fit[0] else 4, f"{n2}∘{label}" if fit[0] else f"recolor∘{n2}∘{label}", g,
                                   fit[1]))
-        for n1, _, f1 in single:
-            if n1 == "identity":
-                continue
+        for n1, f1, outs1 in firsts:
+            produced = [_apply(tool, o) for o in outs1]
+            pairs = list(zip(produced, [p["output"] for p in train]))
+            if all(a is not None and a == b for a, b in pairs):
+                exact, mapping = True, None
+            else:
+                mapping = _fit_recolor(pairs)
+                if not mapping or all(a == b for a, b in mapping.items()):
+                    continue
+                exact = False
             g = (lambda x, t=tool, f1=f1: (lambda y: t(y) if y is not None else None)(_apply(f1, x)))
-            fit = _fits(g, train)
-            if fit:
-                found.append((3 if fit[0] else 4, f"{label}∘{n1}" if fit[0] else f"recolor∘{label}∘{n1}", g, fit[1]))
+            found.append((3 if exact else 4, f"{label}∘{n1}" if exact else f"recolor∘{label}∘{n1}", g, mapping))
     return found
 
 

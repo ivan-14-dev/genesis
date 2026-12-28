@@ -44,3 +44,19 @@ def test_a_class_table_needs_a_class_seen_twice():
     assert grid_objects.fit_classify([one, two], "cells") is None  # each example its own class: nothing learned
     again = {"input": [[0, 0], [0, 1]], "output": [[5]]}
     assert grid_objects.fit_classify([one, two, again], "cells") == {1: ((5,),), 2: ((6,),)}
+
+
+def test_a_hidden_patch_is_repaired_from_the_mirror_cells():
+    # a grid symmetric left-right and top-bottom, with a 2 x 2 patch hidden under colour 9
+    full = [[1, 2, 3, 3, 2, 1], [4, 5, 6, 6, 5, 4], [7, 8, 1, 1, 8, 7],
+            [7, 8, 1, 1, 8, 7], [4, 5, 6, 6, 5, 4], [1, 2, 3, 3, 2, 1]]
+    hidden = [row[:] for row in full]
+    for i, j in ((0, 0), (0, 1), (1, 0), (1, 1)):
+        hidden[i][j] = 9
+    assert grid_objects.repair_symmetry(hidden, 9) == full
+    assert grid_objects.extract_hidden(hidden, 9) == [[1, 2], [4, 5]]
+
+
+def test_an_object_is_completed_into_a_symmetric_shape():
+    g = _grid(4, 5, {(1, 1): 3, (1, 2): 3, (2, 1): 3})
+    assert grid_objects.symmetric_objects(g, "h") == _grid(4, 5, {(1, 1): 3, (1, 2): 3, (2, 1): 3, (2, 2): 3})
