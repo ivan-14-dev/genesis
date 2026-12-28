@@ -90,3 +90,28 @@ def test_objects_are_recoloured_by_a_property():
     train = [make([[(0, 0), (0, 1), (0, 2)], [(4, 4)]]), make([[(2, 2)], [(6, 1), (6, 2), (7, 1), (7, 2)]])]
     largest = dict(grid_objects._predicates({"train": train}))["largest"]
     assert grid_objects.fit_recolour_by(train, largest) == (1, 2)
+
+
+def test_a_tiling_with_turns_is_fitted_block_by_block():
+    a = [[1, 2], [3, 4]]
+    b = [[5, 6], [7, 8]]
+
+    def make(g):
+        r90 = grids.SYMMETRIES["rot90"](g)
+        return {"input": g, "output": [x + y for x, y in zip(g, r90)]}
+    fit = grid_objects.fit_tile_turns([make(a), make(b)])
+    assert fit == (1, 2, [["identity", "rot90"]])
+    c = [[9, 1], [2, 3]]
+    assert grid_objects.tile_turns(c, fit[2]) == make(c)["output"]
+
+
+def test_a_repeating_grid_is_carried_on():
+    g = [[1, 2], [3, 3], [1, 2], [3, 3]]
+    assert grid_objects.carry_on(g, 6, 2) == g + [[1, 2], [3, 3]]
+    assert grid_objects.carry_on([[1, 2], [3, 4]], 4, 2) is None  # nothing repeats
+
+
+def test_parts_of_a_grid():
+    g = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+    assert grids.part_of(g, "top_left") == [[1, 2], [4, 5]]
+    assert grids.part_of(g, "bottom") == [[4, 5, 6], [7, 8, 9]]

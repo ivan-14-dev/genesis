@@ -157,7 +157,7 @@ def candidates(task: dict) -> list:
                         out.append((f"copy:{colour}:{di},{dj}", 1,
                                     lambda g, c=colour, a=di, b=dj: copy_colour(g, c, a, b)))
     return out + line_candidates(task) + move_candidates(task) + block_candidates(task) + small_candidates(task) \
-        + symmetry_candidates(task) + property_candidates(task)
+        + symmetry_candidates(task) + property_candidates(task) + tiling_candidates(task)
 
 
 # ------------------------------------------------------------------ lines and patterns
@@ -869,4 +869,90 @@ def property_candidates(task: dict) -> list:
         if fit:
             out.append((f"recolour_by:{name}:{fit[0]}/{fit[1]}", 1,
                         lambda g, pr=pred, f=fit: recolour_by(g, pr, f[0], f[1])))
+    return out
+
+
+# ------------------------------------------------------------------ tilings with turns, patterns carried on
+OPERATIONS.update({
+    "tile with turns": "the output is made of copies of the input, each block turned or mirrored its own way",
+    "carry on a pattern": "a grid that repeats is carried on to the size of the output",
+})
+
+
+def fit_tile_turns(pairs: list) -> Optional[tuple]:
+    """(k, l, [[symmetry name per block]]) the same in every example, or None."""
+    from .grids import SYMMETRIES
+    ratios = set()
+    for p in pairs:
+        (h, w), (H, W) = shape(p["input"]), shape(p["output"])
+        if H % h or W % w:
+            return None
+        ratios.add((H // h, W // w))
+    if len(ratios) != 1:
+        return None
+    (k, l), = ratios
+    if (k, l) == (1, 1) or k * l > 16:
+        return None
+    names = ["identity"] + list(SYMMETRIES)
+    funcs = {"identity": lambda g: g, **SYMMETRIES}
+    plan = []
+    for a in range(k):
+        row = []
+        for b in range(l):
+            ok = None
+            for n in names:
+                if all(_block(p["output"], a, b, shape(p["input"])) == funcs[n](p["input"]) for p in pairs):
+                    ok = n
+                    break
+            if ok is None:
+                return None
+            row.append(ok)
+        plan.append(row)
+    return k, l, plan
+
+
+def _block(g: Grid, a: int, b: int, size: tuple) -> Grid:
+    h, w = size
+    return [row[b * w:(b + 1) * w] for row in g[a * h:(a + 1) * h]]
+
+
+def tile_turns(g: Grid, plan: list) -> Optional[Grid]:
+    from .grids import SYMMETRIES
+    funcs = {"identity": lambda x: x, **SYMMETRIES}
+    blocks = [[funcs[n](g) for n in row] for row in plan]
+    h = len(blocks[0][0])
+    if any(len(bl) != h or len(bl[0]) != len(g[0]) for row in blocks for bl in row):
+        return None  # a turned block of a non-square grid does not fit
+    return [sum((bl[i] for bl in row), []) for row in blocks for i in range(h)]
+
+
+def carry_on(g: Grid, H: int, W: int) -> Optional[Grid]:
+    """The smallest period (rows, columns) that the whole grid repeats, carried on to H x W."""
+    h, w = shape(g)
+    p = next(p for p in range(1, h + 1) if all(g[i] == g[i % p] for i in range(h)))
+    q = next(q for q in range(1, w + 1) if all(row[j] == row[j % q] for row in g for j in range(w)))
+    if (p, q) == (h, w) and (H > h or W > w):
+        return None  # nothing repeats: there is no pattern to carry on
+    return [[g[i % p][j % q] for j in range(W)] for i in range(H)]
+
+
+def tiling_candidates(task: dict) -> list:
+    train = task["train"]
+    out = []
+    fit = fit_tile_turns(train)
+    if fit:
+        k, l, plan = fit
+        out.append((f"tile_turns:{k}x{l}:" + "/".join(",".join(r) for r in plan), 1,
+                    lambda g, pl=plan: tile_turns(g, pl)))
+    shapes = {shape(p["output"]) for p in train}
+    if len(shapes) == 1 and any(shape(p["input"]) != shape(p["output"]) for p in train):
+        (H, W), = shapes
+        out.append((f"carry_on:{H}x{W}", 1, lambda g, H=H, W=W: carry_on(g, H, W)))
+    ratios = {(shape(p["output"])[0] / shape(p["input"])[0], shape(p["output"])[1] / shape(p["input"])[1])
+              for p in train}
+    if len(ratios) == 1:
+        (rh, rw), = ratios
+        if rh >= 1 and rw >= 1 and (rh, rw) != (1, 1):
+            out.append((f"carry_on:x{rh:g},x{rw:g}", 1,
+                        lambda g, a=rh, b=rw: carry_on(g, round(len(g) * a), round(len(g[0]) * b))))
     return out
