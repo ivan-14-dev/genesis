@@ -1,0 +1,32 @@
+from genesis import grid_search, grids
+
+
+def _task(make, inputs, test):
+    return {"train": [make(g) for g in inputs], "test": [make(test)]}
+
+
+def test_the_kernel_finds_a_chain_of_three_steps():
+    def make(g):
+        return {"input": g, "output": grids.upscale(grids.SYMMETRIES["rot90"](grids.crop(g)), 2, 2)}
+    task = _task(make, [[[0, 0, 0, 0], [0, 1, 2, 0], [0, 3, 0, 0], [0, 0, 0, 0]],
+                        [[0, 0, 0, 0, 0], [0, 0, 4, 5, 0], [0, 0, 0, 6, 0], [0, 0, 0, 0, 0]]],
+                 [[7, 8, 0], [0, 9, 0], [0, 0, 0]])
+    if not grid_search.available():  # no C compiler here: the deep search is simply skipped
+        assert grid_search.search(task) == []
+        return
+    want = task["test"][0]["output"]
+    assert want in [a["grid"] for a in grids.solve(task)[0]]
+
+
+def test_every_kernel_operation_matches_its_python_twin():
+    if not grid_search.available():
+        return
+    g = [[0, 1, 1, 0, 2], [0, 1, 0, 0, 2], [3, 3, 0, 0, 0], [0, 0, 0, 4, 4]]
+    task = {"train": [{"input": g, "output": g}], "test": []}
+    for op, p in grid_search.operations(task):
+        name, f = grid_search._python_op(op, p)
+        want = f(g)
+        if want is None or want == g:  # a step that changes nothing leads back to the start, already seen
+            continue
+        found = grid_search.search({"train": [{"input": g, "output": want}], "test": []}, max_depth=1, max_out=8)
+        assert any(name in [n for n, _ in steps] or grid_search.chain(steps)(g) == want for steps in found), name

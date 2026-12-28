@@ -83,27 +83,37 @@ def genesis_solver() -> Optional[Callable]:
     return lambda task: [[a["grid"] for a in outs] for outs in grids.solve(task)]
 
 
-def run(data_dir: str, split: str = "evaluation") -> dict:
+def _row(t: dict) -> dict:
+    """One task, scored: Genesis's attempts (the answers never reach the solver) and the baselines."""
+    solver = genesis_solver()
+    tests = [(case["input"], case.get("output")) for case in t["test"]]
+
+    def solved(fn) -> bool:
+        # A task counts when every test input gets the exact grid.
+        return all(out is not None and fn(t, inp) == out for inp, out in tests)
+
+    if solver is None:
+        g = {"status": "unsupported", "solved": False}
+    else:
+        attempts = solver({"train": t["train"], "test": [{"input": inp} for inp, _ in tests]})
+        answered = all(attempts)
+        g = {"status": "answered" if answered else "abstained",
+             "solved": answered and all(out is not None and out in cand for cand, (_, out) in zip(attempts, tests))}
+    return {"id": t["id"], "tests": len(tests), "genesis": g,
+            "baselines": {name: solved(fn) for name, fn in BASELINES.items()}}
+
+
+def run(data_dir: str, split: str = "evaluation", workers: int = 1) -> dict:
+    """Every task of the split, ``workers`` at a time (each task is independent; the order of the report stays
+    the order of the tasks, so the report is the same whatever the number of workers)."""
     tasks = load(data_dir, split)
     solver = genesis_solver()
-    rows = []
-    for t in tasks:
-        tests = [(case["input"], case.get("output")) for case in t["test"]]
-
-        def solved(fn) -> bool:
-            # A task counts when every test input gets the exact grid.
-            return all(out is not None and fn(t, inp) == out for inp, out in tests)
-
-        if solver is None:
-            g = {"status": "unsupported", "solved": False}
-        else:
-            attempts = solver(t)
-            answered = all(attempts)
-            g = {"status": "answered" if answered else "abstained",
-                 "solved": answered and all(out is not None and out in cand
-                                            for cand, (_, out) in zip(attempts, tests))}
-        rows.append({"id": t["id"], "tests": len(tests), "genesis": g,
-                     "baselines": {name: solved(fn) for name, fn in BASELINES.items()}})
+    if workers > 1 and hasattr(os, "fork"):
+        import multiprocessing as mp
+        with mp.get_context("fork").Pool(workers) as pool:
+            rows = pool.map(_row, tasks, chunksize=1)
+    else:
+        rows = [_row(t) for t in tasks]
     n = len(rows)
 
     def rate(pred) -> dict:

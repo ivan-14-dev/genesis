@@ -9,7 +9,9 @@ def test_tools_are_cut_from_the_programs_that_solved_tasks():
     assert all(len(t) >= 2 for t in tools)
 
 
-def test_a_tool_makes_a_three_step_program_reachable():
+def test_a_tool_makes_a_three_step_program_reachable(monkeypatch):
+    from genesis import grid_search
+    monkeypatch.setattr(grid_search, "search", lambda task, **kw: [])  # the deep search in C would find it too
     # crop the drawing, then flip it, then scale it by two: three steps that no single search goes through
     def make(cells):
         g = [[0] * 7 for _ in range(7)]

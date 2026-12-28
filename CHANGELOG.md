@@ -8,6 +8,20 @@ Les modules sont décrits dans [`docs/MODULES.md`](docs/MODULES.md).
 Règle commune à toutes les étapes : les réglages sont choisis sur des données d'entraînement ou de développement,
 et le test public n'est lancé qu'une fois, à la fin. Rien n'est préentraîné et aucun autre modèle n'est utilisé.
 
+## Étape 24 : chaînes de quatre opérations cherchées en C (28 décembre 2026)
+
+Branche `eval/24-deep-search`.
+
+- **Quoi.** `genesis/_grid_search.c` et `genesis/grid_search.py`, module `grids` 2.0.0 : recherche en largeur de
+  chaînes de jusqu'à quatre opérations de grille, proposées en C et revérifiées en Python. Banc ARC réparti sur
+  plusieurs processus (`--workers`), réponses de test retirées avant le solveur.
+- **Pourquoi.** Les tâches ratées demandent souvent plusieurs opérations à la suite, trop lentes à chercher en
+  Python dans le temps permis.
+- **S'en servir.** Automatique dans `grids.solve` quand rien d'autre ne colle (étiquette `deep[…]`) ; sans
+  compilateur C, la recherche est sautée.
+- **Mesures.** ARC-AGI-1 évaluation : 56 → **58/400**, 58 justes sur 61 réponses. Entraînement : 134 → 135/400.
+  374 tests passent.
+
 ## Étape 23 : ce que devient chaque objet (28 décembre 2026)
 
 Branche `eval/23-per-object`.
