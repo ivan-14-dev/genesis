@@ -8,6 +8,19 @@ Les modules sont décrits dans [`docs/MODULES.md`](docs/MODULES.md).
 Règle commune à toutes les étapes : les réglages sont choisis sur des données d'entraînement ou de développement,
 et le test public n'est lancé qu'une fois, à la fin. Rien n'est préentraîné et aucun autre modèle n'est utilisé.
 
+## Étape 18 : réparer les symétries (28 décembre 2026)
+
+Branche `eval/18-symmetry`.
+
+- **Quoi.** Dans `genesis/grid_objects.py`, module `grids` 1.5.0 : réparer une grille symétrique dont un morceau est
+  caché (axes trouvés dans la grille, pas forcément au centre), rendre ce qui était caché, compléter chaque objet en
+  forme symétrique ; fond des grilles gardé en mémoire et essai des outils plus rapide.
+- **Pourquoi.** Les symétries reviennent souvent dans ARC et aucune opération ne savait réparer un motif caché.
+- **S'en servir.** Automatique dans `grids.solve` ; la réponse porte l'étiquette `repair_symmetry:<couleur>`,
+  `extract_hidden:<couleur>` ou `symmetric_objects:<sens>`.
+- **Mesures.** ARC-AGI-1 évaluation : 43 → **50/400**, 50 justes sur 51 réponses. Entraînement : 103 → 111/400.
+  364 tests passent.
+
 ## Étape 17 : Genesis fabrique ses propres outils (28 décembre 2026)
 
 Branche `eval/17-tools`.

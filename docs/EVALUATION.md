@@ -590,3 +590,33 @@ plus en mesure croisée, sans aucune réponse fausse. Ils n'aident pas encore su
 plus variées : aucun des 12 outils n'y ouvre une tâche nouvelle. Le mécanisme reste, parce qu'il ne coûte rien en
 justesse et que la boîte grandit chaque fois que Genesis résout de nouvelles tâches d'entraînement. Il ne grandit
 pas pendant l'usage normal (chat, API), où la bonne réponse n'est pas connue.
+
+## Étape 18 : réparer les symétries (28 décembre 2026)
+
+Branche `eval/18-symmetry`, posée sur `main` après la PR #35. Code : `genesis/grid_objects.py` (module `grids`
+1.5.0). Rapport : [`eval-2026-12-28-grid-symmetry.json`](../results/eval-2026-12-28-grid-symmetry.json).
+
+**Ce qui a changé.**
+
+- **Réparer une grille symétrique.** Beaucoup de tâches montrent un motif symétrique dont un morceau est caché
+  sous une couleur. Genesis cherche les miroirs que toutes les cases visibles respectent : gauche-droite,
+  haut-bas, les deux diagonales, avec un axe qui n'est pas forcément au centre de la grille. Un miroir doit couvrir
+  au moins la moitié de la grille. Les cases cachées sont remplies depuis leurs cases miroirs, en enchaînant les
+  miroirs si besoin. Quand la sortie est plus petite, Genesis rend ce qui était caché sous le rectangle.
+- **Compléter un objet symétrique.** Chaque objet est complété en forme symétrique dans sa propre boîte
+  (gauche-droite, haut-bas ou les deux), sur le fond seulement.
+- **Plus rapide.** Le fond d'une grille est gardé en mémoire au lieu d'être recompté, et l'essai des outils de
+  l'étape 17 calcule une seule fois le premier pas de chaque programme. Mêmes réponses, 343 s au lieu de 464 s pour
+  les 400 tâches d'entraînement sur une machine de 4 cœurs.
+
+| ARC-AGI-1, tâches résolues (3 essais) | Étape 17 | Étape 18 |
+|---|---:|---:|
+| 400 tâches d'évaluation publique | 43 | **50 (12,5 %)** |
+| Tâches où Genesis répond | 45, dont 43 justes | 51, dont **50 justes** |
+| 400 tâches d'entraînement | 103 | 111 |
+
+**Méthode.** Réglé sur l'entraînement (103 → 111, aucune tâche perdue), évaluation lancée une fois, depuis une
+copie figée du code.
+
+**Lecture honnête.** Une tâche d'évaluation sur huit est résolue, avec une seule réponse fausse sur 51. Les
+symétries sont un thème fréquent d'ARC, d'où ce gain. Il reste 350 tâches ratées.
