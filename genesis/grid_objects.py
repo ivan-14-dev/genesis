@@ -158,7 +158,7 @@ def candidates(task: dict) -> list:
                                     lambda g, c=colour, a=di, b=dj: copy_colour(g, c, a, b)))
     return out + line_candidates(task) + move_candidates(task) + block_candidates(task) + small_candidates(task) \
         + symmetry_candidates(task) + property_candidates(task) + tiling_candidates(task) \
-        + box_candidates(task) + block_fill_candidates(task)
+        + box_candidates(task) + block_fill_candidates(task) + per_object_candidates(task)
 
 
 # ------------------------------------------------------------------ lines and patterns
@@ -1060,3 +1060,119 @@ def block_fill_candidates(task: dict) -> list:
     return [("fill_blocks_most:its colour", 1, lambda g: fill_blocks_most(g, None, None))] + \
         [(f"fill_blocks_most:{c}:{z}", 1, lambda g, c=c, z=z: fill_blocks_most(g, c, z))
          for c in colours for z in colours if z != c]
+
+
+# ------------------------------------------------------------------ what each object becomes
+OPERATIONS.update({
+    "per object": "each object of the input is changed inside its own box (turned, mirrored, recoloured, removed or "
+                  "kept), the change chosen from one property of the object by a table learned on the examples",
+})
+
+OBJECT_CHANGES = ("keep", "remove", "flip_h", "flip_v", "rot180", "transpose", "fill_box")
+
+
+def _change(g: Grid, comp: list, change, bg: int) -> Optional[dict]:
+    """The cells (absolute position -> colour) of one object after a change, inside its own box."""
+    i0, i1 = min(i for i, _ in comp), max(i for i, _ in comp)
+    j0, j1 = min(j for _, j in comp), max(j for _, j in comp)
+    cells = {(i, j): g[i][j] for i, j in comp}
+    if change == "keep":
+        return cells
+    if change == "remove":
+        return {}
+    if change == "flip_h":
+        return {(i, j0 + j1 - j): c for (i, j), c in cells.items()}
+    if change == "flip_v":
+        return {(i0 + i1 - i, j): c for (i, j), c in cells.items()}
+    if change == "rot180":
+        return {(i0 + i1 - i, j0 + j1 - j): c for (i, j), c in cells.items()}
+    if change == "transpose":
+        if i1 - i0 != j1 - j0:
+            return None
+        return {(i0 + (j - j0), j0 + (i - i0)): c for (i, j), c in cells.items()}
+    if change == "fill_box":
+        own = _colour_of(g, comp)
+        return {(i, j): own for i in range(i0, i1 + 1) for j in range(j0, j1 + 1)}
+    if isinstance(change, tuple) and change[0] == "recolour":
+        return {p: change[1] for p in cells}
+    return None
+
+
+PER_OBJECT_KEYS = {
+    "all": lambda g, comp, comps: "all",
+    "colour": lambda g, comp, comps: _colour_of(g, comp),
+    "size": lambda g, comp, comps: len(comp),
+    "form": lambda g, comp, comps: _form(comp),
+    "largest": lambda g, comp, comps: len(comp) == max(len(c) for c in comps),
+    "smallest": lambda g, comp, comps: len(comp) == min(len(c) for c in comps),
+}
+
+
+def _box_of(comp: list) -> tuple:
+    return (min(i for i, _ in comp), max(i for i, _ in comp), min(j for _, j in comp), max(j for _, j in comp))
+
+
+def fit_per_object(pairs: list, key: str, by_colour: bool) -> Optional[dict]:
+    """key value -> change, the same in every example, such that every object's box in the output is what the
+    change paints on the background."""
+    colours = sorted({c for p in pairs for row in p["output"] for c in row})
+    changes = list(OBJECT_CHANGES) + [("recolour", c) for c in colours]
+    table: dict = {}
+    for p in pairs:
+        a, b = p["input"], p["output"]
+        if shape(a) != shape(b):
+            return None
+        bg = background(a)
+        comps = objects(a, bg, True, by_colour)
+        if not comps or len(comps) > 30:
+            return None
+        for comp in comps:
+            i0, i1, j0, j1 = _box_of(comp)
+            ok = set()
+            for ch in changes:
+                cells = _change(a, comp, ch, bg)
+                if cells is None:
+                    continue
+                if all(b[i][j] == cells.get((i, j), bg) for i in range(i0, i1 + 1) for j in range(j0, j1 + 1)):
+                    ok.add(ch)
+            k = PER_OBJECT_KEYS[key](a, comp, comps)
+            table[k] = table.get(k, set(changes)) & ok
+            if not table[k]:
+                return None
+    plan = {k: sorted(v, key=lambda ch: changes.index(ch))[0] for k, v in table.items()}
+    if all(ch == "keep" for ch in plan.values()):
+        return None
+    return plan
+
+
+def per_object(g: Grid, key: str, by_colour: bool, plan: dict) -> Optional[Grid]:
+    bg = background(g)
+    comps = objects(g, bg, True, by_colour)
+    h, w = shape(g)
+    out = [[bg] * w for _ in range(h)]
+    for comp in comps:
+        k = PER_OBJECT_KEYS[key](g, comp, comps)
+        if k not in plan:
+            return None
+        cells = _change(g, comp, plan[k], bg)
+        if cells is None:
+            return None
+        for (i, j), c in cells.items():
+            if out[i][j] not in (bg, c):
+                return None
+            out[i][j] = c
+    return out
+
+
+def per_object_candidates(task: dict) -> list:
+    train = task["train"]
+    if not all(shape(p["input"]) == shape(p["output"]) for p in train):
+        return []
+    out = []
+    for by_colour in (False, True):
+        for key in PER_OBJECT_KEYS:
+            plan = fit_per_object(train, key, by_colour)
+            if plan:
+                out.append((f"per_object:{key}:{'colour' if by_colour else 'any'}", 1,
+                            lambda g, k=key, b=by_colour, pl=plan: per_object(g, k, b, pl)))
+    return out

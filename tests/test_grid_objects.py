@@ -128,3 +128,22 @@ def test_the_fullest_block_is_filled_and_the_others_cleared():
     g = [[1, 0, 5, 0, 0], [0, 0, 5, 1, 1], [5, 5, 5, 5, 5], [0, 0, 5, 0, 1], [0, 0, 5, 0, 0]]
     assert grid_objects.fill_blocks_most(g, None, None) == \
         [[0, 0, 5, 1, 1], [0, 0, 5, 1, 1], [5, 5, 5, 5, 5], [0, 0, 5, 0, 0], [0, 0, 5, 0, 0]]
+
+
+def test_each_object_changes_by_a_table_of_its_colour():
+    # objects of colour 1 are mirrored left-right, objects of colour 2 are removed
+    def make(objs):
+        g = _grid(8, 8, {cell: c for c, cells in objs for cell in cells})
+        out_cells = {}
+        for c, cells in objs:
+            if c == 1:
+                j0, j1 = min(j for _, j in cells), max(j for _, j in cells)
+                out_cells.update({(i, j0 + j1 - j): 1 for i, j in cells})
+        return {"input": g, "output": _grid(8, 8, out_cells)}
+    ell = [(0, 0), (1, 0), (1, 1), (1, 2)]
+    train = [make([(1, ell), (2, [(5, 5), (5, 6)])]),
+             make([(1, [(4, 3), (5, 3), (5, 4), (5, 5)]), (2, [(0, 6)])])]
+    plan = grid_objects.fit_per_object(train, "colour", True)
+    assert plan == {1: "flip_h", 2: "remove"}
+    test = make([(1, [(2, 2), (3, 2), (3, 3), (3, 4)]), (2, [(7, 7), (6, 7)])])
+    assert grid_objects.per_object(test["input"], "colour", True, plan) == test["output"]
