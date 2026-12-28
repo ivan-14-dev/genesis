@@ -8,6 +8,16 @@ Les modules sont décrits dans [`docs/MODULES.md`](docs/MODULES.md).
 Règle commune à toutes les étapes : les réglages sont choisis sur des données d'entraînement ou de développement,
 et le test public n'est lancé qu'une fois, à la fin. Rien n'est préentraîné et aucun autre modèle n'est utilisé.
 
+## Étape 21 : boîtes d'objets et blocs les plus remplis (28 décembre 2026)
+
+Branche `eval/21-boxes`.
+
+- **Quoi.** Module `grids` 1.8.0 : boîte de chaque objet remplie, boîte de chaque couleur remplie, blocs les plus
+  remplis d'une couleur remplis et les autres vidés, vue « ligne ou colonne d'une seule couleur ».
+- **Pourquoi.** Des tâches d'entraînement ratées demandaient ces opérations.
+- **S'en servir.** Automatique ; étiquettes `fill_object_boxes:…`, `fill_colour_boxes`, `fill_blocks_most:…`.
+- **Mesures.** ARC-AGI-1 évaluation : **56/400, inchangé**. Entraînement : 125 → 131/400. 371 tests passent.
+
 ## Étape 20 : pavages avec rotations, motifs prolongés, moitiés et quarts (28 décembre 2026)
 
 Branche `eval/20-tilings`.

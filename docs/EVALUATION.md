@@ -674,3 +674,24 @@ Branche `eval/20-tilings`, posée sur `eval/19-stamps`. Code : `genesis/grids.py
 
 **Méthode.** Réglé sur l'entraînement (118 → 125, aucune tâche perdue), évaluation lancée une fois, depuis une
 copie figée du code.
+
+## Étape 21 : boîtes d'objets et blocs les plus remplis (28 décembre 2026)
+
+Branche `eval/21-boxes`, posée sur `eval/20-tilings`. Code : `genesis/grid_objects.py` et `genesis/grid_rules.py`
+(module `grids` 1.8.0). Rapport : [`eval-2026-12-28-grid-boxes.json`](../results/eval-2026-12-28-grid-boxes.json).
+
+**Ce qui a changé.** Les cases vides de la boîte de chaque objet prennent une couleur ajustée (ou celle de
+l'objet) ; la boîte de toutes les cases d'une couleur se remplit de cette couleur ; dans une grille coupée en
+blocs, les blocs qui contiennent le plus d'une couleur se remplissent et les autres se vident ; une nouvelle vue de
+règle locale regarde si la ligne ou la colonne d'une case est d'une seule couleur, quelle qu'elle soit.
+
+| ARC-AGI-1, tâches résolues (3 essais) | Étape 20 | Étape 21 |
+|---|---:|---:|
+| 400 tâches d'évaluation publique | 56 | **56** (inchangé) |
+| Tâches où Genesis répond | 58, dont 56 justes | 58, dont 56 justes |
+| 400 tâches d'entraînement | 125 | 131 |
+
+**Lecture honnête.** Six tâches d'entraînement de plus, aucune d'évaluation. Ces opérations ont été choisies en
+regardant des tâches d'entraînement précises, et elles ne reviennent pas dans l'évaluation. C'est le signe que
+l'ajout d'opérations une par une commence à moins rapporter. Le code est gardé parce qu'il n'ajoute aucune réponse
+fausse.

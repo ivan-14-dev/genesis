@@ -48,7 +48,7 @@ L'historique des changements est dans [`../CHANGELOG.md`](../CHANGELOG.md).
 - **S'en servir.** `python -m genesis lm …`, ou `python -m genesis eval run --suite lm` pour le mesurer.
 - **Score.** 1,435 bit par octet sur le texte de test, `TinyGPT` mélangé au n-gramme (étape 9).
 
-## `grids` 1.7.0 : grilles de couleurs (ARC)
+## `grids` 1.8.0 : grilles de couleurs (ARC)
 
 - **Rôle.** Déduire la transformation d'une grille à partir de 2 à 5 exemples.
 - **Fichiers.** `grids.py` (programmes globaux, liste dans `grids.OPERATIONS`), `grid_rules.py` (règles locales,
@@ -57,7 +57,7 @@ L'historique des changements est dans [`../CHANGELOG.md`](../CHANGELOG.md).
   solutions : `python -m genesis tools list`, `python -m genesis tools learn`).
 - **S'en servir.** `grids.solve(task)` donne jusqu'à 3 réponses par grille de test, chacune avec le nom du programme
   qui l'a produite ; par HTTP, `POST /api/v1/grid`. Genesis ne répond pas quand rien n'explique tous les exemples.
-- **Score.** ARC-AGI-1 évaluation : 56/400, 56 justes sur 58 réponses (étape 20).
+- **Score.** ARC-AGI-1 évaluation : 56/400, 56 justes sur 58 réponses (étapes 20 et 21).
 
 ## `planning` 1.0.0 : atteindre des buts
 
