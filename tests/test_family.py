@@ -10,7 +10,7 @@ def test_every_reply_names_the_module_that_produced_it(tmp_path):
     try:
         chat = ChatEngine(agent)
         cid = chat.new_conversation("en")["id"]
-        assert chat.send(cid, "3, 7, 11, 15, 19, 23", "en")["reply"]["meta"]["module"] == "induction 1.2.0"
+        assert chat.send(cid, "3, 7, 11, 15, 19, 23", "en")["reply"]["meta"]["module"] == "induction 1.3.0"
         assert chat.send(cid, "Mary moved to the bathroom.", "en")["reply"]["meta"]["module"] == "reader 1.0.0"
         assert chat.send(cid, "Zog is a dax", "en")["reply"]["meta"]["module"] == "logic 1.0.0"
         assert chat.send(cid, "hello", "en")["reply"]["meta"]["module"] == "language 1.0.0"

@@ -24,7 +24,8 @@ FAMILIES = {
     "linear recurrence": "a(n) = c1 a(n-1) + ... + ck a(n-k) + c0, k <= 4, rational coefficients",
     "holonomic": "p0(n) a(n) = p1(n) a(n-1) [+ p2(n) a(n-2)] [+ q(n)], with polynomials of degree <= 2 in n",
     "interleaved": "even and odd terms each follow one of the rules above",
-    "arithmetic function": "a(n) = u F(n + s) + v for an innate function F of n (primes, divisors, digits...)",
+    "arithmetic function": "a(n) = u F(n + s) + v for an innate function F of n (primes, divisors, digits, gcd "
+                           "and remainders, prime factors, partitions...)",
     "transformed": "the differences or the partial sums of the terms follow one of the rules above",
     "triangle": "a triangle read by rows: binomial(r, k) a^(r-k) b^k, a polynomial of degree 2 in r and k, or k^r",
 }
@@ -98,8 +99,9 @@ def _nullvector(rows: list) -> Optional[list]:
 class Hypothesis:
     """``params`` fitted numbers; ``next(prefix, n)`` gives a(n) from the earlier terms (n counts from 0)."""
 
-    def __init__(self, family: str, describe: str, params: int, step: Callable):
+    def __init__(self, family: str, describe: str, params: int, step: Callable, in_start: bool = False):
         self.family, self.describe, self.params, self.step = family, describe, params, step
+        self.in_start = in_start  # the fitted numbers are the first terms themselves (a pattern that repeats)
 
     def extend(self, terms: list, k: int) -> Optional[list]:
         seq = list(terms)
@@ -122,7 +124,7 @@ def _periodic(terms):
     for pre in range(0, 3):  # the first terms may stand apart (a continued fraction's integer part, say)
         for p in range(1, 9):
             h = Hypothesis("periodic", f"period {p}" + (f" after {pre} terms" if pre else ""), p + pre,
-                           lambda s, n, p=p, pre=pre: Fraction(s[n - p]) if n - p >= pre else None)
+                           lambda s, n, p=p, pre=pre: Fraction(s[n - p]) if n - p >= pre else None, in_start=True)
             yield h, pre + p
 
 
@@ -273,7 +275,73 @@ FUNCTIONS = {
     "Fibonacci": lambda n: _fib(n),
     "factorial": lambda n: _fact(n),
     "2^n": lambda n: 2 ** n,
+    "3^n": lambda n: 3 ** n,
+    "cube": lambda n: n ** 3,
+    "floor(sqrt(n))": lambda n: _isqrt(n),
+    "number of distinct prime factors": lambda n: len(_factor(n)) if n > 0 else None,
+    "number of prime factors with multiplicity": lambda n: sum(_factor(n).values()) if n > 0 else None,
+    "smallest prime factor": lambda n: min(_factor(n)) if n > 1 else None,
+    "Moebius": lambda n: _moebius(n) if n > 0 else None,
+    "number of 0 bits": lambda n: bin(n)[2:].count("0") if n > 0 else None,
+    "n in binary, read in base 10": lambda n: int(bin(n)[2:]),
+    "Catalan": lambda n: _fact(2 * n) // (_fact(n) * _fact(n + 1)) if n <= 60 else None,
+    "product of digits": lambda n: _digit_product(n),
+    "largest digit": lambda n: max(int(c) for c in str(n)),
+    "number of partitions": lambda n: _partitions(n) if n <= 200 else None,
 }
+for _k in range(2, 13):
+    FUNCTIONS[f"gcd(n,{_k})"] = (lambda k: lambda n: _gcd(n, k))(_k)
+    FUNCTIONS[f"n mod {_k}"] = (lambda k: lambda n: n % k)(_k)
+    FUNCTIONS[f"floor(n/{_k})"] = (lambda k: lambda n: n // k)(_k)
+
+
+def _isqrt(n):
+    if n < 0:
+        return None
+    import math
+    return math.isqrt(n)
+
+
+def _factor(n: int) -> dict:
+    out, d = {}, 2
+    while d * d <= n:
+        while n % d == 0:
+            out[d] = out.get(d, 0) + 1
+            n //= d
+        d += 1
+    if n > 1:
+        out[n] = out.get(n, 0) + 1
+    return out
+
+
+def _moebius(n: int) -> int:
+    f = _factor(n)
+    return 0 if any(e > 1 for e in f.values()) else (-1) ** len(f)
+
+
+def _digit_product(n: int) -> int:
+    r = 1
+    for c in str(abs(n)):
+        r *= int(c)
+    return r
+
+
+_PARTS = [1]
+
+
+def _partitions(n: int) -> int:
+    while len(_PARTS) <= n:
+        m, total, k = len(_PARTS), 0, 1
+        while True:
+            for g in (k * (3 * k - 1) // 2, k * (3 * k + 1) // 2):
+                if g > m:
+                    break
+                total += (-1) ** (k + 1) * _PARTS[m - g]
+            if k * (3 * k - 1) // 2 > m:
+                break
+            k += 1
+        _PARTS.append(total)
+    return _PARTS[n]
 
 
 def _fib(n):
@@ -315,6 +383,16 @@ def _arith(terms):
         yield Hypothesis("arithmetic function", f"{u}*{name}(n{shift:+d}) + {v}", 2, step), 0
 
 
+def _values(F, shift: int, count: int) -> Optional[list]:
+    vals = []
+    for n in range(count):
+        v = F(n + shift) if n + shift >= 0 else None
+        if v is None:
+            return None
+        vals.append(v)
+    return vals
+
+
 BASIC = (_periodic, _polynomial, _linear, _holonomic, _arith, _triangle)
 
 
@@ -323,9 +401,14 @@ def _fits(terms: list) -> list:
     out = []
     for family in BASIC:
         for h, start in family(terms):
-            if len(terms) - start - h.params >= MARGIN and h.explains(terms, start):
+            # a pattern that repeats is fitted by its first terms: they are not counted twice
+            if len(terms) - start - (0 if h.in_start else h.params) >= MARGIN and h.explains(terms, start):
                 out.append(h)
     return sorted(out, key=lambda h: h.params)
+
+
+def _plus(a, b):
+    return None if a is None or b is None else a + b
 
 
 def analyse(terms: list) -> Optional[Hypothesis]:
@@ -355,14 +438,14 @@ def analyse(terms: list) -> Optional[Hypothesis]:
     if hd:
         h = hd[0]
         best.append(Hypothesis("transformed", f"differences: {h.describe}", h.params + 1,
-                               lambda s, n, h=h: s[n - 1] + h.step([y - x for x, y in zip(s, s[1:])], n - 1)))
+                               lambda s, n, h=h: _plus(s[n - 1], h.step([y - x for x, y in zip(s, s[1:])], n - 1))))
     # partial sums
     p = list(itertools.accumulate(terms))
     hp = _fits(p)
     if hp:
         h = hp[0]
         best.append(Hypothesis("transformed", f"partial sums: {h.describe}", h.params + 1,
-                               lambda s, n, h=h: h.step(list(itertools.accumulate(s)), n) - sum(s)))
+                               lambda s, n, h=h: _plus(h.step(list(itertools.accumulate(s)), n), -sum(s))))
     best = [h for h in best if h.explains(terms, 6)]
     return min(best, key=lambda h: h.params) if best else None
 

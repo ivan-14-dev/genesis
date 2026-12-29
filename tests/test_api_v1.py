@@ -35,7 +35,7 @@ def port(tmp_path):
 
 def test_sequence_skill_answers_and_refuses_to_guess(port):
     st, body, _ = _http(port, "POST", "/api/v1/sequence", {"terms": [1, 1, 2, 5, 14, 42, 132, 429, 1430], "k": 3})
-    assert st == 200 and body["next"] == [4862, 16796, 58786] and body["rule"]["family"] == "holonomic"
+    assert st == 200 and body["next"] == [4862, 16796, 58786] and body["rule"]["family"] in ("holonomic", "arithmetic function")
     st, body, _ = _http(port, "POST", "/api/v1/sequence", {"terms": [3, 1, 4, 1, 5, 9, 2, 6, 5, 3]})
     assert st == 200 and body["next"] is None
     assert _http(port, "POST", "/api/v1/sequence", {"terms": [1, 2]})[0] == 400
