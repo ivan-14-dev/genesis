@@ -44,7 +44,8 @@ from .innate import ARITHMETIC_PRIMITIVES
 
 KERNEL_SOURCE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_search.c")
 # The deepening's meet in the middle can split its candidates over threads (results unchanged, see
-# gn_search_set_threads); GENESIS_SEARCH_THREADS sets how many (default: CPU count, at most 4; 1 = none).
+# gn_search_set_threads); GENESIS_SEARCH_THREADS sets how many (default 1: on 4 cores, 4 threads measured no faster,
+# and slower when several Genesis processes run at once).
 _CFLAGS = (*native.BASE_CFLAGS, "-pthread", "-DGN_SEARCH_THREADS")
 
 
@@ -52,7 +53,7 @@ def _search_threads() -> int:
     raw = os.environ.get("GENESIS_SEARCH_THREADS", "").strip()
     if raw.isdigit() and int(raw) >= 1:
         return int(raw)
-    return max(1, min(4, os.cpu_count() or 1))
+    return 1
 OPS = ("add", "sub", "mul", "mod")
 # Signatures are stored as int64 in a single arena: cap its size so a long history cannot exhaust memory.
 ARENA_BYTES = 256 * 2**20
