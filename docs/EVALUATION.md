@@ -897,3 +897,35 @@ l'échantillon de développement (398 suites, graine 7), mesuré sur les 410 sui
 
 **Lecture honnête.** Le gain est d'une suite sur le test. Avec 14 termes seulement, les familles plus riches
 collent vite par hasard, et l'analyste reste un peu moins sûr qu'avant (78 % de réponses justes au lieu de 88 %).
+
+## Étape 33 : un réseau qui apprend chaque tâche pendant le test (29 décembre 2026)
+
+Branche `eval/33-learner`. Code : `genesis/grid_learner.py` (module `grids` 2.3.0). Rapport :
+[`eval-2026-12-29-grid-learner.json`](../results/eval-2026-12-29-grid-learner.json).
+
+**Ce qui change.** Jusqu'ici, Genesis cherchait parmi des opérations écrites d'avance. Pour une tâche dont les
+sorties ont la taille des entrées, un petit réseau de neurones du moteur de Genesis (`genesis.nn`) apprend
+maintenant la tâche à partir de ses seuls exemples, au moment du test : il prédit la couleur de chaque case de
+sortie à partir de la fenêtre de 5 × 5 cases autour d'elle. Les exemples sont aussi montrés tournés et retournés
+(8 symétries) ; le réseau part de zéro, s'entraîne environ une seconde, puis est oublié. Rien ne vient d'une autre
+tâche ni d'un modèle extérieur.
+
+**Garde-fous.** Il ne répond que s'il retrouve exactement toutes les sorties des exemples et, quand il y a au moins
+trois exemples, s'il devine aussi un exemple qu'on lui a caché pendant un premier apprentissage. Sans ce second
+test, sur l'entraînement, il répondait 59 fois dont 42 fausses ; avec lui, 23 fois dont 8 fausses. Il ne prend
+qu'un essai resté libre, après toutes les autres méthodes.
+
+| ARC-AGI-1, tâches résolues (3 essais) | Étape 29 | Étape 33 |
+|---|---:|---:|
+| 400 tâches d'évaluation publique | 62 | 62 |
+| Tâches où Genesis répond | 65, dont 62 justes | 67, dont 62 justes |
+| 400 tâches d'entraînement | 145 | **149** |
+
+**Essayé, écarté** (réglé sur l'entraînement) : couleurs échangées en plus des symétries (moins de bonnes
+réponses), 800 pas au lieu de 400, une fenêtre de 7 × 7, deux exemples cachés au lieu d'un, et (étape 34) des
+lignes dans 8 directions et les couleurs de la ligne et de la colonne de chaque case : entraînement 149 → 151, mais
+évaluation toujours à 62 avec 73 réponses dont 11 fausses.
+
+**Lecture honnête.** C'est la première partie de Genesis qui apprend une tâche au lieu de la chercher. Elle résout
+4 tâches d'entraînement que rien d'autre ne résolvait, mais aucune tâche d'évaluation de plus : les tâches
+d'évaluation demandent de comprendre des objets et des règles que des fenêtres de cases ne suffisent pas à voir.

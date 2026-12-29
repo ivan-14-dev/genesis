@@ -8,6 +8,19 @@ Les modules sont décrits dans [`docs/MODULES.md`](docs/MODULES.md).
 Règle commune à toutes les étapes : les réglages sont choisis sur des données d'entraînement ou de développement,
 et le test public n'est lancé qu'une fois, à la fin. Rien n'est préentraîné et aucun autre modèle n'est utilisé.
 
+## Étape 33 : un réseau qui apprend chaque tâche pendant le test (29 décembre 2026)
+
+Branche `eval/33-learner`.
+
+- **Quoi.** Module `grids` 2.3.0 : `genesis/grid_learner.py`, un petit réseau du moteur de Genesis appris de zéro
+  sur les seuls exemples de chaque tâche (fenêtres de 5 × 5 cases, 8 symétries), qui ne répond que s'il retrouve
+  les exemples et devine un exemple caché. Il prend un essai resté libre.
+- **Pourquoi.** Un Genesis qui apprend une tâche, au lieu de seulement chercher parmi des opérations écrites
+  d'avance.
+- **S'en servir.** Automatique dans `grids.solve` ; étiquette `learned:network`.
+- **Mesures.** ARC-AGI-1 évaluation : 62/400 inchangé (62 justes sur 67). Entraînement : 145 → 149/400.
+  Variantes essayées et écartées dans `docs/EVALUATION.md`. 383 tests passent.
+
 ## Étape 31 : l'analyste des suites, plus juste et plus riche (29 décembre 2026)
 
 Branche `eval/31-sequences`.
