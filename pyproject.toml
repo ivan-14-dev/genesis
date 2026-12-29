@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=61", "setuptools-rust>=1.9"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -26,3 +26,12 @@ include = ["genesis*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+# Optional Rust kernels (native/, module genesis._rs). Built when a Rust toolchain is present; otherwise the
+# package installs without them and runs the pure-Python reference (see genesis/rs.py).
+[[tool.setuptools-rust.ext-modules]]
+target = "genesis._rs"
+path = "native/Cargo.toml"
+binding = "PyO3"
+py-limited-api = "auto"
+optional = true

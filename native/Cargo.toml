@@ -1,0 +1,21 @@
+[package]
+name = "genesis-native"
+version = "0.1.0"
+edition = "2021"
+description = "Optional Rust kernels for GENESIS (exact rule evaluation); every function has a pure-Python reference"
+publish = false
+
+[lib]
+name = "_rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.23", features = ["extension-module", "num-bigint", "abi3-py310"] }
+num-bigint = "0.4"
+num-integer = "0.1"
+num-traits = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

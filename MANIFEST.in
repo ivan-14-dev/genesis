@@ -1,0 +1,2 @@
+recursive-include native *.rs
+include native/Cargo.toml native/Cargo.lock native/build.py
