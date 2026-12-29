@@ -14,7 +14,7 @@ import subprocess
 import tarfile
 import urllib.request
 
-from . import lm, oeis
+from . import gsm8k, lm, oeis
 
 SOURCES = {
     "oeis": {"repo": "https://github.com/oeis/oeisdata", "licence": "CC BY-SA 4.0 (OEIS Foundation)"},
@@ -22,6 +22,7 @@ SOURCES = {
     "babi": {"url": "https://dl.fbaipublicfiles.com/babi/tasks_1-20_v1-2.tar.gz",
              "licence": "see https://research.facebook.com/downloads/babi/"},
     "lm": {"repo": lm.REPO, "licence": "public domain (Project Gutenberg texts, licence header and footer removed)"},
+    "gsm8k": {"repo": gsm8k.REPO, "licence": "MIT (OpenAI)"},
 }
 DEFAULT_DIR = os.path.join(os.path.expanduser("~"), ".genesis", "bench")
 
@@ -96,7 +97,14 @@ def fetch_lm(root: str) -> dict:
     return {"path": dest, "books": books}
 
 
-def fetch(root: str = DEFAULT_DIR, suites=("oeis", "arc", "babi", "lm"), oeis_n: int = 500, seed: int = 2026,
+def fetch_gsm8k(root: str) -> dict:
+    dest = os.path.join(root, "grade-school-math")
+    if not os.path.isdir(os.path.join(dest, ".git")):
+        _git("clone", "--depth", "1", SOURCES["gsm8k"]["repo"], dest)
+    return {"path": dest, "commit": _git("-C", dest, "rev-parse", "HEAD").strip()}
+
+
+def fetch(root: str = DEFAULT_DIR, suites=("oeis", "arc", "babi", "lm", "gsm8k"), oeis_n: int = 500, seed: int = 2026,
           babi_archive: str = None) -> dict:
     os.makedirs(root, exist_ok=True)
     done = {}
@@ -110,6 +118,8 @@ def fetch(root: str = DEFAULT_DIR, suites=("oeis", "arc", "babi", "lm"), oeis_n:
                 done[s] = fetch_babi(root, archive=babi_archive)
             elif s == "lm":
                 done[s] = fetch_lm(root)
+            elif s == "gsm8k":
+                done[s] = fetch_gsm8k(root)
         except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
             done[s] = {"error": str(exc)}
     return done

@@ -61,6 +61,17 @@ L'historique des changements est dans [`../CHANGELOG.md`](../CHANGELOG.md).
   qui l'a produite ; par HTTP, `POST /api/v1/grid`. Genesis ne répond pas quand rien n'explique tous les exemples.
 - **Score.** ARC-AGI-1 évaluation : 62/400, 62 justes sur 67 réponses (étape 33).
 
+## `arithmetic` 1.0.0 : problèmes écrits
+
+- **Fichiers.** `word_problems.py`, `data/word_problems.json` (61 660 poids appris, 1,7 Mo).
+- **Ce qu'il fait.** Lit les nombres d'un problème en anglais et leur contexte (l'unité, le mot qui précède, les mots
+  de la question), puis cherche en faisceau (24 chemins gardés, 8 pas au plus) une suite d'opérations
+  (+ − × ÷) sur ces nombres, quelques constantes (2, 3, 4, 7, 10, 12, 24, 52, 60, 100, 1 000) et les résultats déjà
+  calculés. Chaque pas est noté par un modèle log-linéaire appris sur les solutions détaillées de l'entraînement
+  GSM8K (environ 100 000 caractéristiques, les plus petits poids retirés). Il rend la réponse et chaque pas.
+- **S'en servir.** `python -m genesis words solve "…"`, `python -m genesis words learn --train …`.
+- **Score.** GSM8K test : 104/1 319 (étape 36).
+
 ## `planning` 1.0.0 : atteindre des buts
 
 - **Fichier.** `planner.py`. **S'en servir.** `python -m genesis eval run --suite planning`.

@@ -8,6 +8,22 @@ Les modules sont décrits dans [`docs/MODULES.md`](docs/MODULES.md).
 Règle commune à toutes les étapes : les réglages sont choisis sur des données d'entraînement ou de développement,
 et le test public n'est lancé qu'une fois, à la fin. Rien n'est préentraîné et aucun autre modèle n'est utilisé.
 
+## Étape 36 : raisonner sur des problèmes écrits (29 décembre 2026)
+
+Branche `eval/36-word-problems`.
+
+- **Quoi.** Nouveau module `arithmetic` 1.0.0 (`genesis/word_problems.py`) : Genesis lit un problème en anglais,
+  relève ses nombres (chiffres, « half », « twice », « dozen »…) et construit lui-même un calcul, une opération
+  après l'autre, jusqu'à la réponse. Il choisit chaque pas grâce à un modèle appris sur les solutions détaillées
+  des 7 473 problèmes d'entraînement de GSM8K, sans réseau préentraîné ni autre modèle. Nouvelle suite
+  d'évaluation `gsm8k` et nouvelle commande `genesis words`.
+- **Pourquoi.** Premier pas vers un Genesis qui trouve son propre chemin dans un problème qu'il n'a jamais vu.
+- **S'en servir.** `python -m genesis words solve "…"` affiche chaque pas du calcul ;
+  `python -m genesis words learn --train train.jsonl` réapprend le modèle ;
+  `python -m genesis eval run --suite gsm8k`.
+- **Mesures.** GSM8K test : **104/1 319** problèmes justes (7,9 %), contre 28 pour « le dernier nombre du
+  problème » et 13 pour « la somme de ses nombres ». Environ 2,7 s par problème sur un cœur.
+
 ## Étape 32 : le modèle de langage entraîné deux fois plus longtemps (29 décembre 2026)
 
 Branche `eval/32-language-longer-2`.
