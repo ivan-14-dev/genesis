@@ -400,18 +400,33 @@ fn render_image<'py>(
     Ok((PyBytes::new(py, &out), words, rng.gauss_next))
 }
 
+/// Value of one program on each row (`rows[j][k]` = value of `names[k]`), as Python ints or None.
+#[pyfunction]
+fn evaluate_rows(
+    py: Python<'_>,
+    program: PyRef<'_, Program>,
+    names: Vec<String>,
+    rows: Vec<Vec<Bound<'_, PyAny>>>,
+    exact: bool,
+) -> PyResult<Vec<PyObject>> {
+    let rows = rows_of(&rows, names.len())?;
+    let cols = program.prog.columns(&names);
+    Ok(rows.iter().map(|r| to_py(py, program.prog.eval(r, &cols, exact))).collect())
+}
+
 #[pymodule]
 fn _rs(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<Program>()?;
     m.add_function(wrap_pyfunction!(compile, m)?)?;
     m.add_function(wrap_pyfunction!(mismatches, m)?)?;
     m.add_function(wrap_pyfunction!(evaluate, m)?)?;
+    m.add_function(wrap_pyfunction!(evaluate_rows, m)?)?;
     m.add_function(wrap_pyfunction!(shape_instances, m)?)?;
     m.add_function(wrap_pyfunction!(nearest_codes, m)?)?;
     m.add_function(wrap_pyfunction!(patch_errors, m)?)?;
     m.add_function(wrap_pyfunction!(panel_patches, m)?)?;
     m.add_function(wrap_pyfunction!(compose_panels, m)?)?;
     m.add_function(wrap_pyfunction!(render_image, m)?)?;
-    m.add("ABI", 4)?;
+    m.add("ABI", 5)?;
     Ok(())
 }

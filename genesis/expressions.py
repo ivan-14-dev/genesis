@@ -40,6 +40,8 @@ class Expr:
     size: int = 1
     # Compiled form for the optional Rust kernels (genesis.rs), filled on first use; not part of the value.
     native: object = field(default=None, compare=False, hash=False, repr=False)
+    # str(self), computed once (rules are keyed by their text in pools, dedupe sets and memory).
+    text: object = field(default=None, compare=False, hash=False, repr=False)
 
     def evaluate(self, env: dict, exact: bool = False) -> Optional[int]:
         """Bounded innate arithmetic by default (search semantics); ``exact=True`` for beliefs."""
@@ -62,14 +64,17 @@ class Expr:
         return ARITHMETIC_PRIMITIVES[self.op].fn(a, b)
 
     def __str__(self) -> str:
-        if self.op == "var":
-            return str(self.value)
-        if self.op == "const":
-            return str(self.value)
-        if self.op == "if_eq":
-            q, c, e1, e2 = self.args
-            return f"if {q} == {c} then {e1} else {e2}"
-        return f"({self.args[0]} {ARITHMETIC_PRIMITIVES[self.op].symbol} {self.args[1]})"
+        text = self.text
+        if text is None:
+            if self.op == "var" or self.op == "const":
+                text = str(self.value)
+            elif self.op == "if_eq":
+                q, c, e1, e2 = self.args
+                text = f"if {q} == {c} then {e1} else {e2}"
+            else:
+                text = f"({self.args[0]} {ARITHMETIC_PRIMITIVES[self.op].symbol} {self.args[1]})"
+            object.__setattr__(self, "text", text)
+        return text
 
     def shape(self) -> str:
         """Structure with variables/constants abstracted (used by procedural memory)."""
@@ -114,7 +119,10 @@ def const(c: int) -> Expr:
 
 
 def app(op: str, *args: Expr) -> Expr:
-    return Expr(op, tuple(args), None, 1 + sum(a.size for a in args))
+    size = 1
+    for a in args:
+        size += a.size
+    return Expr(op, args, None, size)
 
 
 def if_eq(q: str, c: int, e1: Expr, e2: Expr) -> Expr:
@@ -225,6 +233,30 @@ def evaluate_many(exprs, env: dict, exact: bool = False) -> list:
         except (TypeError, ValueError, OverflowError):
             pass
     return [e.evaluate(env, exact) for e in exprs]
+
+
+def evaluate_rows(e: Expr, layout: tuple, exact: bool = False) -> list:
+    """``[e.evaluate(d, exact) for d in rows]`` where ``layout = row_layout(rows)``, in the Rust kernels when
+    available. Building the layout once lets a caller evaluate many expressions on the same rows cheaply."""
+    rows, names, matrix = layout
+    mod = rs.module() if rows else None
+    if mod is not None and matrix is not None:
+        try:
+            return mod.evaluate_rows(_program(mod, e), names, matrix, exact)
+        except (TypeError, ValueError, OverflowError):
+            pass
+    return [e.evaluate(d, exact) for d in rows]
+
+
+def row_layout(rows) -> tuple:
+    """``(rows, names, matrix)`` for :func:`evaluate_rows` (matrix None when a row is not a dict)."""
+    rows = list(rows)
+    try:
+        names = _layout([(d, None) for d in rows])
+        matrix = [[d.get(n) for n in names] for d in rows]
+    except AttributeError:
+        names, matrix = [], None
+    return rows, names, matrix
 
 
 def fill_shape(tree, vs: Iterable[str], cs: Iterable[int]) -> Optional[Expr]:
