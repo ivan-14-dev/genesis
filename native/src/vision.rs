@@ -116,3 +116,41 @@ mod tests {
         assert_eq!(quantize(f64::NAN), None);
     }
 }
+
+/// Glyph layout of `pixel_world` (passed from Python, which stays the single source of these constants).
+pub struct Layout {
+    pub slots: usize,
+    pub slot: usize,
+    pub panel: usize,
+    pub max_distractors: i64,
+    pub plus: Vec<(usize, usize)>,
+    pub cross: Vec<(usize, usize)>,
+    pub ring: Vec<(usize, usize)>,
+}
+
+/// `pixel_world.render_panel`, draw for draw on the same stream. None if the panel cannot hold the glyphs
+/// (Python's `sample` raises).
+pub fn render_panel(value: i64, rng: &mut crate::pyrandom::PyRandom, noise: f64, l: &Layout) -> Option<Vec<f64>> {
+    let mut img = vec![0.0f64; l.panel * l.panel];
+    let n_tokens = value.unsigned_abs() as usize;
+    let n_distractors = rng.randint(0, l.max_distractors) as usize;
+    let k = n_tokens + n_distractors;
+    if k > l.slots * l.slots {
+        return None;
+    }
+    let slots = rng.sample_range(l.slots * l.slots, k);
+    let token = if value >= 0 { &l.plus } else { &l.ring };
+    for (i, s) in slots.into_iter().enumerate() {
+        let shape = if i < n_tokens { token } else { &l.cross };
+        let oy = (s / l.slots) * l.slot + 1 + rng.randint(0, 1) as usize;
+        let ox = (s % l.slots) * l.slot + 1 + rng.randint(0, 1) as usize;
+        let ink = rng.uniform(0.7, 1.0);
+        for &(dy, dx) in shape {
+            img[(oy + dy) * l.panel + ox + dx] = ink;
+        }
+    }
+    for p in img.iter_mut() {
+        *p += rng.gauss(0.0, noise);
+    }
+    Some(img)
+}

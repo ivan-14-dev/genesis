@@ -15,7 +15,7 @@ from __future__ import annotations
 import os
 import random
 
-ABI = 3
+ABI = 4
 _BACKENDS = ("auto", "python", "rust")
 _requested: str | None = None
 _state: dict = {"tried": False, "module": None, "failure": None}
