@@ -46,7 +46,7 @@ L'historique des changements est dans [`../CHANGELOG.md`](../CHANGELOG.md).
 - **Fichiers.** `language.py`, `lexicon.py`, `lm/ngram.py`, `lm/bpe.py`, `lm/registry.py`, moteur neuronal dans
   `genesis/nn` (calcul en C, AVX-512 si présent).
 - **S'en servir.** `python -m genesis lm …`, ou `python -m genesis eval run --suite lm` pour le mesurer.
-- **Score.** 1,435 bit par octet sur le texte de test, `TinyGPT` mélangé au n-gramme (étape 9).
+- **Score.** 1,402 bit par octet sur le texte de test, `TinyGPT` mélangé au n-gramme (étape 32).
 
 ## `grids` 2.3.0 : grilles de couleurs (ARC)
 

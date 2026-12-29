@@ -929,3 +929,42 @@ lignes dans 8 directions et les couleurs de la ligne et de la colonne de chaque 
 **Lecture honnête.** C'est la première partie de Genesis qui apprend une tâche au lieu de la chercher. Elle résout
 4 tâches d'entraînement que rien d'autre ne résolvait, mais aucune tâche d'évaluation de plus : les tâches
 d'évaluation demandent de comprendre des objets et des règles que des fenêtres de cases ne suffisent pas à voir.
+
+## Étape 32 : le modèle de langage français, entraîné deux fois plus longtemps (29 décembre 2026)
+
+Branche `eval/32-language-longer-2`. Code : `genesis/bench/lm.py` (`GPT_AFTER`, 24 000 pas au lieu de 12 000).
+Rapport : [`eval-2026-12-29-language-longer.json`](../results/eval-2026-12-29-language-longer.json).
+
+**Pourquoi.** À la fin de l'étape 9, le modèle apprenait encore. Sur la partie de développement, le même modèle
+entraîné 24 000 pas passe de 1,514 à 1,451 bit par octet (courbe : 1,82 à 3 000 pas, 1,60 à 9 000, 1,51 à 15 000,
+1,48 à 18 000, 1,46 à 21 000). Le modèle, son moteur et ses 19 romans libres ne changent pas.
+
+| Texte de test (plus bas = mieux) | Étape 9 | Étape 32 |
+|---|---:|---:|
+| TinyGPT de Genesis seul | 1,521 | **1,459** |
+| Mélange avec son n-gramme | 1,435 | **1,402** |
+| n-gramme seul | 1,527 | 1,527 |
+| Compression zlib, pour comparer | 2,971 | 2,971 |
+
+Environ 2 h 30 d'entraînement sur 4 cœurs, sans processeur graphique. Après « Le lendemain matin, », il écrit :
+« on entendait la porte. Mais l'autre sortit, elle ne la regarda personne. Ce fut avec sa fille.--Ah! elle est
+forte, s'il est arriv… ». Les phrases sont mieux construites, le sens reste flou.
+
+## Étape 35 (écartée) : apprendre à apprendre (29 décembre 2026)
+
+**Idée.** Avant d'apprendre une tâche, le réseau de l'étape 33 partirait de poids appris d'abord sur des milliers
+de tâches : les tâches d'entraînement dont la taille ne change pas, et 2 000 tâches que Genesis invente en lançant
+une ou deux de ses opérations au hasard sur de vraies grilles.
+
+**Mesure.** Les 400 tâches d'entraînement sont coupées en deux moitiés fixes : la première sert à cet apprentissage
+préalable, la seconde (183 tâches) à la mesure. Rien n'a été mesuré sur l'évaluation.
+
+| Seconde moitié de l'entraînement | Réponses | Justes | Fausses |
+|---|---:|---:|---:|
+| Réseau parti de zéro (étape 33) | 9 | **8** | 1 |
+| Parti des poids appris (tâches réelles et inventées) | 9 | 6 | 3 |
+| Parti des poids appris (tâches réelles seules, 20 000 pas) | 5 | 3 | 2 |
+| Parti des poids appris, 1 000 pas sur la tâche | 9 | 6 | 3 |
+
+Partir de poids appris ailleurs donne au réseau des habitudes qu'une tâche nouvelle, vue en trois exemples, ne
+suffit pas à corriger. Écarté.

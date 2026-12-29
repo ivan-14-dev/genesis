@@ -8,6 +8,16 @@ Les modules sont décrits dans [`docs/MODULES.md`](docs/MODULES.md).
 Règle commune à toutes les étapes : les réglages sont choisis sur des données d'entraînement ou de développement,
 et le test public n'est lancé qu'une fois, à la fin. Rien n'est préentraîné et aucun autre modèle n'est utilisé.
 
+## Étape 32 : le modèle de langage entraîné deux fois plus longtemps (29 décembre 2026)
+
+Branche `eval/32-language-longer-2`.
+
+- **Quoi.** Le TinyGPT français de Genesis s'entraîne 24 000 pas au lieu de 12 000 (`genesis/bench/lm.py`).
+- **Pourquoi.** Il apprenait encore à la fin de l'étape 9 : développement 1,514 → 1,451 bit par octet.
+- **S'en servir.** `python -m genesis eval run --suite lm`.
+- **Mesures.** Texte de test : TinyGPT 1,521 → **1,459** bit par octet ; mélange avec le n-gramme 1,435 → **1,402**.
+  Environ 2 h 30 sur 4 cœurs.
+
 ## Étape 33 : un réseau qui apprend chaque tâche pendant le test (29 décembre 2026)
 
 Branche `eval/33-learner`.
