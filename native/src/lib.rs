@@ -6,13 +6,14 @@
 mod expr;
 mod shape;
 mod value;
+mod vision;
 
 use std::sync::Arc;
 
 use num_bigint::BigInt;
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
-use pyo3::types::{PyString, PyTuple};
+use pyo3::types::{PyBytes, PyString, PyTuple};
 
 use expr::{Node, Prog};
 use shape::{SNode, Shape};
@@ -268,6 +269,80 @@ fn shape_instances(
     Ok((hits.into_iter().map(|h| (h.vars, h.consts, to_py(py, h.bias), h.bad)).collect(), evaluated))
 }
 
+fn f64s(b: &[u8]) -> PyResult<Vec<f64>> {
+    if b.len() % 8 != 0 {
+        return Err(PyValueError::new_err("buffer is not a whole number of doubles"));
+    }
+    Ok(b.chunks_exact(8).map(|c| f64::from_ne_bytes(c.try_into().unwrap())).collect())
+}
+
+fn f64_bytes<'py>(py: Python<'py>, v: &[f64]) -> Bound<'py, PyBytes> {
+    let mut out = Vec::with_capacity(v.len() * 8);
+    for x in v {
+        out.extend_from_slice(&x.to_ne_bytes());
+    }
+    PyBytes::new(py, &out)
+}
+
+/// Nearest code of each row: `dots` = `array('d')` bytes of the `[n, len(norms)]` products.
+#[pyfunction]
+fn nearest_codes(norms: Vec<f64>, dots: &[u8], n: usize) -> PyResult<Vec<usize>> {
+    let dots = f64s(dots)?;
+    if norms.is_empty() || dots.len() != n * norms.len() {
+        return Err(PyValueError::new_err("dots must hold n x len(norms) values"));
+    }
+    Ok(vision::argmin_rows(&norms, &dots, n))
+}
+
+/// Squared distance of each patch to its code's prototype (`patches`: `array('d')` bytes, `p` per patch).
+#[pyfunction]
+fn patch_errors(patches: &[u8], p: usize, codes: Vec<usize>, prototypes: Vec<f64>, compensated: bool) -> PyResult<Vec<f64>> {
+    let x = f64s(patches)?;
+    if p == 0 || x.len() < codes.len() * p || codes.iter().any(|&c| (c + 1) * p > prototypes.len()) {
+        return Err(PyValueError::new_err("patches, codes and prototypes do not fit"));
+    }
+    Ok(vision::patch_errors(&x, p, &codes, &prototypes, compensated))
+}
+
+/// `vision.panel_patches` as `array('d')` bytes plus the patch count.
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn panel_patches<'py>(
+    py: Python<'py>,
+    pixels: &[u8],
+    width: usize,
+    x0: usize,
+    y0: usize,
+    w: usize,
+    h: usize,
+    k: usize,
+) -> PyResult<(Bound<'py, PyBytes>, usize)> {
+    if k == 0 || w < k || h < k || x0 + w > width || (y0 + h) * width > pixels.len() {
+        return Err(PyValueError::new_err("rectangle outside the image"));
+    }
+    let out = vision::panel_patches(pixels, width, x0, y0, w, h, k);
+    Ok((f64_bytes(py, &out), (h + 1 - k) * (w + 1 - k)))
+}
+
+/// Grey-8 image of panels drawn side by side (each `side` x `side`, row-major intensities).
+#[pyfunction]
+fn compose_panels<'py>(py: Python<'py>, panels: Vec<Vec<f64>>, side: usize) -> PyResult<Bound<'py, PyBytes>> {
+    let width = side * panels.len();
+    let mut out = vec![0u8; width * side];
+    for (k, panel) in panels.iter().enumerate() {
+        if panel.len() != side * side {
+            return Err(PyValueError::new_err("panel size"));
+        }
+        for y in 0..side {
+            for x in 0..side {
+                out[y * width + k * side + x] = vision::quantize(panel[y * side + x])
+                    .ok_or_else(|| PyValueError::new_err("non-finite intensity"))?;
+            }
+        }
+    }
+    Ok(PyBytes::new(py, &out))
+}
+
 #[pymodule]
 fn _rs(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<Program>()?;
@@ -275,6 +350,10 @@ fn _rs(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(mismatches, m)?)?;
     m.add_function(wrap_pyfunction!(evaluate, m)?)?;
     m.add_function(wrap_pyfunction!(shape_instances, m)?)?;
-    m.add("ABI", 2)?;
+    m.add_function(wrap_pyfunction!(nearest_codes, m)?)?;
+    m.add_function(wrap_pyfunction!(patch_errors, m)?)?;
+    m.add_function(wrap_pyfunction!(panel_patches, m)?)?;
+    m.add_function(wrap_pyfunction!(compose_panels, m)?)?;
+    m.add("ABI", 3)?;
     Ok(())
 }
