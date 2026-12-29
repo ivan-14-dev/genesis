@@ -56,7 +56,7 @@ NGRAM_BEFORE = {"order": 3, "vocab_size": 2000}
 NGRAM_AFTER = {"order": 5, "vocab_size": 2000}
 GPT_BEFORE = {"vocab_size": 1000, "dim": 64, "n_layers": 2, "n_heads": 4, "block_size": 64, "steps": 300,
               "batch_size": 4, "lr": 3e-3}
-GPT_AFTER = {"vocab_size": 2000, "dim": 128, "n_layers": 4, "n_heads": 4, "block_size": 128, "steps": 12000,
+GPT_AFTER = {"vocab_size": 2000, "dim": 128, "n_layers": 4, "n_heads": 4, "block_size": 128, "steps": 24000,
              "batch_size": 8, "lr": 3e-3}
 
 
