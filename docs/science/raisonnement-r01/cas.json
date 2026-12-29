@@ -1,0 +1,54 @@
+{
+  "stories": [
+    {"group":"direct","cases":[
+      [["Le badge de Mava porte le code safran.","Le badge de Tilo porte le code indigo."],"Quel code porte le badge de Mava ?","safran"],
+      [["Le badge de Mava porte le code safran.","Le badge de Tilo porte le code indigo."],"Quel code porte le badge de Tilo ?","indigo"]
+    ]},
+    {"group":"deux-liens","cases":[
+      [["Lise reçoit le pli de Varo. Nils reçoit le pli de Tima.","Le pli de Tima contient du mica. Le pli de Varo contient du jade."],"Quel matériau Lise trouvera-t-elle dans son pli ?","jade"],
+      [["Lise reçoit le pli de Tima. Nils reçoit le pli de Varo.","Le pli de Tima contient du mica. Le pli de Varo contient du jade."],"Quel matériau Lise trouvera-t-elle dans son pli ?","mica"]
+    ]},
+    {"group":"trois-liens","cases":[
+      [["Le ticket de Zora indique le quai Lune, celui de Pell le quai Aube. Lune dessert Silo, Aube dessert Runi.","À Runi, seule la pierre silex est exposée. À Silo, seule la pierre corail est exposée."],"Quelle pierre verra Zora à la destination de son ticket ?","corail"],
+      [["Le ticket de Zora indique le quai Lune, celui de Pell le quai Aube. Lune dessert Runi, Aube dessert Silo.","À Runi, seule la pierre silex est exposée. À Silo, seule la pierre corail est exposée."],"Quelle pierre verra Zora à la destination de son ticket ?","silex"]
+    ]},
+    {"group":"exception","cases":[
+      [["Le code de la série claire est lin. Le code de la série sombre est jais.","Les pièces Mava et Tilo sont de la série claire, sauf Mava qui est de la série sombre."],"Quel code porte la pièce Mava ?","jais"],
+      [["Le code de la série claire est lin. Le code de la série sombre est jais.","Les pièces Mava et Tilo sont de la série claire, sauf Tilo qui est de la série sombre."],"Quel code porte la pièce Mava ?","lin"]
+    ]},
+    {"group":"elimination","cases":[
+      [["Chaque tiroir contient une seule pierre : ambre ou nacre. Les deux tiroirs contiennent des pierres différentes.","Le tiroir bas ne contient pas de nacre."],"Quelle pierre contient le tiroir haut ?","nacre"],
+      [["Chaque tiroir contient une seule pierre : ambre ou nacre. Les deux tiroirs contiennent des pierres différentes.","Le tiroir haut ne contient pas de nacre."],"Quelle pierre contient le tiroir haut ?","ambre"]
+    ]},
+    {"group":"insuffisant","cases":[
+      [["Le billet de Varo indique Cime. Le billet de Tavi indique Anse.","Anse dessert la salle Azur. Aucun trajet au départ de Cime n'est indiqué."],"Quelle salle desservira le billet de Varo ?",null],
+      [["Le billet de Varo indique Cime. Le billet de Tavi indique Anse.","Cime dessert soit la salle Azur, soit la salle Orme, selon un horaire qui n'est pas précisé."],"Quelle salle desservira le billet de Varo ?",null]
+    ]},
+    {"group":"quantite","chat_only":true,"cases":[
+      [["Trois bacs contiennent chacun huit jetons.","On retire deux jetons de chaque bac, puis on ajoute quatre jetons à l'ensemble."],"Combien de jetons reste-t-il en tout ?","22"],
+      [["Trois bacs contiennent chacun huit jetons.","On retire deux jetons de l'ensemble, puis on ajoute quatre jetons dans chaque bac."],"Combien de jetons reste-t-il en tout ?","34"]
+    ]},
+    {"group":"duree","chat_only":true,"cases":[
+      [["Le tri dure trois minutes. Après le tri, la lecture dure sept minutes et la copie cinq minutes.","Lecture et copie commencent ensemble. Le contrôle final dure deux minutes et attend la fin des deux."],"Au plus tôt, combien de minutes après le début du tri le contrôle sera-t-il fini ?","12"],
+      [["Le tri dure trois minutes. Après le tri, la lecture dure sept minutes et la copie cinq minutes.","La copie commence seulement à la fin de la lecture. Le contrôle final dure deux minutes et attend la fin des deux."],"Au plus tôt, combien de minutes après le début du tri le contrôle sera-t-il fini ?","17"]
+    ]}
+  ],
+  "logic": [
+    {"group":"chaine-cycle","question":"Sova est-il un naril ?","cases":[
+      [["Les velins sont des narils","Sova est un daron","Les mirons sont des velins","Les velins sont des mirons","Les darons sont des mirons","Rivo est un naril"],"supported",[2,5,3,1]],
+      [["Les velins sont des narils","Sova est un daron","Les mirons sont des velins","Les velins sont des mirons","Les mirons sont des darons","Rivo est un naril"],"unknown",[]]
+    ]},
+    {"group":"preuve-alternative","question":"Neri est-il un vesin ?","cases":[
+      [["Neri est un dalin","Neri n'est pas un dalin","Les dalins sont des tavons","Neri est un merin","Les merins sont des dorans","Les dorans sont des tavons","Les tavons sont des vesins"],"supported",[4,5,6,7]],
+      [["Neri est un dalin","Neri n'est pas un dalin","Les dalins sont des tavons","Orio est un merin","Les merins sont des dorans","Les dorans sont des tavons","Les tavons sont des vesins"],"unknown",[]]
+    ]},
+    {"group":"conflit-cible","question":"Tavi est-il un doril ?","cases":[
+      [["Les norins sont des dorils","Tavi n'est pas un doril","Les mavons sont des norins","Tavi est un mavon"],"conflict",[4,3,1,2]],
+      [["Les norins sont des dorils","Tavi n'est pas un doril","Les norins sont des mavons","Tavi est un mavon"],"opposed",[2]]
+    ]}
+  ],
+  "sequences": [
+    {"group":"somme","cases":[[[2,5,7,12,19,31,50,81,131,212],[343,555,898]],[[5,2,7,9,16,25,41,66,107,173],[280,453,733]]]},
+    {"group":"ecart-variable","cases":[[[3,7,13,21,31,43,57,73,91,111],[133,157,183]],[[84,91,96,99,100,99,96,91,84,75],[64,51,36]]]}
+  ]
+}

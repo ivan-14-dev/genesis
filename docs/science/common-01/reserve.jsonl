@@ -1,0 +1,23 @@
+{"source":"marais-1","domain":"marais","family":"lecture","q":"Quel est le nom du repère nord ?","doc":"Repère sud : Orme\nRepère nord : Saule","answer":"Saule"}
+{"source":"marais-2","domain":"marais","family":"redaction","q":"Un titre de deux mots : le lieu puis sa couleur.","doc":"Lieu : Dune\nCouleur : ocre","answer":"Dune ocre"}
+{"source":"marais-3","domain":"marais","family":"calcul","q":"Combien de balises restent après le retrait ? Réponds en chiffres.","doc":"On pose 9 balises et on en retire 4.","answer":"5"}
+{"source":"marais-4","domain":"marais","family":"logique","q":"Le ruban est-il visible ? Réponds oui ou non.","doc":"Tout repère rouge est visible. Le ruban est un repère rouge.","answer":"oui"}
+{"source":"marais-5","domain":"marais","family":"dialogue","history":["Le point de rendez-vous est Aulne.","Correction : le point de rendez-vous est Jonc."],"q":"Où a lieu notre rendez-vous ? Un mot.","doc":"","answer":"Jonc"}
+{"source":"marais-6","domain":"marais","family":"lecture","q":"Quel est le nom du repère ouest ?","doc":"Repère sud : Orme\nRepère nord : Saule","answer":null}
+{"source":"vitrail-1","domain":"vitrail","family":"lecture","q":"Recopie la teinte du grand panneau.","doc":"Grand panneau : indigo\nPetit panneau : ambre","answer":"indigo"}
+{"source":"vitrail-2","domain":"vitrail","family":"redaction","q":"Écris une étiquette au format matière / motif.","doc":"Motif : vague\nMatière : verre","answer":"verre / vague"}
+{"source":"vitrail-3","domain":"vitrail","family":"calcul","q":"Indique en chiffres le total de carreaux.","doc":"Le premier rang a 4 carreaux et le suivant 7.","answer":"11"}
+{"source":"vitrail-4","domain":"vitrail","family":"logique","q":"Le disque est-il fragile ? Un seul mot : oui ou non.","doc":"Les figures bleues ne sont pas fragiles. Le disque est une figure bleue.","answer":"non"}
+{"source":"vitrail-5","domain":"vitrail","family":"dialogue","history":["La salle réservée est Silex.","Finalement on conserve Silex pour la réunion."],"q":"Rappelle le nom de notre salle.","doc":"","answer":"Silex"}
+{"source":"vitrail-6","domain":"vitrail","family":"calcul","q":"Combien de carreaux restent ?","doc":"Sept carreaux étaient prêts. Une quantité non indiquée a été retirée.","answer":null}
+{"source":"chœur-1","domain":"chant","family":"lecture","q":"Donne uniquement le jour de la répétition.","doc":"Répétition : jeudi\nConcert : mardi","answer":"jeudi"}
+{"source":"chœur-2","domain":"chant","family":"redaction","q":"Présente le concert sous la forme lieu — jour.","doc":"Jour : samedi\nLieu : Agora","answer":"Agora — samedi"}
+{"source":"chœur-3","domain":"chant","family":"calcul","q":"Donne en chiffres le nombre de chanteurs présents.","doc":"Trois trios sont présents et personne d’autre ne chante.","answer":"9"}
+{"source":"chœur-4","domain":"chant","family":"logique","q":"Nilo doit-il attendre ? Réponds oui ou non.","doc":"Les solistes passent avant la pause. Qui passe avant la pause doit attendre. Nilo est soliste.","answer":"oui"}
+{"source":"chœur-5","domain":"chant","family":"dialogue","history":["Notre morceau sera Écho.","On ne change pas le morceau, seulement le jour."],"q":"Quel morceau avions-nous choisi ?","doc":"","answer":"Écho"}
+{"source":"chœur-6","domain":"chant","family":"dialogue","history":["Le concert a lieu demain."],"q":"Quel est le nom de la cheffe ?","doc":"","answer":null}
+{"source":"reliure-1","domain":"reliure","family":"lecture","q":"Quelle fibre a été retenue pour le dos ?","doc":"Pour le dos on retient le lin. Pour la couverture on retient la soie.","answer":"lin"}
+{"source":"reliure-2","domain":"reliure","family":"redaction","q":"Fais une liste : un nom par ligne précédé d’un tiret, dans l’ordre du texte.","doc":"Les volumes portent les noms Alba et Mica.","answer":"- Alba\n- Mica"}
+{"source":"reliure-3","domain":"reliure","family":"calcul","q":"Combien de cahiers en tout ? Chiffres seulement.","doc":"Il y a 2 lots de 6 cahiers chacun.","answer":"12"}
+{"source":"reliure-4","domain":"reliure","family":"logique","q":"Ce volume doit-il sécher ?","doc":"La colle fraîche impose un séchage. La fiche du volume ne dit pas si sa colle est fraîche.","answer":null}
+{"source":"reliure-5","domain":"reliure","family":"dialogue","history":["La boîte s’appelle Opale.","Renomme-la Quartz, puis range-la."],"q":"Quel est maintenant le nom de la boîte ?","doc":"","answer":"Quartz"}

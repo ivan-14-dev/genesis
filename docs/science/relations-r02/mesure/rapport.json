@@ -1,0 +1,194 @@
+{
+  "as_limit_bytes": 536870912,
+  "bundle_sha256": {
+    "reader.json": "fa852bb6bd211a9b29e2eccb93257fc68426ce26df19b499d35739528c94dd4d",
+    "roles.gnnw": "624cacf9340468373f0ea7e0d00bb1565543a1564a0f341077878e5216b94d3f"
+  },
+  "groups": 24,
+  "historical_replay": [
+    {
+      "answer": null,
+      "expected": "safran",
+      "group": "direct",
+      "status": "unsupported_fact"
+    },
+    {
+      "answer": null,
+      "expected": "indigo",
+      "group": "direct",
+      "status": "unsupported_fact"
+    },
+    {
+      "answer": "jade",
+      "expected": "jade",
+      "group": "deux-liens",
+      "status": "answered"
+    },
+    {
+      "answer": "mica",
+      "expected": "mica",
+      "group": "deux-liens",
+      "status": "answered"
+    },
+    {
+      "answer": null,
+      "expected": "corail",
+      "group": "trois-liens",
+      "status": "unsupported_fact"
+    },
+    {
+      "answer": null,
+      "expected": "silex",
+      "group": "trois-liens",
+      "status": "unsupported_fact"
+    },
+    {
+      "answer": null,
+      "expected": "jais",
+      "group": "exception",
+      "status": "unsupported_fact"
+    },
+    {
+      "answer": null,
+      "expected": "lin",
+      "group": "exception",
+      "status": "unsupported_fact"
+    },
+    {
+      "answer": null,
+      "expected": "nacre",
+      "group": "elimination",
+      "status": "unsupported_fact"
+    },
+    {
+      "answer": null,
+      "expected": "ambre",
+      "group": "elimination",
+      "status": "unsupported_fact"
+    },
+    {
+      "answer": null,
+      "expected": null,
+      "group": "insuffisant",
+      "status": "unsupported_fact"
+    },
+    {
+      "answer": null,
+      "expected": null,
+      "group": "insuffisant",
+      "status": "unsupported_fact"
+    },
+    {
+      "answer": null,
+      "expected": "22",
+      "group": "quantite",
+      "status": "unsupported_fact"
+    },
+    {
+      "answer": null,
+      "expected": "34",
+      "group": "quantite",
+      "status": "unsupported_fact"
+    },
+    {
+      "answer": null,
+      "expected": "12",
+      "group": "duree",
+      "status": "unsupported_fact"
+    },
+    {
+      "answer": null,
+      "expected": "17",
+      "group": "duree",
+      "status": "unsupported_fact"
+    }
+  ],
+  "inputs_sha256": {
+    "docs/science/lecture-contrastive/lc02/reader/copy.gnnw": "b531cd90c1ac9286232e169b7f35c732b0f713d8c7a7deced2a09e2e563ef9e5",
+    "docs/science/lecture-contrastive/lc02/reader/reader.json": "c6c38b7d61ecb98289853c643d51c569ae58b124af701bd06591e19e5fb99bd1",
+    "docs/science/lecture-contrastive/lc02/reader/tagger.gnnw": "f0325b904b48d6aba8f04dfa4e189b01bd73221370325b380ab0441ee741ac42",
+    "docs/science/raisonnement-r01/cas.json": "d94eb2a3de179315abb584f8c736cf4f515806bce10674819a3be17913f490ef",
+    "docs/science/relations-r02/protocole.md": "a851ddc69e88a1fac1153c38869d41285d3d3c5365e3ac6557d54e0863bbd2b0",
+    "genesis/lm/__init__.py": "526214a54097862199c1f540c5f6d407adf5512da7c81d6a14a1fb0bab93a929",
+    "genesis/lm/anchor_reader.py": "77f5c76516b9c099981390b0da15eff4d0998697f6c4fc396c33152f400f9f84",
+    "genesis/lm/bpe.py": "2c83066d3ea6b54f5bc6bc399b261f5c1c4fa9c7e0894c278548f26cc223551a",
+    "genesis/lm/contrast_reader.py": "1da91aac896f87185bb942c5346381ca9223141d165765b1a2483314e4de8727",
+    "genesis/lm/ngram.py": "b219832cbb553ee12f45cec14e81beb294355a1f079c7c8a1321304543b05982",
+    "genesis/lm/relation_reader.py": "7fdaa970e3b8ddc03e68a9f4e2a44f8bdb41fc7fddb4a75d671b17d01d41d817",
+    "genesis/native.py": "7bc6074696b22055191648b6dbbe8c2ebbf86ff2e96cd1bd93029ff041f2b933",
+    "genesis/nn/__init__.py": "08dc902dce7b048bb4b58587def9dee38eb6efec2bcd4acf42a72e40f5501e79",
+    "genesis/nn/backend.py": "3cded78e0c8f4c399e7e4e470297999cb94621c4e1d7b19d53fe9d0afe721e34",
+    "genesis/nn/copying.py": "e761683575ccb00f4d84fa003415174ec2bb8779dfbc44c1dd403096da8ba2b4",
+    "genesis/nn/grid_axes.py": "fce906c507ad275d799c802831283f12165dabaa0ddd16d0b0f4afe200d8d662",
+    "genesis/nn/models.py": "bdd49f730dd0893578bdf9cde00c3ca9bfca3f04be9afa9be4396e4acff43282",
+    "genesis/nn/optim.py": "0135bfe4e1a172279429845c92d99f2ea7ab77932e2bcdfc8ee96b1cd0e9d2ed",
+    "genesis/nn/sampling.py": "c537b3bbda170fa3d06b73003e8e2f3b1e116a4f3142174bc01457ebbc03c4dd",
+    "genesis/nn/serialize.py": "27f1aeaa6b8dba16b19df6e0f17c5de12cc41e37b9957a14b7ce3e4165e9354f",
+    "genesis/nn/tensor.py": "5ecbd7b24a58aea08601b4458563c78c9d19e5fb83b56b90e20e97ac33071850",
+    "genesis/nn/train.py": "06624dd6f42f8d084c5c16214bef926ea015db53b1a4aacfaa6bd66e2f86d610",
+    "tools/evaluate_relation_reader.py": "a317a8c95db1975bc8e6693182ed45896ce9cc05f2fca6e44cc48440d3caee34",
+    "tools/train_relation_reader.py": "0db1ad98f6a8d3d23de72aaa19e7d4e56453ad685129db65a10958fac8e39f5a"
+  },
+  "kernel_sha256": "2d41fab086fc3dc0a7a9a3fee69994c49650ae73688e5e1930f362bbdffab830",
+  "passed": true,
+  "peak_rss_kib": 34256,
+  "predictions_sha256": "824e9b7b8f0a50b71b02f95f401232eab297aeaae8195746b3c764b10f03fab0",
+  "protocol": "R-02",
+  "python": "3.14.6",
+  "scores": {
+    "initial": {
+      "abstained": 72,
+      "answers": 0,
+      "backwards_edge_correct": 12,
+      "correct_reason": 48,
+      "negative_trials": 72,
+      "novel_question_correct": 0,
+      "pairs": 0,
+      "positive_variants": 96,
+      "reverse_pairs": 0
+    },
+    "lc02": {
+      "abstained": 22,
+      "answers": 1,
+      "backwards_edge_correct": 5,
+      "clarified": 22,
+      "negative_trials": 72,
+      "novel_question_correct": 4,
+      "pairs": 0,
+      "positive_variants": 96,
+      "reverse_pairs": 0
+    },
+    "oracle": {
+      "answers": 96,
+      "pairs": 24,
+      "positive_variants": 96,
+      "reverse_pairs": 24
+    },
+    "table": {
+      "abstained": 72,
+      "answers": 96,
+      "backwards_edge_correct": 12,
+      "correct_reason": 72,
+      "negative_trials": 72,
+      "novel_question_correct": 0,
+      "pairs": 24,
+      "positive_variants": 96,
+      "reverse_pairs": 24
+    },
+    "trained": {
+      "abstained": 72,
+      "answers": 96,
+      "backwards_edge_correct": 12,
+      "correct_reason": 72,
+      "negative_trials": 72,
+      "novel_question_correct": 0,
+      "pairs": 24,
+      "positive_variants": 96,
+      "reverse_pairs": 24,
+      "triples": 120,
+      "triples_correct": 120
+    }
+  },
+  "seconds": 0.51,
+  "threads": 1
+}

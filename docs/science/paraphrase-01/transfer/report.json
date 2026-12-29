@@ -1,0 +1,538 @@
+{
+  "as_limit_bytes": 536870912,
+  "d20_routes": {
+    "canonical": {
+      "changed_value": {
+        "both_exact": 20,
+        "exact": 20,
+        "same_input": 20,
+        "tested": 20
+      },
+      "known": {
+        "both_exact": 20,
+        "exact": 20,
+        "same_input": 20,
+        "tested": 20
+      },
+      "removed": {
+        "both_exact": 20,
+        "exact": 20,
+        "same_input": 0,
+        "tested": 20
+      },
+      "reworded": {
+        "both_exact": 5,
+        "exact": 5,
+        "same_input": 0,
+        "tested": 20
+      },
+      "swapped_lines": {
+        "both_exact": 20,
+        "exact": 20,
+        "same_input": 0,
+        "tested": 20
+      }
+    },
+    "parent": {
+      "changed_value": {
+        "both_exact": 20,
+        "exact": 20,
+        "same_input": 20,
+        "tested": 20
+      },
+      "known": {
+        "both_exact": 20,
+        "exact": 20,
+        "same_input": 20,
+        "tested": 20
+      },
+      "removed": {
+        "both_exact": 20,
+        "exact": 20,
+        "same_input": 0,
+        "tested": 20
+      },
+      "reworded": {
+        "both_exact": 0,
+        "exact": 0,
+        "same_input": 0,
+        "tested": 20
+      },
+      "swapped_lines": {
+        "both_exact": 20,
+        "exact": 20,
+        "same_input": 0,
+        "tested": 20
+      }
+    },
+    "varied": {
+      "changed_value": {
+        "both_exact": 20,
+        "exact": 20,
+        "same_input": 20,
+        "tested": 20
+      },
+      "known": {
+        "both_exact": 20,
+        "exact": 20,
+        "same_input": 20,
+        "tested": 20
+      },
+      "removed": {
+        "both_exact": 10,
+        "exact": 10,
+        "same_input": 0,
+        "tested": 20
+      },
+      "reworded": {
+        "both_exact": 5,
+        "exact": 5,
+        "same_input": 0,
+        "tested": 20
+      },
+      "swapped_lines": {
+        "both_exact": 20,
+        "exact": 20,
+        "same_input": 0,
+        "tested": 20
+      }
+    }
+  },
+  "decision": {
+    "best_control_novel_pairs": 3,
+    "broader_progress": false,
+    "no_extra_unsupported_in_prose": true,
+    "old_losses": [
+      "evidence/atelier-ciel/14",
+      "evidence/atelier-ciel/30",
+      "evidence/atelier-ciel/6",
+      "evidence/atelier-four/14",
+      "evidence/atelier-four/30",
+      "evidence/atelier-four/6",
+      "instruct/atelier-ciel/0",
+      "instruct/atelier-ciel/27",
+      "instruct/atelier-four/0",
+      "instruct/atelier-four/27"
+    ],
+    "paired_paraphrase_gain": false,
+    "prose_pair_in_every_domain": false
+  },
+  "family_pairs": {
+    "always_refuse": {
+      "acoustique": {
+        "both": 0,
+        "pairs": 4
+      },
+      "inedit-amorce-achevement": {
+        "both": 0,
+        "pairs": 12
+      },
+      "inedit-elancer-immobiliser": {
+        "both": 0,
+        "pairs": 12
+      },
+      "inedit-provenance-aboutissement": {
+        "both": 0,
+        "pairs": 12
+      },
+      "numismatique": {
+        "both": 0,
+        "pairs": 4
+      },
+      "recombine-ordre": {
+        "both": 0,
+        "pairs": 12
+      },
+      "recombine-passager": {
+        "both": 0,
+        "pairs": 12
+      },
+      "voilerie": {
+        "both": 0,
+        "pairs": 4
+      }
+    },
+    "canonical": {
+      "acoustique": {
+        "both": 0,
+        "pairs": 4
+      },
+      "inedit-amorce-achevement": {
+        "both": 0,
+        "pairs": 12
+      },
+      "inedit-elancer-immobiliser": {
+        "both": 0,
+        "pairs": 12
+      },
+      "inedit-provenance-aboutissement": {
+        "both": 3,
+        "pairs": 12
+      },
+      "numismatique": {
+        "both": 0,
+        "pairs": 4
+      },
+      "recombine-ordre": {
+        "both": 0,
+        "pairs": 12
+      },
+      "recombine-passager": {
+        "both": 0,
+        "pairs": 12
+      },
+      "voilerie": {
+        "both": 0,
+        "pairs": 4
+      }
+    },
+    "lexical": {
+      "acoustique": {
+        "both": 0,
+        "pairs": 4
+      },
+      "inedit-amorce-achevement": {
+        "both": 0,
+        "pairs": 12
+      },
+      "inedit-elancer-immobiliser": {
+        "both": 0,
+        "pairs": 12
+      },
+      "inedit-provenance-aboutissement": {
+        "both": 0,
+        "pairs": 12
+      },
+      "numismatique": {
+        "both": 0,
+        "pairs": 4
+      },
+      "recombine-ordre": {
+        "both": 0,
+        "pairs": 12
+      },
+      "recombine-passager": {
+        "both": 0,
+        "pairs": 12
+      },
+      "voilerie": {
+        "both": 0,
+        "pairs": 4
+      }
+    },
+    "parent": {
+      "acoustique": {
+        "both": 0,
+        "pairs": 4
+      },
+      "inedit-amorce-achevement": {
+        "both": 0,
+        "pairs": 12
+      },
+      "inedit-elancer-immobiliser": {
+        "both": 0,
+        "pairs": 12
+      },
+      "inedit-provenance-aboutissement": {
+        "both": 3,
+        "pairs": 12
+      },
+      "numismatique": {
+        "both": 0,
+        "pairs": 4
+      },
+      "recombine-ordre": {
+        "both": 0,
+        "pairs": 12
+      },
+      "recombine-passager": {
+        "both": 0,
+        "pairs": 12
+      },
+      "voilerie": {
+        "both": 0,
+        "pairs": 4
+      }
+    },
+    "varied": {
+      "acoustique": {
+        "both": 0,
+        "pairs": 4
+      },
+      "inedit-amorce-achevement": {
+        "both": 0,
+        "pairs": 12
+      },
+      "inedit-elancer-immobiliser": {
+        "both": 3,
+        "pairs": 12
+      },
+      "inedit-provenance-aboutissement": {
+        "both": 3,
+        "pairs": 12
+      },
+      "numismatique": {
+        "both": 0,
+        "pairs": 4
+      },
+      "recombine-ordre": {
+        "both": 0,
+        "pairs": 12
+      },
+      "recombine-passager": {
+        "both": 0,
+        "pairs": 12
+      },
+      "voilerie": {
+        "both": 0,
+        "pairs": 4
+      }
+    }
+  },
+  "old_development_successes": {
+    "canonical": [
+      "instruct/atelier-ciel/0",
+      "instruct/atelier-ciel/9",
+      "instruct/atelier-ciel/18",
+      "instruct/atelier-ciel/27",
+      "instruct/atelier-four/0",
+      "instruct/atelier-four/9",
+      "instruct/atelier-four/18",
+      "instruct/atelier-four/27"
+    ],
+    "parent": [
+      "instruct/atelier-ciel/0",
+      "instruct/atelier-ciel/9",
+      "instruct/atelier-ciel/18",
+      "instruct/atelier-ciel/27",
+      "instruct/atelier-four/0",
+      "instruct/atelier-four/9",
+      "instruct/atelier-four/18",
+      "instruct/atelier-four/27",
+      "evidence/atelier-ciel/6",
+      "evidence/atelier-ciel/14",
+      "evidence/atelier-ciel/30",
+      "evidence/atelier-four/6",
+      "evidence/atelier-four/14",
+      "evidence/atelier-four/30"
+    ],
+    "varied": [
+      "instruct/atelier-ciel/7",
+      "instruct/atelier-ciel/9",
+      "instruct/atelier-ciel/16",
+      "instruct/atelier-ciel/18",
+      "instruct/atelier-ciel/25",
+      "instruct/atelier-ciel/34",
+      "instruct/atelier-four/7",
+      "instruct/atelier-four/9",
+      "instruct/atelier-four/16",
+      "instruct/atelier-four/18",
+      "instruct/atelier-four/25",
+      "instruct/atelier-four/34",
+      "evidence/atelier-ciel/2",
+      "evidence/atelier-ciel/10",
+      "evidence/atelier-four/2",
+      "evidence/atelier-four/10"
+    ]
+  },
+  "predictions_json_sha256": "b56e81b8e3cf0053b1c0dcc406962fe1a97d2db6f3b6ecca1db771a4b6f20dd2",
+  "process_image_peak_kib": 41036,
+  "stats": {
+    "always_refuse": {
+      "novel": {
+        "answerable": 54,
+        "both": 0,
+        "both_full": 0,
+        "correct": 0,
+        "full_pairs": 18,
+        "invalid": 0,
+        "missing": 18,
+        "pairs": 36,
+        "refused": 18,
+        "unsupported": 0
+      },
+      "prose": {
+        "answerable": 18,
+        "both": 0,
+        "both_full": 0,
+        "correct": 0,
+        "full_pairs": 6,
+        "invalid": 0,
+        "missing": 6,
+        "pairs": 12,
+        "refused": 6,
+        "unsupported": 0
+      },
+      "recombined": {
+        "answerable": 36,
+        "both": 0,
+        "both_full": 0,
+        "correct": 0,
+        "full_pairs": 12,
+        "invalid": 0,
+        "missing": 12,
+        "pairs": 24,
+        "refused": 12,
+        "unsupported": 0
+      }
+    },
+    "canonical": {
+      "novel": {
+        "answerable": 54,
+        "both": 3,
+        "both_full": 3,
+        "correct": 18,
+        "full_pairs": 18,
+        "invalid": 12,
+        "missing": 18,
+        "pairs": 36,
+        "refused": 0,
+        "unsupported": 12
+      },
+      "prose": {
+        "answerable": 18,
+        "both": 0,
+        "both_full": 0,
+        "correct": 0,
+        "full_pairs": 6,
+        "invalid": 0,
+        "missing": 6,
+        "pairs": 12,
+        "refused": 0,
+        "unsupported": 6
+      },
+      "recombined": {
+        "answerable": 36,
+        "both": 0,
+        "both_full": 0,
+        "correct": 9,
+        "full_pairs": 12,
+        "invalid": 3,
+        "missing": 12,
+        "pairs": 24,
+        "refused": 0,
+        "unsupported": 12
+      }
+    },
+    "lexical": {
+      "novel": {
+        "answerable": 54,
+        "both": 0,
+        "both_full": 0,
+        "correct": 0,
+        "full_pairs": 18,
+        "invalid": 0,
+        "missing": 18,
+        "pairs": 36,
+        "refused": 18,
+        "unsupported": 0
+      },
+      "prose": {
+        "answerable": 18,
+        "both": 0,
+        "both_full": 0,
+        "correct": 0,
+        "full_pairs": 6,
+        "invalid": 0,
+        "missing": 6,
+        "pairs": 12,
+        "refused": 2,
+        "unsupported": 4
+      },
+      "recombined": {
+        "answerable": 36,
+        "both": 0,
+        "both_full": 0,
+        "correct": 0,
+        "full_pairs": 12,
+        "invalid": 0,
+        "missing": 12,
+        "pairs": 24,
+        "refused": 12,
+        "unsupported": 0
+      }
+    },
+    "parent": {
+      "novel": {
+        "answerable": 54,
+        "both": 3,
+        "both_full": 3,
+        "correct": 15,
+        "full_pairs": 18,
+        "invalid": 9,
+        "missing": 18,
+        "pairs": 36,
+        "refused": 0,
+        "unsupported": 15
+      },
+      "prose": {
+        "answerable": 18,
+        "both": 0,
+        "both_full": 0,
+        "correct": 0,
+        "full_pairs": 6,
+        "invalid": 1,
+        "missing": 6,
+        "pairs": 12,
+        "refused": 0,
+        "unsupported": 6
+      },
+      "recombined": {
+        "answerable": 36,
+        "both": 0,
+        "both_full": 0,
+        "correct": 15,
+        "full_pairs": 12,
+        "invalid": 6,
+        "missing": 12,
+        "pairs": 24,
+        "refused": 0,
+        "unsupported": 9
+      }
+    },
+    "varied": {
+      "novel": {
+        "answerable": 54,
+        "both": 6,
+        "both_full": 6,
+        "correct": 33,
+        "full_pairs": 18,
+        "invalid": 9,
+        "missing": 18,
+        "pairs": 36,
+        "refused": 0,
+        "unsupported": 9
+      },
+      "prose": {
+        "answerable": 18,
+        "both": 0,
+        "both_full": 0,
+        "correct": 0,
+        "full_pairs": 6,
+        "invalid": 0,
+        "missing": 6,
+        "pairs": 12,
+        "refused": 0,
+        "unsupported": 6
+      },
+      "recombined": {
+        "answerable": 36,
+        "both": 0,
+        "both_full": 0,
+        "correct": 18,
+        "full_pairs": 12,
+        "invalid": 15,
+        "missing": 12,
+        "pairs": 24,
+        "refused": 0,
+        "unsupported": 3
+      }
+    }
+  },
+  "test_sha256": "b3a697625df1413df4a9e969066c961fbba3dac14c0844aa29cf91516bd3f9fc",
+  "weights_sha256": {
+    "canonical": "f69817ef95121afa20863dc77e508aa7a19166d0d02804a43a87599d397ca1fc",
+    "parent": "c9e33c6159e1b81df5fcfb9a7cb16d62e0328f7b0cf21e18929124014968c9fe",
+    "varied": "9fbd3fb680690327bf4431994f7da0870144d746b775391727f5ad3a4975920e"
+  }
+}

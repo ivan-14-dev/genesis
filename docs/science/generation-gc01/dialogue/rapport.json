@@ -1,0 +1,30 @@
+{
+  "cap_bytes": 536870912,
+  "groups": 12,
+  "inputs_sha256": {
+    "docs/science/generation-gc01/atelier.json": "2bb4efd09e39c83d0ac181ce5ec023cea35f3d4d62bf154dc96f9e7f6e1bf40c",
+    "docs/science/generation-gc01/generator/generator.json": "a42e3e7edfcdf96152bdcfe144d2a003662650b8da80fbf8ea76ed4814865ac1",
+    "docs/science/generation-gc01/generator/speaker.gnnw": "2e2d40503c5879334cec1828573b18861242c13df968572ac1270227541a40dc",
+    "docs/science/generation-gc01/protocole-dialogue.md": "3a79f5c0263162bd2fc23bf36f4163c8374118295aaffbb363353defccab73a6",
+    "docs/science/relations-r02/reader/reader.json": "fa852bb6bd211a9b29e2eccb93257fc68426ce26df19b499d35739528c94dd4d",
+    "docs/science/relations-r02/reader/roles.gnnw": "624cacf9340468373f0ea7e0d00bb1565543a1564a0f341077878e5216b94d3f",
+    "genesis/lm/grounded_reply.py": "b17c3bd633a94fd5beb9c4b9815c263f054b2478245942e773c9cf7d89c5e737",
+    "genesis/lm/relation_lessons.py": "5b843d91704ae28779073c259495769c2f0d5899f0bfb84bcd49d5c80ad47315",
+    "genesis/lm/relation_reader.py": "49b6eabd2eebd173c179c88741ad0abf9d93d47451537db1066bbef5bb84a943",
+    "genesis/lm/working_dialogue.py": "ab1da34f30d0a059225eec8465955317637512aaba029e543d40ce0f74dae52f",
+    "tools/evaluate_working_dialogue.py": "20636dd243618568a91cb32b8f3a404a4bb1e6b069e8defd71ac2b76c29934a5"
+  },
+  "passed": true,
+  "peak_rss_kib": 34264,
+  "protocol": "GC-02",
+  "scores": {
+    "cleared": 12,
+    "complete": 12,
+    "proof_and_realization": 72,
+    "stable_revisions": 12,
+    "stateless_isolated_question_correct": 0
+  },
+  "threads": 1,
+  "turns": 120,
+  "turns_sha256": "1ea44728e94845d516f232bb00ce76e3c6041a8d1be53feac0d6af2a7079295d"
+}

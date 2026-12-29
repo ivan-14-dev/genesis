@@ -1,0 +1,114 @@
+{
+  "activated": false,
+  "candidate_meets_thresholds": false,
+  "contrastive_gain": false,
+  "inputs_sha256": {
+    "contrast_reader.py": "1da91aac896f87185bb942c5346381ca9223141d165765b1a2483314e4de8727",
+    "contrast_reading.py": "d6498e304eb6a415ab9b0cf7ee30049fc746f94bad033dddfba90d17f603c9f5",
+    "heritage-train.jsonl": "70e1d41afa296f69da147183c71701a2fcdcb900dbaeef48dc2abbc985bbf22e",
+    "heritage-valid.jsonl": "c9e2e3af521bc0ced5916a0d322bd5d777fe42e226c5874b4313e12d592ad181",
+    "protocole.md": "52cfbf3693cd6cd49339c122a85b01d1f84fc4736faed85dfd38a124b31d9433"
+  },
+  "protocol": "LC-01",
+  "resource": {
+    "as_limit_bytes": 536870912,
+    "backend": "c",
+    "kernel_sha256": "2d41fab086fc3dc0a7a9a3fee69994c49650ae73688e5e1930f362bbdffab830",
+    "max_rss_kib": 35248,
+    "seconds": 9.24,
+    "threads": 1
+  },
+  "scores": {
+    "independent": {
+      "ambiguous_clarified": 100,
+      "by_domain": {
+        "dossiers": {
+          "paired": 26,
+          "scenes": 50
+        },
+        "mesures": {
+          "paired": 38,
+          "scenes": 50
+        }
+      },
+      "correct_old": 19,
+      "exact": 164,
+      "false_clarifications": 12,
+      "old": 19,
+      "oracle_copy": 188,
+      "paired": 64,
+      "paired_reversed": 64,
+      "previous_correct": 18,
+      "retained": 18,
+      "scenes": 100,
+      "source": 176
+    },
+    "initial": {
+      "ambiguous_clarified": 76,
+      "by_domain": {
+        "dossiers": {
+          "paired": 0,
+          "scenes": 50
+        },
+        "mesures": {
+          "paired": 0,
+          "scenes": 50
+        }
+      },
+      "correct_old": 0,
+      "exact": 0,
+      "false_clarifications": 176,
+      "old": 19,
+      "oracle_copy": 16,
+      "paired": 0,
+      "paired_reversed": 0,
+      "previous_correct": 18,
+      "retained": 0,
+      "scenes": 100,
+      "source": 12
+    },
+    "paired": {
+      "ambiguous_clarified": 100,
+      "by_domain": {
+        "dossiers": {
+          "paired": 20,
+          "scenes": 50
+        },
+        "mesures": {
+          "paired": 32,
+          "scenes": 50
+        }
+      },
+      "correct_old": 19,
+      "exact": 128,
+      "false_clarifications": 72,
+      "old": 19,
+      "oracle_copy": 200,
+      "paired": 52,
+      "paired_reversed": 52,
+      "previous_correct": 18,
+      "retained": 18,
+      "scenes": 100,
+      "source": 128
+    }
+  },
+  "traces_sha256": {
+    "independent.jsonl.gz": "64f5964c15835740d7bfd374e6d07eb9d9a8a91438e041987552ca389a3521a0",
+    "initial.jsonl.gz": "0f344af3f8168c299dc4ebcb052e00a45a26ed0eae5fb3e61b0ae427433b868c",
+    "paired.jsonl.gz": "aed05db5ba7a7009bd9678bee8ed9c0e91142473970c08b08135810cbbda28cd"
+  },
+  "training": {
+    "independent": {
+      "initial_sha256": "faab4a5a08e631e45f0cad5dc4ad3e3fad70e0dd542b8efbd4f71ce35b83a259",
+      "parameters": 3504,
+      "updates": 768,
+      "weights_sha256": "473253e84dd8803eed1c74d0ab6990d00d8d5f8440da34d0b3cb5b9fbfddd443"
+    },
+    "paired": {
+      "initial_sha256": "faab4a5a08e631e45f0cad5dc4ad3e3fad70e0dd542b8efbd4f71ce35b83a259",
+      "parameters": 3504,
+      "updates": 768,
+      "weights_sha256": "b531cd90c1ac9286232e169b7f35c732b0f713d8c7a7deced2a09e2e563ef9e5"
+    }
+  }
+}

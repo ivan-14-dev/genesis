@@ -1,0 +1,41 @@
+{
+  "adaptation_sha256": "f26a6088bfb9b378486a2f6ab4a62728b2f8246deff530238005cf98abfae3bb",
+  "inputs_sha256": {
+    "docs/science/instruction-gi01/reserve.json": "b1b686d7b92b7dc9f9e14cc60c5bd77752a72a4a576163068780f2418cc15f24",
+    "docs/science/instruction-gi02/reserve.json": "b78e6f0d9b76dfc2e53960c7ba942fc758970efc73b327b01bbc4ddf9d82a756",
+    "docs/science/instruction-gi03/protocole.md": "be286ba066f4aead1c18764cbd02ec8b190f530f34536faf07cb110334bc8f5e",
+    "docs/science/instruction-gi03/reserve.json": "635ecfebda1bab59435f2fffae63f44b148f97b5ece98fd5e8060a6037cae28d",
+    "docs/science/instruction-gi03/train.jsonl": "facad3ce81f5d22fe98f4d1351e18bf2de0aa81e26b157d691c62457430b7416",
+    "genesis/lm/instruction.py": "e7bf70e4721171a724eea104cdc8d6e0d946c7847660b4baf9d487891119d8e0",
+    "genesis/lm/instruction_adaptation.py": "f58a2f3e27125056817e0545cb4aa68490e9ae26334d30db06091309b414118c",
+    "tools/study_instruction_adaptation.py": "7295a0e355d468b85dd8cef59965d67d6b2bcfd6cec52a8ed6f51f74e87f723c"
+  },
+  "pairs_per_task": 12,
+  "passes_new_thresholds": false,
+  "predictions_sha256": "13c9197e65fe107b7f339c5e96dc0b379f50a224015ed2a20daca456f09ae524",
+  "scores": {
+    "adapted": {
+      "cause_familiar": 6,
+      "cause_new": 0,
+      "code_familiar": 6,
+      "code_new": 0,
+      "old_absent": 0,
+      "old_list": 0,
+      "old_sentence": 0,
+      "old_title": 0,
+      "old_value": 0
+    },
+    "parent": {
+      "cause_familiar": 0,
+      "cause_new": 0,
+      "code_familiar": 0,
+      "code_new": 0,
+      "old_absent": 22,
+      "old_list": 0,
+      "old_sentence": 2,
+      "old_title": 1,
+      "old_value": 2
+    }
+  },
+  "version": "GI-03"
+}

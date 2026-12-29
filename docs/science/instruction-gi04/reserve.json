@@ -1,0 +1,134 @@
+[
+  {
+    "a": "carénage",
+    "b": "levage",
+    "x": "la marée haute",
+    "y": "un treuil grippé",
+    "name": "orme",
+    "question": "Qu’est-ce qui a retardé le {target} ?",
+    "document": "Au chantier, {y} retarde le {b} ; le {a} attendra à cause de {x}.",
+    "double": "Avec le nom du document, écris la fonction Python complète qui renvoie le double de x.",
+    "square": "Avec le nom du document, écris la fonction Python complète qui renvoie le carré de x."
+  },
+  {
+    "a": "vernissage",
+    "b": "récital",
+    "x": "un cadre fendu",
+    "y": "un piano désaccordé",
+    "name": "silex",
+    "question": "Pourquoi a-t-on repoussé le {target} ?",
+    "document": "On reporte le {a} à cause d’{x} et le {b} à cause d’{y}.",
+    "double": "Sous le nom indiqué, donne toute la fonction Python de x qui en renvoie le double.",
+    "square": "Sous le nom indiqué, donne toute la fonction Python de x qui en renvoie le carré."
+  },
+  {
+    "a": "bornage",
+    "b": "terrassement",
+    "x": "la borne introuvable",
+    "y": "une pelle immobilisée",
+    "name": "lilas",
+    "question": "À quoi tient le retard pris par le {target} ?",
+    "document": "Le {b} attend à cause d’{y} ; {x} retarde le {a}.",
+    "double": "Le nom figure dans le texte. Écris en entier la fonction Python qui renvoie deux fois x.",
+    "square": "Le nom figure dans le texte. Écris en entier la fonction Python qui renvoie x au carré."
+  },
+  {
+    "a": "tressage",
+    "b": "feutrage",
+    "x": "un osier cassant",
+    "y": "la laine manquante",
+    "name": "nacre",
+    "question": "Qu’est-ce qui empêche le {target} de commencer à temps ?",
+    "document": "La raison du retard ? Pour le {b}, {y} ; pour le {a}, {x}.",
+    "double": "Donne-moi toute la fonction Python : nom du texte, entrée x, sortie le double de x.",
+    "square": "Donne-moi toute la fonction Python : nom du texte, entrée x, sortie le carré de x."
+  },
+  {
+    "a": "pressurage",
+    "b": "soutirage",
+    "x": "la presse bloquée",
+    "y": "un tuyau percé",
+    "name": "galet",
+    "question": "Pour quelle raison le {target} est-il remis à plus tard ?",
+    "document": "Au chai, {x} retarde le {a} et {y} fait reporter le {b}.",
+    "double": "Écris seulement la fonction Python entière qui, sous le nom donné, renvoie deux fois x.",
+    "square": "Écris seulement la fonction Python entière qui, sous le nom donné, renvoie x au carré."
+  },
+  {
+    "a": "pistage",
+    "b": "comptage",
+    "x": "des traces brouillées",
+    "y": "une brume persistante",
+    "name": "prisme",
+    "question": "Comment s’explique le retard du {target} ?",
+    "document": "Freiné par {y}, le {b} tarde ; {x} ralentissent le {a}.",
+    "double": "Reprends le nom du texte et rends toute la fonction Python qui renvoie le double de x.",
+    "square": "Reprends le nom du texte et rends toute la fonction Python qui renvoie le carré de x."
+  },
+  {
+    "a": "balisage",
+    "b": "damage",
+    "x": "des piquets manquants",
+    "y": "une chenille cassée",
+    "name": "loupe",
+    "question": "Pourquoi doit-on attendre pour le {target} ?",
+    "document": "En station, {y} retarde le {b} et {x} retardent le {a}.",
+    "double": "Livre la fonction Python complète, avec le nom fourni : elle doit renvoyer deux fois x.",
+    "square": "Livre la fonction Python complète, avec le nom fourni : elle doit renvoyer x au carré."
+  },
+  {
+    "a": "semis",
+    "b": "repiquage",
+    "x": "un sol compacté",
+    "y": "des plants chétifs",
+    "name": "tilleul",
+    "question": "Qu’est-ce qui oblige à différer le {target} ?",
+    "document": "On diffère le {a} à cause d’{x}. Quant au {b}, {y} le retardent.",
+    "double": "Il me faut une fonction Python complète qui renvoie le double de x, avec le nom indiqué.",
+    "square": "Il me faut une fonction Python complète qui renvoie le carré de x, avec le nom indiqué."
+  },
+  {
+    "a": "doublage",
+    "b": "montage",
+    "x": "une voix enrouée",
+    "y": "un disque illisible",
+    "name": "bambou",
+    "question": "Pourquoi le {target} ne se fait-il pas à la date prévue ?",
+    "document": "Le studio reporte le {b} à cause d’{y} ; {x} retarde le {a}.",
+    "double": "Du code seul : la fonction Python complète, au nom fourni, qui renvoie le double de x.",
+    "square": "Du code seul : la fonction Python complète, au nom fourni, qui renvoie le carré de x."
+  },
+  {
+    "a": "moulage",
+    "b": "polissage",
+    "x": "un plâtre humide",
+    "y": "un abrasif usé",
+    "name": "velours",
+    "question": "Si le {target} est en retard, quelle en est la raison ?",
+    "document": "Les retards tiennent à {x} pour le {a}, à {y} pour le {b}.",
+    "double": "Code toute la fonction Python sous le nom fourni ; elle doit renvoyer le double de x.",
+    "square": "Code toute la fonction Python sous le nom fourni ; elle doit renvoyer le carré de x."
+  },
+  {
+    "a": "catalogage",
+    "b": "récolement",
+    "x": "une notice lacunaire",
+    "y": "une vitrine verrouillée",
+    "name": "plume",
+    "question": "À quoi est dû le retard du {target} ?",
+    "document": "Au musée, {y} retarde le {b} et {x}, le {a}.",
+    "double": "Peux-tu écrire en entier la fonction Python au nom indiqué qui renvoie le double de x ?",
+    "square": "Peux-tu écrire en entier la fonction Python au nom indiqué qui renvoie le carré de x ?"
+  },
+  {
+    "a": "séchage",
+    "b": "tamisage",
+    "x": "une étuve froide",
+    "y": "un tamis déchiré",
+    "name": "cobalt",
+    "question": "Qu’est-ce qui explique qu’on ait dû décaler le {target} ?",
+    "document": "Si le {a} tarde, c’est à cause d’{x}. Le {b} bute sur {y}.",
+    "double": "Garde le nom du texte. Donne toute la fonction Python qui prend x et renvoie son double.",
+    "square": "Garde le nom du texte. Donne toute la fonction Python qui prend x et renvoie son carré."
+  }
+]

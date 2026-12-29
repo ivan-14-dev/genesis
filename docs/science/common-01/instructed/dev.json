@@ -1,0 +1,98 @@
+{
+  "before": {
+    "Comment se nomme la pièce ?": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Quelle teinte lit-on ?": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Quel dessin figure sur la fiche ?": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Titre de deux mots, nom puis teinte.": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Écris teinte / dessin.": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Décris brièvement la pièce.": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Est-ce le même dessin ?": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Rappelle le dernier lieu choisi.": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Quelle valeur faut-il retenir ?": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    }
+  },
+  "after": {
+    "Comment se nomme la pièce ?": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "exact": 2,
+      "atelier-four": 4
+    },
+    "Quelle teinte lit-on ?": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Quel dessin figure sur la fiche ?": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "exact": 4,
+      "atelier-four": 4
+    },
+    "Titre de deux mots, nom puis teinte.": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Écris teinte / dessin.": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Décris brièvement la pièce.": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Est-ce le même dessin ?": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Rappelle le dernier lieu choisi.": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Quelle valeur faut-il retenir ?": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    }
+  }
+}

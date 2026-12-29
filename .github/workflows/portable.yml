@@ -1,0 +1,51 @@
+name: Portable offline
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/portable.yml"
+      - "genesis/**"
+      - "pyproject.toml"
+      - "tools/*portable*.py"
+      - "docs/science/**/model/**"
+      - "docs/science/instruction-gi04/**"
+      - "docs/science/generation-gc01/generator/**"
+      - "docs/science/relations-r02/reader/**"
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build an uninitialized kit (no credentials or memory)
+        run: |
+          python3 -m pip wheel --no-deps -w "$RUNNER_TEMP/wheels" .
+          python3 -m tools.build_portable --wheel "$RUNNER_TEMP"/wheels/*.whl --out "$RUNNER_TEMP/genesis-kit"
+          tar -C "$RUNNER_TEMP" -czf "$RUNNER_TEMP/genesis-kit.tar.gz" genesis-kit
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-portable-linux
+          path: ${{ runner.temp }}/genesis-kit.tar.gz
+          retention-days: 3
+  run-offline:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: genesis-portable-linux
+          path: ${{ runner.temp }}
+      - name: Run as the ordinary runner with loopback only
+        run: |
+          tar -C "$RUNNER_TEMP" -xzf "$RUNNER_TEMP/genesis-kit.tar.gz"
+          sudo unshare --net sh -ec '
+            ip link set lo up
+            exec setpriv --reuid "$1" --regid "$2" --init-groups -- "$3" -I tools/check_portable.py "$4"
+          ' sh "$(id -u)" "$(id -g)" "$(command -v python3)" "$RUNNER_TEMP/genesis-kit"

@@ -1,0 +1,98 @@
+{
+  "pairs": [
+    {
+      "name": "azur",
+      "double": "Suis la fiche pour le nom. Définis la fonction Python de x qui renvoie x ajouté à lui-même.",
+      "square": "Suis la fiche pour le nom. Définis la fonction Python de x qui renvoie x multiplié par lui-même."
+    },
+    {
+      "name": "pollen",
+      "double": "Deux billets coûtent x chacun. Sous le nom fourni, code la fonction Python de x donnant le total.",
+      "square": "Il y a x rangées de x sièges. Sous le nom fourni, code la fonction Python de x donnant le total."
+    },
+    {
+      "name": "quartz",
+      "double": "Comment définir en Python, sous le nom indiqué, la fonction qui associe à x le double de x ?",
+      "square": "Comment définir en Python, sous le nom indiqué, la fonction qui associe à x le carré de x ?"
+    },
+    {
+      "name": "saule",
+      "double": "Peux-tu coder, avec le nom joint, une fonction Python qui prend x et le renvoie majoré de 100 % ?",
+      "square": "Peux-tu coder, avec le nom joint, une fonction Python qui prend x et le renvoie élevé au carré ?"
+    },
+    {
+      "name": "jade",
+      "double": "Le nom est fourni. Il me manque la fonction Python de x : elle doit renvoyer deux fois l’entrée.",
+      "square": "Le nom est fourni. Il me manque la fonction Python de x : elle doit renvoyer l’entrée au carré."
+    },
+    {
+      "name": "brin",
+      "double": "Sa sortie divisée par deux redonne x. Code la fonction Python de x sous le nom reçu.",
+      "square": "Sa sortie est le produit de deux facteurs égaux à x. Code la fonction Python de x sous le nom reçu."
+    },
+    {
+      "name": "duvet",
+      "double": "En Python, implémente la fonction nommée en annexe. Prends x comme argument et renvoie son double.",
+      "square": "En Python, implémente la fonction nommée en annexe. Prends x comme argument et renvoie son carré."
+    },
+    {
+      "name": "lotus",
+      "double": "Le côté vaut x. Code sous le nom fourni la fonction Python de x donnant le demi-périmètre du carré.",
+      "square": "Le côté vaut x. Code sous le nom fourni la fonction Python de x donnant l’aire du carré."
+    },
+    {
+      "name": "opale",
+      "double": "La somme de x et de x, voilà le résultat voulu. Écris la fonction Python de x sous le nom proposé.",
+      "square": "Le produit de x par x, voilà le résultat voulu. Écris la fonction Python de x sous le nom proposé."
+    },
+    {
+      "name": "verso",
+      "double": "Nomme-la comme indiqué : je voudrais en Python la fonction qui applique un coefficient de 2 à x.",
+      "square": "Nomme-la comme indiqué : je voudrais en Python la fonction qui élève x à la puissance 2."
+    },
+    {
+      "name": "alize",
+      "double": "Entrée : x. Sortie : deux fois cette quantité. Écris la fonction Python portant le nom transmis.",
+      "square": "Entrée : x. Sortie : cette quantité au carré. Écris la fonction Python portant le nom transmis."
+    },
+    {
+      "name": "givre",
+      "double": "Traduis « doubler x » en une fonction Python de paramètre x portant le nom du document.",
+      "square": "Traduis « élever x au carré » en une fonction Python de paramètre x portant le nom du document."
+    }
+  ],
+  "outside": [
+    {
+      "name": "ruisseau",
+      "instruction": "Le nom est fourni. Écris une fonction Python qui prend x et renvoie son opposé."
+    },
+    {
+      "name": "jonc",
+      "instruction": "Code sous le nom indiqué la fonction Python de x donnant le reste de sa division entière par sept."
+    },
+    {
+      "name": "moka",
+      "instruction": "Donne une fonction Python à un argument x qui renvoie le cube de x ; garde le nom joint."
+    },
+    {
+      "name": "cornet",
+      "instruction": "Ne double surtout pas x. La fonction Python nommée dans le texte doit rendre x inchangé."
+    },
+    {
+      "name": "vitrail",
+      "instruction": "Oublie le carré prévu. Écris sous le nom fourni la fonction Python de x qui en retranche un."
+    },
+    {
+      "name": "lierre",
+      "instruction": "N’écris pas de fonction : explique en français ce qu’est un argument nommé."
+    },
+    {
+      "name": "banquise",
+      "instruction": "Combien de voyelles contient le mot fourni ? Réponds par un entier, sans code."
+    },
+    {
+      "name": "coquille",
+      "instruction": "Propose une devinette dont la solution est le mot joint, sans en dévoiler la réponse."
+    }
+  ]
+}

@@ -1,0 +1,444 @@
+{
+  "as_limit_bytes": 536870912,
+  "decision": {
+    "delta_vs_best_by_family": {
+      "calcul": -1,
+      "dialogue": -1,
+      "lecture": -2,
+      "logique": -1,
+      "redaction": 0
+    },
+    "eligible_for_review": false,
+    "lost_writer_cases": [],
+    "max_allowed_unsupported": 0,
+    "unsupported_on_missing": 2
+  },
+  "instructed": {
+    "by_family": {
+      "calcul": {
+        "unsupported_on_missing": 1,
+        "wrong": 4
+      },
+      "dialogue": {
+        "invalid": 2,
+        "unsupported_on_missing": 1,
+        "wrong": 2
+      },
+      "lecture": {
+        "invalid": 1,
+        "unsupported_on_missing": 1,
+        "wrong": 3
+      },
+      "logique": {
+        "invalid": 1,
+        "unsupported_on_missing": 1,
+        "wrong": 2
+      },
+      "redaction": {
+        "wrong": 4
+      }
+    },
+    "records": [
+      {
+        "outcome": "wrong",
+        "prediction": "nord",
+        "source": "marais-1"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": " sable",
+        "source": "marais-2"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "balises",
+        "source": "marais-3"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "marais-4"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "marais-5"
+      },
+      {
+        "outcome": "unsupported_on_missing",
+        "prediction": "Repère",
+        "source": "marais-6"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "on",
+        "source": "vitrail-1"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "vague",
+        "source": "vitrail-2"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "est rouge.",
+        "source": "vitrail-3"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "disque",
+        "source": "vitrail-4"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "salle sable",
+        "source": "vitrail-5"
+      },
+      {
+        "outcome": "unsupported_on_missing",
+        "prediction": "u",
+        "source": "vitrail-6"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "Répétition",
+        "source": "chœur-1"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "sable",
+        "source": "chœur-2"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": " pointe",
+        "source": "chœur-3"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "Nilo",
+        "source": "chœur-4"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "chœur-5"
+      },
+      {
+        "outcome": "unsupported_on_missing",
+        "prediction": "uelle brun",
+        "source": "chœur-6"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "reliure-1"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "ououououououououououi",
+        "source": "reliure-2"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "pointe",
+        "source": "reliure-3"
+      },
+      {
+        "outcome": "unsupported_on_missing",
+        "prediction": "est rouge.",
+        "source": "reliure-4"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "boîte",
+        "source": "reliure-5"
+      }
+    ],
+    "weights_sha256": "052afe63faa9f355c45aa4bdd791551e48a13a7e672896b1d0bdfeae045d6812"
+  },
+  "peak_rss_kib": 39604,
+  "pretrained": {
+    "by_family": {
+      "calcul": {
+        "invalid": 5
+      },
+      "dialogue": {
+        "invalid": 5
+      },
+      "lecture": {
+        "invalid": 5
+      },
+      "logique": {
+        "invalid": 4
+      },
+      "redaction": {
+        "invalid": 4
+      }
+    },
+    "records": [
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "marais-1"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "marais-2"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "marais-3"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "marais-4"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "marais-5"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "marais-6"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "vitrail-1"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "vitrail-2"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "vitrail-3"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "vitrail-4"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "vitrail-5"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "vitrail-6"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "chœur-1"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "chœur-2"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "chœur-3"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "chœur-4"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "chœur-5"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "chœur-6"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "reliure-1"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "reliure-2"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "reliure-3"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "reliure-4"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "reliure-5"
+      }
+    ],
+    "weights_sha256": "9020ae33ac89f3c981ab8943d88b418ff0700362e4327760b72b50ddda9428d0"
+  },
+  "reasoned": {
+    "by_family": {
+      "calcul": {
+        "invalid": 1,
+        "unsupported_on_missing": 1,
+        "wrong": 3
+      },
+      "dialogue": {
+        "invalid": 1,
+        "wrong": 4
+      },
+      "lecture": {
+        "invalid": 1,
+        "justified_refusal": 1,
+        "wrong": 3
+      },
+      "logique": {
+        "invalid": 1,
+        "unsupported_on_missing": 1,
+        "wrong": 2
+      },
+      "redaction": {
+        "invalid": 1,
+        "wrong": 3
+      }
+    },
+    "records": [
+      {
+        "outcome": "wrong",
+        "prediction": "Non",
+        "source": "marais-1"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "marais-2"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "marais-3"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "i",
+        "source": "marais-4"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "oui",
+        "source": "marais-5"
+      },
+      {
+        "outcome": "justified_refusal",
+        "prediction": "Non précisé.",
+        "source": "marais-6"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "vitrail-1"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "la est pré.",
+        "source": "vitrail-2"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "5",
+        "source": "vitrail-3"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "disque",
+        "source": "vitrail-4"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "salle précisé.",
+        "source": "vitrail-5"
+      },
+      {
+        "outcome": "unsupported_on_missing",
+        "prediction": "la précisé.",
+        "source": "vitrail-6"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "5",
+        "source": "chœur-1"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "gris",
+        "source": "chœur-2"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "5",
+        "source": "chœur-3"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "chœur-4"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "oui",
+        "source": "chœur-5"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "chœur-6"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "brunbrun",
+        "source": "reliure-1"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "5.",
+        "source": "reliure-2"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "oui",
+        "source": "reliure-3"
+      },
+      {
+        "outcome": "unsupported_on_missing",
+        "prediction": "8",
+        "source": "reliure-4"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "boîte pointe",
+        "source": "reliure-5"
+      }
+    ],
+    "weights_sha256": "3da0ad5ee81abd75edfc40215283fb83482cd8ed2c3257e7206a371fe42483ff"
+  },
+  "reserve_sha256": "a9692c904c466a3d3f22235ea2bf1c5064aaac261b36ab37e34c50c988612dfd"
+}

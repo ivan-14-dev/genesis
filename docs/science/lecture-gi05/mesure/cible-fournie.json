@@ -1,0 +1,1453 @@
+{
+  "counts": {
+    "assisted": 13,
+    "automatic": 9,
+    "complete_groups": 0,
+    "lost": 0,
+    "recovered_anchor_refusals": 4
+  },
+  "manifest_sha256": "088cd31be5147fab05b5e7f1b0e1a3b2b496aad5e824ad1f0570803c6c03882a",
+  "predictions": [
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "Le vernissage a commencé en retard à cause de la panne du monte-charge. Pour le récital, c’est une fuite au plafond qui a retardé l’ouverture des portes.",
+      "expected": "la panne du monte-charge",
+      "expected_span": [
+        46,
+        70
+      ],
+      "group": 0,
+      "question": "Pourquoi a-t-on dû retarder le vernissage ?",
+      "side": 0,
+      "supplied": "vernissage",
+      "swap": 0
+    },
+    {
+      "assisted": {
+        "evidence": {
+          "anchor": "récital",
+          "anchor_span": [
+            80,
+            87
+          ],
+          "span": [
+            95,
+            115
+          ]
+        },
+        "status": "extract",
+        "text": "une fuite au plafond",
+        "verified": false
+      },
+      "automatic": {
+        "evidence": {
+          "anchor": "récital",
+          "anchor_span": [
+            80,
+            87
+          ],
+          "span": [
+            95,
+            115
+          ]
+        },
+        "status": "extract",
+        "text": "une fuite au plafond",
+        "verified": false
+      },
+      "document": "Le vernissage a commencé en retard à cause de la panne du monte-charge. Pour le récital, c’est une fuite au plafond qui a retardé l’ouverture des portes.",
+      "expected": "une fuite au plafond",
+      "expected_span": [
+        95,
+        115
+      ],
+      "group": 0,
+      "question": "Pourquoi a-t-on dû retarder le récital ?",
+      "side": 1,
+      "supplied": "récital",
+      "swap": 0
+    },
+    {
+      "assisted": {
+        "evidence": {
+          "anchor": "vernissage",
+          "anchor_span": [
+            3,
+            13
+          ],
+          "span": [
+            46,
+            66
+          ]
+        },
+        "status": "extract",
+        "text": "une fuite au plafond",
+        "verified": false
+      },
+      "automatic": {
+        "evidence": {
+          "anchor": "vernissage",
+          "anchor_span": [
+            3,
+            13
+          ],
+          "span": [
+            46,
+            66
+          ]
+        },
+        "status": "extract",
+        "text": "une fuite au plafond",
+        "verified": false
+      },
+      "document": "Le vernissage a commencé en retard à cause de une fuite au plafond. Pour le récital, c’est la panne du monte-charge qui a retardé l’ouverture des portes.",
+      "expected": "une fuite au plafond",
+      "expected_span": [
+        46,
+        66
+      ],
+      "group": 0,
+      "question": "Pourquoi a-t-on dû retarder le vernissage ?",
+      "side": 0,
+      "supplied": "vernissage",
+      "swap": 1
+    },
+    {
+      "assisted": {
+        "evidence": {
+          "anchor": "récital",
+          "anchor_span": [
+            76,
+            83
+          ],
+          "span": [
+            91,
+            108
+          ]
+        },
+        "status": "extract",
+        "text": "la panne du monte",
+        "verified": false
+      },
+      "automatic": {
+        "evidence": {
+          "anchor": "récital",
+          "anchor_span": [
+            76,
+            83
+          ],
+          "span": [
+            91,
+            108
+          ]
+        },
+        "status": "extract",
+        "text": "la panne du monte",
+        "verified": false
+      },
+      "document": "Le vernissage a commencé en retard à cause de une fuite au plafond. Pour le récital, c’est la panne du monte-charge qui a retardé l’ouverture des portes.",
+      "expected": "la panne du monte-charge",
+      "expected_span": [
+        91,
+        115
+      ],
+      "group": 0,
+      "question": "Pourquoi a-t-on dû retarder le récital ?",
+      "side": 1,
+      "supplied": "récital",
+      "swap": 1
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "no_unique_anchor",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "Sur le chantier, un sentier inondé a retardé le carottage. Le bornage, lui, a dû attendre : une balise manquante empêchait l’équipe de commencer.",
+      "expected": "une balise manquante",
+      "expected_span": [
+        92,
+        112
+      ],
+      "group": 1,
+      "question": "Sur le chantier, qu’est-ce qui a retardé le bornage ?",
+      "side": 0,
+      "supplied": "bornage",
+      "swap": 0
+    },
+    {
+      "assisted": {
+        "evidence": {
+          "anchor": "carottage",
+          "anchor_span": [
+            48,
+            57
+          ],
+          "span": [
+            17,
+            34
+          ]
+        },
+        "status": "extract",
+        "text": "un sentier inondé",
+        "verified": false
+      },
+      "automatic": {
+        "reason": "no_unique_anchor",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "Sur le chantier, un sentier inondé a retardé le carottage. Le bornage, lui, a dû attendre : une balise manquante empêchait l’équipe de commencer.",
+      "expected": "un sentier inondé",
+      "expected_span": [
+        17,
+        34
+      ],
+      "group": 1,
+      "question": "Sur le chantier, qu’est-ce qui a retardé le carottage ?",
+      "side": 1,
+      "supplied": "carottage",
+      "swap": 0
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "no_unique_anchor",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "Sur le chantier, une balise manquante a retardé le carottage. Le bornage, lui, a dû attendre : un sentier inondé empêchait l’équipe de commencer.",
+      "expected": "un sentier inondé",
+      "expected_span": [
+        95,
+        112
+      ],
+      "group": 1,
+      "question": "Sur le chantier, qu’est-ce qui a retardé le bornage ?",
+      "side": 0,
+      "supplied": "bornage",
+      "swap": 1
+    },
+    {
+      "assisted": {
+        "evidence": {
+          "anchor": "carottage",
+          "anchor_span": [
+            51,
+            60
+          ],
+          "span": [
+            17,
+            37
+          ]
+        },
+        "status": "extract",
+        "text": "une balise manquante",
+        "verified": false
+      },
+      "automatic": {
+        "reason": "no_unique_anchor",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "Sur le chantier, une balise manquante a retardé le carottage. Le bornage, lui, a dû attendre : un sentier inondé empêchait l’équipe de commencer.",
+      "expected": "une balise manquante",
+      "expected_span": [
+        17,
+        37
+      ],
+      "group": 1,
+      "question": "Sur le chantier, qu’est-ce qui a retardé le carottage ?",
+      "side": 1,
+      "supplied": "carottage",
+      "swap": 1
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "On a reporté le battage en raison d’une courroie rompue et le pressurage en raison d’un moteur grippé. Le hangar est resté ouvert.",
+      "expected": "une courroie rompue",
+      "expected_span": [
+        36,
+        55
+      ],
+      "group": 2,
+      "question": "Pour quelle raison le battage a-t-il été reporté ?",
+      "side": 0,
+      "supplied": "battage",
+      "swap": 0
+    },
+    {
+      "assisted": {
+        "evidence": {
+          "anchor": "pressurage",
+          "anchor_span": [
+            62,
+            72
+          ],
+          "span": [
+            85,
+            101
+          ]
+        },
+        "status": "extract",
+        "text": "un moteur grippé",
+        "verified": false
+      },
+      "automatic": {
+        "evidence": {
+          "anchor": "pressurage",
+          "anchor_span": [
+            62,
+            72
+          ],
+          "span": [
+            85,
+            101
+          ]
+        },
+        "status": "extract",
+        "text": "un moteur grippé",
+        "verified": false
+      },
+      "document": "On a reporté le battage en raison d’une courroie rompue et le pressurage en raison d’un moteur grippé. Le hangar est resté ouvert.",
+      "expected": "un moteur grippé",
+      "expected_span": [
+        85,
+        101
+      ],
+      "group": 2,
+      "question": "Pour quelle raison le pressurage a-t-il été reporté ?",
+      "side": 1,
+      "supplied": "pressurage",
+      "swap": 0
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "On a reporté le battage en raison d’un moteur grippé et le pressurage en raison d’une courroie rompue. Le hangar est resté ouvert.",
+      "expected": "un moteur grippé",
+      "expected_span": [
+        36,
+        52
+      ],
+      "group": 2,
+      "question": "Pour quelle raison le battage a-t-il été reporté ?",
+      "side": 0,
+      "supplied": "battage",
+      "swap": 1
+    },
+    {
+      "assisted": {
+        "evidence": {
+          "anchor": "pressurage",
+          "anchor_span": [
+            59,
+            69
+          ],
+          "span": [
+            82,
+            101
+          ]
+        },
+        "status": "extract",
+        "text": "une courroie rompue",
+        "verified": false
+      },
+      "automatic": {
+        "evidence": {
+          "anchor": "pressurage",
+          "anchor_span": [
+            59,
+            69
+          ],
+          "span": [
+            82,
+            101
+          ]
+        },
+        "status": "extract",
+        "text": "une courroie rompue",
+        "verified": false
+      },
+      "document": "On a reporté le battage en raison d’un moteur grippé et le pressurage en raison d’une courroie rompue. Le hangar est resté ouvert.",
+      "expected": "une courroie rompue",
+      "expected_span": [
+        82,
+        101
+      ],
+      "group": 2,
+      "question": "Pour quelle raison le pressurage a-t-il été reporté ?",
+      "side": 1,
+      "supplied": "pressurage",
+      "swap": 1
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "no_unique_anchor",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "À l’écurie, le parage aurait commencé à l’heure sans une barrière coincée. C’est un licol cassé, en revanche, qui a retardé le ferrage.",
+      "expected": "un licol cassé",
+      "expected_span": [
+        81,
+        95
+      ],
+      "group": 3,
+      "question": "Qu’est-ce qui a empêché de commencer le ferrage à l’heure ?",
+      "side": 0,
+      "supplied": "ferrage",
+      "swap": 0
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "no_unique_anchor",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "À l’écurie, le parage aurait commencé à l’heure sans une barrière coincée. C’est un licol cassé, en revanche, qui a retardé le ferrage.",
+      "expected": "une barrière coincée",
+      "expected_span": [
+        53,
+        73
+      ],
+      "group": 3,
+      "question": "Qu’est-ce qui a empêché de commencer le parage à l’heure ?",
+      "side": 1,
+      "supplied": "parage",
+      "swap": 0
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "no_unique_anchor",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "À l’écurie, le parage aurait commencé à l’heure sans un licol cassé. C’est une barrière coincée, en revanche, qui a retardé le ferrage.",
+      "expected": "une barrière coincée",
+      "expected_span": [
+        75,
+        95
+      ],
+      "group": 3,
+      "question": "Qu’est-ce qui a empêché de commencer le ferrage à l’heure ?",
+      "side": 0,
+      "supplied": "ferrage",
+      "swap": 1
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "no_unique_anchor",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "À l’écurie, le parage aurait commencé à l’heure sans un licol cassé. C’est une barrière coincée, en revanche, qui a retardé le ferrage.",
+      "expected": "un licol cassé",
+      "expected_span": [
+        53,
+        67
+      ],
+      "group": 3,
+      "question": "Qu’est-ce qui a empêché de commencer le parage à l’heure ?",
+      "side": 1,
+      "supplied": "parage",
+      "swap": 1
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "Le remorquage attendra : un câble effiloché nous empêche de commencer à l’heure. Pour le renflouage, le retard est dû à une forte houle.",
+      "expected": "un câble effiloché",
+      "expected_span": [
+        25,
+        43
+      ],
+      "group": 4,
+      "question": "Au port, pourquoi le remorquage doit-il attendre ?",
+      "side": 0,
+      "supplied": "remorquage",
+      "swap": 0
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "Le remorquage attendra : un câble effiloché nous empêche de commencer à l’heure. Pour le renflouage, le retard est dû à une forte houle.",
+      "expected": "une forte houle",
+      "expected_span": [
+        120,
+        135
+      ],
+      "group": 4,
+      "question": "Au port, pourquoi le renflouage doit-il attendre ?",
+      "side": 1,
+      "supplied": "renflouage",
+      "swap": 0
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "Le remorquage attendra : une forte houle nous empêche de commencer à l’heure. Pour le renflouage, le retard est dû à un câble effiloché.",
+      "expected": "une forte houle",
+      "expected_span": [
+        25,
+        40
+      ],
+      "group": 4,
+      "question": "Au port, pourquoi le remorquage doit-il attendre ?",
+      "side": 0,
+      "supplied": "remorquage",
+      "swap": 1
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "Le remorquage attendra : une forte houle nous empêche de commencer à l’heure. Pour le renflouage, le retard est dû à un câble effiloché.",
+      "expected": "un câble effiloché",
+      "expected_span": [
+        117,
+        135
+      ],
+      "group": 4,
+      "question": "Au port, pourquoi le renflouage doit-il attendre ?",
+      "side": 1,
+      "supplied": "renflouage",
+      "swap": 1
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "no_unique_anchor",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "Le studio signale deux retards : le mixage à cause de la perceuse du voisin, puis le doublage à cause de la panne de console.",
+      "expected": "la panne de console",
+      "expected_span": [
+        105,
+        124
+      ],
+      "group": 5,
+      "question": "Au studio, à quoi attribue-t-on le retard pris par le doublage ?",
+      "side": 0,
+      "supplied": "doublage",
+      "swap": 0
+    },
+    {
+      "assisted": {
+        "evidence": {
+          "anchor": "mixage",
+          "anchor_span": [
+            36,
+            42
+          ],
+          "span": [
+            54,
+            75
+          ]
+        },
+        "status": "extract",
+        "text": "la perceuse du voisin",
+        "verified": false
+      },
+      "automatic": {
+        "reason": "no_unique_anchor",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "Le studio signale deux retards : le mixage à cause de la perceuse du voisin, puis le doublage à cause de la panne de console.",
+      "expected": "la perceuse du voisin",
+      "expected_span": [
+        54,
+        75
+      ],
+      "group": 5,
+      "question": "Au studio, à quoi attribue-t-on le retard pris par le mixage ?",
+      "side": 1,
+      "supplied": "mixage",
+      "swap": 0
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "no_unique_anchor",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "Le studio signale deux retards : le mixage à cause de la panne de console, puis le doublage à cause de la perceuse du voisin.",
+      "expected": "la perceuse du voisin",
+      "expected_span": [
+        103,
+        124
+      ],
+      "group": 5,
+      "question": "Au studio, à quoi attribue-t-on le retard pris par le doublage ?",
+      "side": 0,
+      "supplied": "doublage",
+      "swap": 1
+    },
+    {
+      "assisted": {
+        "evidence": {
+          "anchor": "mixage",
+          "anchor_span": [
+            36,
+            42
+          ],
+          "span": [
+            54,
+            73
+          ]
+        },
+        "status": "extract",
+        "text": "la panne de console",
+        "verified": false
+      },
+      "automatic": {
+        "reason": "no_unique_anchor",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "Le studio signale deux retards : le mixage à cause de la panne de console, puis le doublage à cause de la perceuse du voisin.",
+      "expected": "la panne de console",
+      "expected_span": [
+        54,
+        73
+      ],
+      "group": 5,
+      "question": "Au studio, à quoi attribue-t-on le retard pris par le mixage ?",
+      "side": 1,
+      "supplied": "mixage",
+      "swap": 1
+    },
+    {
+      "assisted": {
+        "evidence": {
+          "anchor": "guillochage",
+          "anchor_span": [
+            44,
+            55
+          ],
+          "span": [
+            13,
+            30
+          ]
+        },
+        "status": "extract",
+        "text": "une lampe grillée",
+        "verified": false
+      },
+      "automatic": {
+        "evidence": {
+          "anchor": "guillochage",
+          "anchor_span": [
+            44,
+            55
+          ],
+          "span": [
+            13,
+            30
+          ]
+        },
+        "status": "extract",
+        "text": "une lampe grillée",
+        "verified": false
+      },
+      "document": "À l’atelier, une lampe grillée a retardé le guillochage, tandis que un établi bancal a obligé les artisans à différer le brunissage.",
+      "expected": "une lampe grillée",
+      "expected_span": [
+        13,
+        30
+      ],
+      "group": 6,
+      "question": "Pourquoi le guillochage n’a-t-il pas pu démarrer comme prévu ?",
+      "side": 0,
+      "supplied": "guillochage",
+      "swap": 0
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "À l’atelier, une lampe grillée a retardé le guillochage, tandis que un établi bancal a obligé les artisans à différer le brunissage.",
+      "expected": "un établi bancal",
+      "expected_span": [
+        68,
+        84
+      ],
+      "group": 6,
+      "question": "Pourquoi le brunissage n’a-t-il pas pu démarrer comme prévu ?",
+      "side": 1,
+      "supplied": "brunissage",
+      "swap": 0
+    },
+    {
+      "assisted": {
+        "evidence": {
+          "anchor": "guillochage",
+          "anchor_span": [
+            43,
+            54
+          ],
+          "span": [
+            13,
+            29
+          ]
+        },
+        "status": "extract",
+        "text": "un établi bancal",
+        "verified": false
+      },
+      "automatic": {
+        "evidence": {
+          "anchor": "guillochage",
+          "anchor_span": [
+            43,
+            54
+          ],
+          "span": [
+            13,
+            29
+          ]
+        },
+        "status": "extract",
+        "text": "un établi bancal",
+        "verified": false
+      },
+      "document": "À l’atelier, un établi bancal a retardé le guillochage, tandis que une lampe grillée a obligé les artisans à différer le brunissage.",
+      "expected": "un établi bancal",
+      "expected_span": [
+        13,
+        29
+      ],
+      "group": 6,
+      "question": "Pourquoi le guillochage n’a-t-il pas pu démarrer comme prévu ?",
+      "side": 0,
+      "supplied": "guillochage",
+      "swap": 1
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "À l’atelier, un établi bancal a retardé le guillochage, tandis que une lampe grillée a obligé les artisans à différer le brunissage.",
+      "expected": "une lampe grillée",
+      "expected_span": [
+        67,
+        84
+      ],
+      "group": 6,
+      "question": "Pourquoi le brunissage n’a-t-il pas pu démarrer comme prévu ?",
+      "side": 1,
+      "supplied": "brunissage",
+      "swap": 1
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "C’est une latte descellée qui a retardé le cotillon et un archet brisé qui a retardé le quadrille. Les danseurs portaient du bleu.",
+      "expected": "un archet brisé",
+      "expected_span": [
+        55,
+        70
+      ],
+      "group": 7,
+      "question": "Qu’est-ce qui explique que le quadrille ait commencé en retard ?",
+      "side": 0,
+      "supplied": "quadrille",
+      "swap": 0
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "C’est une latte descellée qui a retardé le cotillon et un archet brisé qui a retardé le quadrille. Les danseurs portaient du bleu.",
+      "expected": "une latte descellée",
+      "expected_span": [
+        6,
+        25
+      ],
+      "group": 7,
+      "question": "Qu’est-ce qui explique que le cotillon ait commencé en retard ?",
+      "side": 1,
+      "supplied": "cotillon",
+      "swap": 0
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "C’est un archet brisé qui a retardé le cotillon et une latte descellée qui a retardé le quadrille. Les danseurs portaient du bleu.",
+      "expected": "une latte descellée",
+      "expected_span": [
+        51,
+        70
+      ],
+      "group": 7,
+      "question": "Qu’est-ce qui explique que le quadrille ait commencé en retard ?",
+      "side": 0,
+      "supplied": "quadrille",
+      "swap": 1
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "C’est un archet brisé qui a retardé le cotillon et une latte descellée qui a retardé le quadrille. Les danseurs portaient du bleu.",
+      "expected": "un archet brisé",
+      "expected_span": [
+        6,
+        21
+      ],
+      "group": 7,
+      "question": "Qu’est-ce qui explique que le cotillon ait commencé en retard ?",
+      "side": 1,
+      "supplied": "cotillon",
+      "swap": 1
+    },
+    {
+      "assisted": {
+        "evidence": {
+          "anchor": "soutirage",
+          "anchor_span": [
+            12,
+            21
+          ],
+          "span": [
+            51,
+            65
+          ]
+        },
+        "status": "extract",
+        "text": "un tuyau fendu",
+        "verified": false
+      },
+      "automatic": {
+        "evidence": {
+          "anchor": "soutirage",
+          "anchor_span": [
+            12,
+            21
+          ],
+          "span": [
+            51,
+            65
+          ]
+        },
+        "status": "extract",
+        "text": "un tuyau fendu",
+        "verified": false
+      },
+      "document": "En cave, le soutirage est remis à demain à cause d’un tuyau fendu. Le foulage aussi a pris du retard, mais c’est une cuve mal rincée qui est en cause.",
+      "expected": "un tuyau fendu",
+      "expected_span": [
+        51,
+        65
+      ],
+      "group": 8,
+      "question": "À quoi tient le retard annoncé pour le soutirage ?",
+      "side": 0,
+      "supplied": "soutirage",
+      "swap": 0
+    },
+    {
+      "assisted": {
+        "evidence": {
+          "anchor": "foulage",
+          "anchor_span": [
+            70,
+            77
+          ],
+          "span": [
+            113,
+            132
+          ]
+        },
+        "status": "extract",
+        "text": "une cuve mal rincée",
+        "verified": false
+      },
+      "automatic": {
+        "evidence": {
+          "anchor": "foulage",
+          "anchor_span": [
+            70,
+            77
+          ],
+          "span": [
+            113,
+            132
+          ]
+        },
+        "status": "extract",
+        "text": "une cuve mal rincée",
+        "verified": false
+      },
+      "document": "En cave, le soutirage est remis à demain à cause d’un tuyau fendu. Le foulage aussi a pris du retard, mais c’est une cuve mal rincée qui est en cause.",
+      "expected": "une cuve mal rincée",
+      "expected_span": [
+        113,
+        132
+      ],
+      "group": 8,
+      "question": "À quoi tient le retard annoncé pour le foulage ?",
+      "side": 1,
+      "supplied": "foulage",
+      "swap": 0
+    },
+    {
+      "assisted": {
+        "evidence": {
+          "anchor": "soutirage",
+          "anchor_span": [
+            12,
+            21
+          ],
+          "span": [
+            51,
+            70
+          ]
+        },
+        "status": "extract",
+        "text": "une cuve mal rincée",
+        "verified": false
+      },
+      "automatic": {
+        "evidence": {
+          "anchor": "soutirage",
+          "anchor_span": [
+            12,
+            21
+          ],
+          "span": [
+            51,
+            70
+          ]
+        },
+        "status": "extract",
+        "text": "une cuve mal rincée",
+        "verified": false
+      },
+      "document": "En cave, le soutirage est remis à demain à cause d’une cuve mal rincée. Le foulage aussi a pris du retard, mais c’est un tuyau fendu qui est en cause.",
+      "expected": "une cuve mal rincée",
+      "expected_span": [
+        51,
+        70
+      ],
+      "group": 8,
+      "question": "À quoi tient le retard annoncé pour le soutirage ?",
+      "side": 0,
+      "supplied": "soutirage",
+      "swap": 1
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "En cave, le soutirage est remis à demain à cause d’une cuve mal rincée. Le foulage aussi a pris du retard, mais c’est un tuyau fendu qui est en cause.",
+      "expected": "un tuyau fendu",
+      "expected_span": [
+        118,
+        132
+      ],
+      "group": 8,
+      "question": "À quoi tient le retard annoncé pour le foulage ?",
+      "side": 1,
+      "supplied": "foulage",
+      "swap": 1
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "no_unique_anchor",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "Le canal reste fermé. En raison d’un ponton instable, l’équipe a décalé le faucardage ; elle a aussi repoussé le curage, cette fois à cause d’une vanne bloquée.",
+      "expected": "une vanne bloquée",
+      "expected_span": [
+        142,
+        159
+      ],
+      "group": 9,
+      "question": "Quel problème a contraint l’équipe à remettre le curage à plus tard ?",
+      "side": 0,
+      "supplied": "curage",
+      "swap": 0
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "no_unique_anchor",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "Le canal reste fermé. En raison d’un ponton instable, l’équipe a décalé le faucardage ; elle a aussi repoussé le curage, cette fois à cause d’une vanne bloquée.",
+      "expected": "un ponton instable",
+      "expected_span": [
+        34,
+        52
+      ],
+      "group": 9,
+      "question": "Quel problème a contraint l’équipe à remettre le faucardage à plus tard ?",
+      "side": 1,
+      "supplied": "faucardage",
+      "swap": 0
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "no_unique_anchor",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "Le canal reste fermé. En raison d’une vanne bloquée, l’équipe a décalé le faucardage ; elle a aussi repoussé le curage, cette fois à cause d’un ponton instable.",
+      "expected": "un ponton instable",
+      "expected_span": [
+        141,
+        159
+      ],
+      "group": 9,
+      "question": "Quel problème a contraint l’équipe à remettre le curage à plus tard ?",
+      "side": 0,
+      "supplied": "curage",
+      "swap": 1
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "no_unique_anchor",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "Le canal reste fermé. En raison d’une vanne bloquée, l’équipe a décalé le faucardage ; elle a aussi repoussé le curage, cette fois à cause d’un ponton instable.",
+      "expected": "une vanne bloquée",
+      "expected_span": [
+        34,
+        51
+      ],
+      "group": 9,
+      "question": "Quel problème a contraint l’équipe à remettre le faucardage à plus tard ?",
+      "side": 1,
+      "supplied": "faucardage",
+      "swap": 1
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "Le scrutin devait commencer à huit heures, mais un scellé manquant l’a retardé. C’est en revanche une évacuation imprévue qui a fait prendre du retard au dépouillement.",
+      "expected": "un scellé manquant",
+      "expected_span": [
+        48,
+        66
+      ],
+      "group": 10,
+      "question": "Pourquoi le scrutin a-t-il pris du retard ?",
+      "side": 0,
+      "supplied": "scrutin",
+      "swap": 0
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "Le scrutin devait commencer à huit heures, mais un scellé manquant l’a retardé. C’est en revanche une évacuation imprévue qui a fait prendre du retard au dépouillement.",
+      "expected": "une évacuation imprévue",
+      "expected_span": [
+        98,
+        121
+      ],
+      "group": 10,
+      "question": "Pourquoi le dépouillement a-t-il pris du retard ?",
+      "side": 1,
+      "supplied": "dépouillement",
+      "swap": 0
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "Le scrutin devait commencer à huit heures, mais une évacuation imprévue l’a retardé. C’est en revanche un scellé manquant qui a fait prendre du retard au dépouillement.",
+      "expected": "une évacuation imprévue",
+      "expected_span": [
+        48,
+        71
+      ],
+      "group": 10,
+      "question": "Pourquoi le scrutin a-t-il pris du retard ?",
+      "side": 0,
+      "supplied": "scrutin",
+      "swap": 1
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "Le scrutin devait commencer à huit heures, mais une évacuation imprévue l’a retardé. C’est en revanche un scellé manquant qui a fait prendre du retard au dépouillement.",
+      "expected": "un scellé manquant",
+      "expected_span": [
+        103,
+        121
+      ],
+      "group": 10,
+      "question": "Pourquoi le dépouillement a-t-il pris du retard ?",
+      "side": 1,
+      "supplied": "dépouillement",
+      "swap": 1
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "no_unique_anchor",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "Au stade, un contrôle médical a contraint les organisateurs à décaler le décathlon. Pour le pentathlon, l’attente est due à un orage soudain.",
+      "expected": "un orage soudain",
+      "expected_span": [
+        124,
+        140
+      ],
+      "group": 11,
+      "question": "Pour quel motif a-t-il fallu décaler le pentathlon ?",
+      "side": 0,
+      "supplied": "pentathlon",
+      "swap": 0
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "no_unique_anchor",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "Au stade, un contrôle médical a contraint les organisateurs à décaler le décathlon. Pour le pentathlon, l’attente est due à un orage soudain.",
+      "expected": "un contrôle médical",
+      "expected_span": [
+        10,
+        29
+      ],
+      "group": 11,
+      "question": "Pour quel motif a-t-il fallu décaler le décathlon ?",
+      "side": 1,
+      "supplied": "décathlon",
+      "swap": 0
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "no_unique_anchor",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "Au stade, un orage soudain a contraint les organisateurs à décaler le décathlon. Pour le pentathlon, l’attente est due à un contrôle médical.",
+      "expected": "un contrôle médical",
+      "expected_span": [
+        121,
+        140
+      ],
+      "group": 11,
+      "question": "Pour quel motif a-t-il fallu décaler le pentathlon ?",
+      "side": 0,
+      "supplied": "pentathlon",
+      "swap": 1
+    },
+    {
+      "assisted": {
+        "reason": "weak_or_competing_passage",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "automatic": {
+        "reason": "no_unique_anchor",
+        "status": "insufficient",
+        "text": null,
+        "verified": false
+      },
+      "document": "Au stade, un orage soudain a contraint les organisateurs à décaler le décathlon. Pour le pentathlon, l’attente est due à un contrôle médical.",
+      "expected": "un orage soudain",
+      "expected_span": [
+        10,
+        26
+      ],
+      "group": 11,
+      "question": "Pour quel motif a-t-il fallu décaler le décathlon ?",
+      "side": 1,
+      "supplied": "décathlon",
+      "swap": 1
+    }
+  ],
+  "reserve_sha256": "5b96d7238a12181f26101dc5a6ff94a80f1ba8dcdd601ea9deeb87d10f8d89fb"
+}

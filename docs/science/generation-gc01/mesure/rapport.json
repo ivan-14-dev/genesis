@@ -1,0 +1,117 @@
+{
+  "as_limit_bytes": 536870912,
+  "historical_r02": {
+    "ambiguous": {
+      "correct": 24,
+      "total": 24
+    },
+    "backwards_edge": {
+      "correct": 12,
+      "total": 12
+    },
+    "missing": {
+      "correct": 24,
+      "total": 24
+    },
+    "novel_question": {
+      "correct": 24,
+      "total": 24
+    },
+    "original": {
+      "correct": 24,
+      "total": 24
+    },
+    "reverse_original": {
+      "correct": 24,
+      "total": 24
+    },
+    "reverse_swap": {
+      "correct": 24,
+      "total": 24
+    },
+    "swap": {
+      "correct": 24,
+      "total": 24
+    },
+    "unsupported_fact": {
+      "correct": 24,
+      "total": 24
+    }
+  },
+  "inputs_sha256": {
+    "docs/science/generation-gc01/atelier.json": "2bb4efd09e39c83d0ac181ce5ec023cea35f3d4d62bf154dc96f9e7f6e1bf40c",
+    "docs/science/generation-gc01/lecon.json": "311965c1500cf99e9f4de5a9c478a3e203dfa28de2cca74c4b466807de453ba8",
+    "docs/science/generation-gc01/protocole.md": "fc78bb1cf7e2fdab5f1b4652a91038cd123f0d2774e6c6f160865db39ec9339b",
+    "docs/science/relations-r02/mesure/predictions.jsonl.gz": "824e9b7b8f0a50b71b02f95f401232eab297aeaae8195746b3c764b10f03fab0",
+    "docs/science/relations-r02/reader/reader.json": "fa852bb6bd211a9b29e2eccb93257fc68426ce26df19b499d35739528c94dd4d",
+    "docs/science/relations-r02/reader/roles.gnnw": "624cacf9340468373f0ea7e0d00bb1565543a1564a0f341077878e5216b94d3f",
+    "genesis/lm/__init__.py": "526214a54097862199c1f540c5f6d407adf5512da7c81d6a14a1fb0bab93a929",
+    "genesis/lm/anchor_reader.py": "77f5c76516b9c099981390b0da15eff4d0998697f6c4fc396c33152f400f9f84",
+    "genesis/lm/bpe.py": "2c83066d3ea6b54f5bc6bc399b261f5c1c4fa9c7e0894c278548f26cc223551a",
+    "genesis/lm/contrast_reader.py": "1da91aac896f87185bb942c5346381ca9223141d165765b1a2483314e4de8727",
+    "genesis/lm/grounded_reply.py": "5c97e69787e63816004f7b5db4e1a80fc3a862d398d8d765a1c3ca4ca716dc61",
+    "genesis/lm/ngram.py": "b219832cbb553ee12f45cec14e81beb294355a1f079c7c8a1321304543b05982",
+    "genesis/lm/relation_lessons.py": "5b843d91704ae28779073c259495769c2f0d5899f0bfb84bcd49d5c80ad47315",
+    "genesis/lm/relation_reader.py": "c1d207774e458afd0308cf5dbd6b1ea3372a8494be5c2101f1390c08461c8fd7",
+    "genesis/native.py": "7bc6074696b22055191648b6dbbe8c2ebbf86ff2e96cd1bd93029ff041f2b933",
+    "genesis/nn/__init__.py": "08dc902dce7b048bb4b58587def9dee38eb6efec2bcd4acf42a72e40f5501e79",
+    "genesis/nn/backend.py": "3cded78e0c8f4c399e7e4e470297999cb94621c4e1d7b19d53fe9d0afe721e34",
+    "genesis/nn/copying.py": "e761683575ccb00f4d84fa003415174ec2bb8779dfbc44c1dd403096da8ba2b4",
+    "genesis/nn/grid_axes.py": "fce906c507ad275d799c802831283f12165dabaa0ddd16d0b0f4afe200d8d662",
+    "genesis/nn/models.py": "bdd49f730dd0893578bdf9cde00c3ca9bfca3f04be9afa9be4396e4acff43282",
+    "genesis/nn/optim.py": "0135bfe4e1a172279429845c92d99f2ea7ab77932e2bcdfc8ee96b1cd0e9d2ed",
+    "genesis/nn/sampling.py": "c537b3bbda170fa3d06b73003e8e2f3b1e116a4f3142174bc01457ebbc03c4dd",
+    "genesis/nn/serialize.py": "27f1aeaa6b8dba16b19df6e0f17c5de12cc41e37b9957a14b7ce3e4165e9354f",
+    "genesis/nn/tensor.py": "5ecbd7b24a58aea08601b4458563c78c9d19e5fb83b56b90e20e97ac33071850",
+    "genesis/nn/train.py": "06624dd6f42f8d084c5c16214bef926ea015db53b1a4aacfaa6bd66e2f86d610",
+    "tools/evaluate_grounded_reply.py": "864bfdfdc50c23ef5411c0fe6b7209f08ad5c80c32c74dd824347fc29974abef",
+    "tools/evaluate_relation_reader.py": "a317a8c95db1975bc8e6693182ed45896ce9cc05f2fca6e44cc48440d3caee34",
+    "tools/train_grounded_reply.py": "0b6038a21ac3760a94ea3cfb17dfdf30e1e96b0122aaa70dc5fddc93530ad854"
+  },
+  "kernel_sha256": "2d41fab086fc3dc0a7a9a3fee69994c49650ae73688e5e1930f362bbdffab830",
+  "model_sha256": {
+    "generator.json": "a42e3e7edfcdf96152bdcfe144d2a003662650b8da80fbf8ea76ed4814865ac1",
+    "speaker.gnnw": "2e2d40503c5879334cec1828573b18861242c13df968572ac1270227541a40dc"
+  },
+  "passed": true,
+  "peak_rss_kib": 34188,
+  "predictions_sha256": "4bf81b9d1c8451fde31d77681edb446ff2dfe5bc1492e758e1ee541c06a75101",
+  "protocol": "GC-01",
+  "python": "3.14.6",
+  "scores": {
+    "composed": {
+      "abstained": 96,
+      "pairs": 24,
+      "right_reason": 96
+    },
+    "initial": {
+      "bref_correct": 0,
+      "correct_abstention_both_styles": 48,
+      "explique_correct": 0,
+      "pairs": 0
+    },
+    "no_user_lesson": {
+      "abstained": 96,
+      "pairs": 16,
+      "right_reason": 72
+    },
+    "r02": {
+      "abstained": 96,
+      "pairs": 0,
+      "right_reason": 40
+    },
+    "trained": {
+      "bref_correct": 48,
+      "correct_abstention_both_styles": 96,
+      "explique_correct": 48,
+      "pairs": 24
+    },
+    "whole": {
+      "abstained": 96,
+      "pairs": 0,
+      "right_reason": 48
+    }
+  },
+  "seconds": 0.43,
+  "threads": 1
+}

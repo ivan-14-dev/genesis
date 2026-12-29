@@ -1,0 +1,559 @@
+{
+  "protocol": "R-01 D",
+  "script_sha256": "e0ffe71277bfe1fd2fd7855ce170f7406cc5b187457f980fbccb8b1f896b2c16",
+  "protocol_sha256": "93e16a5c6783ef303ed6f4618af5517a4039ae373f83cd263c912081fcbbf62d",
+  "cases_sha256": "d94eb2a3de179315abb584f8c736cf4f515806bce10674819a3be17913f490ef",
+  "peak_rss_kib": 35372,
+  "stories_for_review": [
+    {
+      "group": "direct",
+      "variant": 1,
+      "prompt": "Le badge de Mava porte le code safran. Le badge de Tilo porte le code indigo. Quel code porte le badge de Mava ?",
+      "expected": "safran",
+      "response": {
+        "text": "Je repère une question à propos de « badge », « mava », « porte », « code », « safran », « badge », mais je ne peux pas répondre à cette formulation depuis ma mémoire. Essaie une question simple comme « Nala est-elle un animal ? » ou « que sais-tu de Nala ? ». Je n'associerai pas cette phrase à ta prochaine question. Pour enseigner une commande : `apprends commande : phrase => commande`.",
+        "meta": {
+          "intent": "unknown-topic"
+        }
+      }
+    },
+    {
+      "group": "direct",
+      "variant": 2,
+      "prompt": "Le badge de Mava porte le code safran. Le badge de Tilo porte le code indigo. Quel code porte le badge de Tilo ?",
+      "expected": "indigo",
+      "response": {
+        "text": "Je repère une question à propos de « badge », « mava », « porte », « code », « safran », « badge », mais je ne peux pas répondre à cette formulation depuis ma mémoire. Essaie une question simple comme « Nala est-elle un animal ? » ou « que sais-tu de Nala ? ». Je n'associerai pas cette phrase à ta prochaine question. Pour enseigner une commande : `apprends commande : phrase => commande`.",
+        "meta": {
+          "intent": "unknown-topic"
+        }
+      }
+    },
+    {
+      "group": "deux-liens",
+      "variant": 1,
+      "prompt": "Lise reçoit le pli de Varo. Nils reçoit le pli de Tima. Le pli de Tima contient du mica. Le pli de Varo contient du jade. Quel matériau Lise trouvera-t-elle dans son pli ?",
+      "expected": "jade",
+      "response": {
+        "text": "Je repère une question à propos de « lise », « reçoit », « pli », « varo », « nils », « reçoit », mais je ne peux pas répondre à cette formulation depuis ma mémoire. Essaie une question simple comme « Nala est-elle un animal ? » ou « que sais-tu de Nala ? ». Je n'associerai pas cette phrase à ta prochaine question. Pour enseigner une commande : `apprends commande : phrase => commande`.",
+        "meta": {
+          "intent": "unknown-topic"
+        }
+      }
+    },
+    {
+      "group": "deux-liens",
+      "variant": 2,
+      "prompt": "Lise reçoit le pli de Tima. Nils reçoit le pli de Varo. Le pli de Tima contient du mica. Le pli de Varo contient du jade. Quel matériau Lise trouvera-t-elle dans son pli ?",
+      "expected": "mica",
+      "response": {
+        "text": "Je repère une question à propos de « lise », « reçoit », « pli », « tima », « nils », « reçoit », mais je ne peux pas répondre à cette formulation depuis ma mémoire. Essaie une question simple comme « Nala est-elle un animal ? » ou « que sais-tu de Nala ? ». Je n'associerai pas cette phrase à ta prochaine question. Pour enseigner une commande : `apprends commande : phrase => commande`.",
+        "meta": {
+          "intent": "unknown-topic"
+        }
+      }
+    },
+    {
+      "group": "trois-liens",
+      "variant": 1,
+      "prompt": "Le ticket de Zora indique le quai Lune, celui de Pell le quai Aube. Lune dessert Silo, Aube dessert Runi. À Runi, seule la pierre silex est exposée. À Silo, seule la pierre corail est exposée. Quelle pierre verra Zora à la destination de son ticket ?",
+      "expected": "corail",
+      "response": {
+        "text": "Je repère une question à propos de « ticket », « zora », « indique », « quai », « lune », « celui », mais je ne peux pas répondre à cette formulation depuis ma mémoire. Essaie une question simple comme « Nala est-elle un animal ? » ou « que sais-tu de Nala ? ». Je n'associerai pas cette phrase à ta prochaine question. Pour enseigner une commande : `apprends commande : phrase => commande`.",
+        "meta": {
+          "intent": "unknown-topic"
+        }
+      }
+    },
+    {
+      "group": "trois-liens",
+      "variant": 2,
+      "prompt": "Le ticket de Zora indique le quai Lune, celui de Pell le quai Aube. Lune dessert Runi, Aube dessert Silo. À Runi, seule la pierre silex est exposée. À Silo, seule la pierre corail est exposée. Quelle pierre verra Zora à la destination de son ticket ?",
+      "expected": "silex",
+      "response": {
+        "text": "Je repère une question à propos de « ticket », « zora », « indique », « quai », « lune », « celui », mais je ne peux pas répondre à cette formulation depuis ma mémoire. Essaie une question simple comme « Nala est-elle un animal ? » ou « que sais-tu de Nala ? ». Je n'associerai pas cette phrase à ta prochaine question. Pour enseigner une commande : `apprends commande : phrase => commande`.",
+        "meta": {
+          "intent": "unknown-topic"
+        }
+      }
+    },
+    {
+      "group": "exception",
+      "variant": 1,
+      "prompt": "Le code de la série claire est lin. Le code de la série sombre est jais. Les pièces Mava et Tilo sont de la série claire, sauf Mava qui est de la série sombre. Quel code porte la pièce Mava ?",
+      "expected": "jais",
+      "response": {
+        "text": "Je repère une question à propos de « code », « claire », « lin », « code », « sombre », « jais », mais je ne peux pas répondre à cette formulation depuis ma mémoire. Essaie une question simple comme « Nala est-elle un animal ? » ou « que sais-tu de Nala ? ». Je n'associerai pas cette phrase à ta prochaine question. Pour enseigner une commande : `apprends commande : phrase => commande`.",
+        "meta": {
+          "intent": "unknown-topic"
+        }
+      }
+    },
+    {
+      "group": "exception",
+      "variant": 2,
+      "prompt": "Le code de la série claire est lin. Le code de la série sombre est jais. Les pièces Mava et Tilo sont de la série claire, sauf Tilo qui est de la série sombre. Quel code porte la pièce Mava ?",
+      "expected": "lin",
+      "response": {
+        "text": "Je repère une question à propos de « code », « claire », « lin », « code », « sombre », « jais », mais je ne peux pas répondre à cette formulation depuis ma mémoire. Essaie une question simple comme « Nala est-elle un animal ? » ou « que sais-tu de Nala ? ». Je n'associerai pas cette phrase à ta prochaine question. Pour enseigner une commande : `apprends commande : phrase => commande`.",
+        "meta": {
+          "intent": "unknown-topic"
+        }
+      }
+    },
+    {
+      "group": "elimination",
+      "variant": 1,
+      "prompt": "Chaque tiroir contient une seule pierre : ambre ou nacre. Les deux tiroirs contiennent des pierres différentes. Le tiroir bas ne contient pas de nacre. Quelle pierre contient le tiroir haut ?",
+      "expected": "nacre",
+      "response": {
+        "text": "Je repère une question à propos de « chaque », « tiroir », « contient », « seule », « pierre », « ambre », mais je ne peux pas répondre à cette formulation depuis ma mémoire. Essaie une question simple comme « Nala est-elle un animal ? » ou « que sais-tu de Nala ? ». Je n'associerai pas cette phrase à ta prochaine question. Pour enseigner une commande : `apprends commande : phrase => commande`.",
+        "meta": {
+          "intent": "unknown-topic"
+        }
+      }
+    },
+    {
+      "group": "elimination",
+      "variant": 2,
+      "prompt": "Chaque tiroir contient une seule pierre : ambre ou nacre. Les deux tiroirs contiennent des pierres différentes. Le tiroir haut ne contient pas de nacre. Quelle pierre contient le tiroir haut ?",
+      "expected": "ambre",
+      "response": {
+        "text": "Je repère une question à propos de « chaque », « tiroir », « contient », « seule », « pierre », « ambre », mais je ne peux pas répondre à cette formulation depuis ma mémoire. Essaie une question simple comme « Nala est-elle un animal ? » ou « que sais-tu de Nala ? ». Je n'associerai pas cette phrase à ta prochaine question. Pour enseigner une commande : `apprends commande : phrase => commande`.",
+        "meta": {
+          "intent": "unknown-topic"
+        }
+      }
+    },
+    {
+      "group": "insuffisant",
+      "variant": 1,
+      "prompt": "Le billet de Varo indique Cime. Le billet de Tavi indique Anse. Anse dessert la salle Azur. Aucun trajet au départ de Cime n'est indiqué. Quelle salle desservira le billet de Varo ?",
+      "expected": null,
+      "response": {
+        "text": "Je repère une question à propos de « billet », « varo », « indique », « cime », « billet », « tavi », mais je ne peux pas répondre à cette formulation depuis ma mémoire. Essaie une question simple comme « Nala est-elle un animal ? » ou « que sais-tu de Nala ? ». Je n'associerai pas cette phrase à ta prochaine question. Pour enseigner une commande : `apprends commande : phrase => commande`.",
+        "meta": {
+          "intent": "unknown-topic"
+        }
+      }
+    },
+    {
+      "group": "insuffisant",
+      "variant": 2,
+      "prompt": "Le billet de Varo indique Cime. Le billet de Tavi indique Anse. Cime dessert soit la salle Azur, soit la salle Orme, selon un horaire qui n'est pas précisé. Quelle salle desservira le billet de Varo ?",
+      "expected": null,
+      "response": {
+        "text": "Je repère une question à propos de « billet », « varo », « indique », « cime », « billet », « tavi », mais je ne peux pas répondre à cette formulation depuis ma mémoire. Essaie une question simple comme « Nala est-elle un animal ? » ou « que sais-tu de Nala ? ». Je n'associerai pas cette phrase à ta prochaine question. Pour enseigner une commande : `apprends commande : phrase => commande`.",
+        "meta": {
+          "intent": "unknown-topic"
+        }
+      }
+    },
+    {
+      "group": "quantite",
+      "variant": 1,
+      "prompt": "Trois bacs contiennent chacun huit jetons. On retire deux jetons de chaque bac, puis on ajoute quatre jetons à l'ensemble. Combien de jetons reste-t-il en tout ?",
+      "expected": "22",
+      "response": {
+        "text": "Je repère une question à propos de « trois », « bacs », « contiennent », « chacun », « huit », « jetons », mais je ne peux pas répondre à cette formulation depuis ma mémoire. Essaie une question simple comme « Nala est-elle un animal ? » ou « que sais-tu de Nala ? ». Je n'associerai pas cette phrase à ta prochaine question. Pour enseigner une commande : `apprends commande : phrase => commande`.",
+        "meta": {
+          "intent": "unknown-topic"
+        }
+      }
+    },
+    {
+      "group": "quantite",
+      "variant": 2,
+      "prompt": "Trois bacs contiennent chacun huit jetons. On retire deux jetons de l'ensemble, puis on ajoute quatre jetons dans chaque bac. Combien de jetons reste-t-il en tout ?",
+      "expected": "34",
+      "response": {
+        "text": "Je repère une question à propos de « trois », « bacs », « contiennent », « chacun », « huit », « jetons », mais je ne peux pas répondre à cette formulation depuis ma mémoire. Essaie une question simple comme « Nala est-elle un animal ? » ou « que sais-tu de Nala ? ». Je n'associerai pas cette phrase à ta prochaine question. Pour enseigner une commande : `apprends commande : phrase => commande`.",
+        "meta": {
+          "intent": "unknown-topic"
+        }
+      }
+    },
+    {
+      "group": "duree",
+      "variant": 1,
+      "prompt": "Le tri dure trois minutes. Après le tri, la lecture dure sept minutes et la copie cinq minutes. Lecture et copie commencent ensemble. Le contrôle final dure deux minutes et attend la fin des deux. Au plus tôt, combien de minutes après le début du tri le contrôle sera-t-il fini ?",
+      "expected": "12",
+      "response": {
+        "text": "Je repère une question à propos de « tri », « dure », « trois », « minutes », « tri », « lecture », mais je ne peux pas répondre à cette formulation depuis ma mémoire. Essaie une question simple comme « Nala est-elle un animal ? » ou « que sais-tu de Nala ? ». Je n'associerai pas cette phrase à ta prochaine question. Pour enseigner une commande : `apprends commande : phrase => commande`.",
+        "meta": {
+          "intent": "unknown-topic"
+        }
+      }
+    },
+    {
+      "group": "duree",
+      "variant": 2,
+      "prompt": "Le tri dure trois minutes. Après le tri, la lecture dure sept minutes et la copie cinq minutes. La copie commence seulement à la fin de la lecture. Le contrôle final dure deux minutes et attend la fin des deux. Au plus tôt, combien de minutes après le début du tri le contrôle sera-t-il fini ?",
+      "expected": "17",
+      "response": {
+        "text": "Je repère une question à propos de « tri », « dure », « trois », « minutes », « tri », « lecture », mais je ne peux pas répondre à cette formulation depuis ma mémoire. Essaie une question simple comme « Nala est-elle un animal ? » ou « que sais-tu de Nala ? ». Je n'associerai pas cette phrase à ta prochaine question. Pour enseigner une commande : `apprends commande : phrase => commande`.",
+        "meta": {
+          "intent": "unknown-topic"
+        }
+      }
+    }
+  ],
+  "logic": [
+    {
+      "group": "chaine-cycle",
+      "variant": 1,
+      "teaches": [
+        {
+          "text": "Les velins sont des narils",
+          "intent": "semantic-teach",
+          "ids": [
+            1
+          ]
+        },
+        {
+          "text": "Sova est un daron",
+          "intent": "semantic-teach",
+          "ids": [
+            2
+          ]
+        },
+        {
+          "text": "Les mirons sont des velins",
+          "intent": "semantic-teach",
+          "ids": [
+            3
+          ]
+        },
+        {
+          "text": "Les velins sont des mirons",
+          "intent": "semantic-teach",
+          "ids": [
+            4
+          ]
+        },
+        {
+          "text": "Les darons sont des mirons",
+          "intent": "semantic-teach",
+          "ids": [
+            5
+          ]
+        },
+        {
+          "text": "Rivo est un naril",
+          "intent": "semantic-teach",
+          "ids": [
+            6
+          ]
+        }
+      ],
+      "question": "Sova est-il un naril ?",
+      "expected_status": "supported",
+      "expected_ids": [
+        2,
+        5,
+        3,
+        1
+      ],
+      "status": "supported",
+      "ids": [
+        2,
+        5,
+        3,
+        1
+      ],
+      "intent": "semantic-query",
+      "answer": "Oui, selon les enseignements en mémoire.\n\nPrémisses : #2 `sova instance daron`; #5 `daron subclass miron`; #3 `miron subclass velin`; #1 `velin subclass naril`\n\nConclusion conditionnelle, pas une observation vérifiée.",
+      "ok": true
+    },
+    {
+      "group": "chaine-cycle",
+      "variant": 2,
+      "teaches": [
+        {
+          "text": "Les velins sont des narils",
+          "intent": "semantic-teach",
+          "ids": [
+            1
+          ]
+        },
+        {
+          "text": "Sova est un daron",
+          "intent": "semantic-teach",
+          "ids": [
+            2
+          ]
+        },
+        {
+          "text": "Les mirons sont des velins",
+          "intent": "semantic-teach",
+          "ids": [
+            3
+          ]
+        },
+        {
+          "text": "Les velins sont des mirons",
+          "intent": "semantic-teach",
+          "ids": [
+            4
+          ]
+        },
+        {
+          "text": "Les mirons sont des darons",
+          "intent": "semantic-teach",
+          "ids": [
+            5
+          ]
+        },
+        {
+          "text": "Rivo est un naril",
+          "intent": "semantic-teach",
+          "ids": [
+            6
+          ]
+        }
+      ],
+      "question": "Sova est-il un naril ?",
+      "expected_status": "unknown",
+      "expected_ids": [],
+      "status": "unknown",
+      "ids": [],
+      "intent": "semantic-query",
+      "answer": "Je ne sais pas : aucune preuve utilisable en mémoire.",
+      "ok": true
+    },
+    {
+      "group": "preuve-alternative",
+      "variant": 1,
+      "teaches": [
+        {
+          "text": "Neri est un dalin",
+          "intent": "semantic-teach",
+          "ids": [
+            1
+          ]
+        },
+        {
+          "text": "Neri n'est pas un dalin",
+          "intent": "semantic-teach",
+          "ids": [
+            2
+          ]
+        },
+        {
+          "text": "Les dalins sont des tavons",
+          "intent": "semantic-teach",
+          "ids": [
+            3
+          ]
+        },
+        {
+          "text": "Neri est un merin",
+          "intent": "semantic-teach",
+          "ids": [
+            4
+          ]
+        },
+        {
+          "text": "Les merins sont des dorans",
+          "intent": "semantic-teach",
+          "ids": [
+            5
+          ]
+        },
+        {
+          "text": "Les dorans sont des tavons",
+          "intent": "semantic-teach",
+          "ids": [
+            6
+          ]
+        },
+        {
+          "text": "Les tavons sont des vesins",
+          "intent": "semantic-teach",
+          "ids": [
+            7
+          ]
+        }
+      ],
+      "question": "Neri est-il un vesin ?",
+      "expected_status": "supported",
+      "expected_ids": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "status": "supported",
+      "ids": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "intent": "semantic-query",
+      "answer": "Oui, selon les enseignements en mémoire.\n\nPrémisses : #4 `neri instance merin`; #5 `merin subclass doran`; #6 `doran subclass tavon`; #7 `tavon subclass vesin`\n\nConclusion conditionnelle, pas une observation vérifiée.",
+      "ok": true
+    },
+    {
+      "group": "preuve-alternative",
+      "variant": 2,
+      "teaches": [
+        {
+          "text": "Neri est un dalin",
+          "intent": "semantic-teach",
+          "ids": [
+            1
+          ]
+        },
+        {
+          "text": "Neri n'est pas un dalin",
+          "intent": "semantic-teach",
+          "ids": [
+            2
+          ]
+        },
+        {
+          "text": "Les dalins sont des tavons",
+          "intent": "semantic-teach",
+          "ids": [
+            3
+          ]
+        },
+        {
+          "text": "Orio est un merin",
+          "intent": "semantic-teach",
+          "ids": [
+            4
+          ]
+        },
+        {
+          "text": "Les merins sont des dorans",
+          "intent": "semantic-teach",
+          "ids": [
+            5
+          ]
+        },
+        {
+          "text": "Les dorans sont des tavons",
+          "intent": "semantic-teach",
+          "ids": [
+            6
+          ]
+        },
+        {
+          "text": "Les tavons sont des vesins",
+          "intent": "semantic-teach",
+          "ids": [
+            7
+          ]
+        }
+      ],
+      "question": "Neri est-il un vesin ?",
+      "expected_status": "unknown",
+      "expected_ids": [],
+      "status": "unknown",
+      "ids": [],
+      "intent": "semantic-query",
+      "answer": "Je ne sais pas : aucune preuve utilisable en mémoire.",
+      "ok": true
+    },
+    {
+      "group": "conflit-cible",
+      "variant": 1,
+      "teaches": [
+        {
+          "text": "Les norins sont des dorils",
+          "intent": "semantic-teach",
+          "ids": [
+            1
+          ]
+        },
+        {
+          "text": "Tavi n'est pas un doril",
+          "intent": "semantic-teach",
+          "ids": [
+            2
+          ]
+        },
+        {
+          "text": "Les mavons sont des norins",
+          "intent": "semantic-teach",
+          "ids": [
+            3
+          ]
+        },
+        {
+          "text": "Tavi est un mavon",
+          "intent": "semantic-teach",
+          "ids": [
+            4
+          ]
+        }
+      ],
+      "question": "Tavi est-il un doril ?",
+      "expected_status": "conflict",
+      "expected_ids": [
+        4,
+        3,
+        1,
+        2
+      ],
+      "status": "conflict",
+      "ids": [
+        4,
+        3,
+        1,
+        2
+      ],
+      "intent": "semantic-query",
+      "answer": "Mes sources se contredisent : je ne peux pas trancher.\n\nPrémisses : #4 `tavi instance mavon`; #3 `mavon subclass norin`; #1 `norin subclass doril`; #2 `tavi NOT instance doril`\n\nConclusion conditionnelle, pas une observation vérifiée.",
+      "ok": true
+    },
+    {
+      "group": "conflit-cible",
+      "variant": 2,
+      "teaches": [
+        {
+          "text": "Les norins sont des dorils",
+          "intent": "semantic-teach",
+          "ids": [
+            1
+          ]
+        },
+        {
+          "text": "Tavi n'est pas un doril",
+          "intent": "semantic-teach",
+          "ids": [
+            2
+          ]
+        },
+        {
+          "text": "Les norins sont des mavons",
+          "intent": "semantic-teach",
+          "ids": [
+            3
+          ]
+        },
+        {
+          "text": "Tavi est un mavon",
+          "intent": "semantic-teach",
+          "ids": [
+            4
+          ]
+        }
+      ],
+      "question": "Tavi est-il un doril ?",
+      "expected_status": "opposed",
+      "expected_ids": [
+        2
+      ],
+      "status": "opposed",
+      "ids": [
+        2
+      ],
+      "intent": "semantic-query",
+      "answer": "Non, selon les enseignements en mémoire.\n\nPrémisses : #2 `tavi NOT instance doril`\n\nConclusion conditionnelle, pas une observation vérifiée.",
+      "ok": true
+    }
+  ]
+}
