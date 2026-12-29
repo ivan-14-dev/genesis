@@ -100,10 +100,12 @@ class TinyGPT(Module):
     """Decoder-only pre-LN Transformer with learned positions and a tied output head."""
 
     def __init__(self, vocab_size: int, block_size: int = 64, dim: int = 32, n_layers: int = 2,
-                 n_heads: int = 2, mlp_mult: int = 4, seed: int = 0):
-        specs = self.param_specs(vocab_size, block_size, dim, n_layers, n_heads, mlp_mult, seed)
+                 n_heads: int = 2, mlp_mult: int = 4, seed: int = 0, mlp_hidden: int = 0):
+        specs = self.param_specs(vocab_size, block_size, dim, n_layers, n_heads, mlp_mult, seed, mlp_hidden)
         self.config = {"vocab_size": vocab_size, "block_size": block_size, "dim": dim, "n_layers": n_layers,
                        "n_heads": n_heads, "mlp_mult": mlp_mult, "seed": seed}
+        if mlp_hidden:  # set when the network has grown its MLPs (genesis.nn.grow)
+            self.config["mlp_hidden"] = mlp_hidden
         self._build(specs, seed)
         self.blocks = [{k: getattr(self, f"blocks_{i}_{k}") for k in
                         ("ln1_gamma", "ln1_beta", "attn_w_qkv", "attn_b_qkv", "attn_w_o", "attn_b_o",
@@ -112,14 +114,16 @@ class TinyGPT(Module):
 
     @staticmethod
     def param_specs(vocab_size: int, block_size: int = 64, dim: int = 32, n_layers: int = 2, n_heads: int = 2,
-                    mlp_mult: int = 4, seed: int = 0):
+                    mlp_mult: int = 4, seed: int = 0, mlp_hidden: int = 0):
         for k, v in (("vocab_size", vocab_size), ("block_size", block_size), ("dim", dim),
                      ("n_layers", n_layers), ("n_heads", n_heads), ("mlp_mult", mlp_mult)):
             _check_int(k, v)
         _check_int("seed", seed, minimum=-(1 << 63))
         if dim % n_heads:
             raise ValueError(f"dim ({dim}) must be divisible by n_heads ({n_heads})")
-        std, proj_std, D, F = 0.02, 0.02 / math.sqrt(2 * n_layers), dim, mlp_mult * dim
+        if mlp_hidden < 0:
+            raise ValueError("mlp_hidden must be >= 0")
+        std, proj_std, D, F = 0.02, 0.02 / math.sqrt(2 * n_layers), dim, mlp_hidden or mlp_mult * dim
         specs = [("tok_emb", (vocab_size, D), std), ("pos_emb", (block_size, D), std)]
         for i in range(n_layers):
             p = f"blocks.{i}."
