@@ -27,6 +27,7 @@ appris sur un élément ne passe au suivant.
 | `oeis` | [oeis/oeisdata](https://github.com/oeis/oeisdata), CC BY-SA 4.0 | Lire les 14 premiers termes un par un, prédire les 5 suivants | Les 5 termes exacts ; seuls les termes et mots-clés sont lus |
 | `arc` | [fchollet/ARC-AGI](https://github.com/fchollet/ARC-AGI), Apache 2.0 | 400 tâches d'évaluation publique : déduire une grille de sortie de 2 à 5 exemples | Grille exacte, un essai |
 | `babi` | tâches bAbI 1 à 20, version 1.2, anglais | Lire une histoire phrase par phrase dans le chat, répondre aux questions | Réponse structurée seulement (voir plus bas) |
+| `gsm8k` | [openai/grade-school-math](https://github.com/openai/grade-school-math), MIT | 1 319 problèmes écrits en anglais, réponse en un nombre | Nombre exact ; le modèle n'apprend que sur les 7 473 problèmes d'entraînement |
 | `planning` | générée à partir de graines, rien à télécharger | Atteindre un ou deux buts dans un monde causal appris (étape 7) | But atteint dans le nombre de pas permis |
 | `lm` | 5 romans français du domaine public, [GITenberg](https://github.com/GITenberg) (Project Gutenberg) | Apprendre le français de zéro sur 80 % de chaque livre, prédire les 10 % finaux (étape 8) | Bits par octet de texte, plus bas = mieux |
 
@@ -968,3 +969,40 @@ préalable, la seconde (183 tâches) à la mesure. Rien n'a été mesuré sur l'
 
 Partir de poids appris ailleurs donne au réseau des habitudes qu'une tâche nouvelle, vue en trois exemples, ne
 suffit pas à corriger. Écarté.
+
+## Étape 36 : raisonner sur des problèmes écrits (29 décembre 2026)
+
+Branche `eval/36-word-problems`. Code : `genesis/word_problems.py`, `genesis/bench/gsm8k.py`.
+Rapport : [`eval-2026-12-29-gsm8k.json`](../results/eval-2026-12-29-gsm8k.json).
+
+**Idée.** Genesis ne connaît pas la réponse d'avance : il relève les nombres du problème et construit un calcul pas
+à pas, en essayant plusieurs chemins à la fois. Pour choisir ses pas, il apprend sur les solutions détaillées de
+l'entraînement GSM8K (chaque calcul `<<a×b=c>>` y devient un pas à reproduire) : quels nombres combiner, avec quelle
+opération, et quand s'arrêter. Rien n'est préentraîné, aucun autre modèle n'est utilisé.
+
+**Réglages.** Choisis sur 500 problèmes de l'entraînement mis de côté (graine 0), appris sur les 7 000 autres :
+
+| Développement (200 puis 500 problèmes) | Justes |
+|---|---:|
+| Première version, 1 500 problèmes, 2 passes | 3/120 |
+| 7 000 problèmes, 4 passes | 8/200 |
+| + nombres déjà utilisés, dernier résultat, nombres de la question encore libres | **19/200**, 43/500 |
+| + 7 constantes de plus (5, 6, 8, 30, 365…) | 16/200, écarté |
+| + 5 passes, faisceau de 40 | 17/200, écarté |
+| + lien entre l'unité d'un nombre et les mots de la question | 39/500, écarté |
+
+Le modèle final apprend sur les 7 473 problèmes d'entraînement (5 569 solutions lisibles), puis les 39 000 poids
+les plus petits (moins de 0,02) sont retirés : 47/500 en développement, fichier de 1,7 Mo.
+
+**Test (lancé une fois).**
+
+| GSM8K test, 1 319 problèmes | Justes |
+|---|---:|
+| GENESIS | **104** (7,9 %) |
+| Témoin : le dernier nombre du problème | 28 |
+| Témoin : la somme de ses nombres | 13 |
+
+Parmi les 104, 65 tiennent en 2 pas, 29 en 3, 10 en 4 à 6. Environ 2,7 s par problème. Genesis répond toujours,
+même quand il n'est pas sûr. Ce qui manque surtout : comprendre les phrases (qui a quoi, ce qui change), pas
+seulement repérer leurs nombres. Les grands modèles de langage dépassent 90 % ici, après un apprentissage sur des
+milliards de textes.
