@@ -25,7 +25,8 @@ from typing import Callable, Optional
 
 
 def read_machine(path: str = ".") -> dict:
-    """``{"mem_free", "mem_total", "load", "cores", "disk_free"}`` (bytes; load = 1-minute load average)."""
+    """``{"mem_free", "mem_total", "load", "cores", "disk_free"}`` (bytes; load = 1-minute load average), read
+    directly; the guard reads through Genesis's resource agent (``genesis.resource_agent``) by default."""
     out = {"mem_free": None, "mem_total": None, "load": None, "cores": os.cpu_count() or 1, "disk_free": None}
     try:
         out["cores"] = max(1, len(os.sched_getaffinity(0)))
@@ -63,10 +64,14 @@ class Guard:
 
     def __init__(self, tight_memory: float = 0.15, critical_memory: float = 0.05, max_load: float = 1.5,
                  min_disk: int = 512 << 20, every: float = 15.0, pause: float = 10.0, max_pause: float = 600.0,
-                 reader: Callable[[], dict] = read_machine, sleep: Callable[[float], None] = time.sleep,
+                 reader: Optional[Callable[[], dict]] = None, sleep: Callable[[float], None] = time.sleep,
                  clock: Callable[[], float] = time.monotonic):
         self.tight_memory, self.critical_memory, self.max_load = tight_memory, critical_memory, max_load
         self.min_disk, self.every, self.pause, self.max_pause = min_disk, every, pause, max_pause
+        if reader is None:
+            from ..resource_agent import ResourceAgent
+            reader = ResourceAgent(tight_memory=tight_memory, critical_memory=critical_memory, max_load=max_load,
+                                   min_disk=min_disk).reading
         self.reader, self.sleep, self.clock = reader, sleep, clock
         self.last = None
         self.events = []
@@ -77,7 +82,8 @@ class Guard:
         if share is not None and share < self.critical_memory:
             return "critical"
         load = r["load"] / r["cores"] if r.get("load") is not None and r.get("cores") else None
-        if (share is not None and share < self.tight_memory) or (load is not None and load > self.max_load):
+        if (share is not None and share < self.tight_memory) or (load is not None and load > self.max_load) \
+                or r.get("hot") or r.get("low_battery"):  # too hot, or a battery running down: slow down too
             return "tight"
         return "ok"
 
