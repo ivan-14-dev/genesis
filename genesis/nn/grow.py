@@ -213,18 +213,55 @@ def _carry_moments(opt, model, before: dict) -> None:
     opt.params, opt.m, opt.v = params, ms, vs
 
 
+def shallow(model, n: int) -> None:
+    """Remove the last ``n`` blocks (used to give memory back when the machine runs short)."""
+    for _ in range(n):
+        i = model.config["n_layers"] - 1
+        prefix = f"blocks.{i}."
+        model._params = [(name, t) for name, t in model._params if not name.startswith(prefix)]
+        for k in BLOCK_KEYS:
+            delattr(model, f"blocks_{i}_{k}")
+        model.blocks.pop()
+        model.config["n_layers"] = i
+
+
+def _restore(model, opt, ckpt, rng) -> tuple:
+    """Bring ``model`` and ``opt`` back to the restart point; returns ``(step, extra)``."""
+    from .guard import rng_from_json
+    saved, meta, moments = ckpt.load()
+    if saved.config["n_layers"] > model.config["n_layers"]:
+        deepen(model, saved.config["n_layers"] - model.config["n_layers"])
+    elif saved.config["n_layers"] < model.config["n_layers"]:
+        shallow(model, model.config["n_layers"] - saved.config["n_layers"])
+    for (name, p), (sname, sp) in zip(model.named_parameters(), saved.named_parameters()):
+        if name != sname or p.shape != sp.shape:
+            raise ValueError("restart point does not match the model")
+        p.data[:] = sp.data
+    opt.params = model.parameters()
+    opt.m, opt.v = [m for m, _ in moments], [v for _, v in moments]
+    opt.t = meta["t"]
+    rng.setstate(rng_from_json(meta["rng"]))
+    return meta["step"], meta.get("extra", {})
+
+
 def train_lm_growing(model, ids, steps: int, batch_size: int = 4, lr: float = 3e-3, seed: int = 0,
                      valid_ids=None, check_every: int = 1500, min_gain: float = 0.03, grow_layers: int = 2,
                      max_layers: Optional[int] = None, resources: Optional[Resources] = None, warmup: int = 0,
-                     clip: float = 1.0, log=None) -> dict:
-    """Train like ``train_lm``, and let the network decide when to grow.
+                     clip: float = 1.0, log=None, guard=None, checkpoint=None, save_every: int = 1000) -> dict:
+    """Train like ``train_lm``, and let the network decide when to grow, while it looks after the machine.
 
     Every ``check_every`` steps the loss on ``valid_ids`` is measured. When it fell by less than ``min_gain``
     (relative) since the previous check, the model has stopped making good use of its size: it adds
     ``grow_layers`` identity blocks, if ``resources`` says the machine can hold and run the larger model. There is
-    no fixed depth unless ``max_layers`` is given: the machine sets the ceiling. Growth is
-    recorded in ``hist["growth"]``. The learning-rate schedule runs over the whole of ``steps``.
+    no fixed depth unless ``max_layers`` is given: the machine sets the ceiling.
+
+    ``guard`` (a ``genesis.nn.guard.Guard``) reads the machine all through training and makes the batch smaller,
+    uses fewer threads, pauses, or gives back the layers added last, so that the machine never runs out.
+    ``checkpoint`` (a ``genesis.nn.guard.Checkpoint``) is written every ``save_every`` steps and when memory runs
+    short; when one exists, training starts again from it. Growth and the guard's decisions are recorded in
+    ``hist["growth"]`` and ``hist["guard"]``. The learning-rate schedule runs over the whole of ``steps``.
     """
+    from . import backend
     from .optim import AdamW, clip_grad_norm, cosine_lr
     from .tensor import scale
     from .train import evaluate_lm
@@ -233,24 +270,53 @@ def train_lm_growing(model, ids, steps: int, batch_size: int = 4, lr: float = 3e
     win = min(model.config["block_size"], len(ids) - 1)
     rng = random.Random(seed)
     opt = AdamW(model.parameters(), lr=lr)
-    hist = {"train_loss": [], "valid": [], "growth": []}
-    last = None
-    t_step = None
-    for step in range(steps):
+    hist = {"train_loss": [], "valid": [], "growth": [], "guard": [], "resumed_at": None}
+    start_layers = model.config["n_layers"]
+    state = {"batch": batch_size, "max_batch": batch_size, "threads": backend.set_threads(None),
+             "max_threads": backend.set_threads(None)}
+    last, t_step, first = None, None, 0
+    if checkpoint is not None and checkpoint.exists():
+        first, extra = _restore(model, opt, checkpoint, rng)
+        last = extra.get("last")
+        hist["resumed_at"] = first
+
+    def save(step):
+        if checkpoint is not None and (guard is None or guard.disk_ok()):
+            checkpoint.save(model, opt, step, rng, {"last": last})
+
+    def give_back():
+        if model.config["n_layers"] - grow_layers < start_layers:
+            return False
+        before = dict(model.named_parameters())
+        shallow(model, grow_layers)
+        _carry_moments(opt, model, before)
+        return True
+
+    for step in range(first, steps):
+        if guard is not None and guard.due():
+            r = guard.watch(state, save=lambda: save(step), shrink=give_back)
+            if r["actions"]:
+                backend.set_threads(state["threads"])
+                ev = {"step": step, "level": r["level"], "actions": r["actions"],
+                      "mem_free_mib": None if r.get("mem_free") is None else r["mem_free"] >> 20,
+                      "load": r.get("load")}
+                hist["guard"].append(ev)
+                if log is not None:
+                    log({"step": step, "guard": ev, "n_layers": model.config["n_layers"]})
         t0 = time.time()
         opt.lr = cosine_lr(step, steps, lr, warmup)
         opt.zero_grad()
-        total = 0.0
-        for _ in range(batch_size):
+        total, B = 0.0, state["batch"]
+        for _ in range(B):
             s = rng.randrange(len(ids) - win)
             loss = model.loss(ids[s:s + win], ids[s + 1:s + win + 1])
-            scale(loss, 1.0 / batch_size).backward()
+            scale(loss, 1.0 / B).backward()
             total += loss.item()
         clip_grad_norm(model.parameters(), clip)
         opt.step()
-        dt = time.time() - t0
+        dt = (time.time() - t0) * batch_size / B  # the time a full batch would take
         t_step = dt if t_step is None else 0.98 * t_step + 0.02 * dt
-        rec = {"step": step + 1, "loss": total / batch_size, "n_layers": model.config["n_layers"]}
+        rec = {"step": step + 1, "loss": total / B, "n_layers": model.config["n_layers"]}
         hist["train_loss"].append(rec["loss"])
         if valid_ids is not None and ((step + 1) % check_every == 0 or step + 1 == steps):
             nll = evaluate_lm(model, valid_ids)["nll"]
@@ -270,6 +336,8 @@ def train_lm_growing(model, ids, steps: int, batch_size: int = 4, lr: float = 3e
                 hist["growth"].append(event)
                 rec["growth"] = event
             last = nll
+        if checkpoint is not None and (step + 1) % save_every == 0:
+            save(step + 1)
         if log is not None:
             log(rec)
     return hist

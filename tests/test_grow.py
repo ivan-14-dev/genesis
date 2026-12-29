@@ -62,3 +62,70 @@ def test_time_budget_stops_growth():
     assert not ok and why.startswith("time")
     ok, _ = r.allows(m.config, grow.grow_plan(m.config, "depth", 2), step_seconds=0.001, steps_left=1000)
     assert ok
+
+
+from genesis.nn import guard as G  # noqa: E402
+
+
+class FakeMachine:
+    def __init__(self, readings):
+        self.readings, self.i = list(readings), 0
+
+    def __call__(self):
+        r = self.readings[min(self.i, len(self.readings) - 1)]
+        self.i += 1
+        return dict(r, cores=4, disk_free=10 << 30, mem_total=1000)
+
+
+def _state():
+    return {"batch": 8, "max_batch": 8, "threads": 4, "max_threads": 4}
+
+
+def test_guard_backs_off_when_tight_and_comes_back():
+    m = FakeMachine([{"mem_free": 100, "load": 1.0}, {"mem_free": 500, "load": 1.0}])
+    g = G.Guard(reader=m, sleep=lambda s: None)
+    st = _state()
+    assert g.watch(st)["level"] == "tight" and st == {"batch": 4, "max_batch": 8, "threads": 3, "max_threads": 4}
+    assert g.watch(st)["level"] == "ok" and st["batch"] == 8 and st["threads"] == 4
+
+
+def test_guard_overloaded_processor_counts_as_tight():
+    g = G.Guard(reader=FakeMachine([{"mem_free": 900, "load": 9.0}]), sleep=lambda s: None)
+    assert g.watch(_state())["level"] == "tight"
+
+
+def test_guard_saves_pauses_then_gives_back_layers_when_memory_runs_out():
+    m = FakeMachine([{"mem_free": 10, "load": 1.0}] * 5 + [{"mem_free": 120, "load": 1.0}])
+    saved, shrunk = [], []
+    g = G.Guard(reader=m, sleep=lambda s: None, pause=10, max_pause=30)
+    r = g.watch(_state(), save=lambda: saved.append(1), shrink=lambda: shrunk.append(1) or True)
+    assert saved and shrunk and "paused 30 s" in r["actions"] and "gave back the last layers" in r["actions"]
+
+
+def test_training_resumes_from_its_restart_point(tmp_path):
+    rng = random.Random(1)
+    ids = [rng.randrange(30) for _ in range(1500)]
+    ck = G.Checkpoint(str(tmp_path / "run.gnnw"))
+    full = _model()
+    h_full = grow.train_lm_growing(full, ids, 30, 2, 3e-3, check_every=1000)
+    part = _model()
+    grow.train_lm_growing(part, ids, 30, 2, 3e-3, check_every=1000, checkpoint=ck, save_every=15)
+    assert ck.exists()
+    again = _model()
+    h = grow.train_lm_growing(again, ids, 30, 2, 3e-3, check_every=1000, checkpoint=ck, save_every=1000)
+    assert h["resumed_at"] == 30
+    stop = _model()
+    ck2 = G.Checkpoint(str(tmp_path / "half.gnnw"))
+    grow.train_lm_growing(stop, ids, 15, 2, 3e-3, check_every=1000, checkpoint=ck2, save_every=15)
+    resumed = _model()
+    # a second run with the same schedule length picks up at step 15 and ends where an uninterrupted run ends
+    meta_steps = []
+    h2 = grow.train_lm_growing(resumed, ids, 30, 2, 3e-3, check_every=1000, checkpoint=ck2, save_every=1000,
+                               log=lambda rec: meta_steps.append(rec["step"]))
+    assert h2["resumed_at"] == 15 and meta_steps[0] == 16
+    assert len(h_full["train_loss"]) == 30
+
+
+def test_machine_reading_has_the_fields():
+    r = G.read_machine()
+    assert set(r) == {"mem_free", "mem_total", "load", "cores", "disk_free"} and r["cores"] >= 1
