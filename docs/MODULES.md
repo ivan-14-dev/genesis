@@ -5,7 +5,7 @@ chaque réponse et le nomme (`meta["module"]`). `python -m genesis family` affic
 score public de chaque module ; `python -m genesis family --compare AVANT.json APRÈS.json` signale une régression.
 L'historique des changements est dans [`../CHANGELOG.md`](../CHANGELOG.md).
 
-## `induction` 1.2.0 : suites et mondes causaux
+## `induction` 1.3.0 : suites et mondes causaux
 
 - **Rôle.** Trouver la règle d'une suite ou d'un monde à partir de peu d'observations, et l'analyste de suites.
 - **Fichiers.** `induction.py` (apprenant terme par terme, scores bayésiens), `search.py` et `_search.c` (recherche
@@ -13,7 +13,7 @@ L'historique des changements est dans [`../CHANGELOG.md`](../CHANGELOG.md).
   familles dans `sequences.FAMILIES`).
 - **S'en servir.** Dans le chat, taper une suite ; en Python, `agent.analyse_sequence(termes, k)` ; par HTTP,
   `POST /api/v1/sequence` (voir [`INTEGRATION.md`](INTEGRATION.md)).
-- **Score.** OEIS, 410 suites : 50 prédites (étape 12).
+- **Score.** OEIS, 410 suites : 51 prédites (étape 31).
 
 ## `logic` 1.0.0 : classes et relations enseignées
 
@@ -48,17 +48,18 @@ L'historique des changements est dans [`../CHANGELOG.md`](../CHANGELOG.md).
 - **S'en servir.** `python -m genesis lm …`, ou `python -m genesis eval run --suite lm` pour le mesurer.
 - **Score.** 1,435 bit par octet sur le texte de test, `TinyGPT` mélangé au n-gramme (étape 9).
 
-## `grids` 2.2.0 : grilles de couleurs (ARC)
+## `grids` 2.3.0 : grilles de couleurs (ARC)
 
 - **Rôle.** Déduire la transformation d'une grille à partir de 2 à 5 exemples.
 - **Fichiers.** `grids.py` (programmes globaux, liste dans `grids.OPERATIONS`), `grid_rules.py` (règles locales,
   vues dans `grid_rules.VIEWS`, aussi lues par rôles pour `grid_rules.COLOUR_VIEWS`), `grid_objects.py` (objets, lignes, motifs, symétries, tampons, propriétés d'objets, pavages, motifs prolongés, blocs, petites réponses, liste dans
   `grid_objects.OPERATIONS`), `grid_tools.py` et `data/grid_tools.json` (outils que Genesis fabrique à partir de ses
   solutions : `python -m genesis tools list`, `python -m genesis tools learn`), `grid_search.py` et `_grid_search.c`
-  (chaînes d'opérations sur la grille et sur ses objets cherchées en C : toutes jusqu'à 3 pas, puis une recherche guidée jusqu'à 1000 pas).
+  (chaînes d'opérations sur la grille et sur ses objets cherchées en C : toutes jusqu'à 3 pas, puis une recherche guidée jusqu'à 1000 pas), `grid_learner.py` (un réseau
+  appris de zéro sur les seuls exemples de chaque tâche, au moment du test).
 - **S'en servir.** `grids.solve(task)` donne jusqu'à 3 réponses par grille de test, chacune avec le nom du programme
   qui l'a produite ; par HTTP, `POST /api/v1/grid`. Genesis ne répond pas quand rien n'explique tous les exemples.
-- **Score.** ARC-AGI-1 évaluation : 62/400, 62 justes sur 65 réponses (étape 28).
+- **Score.** ARC-AGI-1 évaluation : 62/400, 62 justes sur 67 réponses (étape 33).
 
 ## `planning` 1.0.0 : atteindre des buts
 
