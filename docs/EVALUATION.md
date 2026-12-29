@@ -871,3 +871,29 @@ entraînement 143 → 145, mais évaluation 62 → 61. Écarté pour de bon.
 
 **Lecture honnête.** Deux tâches d'entraînement de plus, sans réponse fausse de plus, mais rien de nouveau sur
 l'évaluation. Gardé parce que ça ne coûte rien et généralise une opération existante.
+
+## Étape 31 : l'analyste des suites, plus juste et plus riche (29 décembre 2026)
+
+Branche `eval/31-sequences`, posée sur `main` après la PR #39. Code : `genesis/sequences.py` (module `induction`
+1.3.0). Rapport : [`eval-2026-12-29-sequences.json`](../results/eval-2026-12-29-sequences.json). Réglé sur
+l'échantillon de développement (398 suites, graine 7), mesuré sur les 410 suites de test (graine 2026).
+
+- **Un motif qui se répète n'était plus compté deux fois.** Ses premiers termes sont à la fois le motif et ses
+  paramètres : l'analyste les comptait deux fois, et rejetait par exemple pgcd(n, 8), une période de 8 vue 1,75
+  fois sur 14 termes. Il faut maintenant revoir la plus grande partie du motif (au moins 6 termes, ou tout le
+  motif s'il est plus court).
+- **50 fonctions de n de plus** parmi ses fonctions innées : pgcd(n, k), n mod k, n div k pour k de 2 à 12, cube,
+  3^n, racine entière, nombre de facteurs premiers, plus petit facteur premier, Moebius, nombres de Catalan,
+  partitions, chiffres. Seulement avec des coefficients entiers : une fraction d'une de ces fonctions colle par
+  hasard à des suites creuses.
+- **Essayé, écarté** : les sommes de deux fonctions innées (pi(n) + prime(n), par exemple). Elles collent trop
+  souvent par hasard : 21 réponses fausses de l'analyste sur 46 en développement, contre 6 sur 29 sans elles.
+
+| OEIS, 410 suites de test, 5 termes après 14 | Étape 12 | Étape 31 |
+|---|---:|---:|
+| Suites trouvées | 50 | **51** |
+| Réponses de l'analyste justes | 22 sur 25 | 25 sur 32 |
+| Développement (398 suites) | 53 | 55 |
+
+**Lecture honnête.** Le gain est d'une suite sur le test. Avec 14 termes seulement, les familles plus riches
+collent vite par hasard, et l'analyste reste un peu moins sûr qu'avant (78 % de réponses justes au lieu de 88 %).

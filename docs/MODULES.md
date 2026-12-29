@@ -5,7 +5,7 @@ chaque réponse et le nomme (`meta["module"]`). `python -m genesis family` affic
 score public de chaque module ; `python -m genesis family --compare AVANT.json APRÈS.json` signale une régression.
 L'historique des changements est dans [`../CHANGELOG.md`](../CHANGELOG.md).
 
-## `induction` 1.2.0 : suites et mondes causaux
+## `induction` 1.3.0 : suites et mondes causaux
 
 - **Rôle.** Trouver la règle d'une suite ou d'un monde à partir de peu d'observations, et l'analyste de suites.
 - **Fichiers.** `induction.py` (apprenant terme par terme, scores bayésiens), `search.py` et `_search.c` (recherche
@@ -13,7 +13,7 @@ L'historique des changements est dans [`../CHANGELOG.md`](../CHANGELOG.md).
   familles dans `sequences.FAMILIES`).
 - **S'en servir.** Dans le chat, taper une suite ; en Python, `agent.analyse_sequence(termes, k)` ; par HTTP,
   `POST /api/v1/sequence` (voir [`INTEGRATION.md`](INTEGRATION.md)).
-- **Score.** OEIS, 410 suites : 50 prédites (étape 12).
+- **Score.** OEIS, 410 suites : 51 prédites (étape 31).
 
 ## `logic` 1.0.0 : classes et relations enseignées
 

@@ -8,6 +8,18 @@ Les modules sont décrits dans [`docs/MODULES.md`](docs/MODULES.md).
 Règle commune à toutes les étapes : les réglages sont choisis sur des données d'entraînement ou de développement,
 et le test public n'est lancé qu'une fois, à la fin. Rien n'est préentraîné et aucun autre modèle n'est utilisé.
 
+## Étape 31 : l'analyste des suites, plus juste et plus riche (29 décembre 2026)
+
+Branche `eval/31-sequences`.
+
+- **Quoi.** Module `induction` 1.3.0 : un motif qui se répète n'est plus compté deux fois, 50 fonctions de n de
+  plus (pgcd, restes, facteurs premiers, Catalan, partitions...), coefficients entiers seulement. Les sommes de deux
+  fonctions, essayées, sont écartées.
+- **Pourquoi.** Des suites périodiques simples étaient rejetées, et des fonctions classiques manquaient.
+- **S'en servir.** Automatique dans l'analyste (`genesis.sequences`), dans le chat et l'API.
+- **Mesures.** OEIS test : 50 → **51/410** ; analyste juste 25 fois sur 32. Développement : 53 → 55/398.
+  380 tests passent.
+
 ## Étape 29 : rayons depuis la pointe des objets, priorité aux croisements (28 décembre 2026)
 
 Branche `eval/29-rays`.
