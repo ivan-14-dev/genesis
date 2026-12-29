@@ -41,7 +41,7 @@ def check(bundle):
                 # Read binary/unbuffered so select also observes the second startup line.
                 with selectors.DefaultSelector() as selector:
                     selector.register(server.stdout, selectors.EVENT_READ)
-                    for _ in range(2):
+                    for _ in range(12):  # the sign-in line, the hardware report, then the URL
                         if not selector.select(timeout=45):
                             raise RuntimeError("portable server startup timeout")
                         line = server.stdout.readline().decode()
