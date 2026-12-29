@@ -8,6 +8,25 @@ Les modules sont décrits dans [`docs/MODULES.md`](docs/MODULES.md).
 Règle commune à toutes les étapes : les réglages sont choisis sur des données d'entraînement ou de développement,
 et le test public n'est lancé qu'une fois, à la fin. Rien n'est préentraîné et aucun autre modèle n'est utilisé.
 
+## Étape 37 : un réseau qui s'agrandit seul, et un agent qui protège la machine (29 décembre 2026)
+
+Branche `eval/37-growing`.
+
+- **Quoi.** `genesis/nn/grow.py` : le modèle de langage ajoute lui-même 2 couches quand il gagne moins de 3 %
+  entre deux mesures, sans nombre de couches fixé ; seule la machine fixe la limite (moitié de la mémoire libre,
+  temps de calcul donné). `genesis/nn/guard.py` : pendant tout l'apprentissage, lots et fils réduits si la machine
+  est chargée, pause et couches rendues si la mémoire manque, point de reprise tous les 500 pas.
+  `genesis/resource_agent.py` : l'agent des ressources lit la mémoire, le processeur, les disques, les cartes
+  graphiques, la température et la batterie par leurs pilotes, trouve les réglages du matériel et leurs limites,
+  essaie, mesure et revient en arrière ; changer un réglage est coupé tant que le propriétaire ne l'active pas.
+  `genesis/nn/devices.py` : calcul sur processeur, cartes NVIDIA (CUDA) ou AMD (ROCm), ou les deux.
+- **Pourquoi.** Un Genesis qui grandit selon le besoin et tire parti de toute machine sans jamais la saturer.
+- **S'en servir.** `python -m genesis agent inventory|status|plan|settings` ; voir `docs/INTEGRATION.md`.
+- **Mesures.** Le réseau est monté seul de 4 à 12 couches (2,65 millions de poids, 416 Mo) ; texte de
+  développement 1,452 bit par octet, contre 1,451 pour 4 couches fixes, en 3 h 20 au lieu de 2 h 30. Le réglage du
+  banc ne change donc pas. Deux redémarrages de la machine ont été rattrapés par les points de reprise. Le calcul sur
+  cartes graphiques est vérifié sur des cartes simulées seulement ; cette machine n'en a pas. 498 tests passent.
+
 ## Étape 36 : raisonner sur des problèmes écrits (29 décembre 2026)
 
 Branche `eval/36-word-problems`.
