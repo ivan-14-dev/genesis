@@ -475,6 +475,26 @@ def _fit_recolor(pairs: list) -> Optional[dict]:
     return mapping
 
 
+def _distinct_answers(task: dict, found: list, rules: list) -> set:
+    """The distinct answers to the first test input that the programs and rules found so far give."""
+    if not task["test"]:
+        return set()
+    case = task["test"][0]
+    outs = set()
+    for size, name, f, mapping in found:
+        out = _apply(f, case["input"])
+        if out is None:
+            continue
+        if mapping is not None:
+            if any(c not in mapping for row in out for c in row):
+                continue
+            out = [[mapping[c] for c in row] for row in out]
+        outs.add(str(out))
+    for name, grids_out in rules:
+        outs.add(str(grids_out[0]))
+    return outs
+
+
 def solve(task: dict, max_attempts: int = MAX_ATTEMPTS, tools: Optional[list] = None) -> list:
     """Up to ``max_attempts`` distinct answers for each test input: ``[[grid, ...] per test input]``, each from a
     program that reproduces every example; shortest programs first. Also returns nothing for an input when no
@@ -491,17 +511,24 @@ def solve(task: dict, max_attempts: int = MAX_ATTEMPTS, tools: Optional[list] = 
             found.append((size + 1, f"recolor∘{name}", f, mapping))
     from . import grid_rules, grid_tools
     rules = grid_rules.solve(task, max_attempts)
-    if not found and not rules:  # nothing in one step: try Genesis's own tools
-        found = _with_tools(task, grid_tools.load() if tools is None else tools)
-    if not found and not rules:  # still nothing: chains of up to three operations, searched in C
+    found.sort(key=lambda t: (t[0], t[1]))
+    # When the programs and rules found so far give fewer distinct answers than the attempts allowed, Genesis's own
+    # tools, then chains searched in C, are tried too: their programs rank after the programs and rules already found.
+    later = []
+    if len(_distinct_answers(task, found, rules)) < max_attempts:
+        later = _with_tools(task, grid_tools.load() if tools is None else tools)
+        later.sort(key=lambda t: (t[0], t[1]))
+    if len(_distinct_answers(task, found + later, rules)) < max_attempts:
         from . import grid_search
+        extra = []
         for steps in grid_search.search(task):
             f = grid_search.chain(steps)
             fit = _fits(f, train)
             if fit:
                 name = grid_search.label(steps)
-                found.append((len(steps) + (0 if fit[0] else 1), name if fit[0] else f"recolor∘{name}", f, fit[1]))
-    found.sort(key=lambda t: (t[0], t[1]))
+                extra.append((len(steps) + (0 if fit[0] else 1), name if fit[0] else f"recolor∘{name}", f, fit[1]))
+        extra.sort(key=lambda t: (t[0], t[1]))
+        later += extra
     answers = []
     for t_index, case in enumerate(task["test"]):
         seen, outs = [], []
@@ -523,5 +550,18 @@ def solve(task: dict, max_attempts: int = MAX_ATTEMPTS, tools: Optional[list] = 
             if len(outs) < max_attempts and out not in seen:
                 seen.append(out)
                 outs.append({"grid": out, "program": f"rule:{name}"})
+        for size, name, f, mapping in later:  # then tools and chains searched in C, for the attempts left
+            if len(outs) >= max_attempts:
+                break
+            out = _apply(f, case["input"])
+            if out is None:
+                continue
+            if mapping is not None:
+                if any(c not in mapping for row in out for c in row):
+                    continue
+                out = [[mapping[c] for c in row] for row in out]
+            if out not in seen:
+                seen.append(out)
+                outs.append({"grid": out, "program": name})
         answers.append(outs)
     return answers

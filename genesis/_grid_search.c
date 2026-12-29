@@ -291,6 +291,207 @@ static int symmetrize(const Grid *g, Grid *o, int mode) {  /* 0 h, 1 v, 2 both, 
     return 1;
 }
 
+/* ------------------------------------------------------------------ objects, as genesis.grid_objects */
+/* Components of non-background cells, 8-connected if diag else 4-connected, found in the same order as
+ * grids.objects: components by their first cell in reading order, and their cells in the order that Python's
+ * depth-first walk lists them (into `order`, every component's cells one after the other), because which colour of
+ * an object wins a tie and which cell is mirrored first depend on that order. */
+static int comps_o(const Grid *g, int bg, int diag, int *label, int *sizes, int *order) {
+    static const int DA[8] = {-1, 1, 0, 0, -1, -1, 1, 1}, DB[8] = {0, 0, -1, 1, -1, 1, -1, 1};
+    int n = 0, stack[MAXD * MAXD], m = 0;
+    for (int k = 0; k < g->h * g->w; k++) label[k] = -1;
+    for (int k = 0; k < g->h * g->w; k++) {
+        if (g->c[k] == bg || label[k] >= 0) continue;
+        int top = 0;
+        stack[top++] = k; label[k] = n; sizes[n] = 0;
+        while (top) {
+            int p = stack[--top], a = p / g->w, b = p % g->w;
+            sizes[n]++;
+            if (order) order[m++] = p;
+            for (int d = 0; d < (diag ? 8 : 4); d++) {
+                int x = a + DA[d], y = b + DB[d];
+                if (x >= 0 && x < g->h && y >= 0 && y < g->w) {
+                    int q = x * g->w + y;
+                    if (g->c[q] != bg && label[q] < 0) { label[q] = n; stack[top++] = q; }
+                }
+            }
+        }
+        n++;
+    }
+    return n;
+}
+
+static int comps_d(const Grid *g, int bg, int diag, int *label, int *sizes) {
+    return comps_o(g, bg, diag, label, sizes, 0);
+}
+
+typedef struct { int i0, i1, j0, j1, colour, colours; } Box;
+
+static void boxes(const Grid *g, const int *label, const int *order, int n, Box *bx) {
+    int cnt[MAXD * MAXD / 2 + 1][10], first[MAXD * MAXD / 2 + 1][10];
+    for (int k = 0; k < n; k++) {
+        bx[k] = (Box){MAXD, -1, MAXD, -1, 0, 0};
+        for (int v = 0; v < 10; v++) { cnt[k][v] = 0; first[k][v] = MAXD * MAXD; }
+    }
+    int total = 0;
+    for (int q = 0; q < g->h * g->w; q++) if (label[q] >= 0) total++;
+    for (int t = 0; t < total; t++) {
+        int q = order[t], k = label[q], i = q / g->w, j = q % g->w, v = g->c[q];
+        if (i < bx[k].i0) bx[k].i0 = i;
+        if (i > bx[k].i1) bx[k].i1 = i;
+        if (j < bx[k].j0) bx[k].j0 = j;
+        if (j > bx[k].j1) bx[k].j1 = j;
+        if (cnt[k][v]++ == 0) first[k][v] = t;
+    }
+    for (int k = 0; k < n; k++) {  /* the most frequent colour, ties to the one met first, as Counter.most_common */
+        int best = -1;
+        for (int v = 0; v < 10; v++) {
+            if (cnt[k][v]) bx[k].colours++;
+            if (cnt[k][v] && (best < 0 || cnt[k][v] > cnt[k][best] || (cnt[k][v] == cnt[k][best] && first[k][v] < first[k][best])))
+                best = v;
+        }
+        bx[k].colour = best;
+    }
+}
+
+static int same_form(const Grid *g, const int *label, const Box *bx, int a, int b) {
+    if (bx[a].i1 - bx[a].i0 != bx[b].i1 - bx[b].i0 || bx[a].j1 - bx[a].j0 != bx[b].j1 - bx[b].j0) return 0;
+    for (int i = 0; i <= bx[a].i1 - bx[a].i0; i++)
+        for (int j = 0; j <= bx[a].j1 - bx[a].j0; j++) {
+            int pa = label[(bx[a].i0 + i) * g->w + bx[a].j0 + j] == a;
+            int pb = label[(bx[b].i0 + i) * g->w + bx[b].j0 + j] == b;
+            if (pa != pb) return 0;
+        }
+    return 1;
+}
+
+static void copy_box(const Grid *g, const Box *b, Grid *o) {
+    o->h = b->i1 - b->i0 + 1; o->w = b->j1 - b->j0 + 1;
+    for (int i = 0; i < o->h; i++) for (int j = 0; j < o->w; j++) AT(o, i, j) = AT(g, b->i0 + i, b->j0 + j);
+}
+
+/* 0 unique_shape, 1 unique_colour, 2 most_cells, 3 fewest_cells, 4 most_colours, as grid_objects.extract */
+static int extract(const Grid *g, Grid *o, int which) {
+    int bg = background(g), label[MAXD * MAXD], sizes[MAXD * MAXD];
+    int order[MAXD * MAXD], n = comps_o(g, bg, 1, label, sizes, order);
+    if (n < 2 || n > MAXD * MAXD / 2) return 0;
+    Box bx[MAXD * MAXD / 2 + 1];
+    boxes(g, label, order, n, bx);
+    int pick = -1;
+    if (which <= 1) {
+        for (int a = 0; a < n; a++) {
+            int alone = 1;
+            for (int b = 0; b < n && alone; b++)
+                if (a != b && (which == 0 ? same_form(g, label, bx, a, b) : bx[a].colour == bx[b].colour)) alone = 0;
+            if (alone) { if (pick >= 0) return 0; pick = a; }
+        }
+        if (pick < 0) return 0;
+    } else {
+        int best = 0, second = 0;
+        for (int k = 0; k < n; k++) {
+            int s = which == 2 ? sizes[k] : which == 3 ? -sizes[k] : bx[k].colours;
+            if (k == 0 || s > best) { if (k) second = best; best = s; pick = k; }
+            else if (k == 1 || s > second) second = s;
+        }
+        if (best == second) return 0;
+    }
+    copy_box(g, &bx[pick], o);
+    return 1;
+}
+
+/* every object (8-connected) falls rigidly in a direction: 0 down, 1 up, 2 left, 3 right, as grid_objects.slide */
+static int slide(const Grid *g, Grid *o, int dir) {
+    static const int DI[4] = {1, -1, 0, 0}, DJ[4] = {0, 0, -1, 1};
+    int bg = background(g), label[MAXD * MAXD], sizes[MAXD * MAXD];
+    int walk[MAXD * MAXD], n = comps_o(g, bg, 1, label, sizes, walk);
+    if (n > MAXD * MAXD / 2) return 0;
+    Box bx[MAXD * MAXD / 2 + 1];
+    boxes(g, label, walk, n, bx);
+    int order[MAXD * MAXD / 2 + 1], key[MAXD * MAXD / 2 + 1];
+    for (int k = 0; k < n; k++) {
+        order[k] = k;
+        key[k] = dir == 0 ? -bx[k].i1 : dir == 1 ? bx[k].i0 : dir == 3 ? -bx[k].j1 : bx[k].j0;
+    }
+    for (int a = 1; a < n; a++) {  /* stable insertion sort, as Python's sorted */
+        int v = order[a], b = a - 1;
+        while (b >= 0 && key[order[b]] > key[v]) { order[b + 1] = order[b]; b--; }
+        order[b + 1] = v;
+    }
+    o->h = g->h; o->w = g->w;
+    for (int q = 0; q < g->h * g->w; q++) o->c[q] = bg;
+    for (int t = 0; t < n; t++) {
+        int k = order[t], step = 0;
+        for (;;) {
+            int ok = 1, s = step + 1;
+            for (int q = 0; q < g->h * g->w && ok; q++) {
+                if (label[q] != k) continue;
+                int x = q / g->w + s * DI[dir], y = q % g->w + s * DJ[dir];
+                if (x < 0 || x >= g->h || y < 0 || y >= g->w || AT(o, x, y) != bg) ok = 0;
+            }
+            if (!ok) break;
+            step++;
+        }
+        for (int q = 0; q < g->h * g->w; q++)
+            if (label[q] == k) AT(o, q / g->w + step * DI[dir], q % g->w + step * DJ[dir]) = g->c[q];
+    }
+    return 1;
+}
+
+/* join two cells of one colour that face each other across background, as grid_objects.connect */
+static int connect(const Grid *g, Grid *o, int diag) {
+    static const int DI[4] = {0, 1, 1, 1}, DJ[4] = {1, 0, 1, -1};
+    int bg = background(g);
+    *o = *g;
+    for (int i = 0; i < g->h; i++)
+        for (int j = 0; j < g->w; j++) {
+            int c = AT(g, i, j);
+            if (c == bg) continue;
+            for (int d = 0; d < (diag ? 4 : 2); d++) {
+                int x = i + DI[d], y = j + DJ[d], len = 0;
+                while (x >= 0 && x < g->h && y >= 0 && y < g->w && AT(g, x, y) == bg) { x += DI[d]; y += DJ[d]; len++; }
+                if (len && x >= 0 && x < g->h && y >= 0 && y < g->w && AT(g, x, y) == c)
+                    for (int s = 1; s <= len; s++) AT(o, i + s * DI[d], j + s * DJ[d]) = c;
+            }
+        }
+    return 1;
+}
+
+/* each object mirrored inside its own box over the background: 0 h, 1 v, 2 both, as grid_objects.symmetric_objects */
+static int symmetric_objects(const Grid *g, Grid *o, int mode) {
+    int bg = background(g), label[MAXD * MAXD], sizes[MAXD * MAXD], walk[MAXD * MAXD];
+    int n = comps_o(g, bg, 1, label, sizes, walk);
+    if (n > MAXD * MAXD / 2) return 0;
+    Box bx[MAXD * MAXD / 2 + 1];
+    boxes(g, label, walk, n, bx);
+    *o = *g;
+    int total = 0;
+    for (int q = 0; q < g->h * g->w; q++) if (label[q] >= 0) total++;
+    for (int t = 0; t < total; t++) {  /* cells in the order of Python's walk: the first to reach a cell colours it */
+        int q = walk[t], k = label[q];
+        int i = q / g->w, j = q % g->w, xs[3], ys[3], m = 0;
+        if (mode == 0 || mode == 2) { xs[m] = i; ys[m++] = bx[k].j0 + bx[k].j1 - j; }
+        if (mode == 1 || mode == 2) { xs[m] = bx[k].i0 + bx[k].i1 - i; ys[m++] = j; }
+        if (mode == 2) { xs[m] = bx[k].i0 + bx[k].i1 - i; ys[m++] = bx[k].j0 + bx[k].j1 - j; }
+        for (int a = 0; a < m; a++) if (AT(o, xs[a], ys[a]) == bg) AT(o, xs[a], ys[a]) = g->c[q];
+    }
+    return 1;
+}
+
+/* background inside each object's box takes the object's colour, as grid_objects.fill_object_boxes(g, None, diag) */
+static int fill_boxes(const Grid *g, Grid *o, int diag) {
+    int bg = background(g), label[MAXD * MAXD], sizes[MAXD * MAXD];
+    int walk[MAXD * MAXD], n = comps_o(g, bg, diag, label, sizes, walk);
+    if (n > MAXD * MAXD / 2) return 0;
+    Box bx[MAXD * MAXD / 2 + 1];
+    boxes(g, label, walk, n, bx);
+    *o = *g;
+    for (int k = 0; k < n; k++)
+        for (int i = bx[k].i0; i <= bx[k].i1; i++)
+            for (int j = bx[k].j0; j <= bx[k].j1; j++)
+                if (AT(o, i, j) == bg) AT(o, i, j) = bx[k].colour;
+    return 1;
+}
+
 static int apply(int op, int p, const Grid *g, Grid *o) {
     switch (op) {
     case 0: return sym(g, o, p);
@@ -308,6 +509,11 @@ static int apply(int op, int p, const Grid *g, Grid *o) {
     case 12: return largest_box(g, o);
     case 13: return tile(g, o, p);
     case 14: return symmetrize(g, o, p);
+    case 15: return extract(g, o, p);
+    case 16: return slide(g, o, p);
+    case 17: return connect(g, o, p);
+    case 18: return symmetric_objects(g, o, p);
+    case 19: return fill_boxes(g, o, p);
     }
     return 0;
 }

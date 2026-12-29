@@ -147,3 +147,17 @@ def test_each_object_changes_by_a_table_of_its_colour():
     assert plan == {1: "flip_h", 2: "remove"}
     test = make([(1, [(2, 2), (3, 2), (3, 3), (3, 4)]), (2, [(7, 7), (6, 7)])])
     assert grid_objects.per_object(test["input"], "colour", True, plan) == test["output"]
+
+
+def test_rays_from_object_tips_and_colour_order_at_crossings():
+    from genesis import grid_objects as o
+    g = [[0, 0, 0, 0, 0], [0, 1, 1, 0, 0], [0, 1, 1, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]
+    assert o.rays(g, {1: "ul"}, True, None, tips=True)[0][0] == 1  # only the top-left tip sends a ray
+    assert o.rays(g, {1: "ul"}, True, None, tips=True)[0][1] == 0
+    a = [[0, 0, 0], [2, 0, 0], [0, 0, 0]]
+    a[0][1] = 3
+    b = o.rays(a, {2: "h", 3: "v"}, False, None)
+    pairs = [{"input": a, "output": [[0, 3, 0], [2, 2, 2], [0, 3, 0]]}]
+    order = o.fit_order(pairs, {2: "h", 3: "v"}, False, False)
+    assert order == (2, 3) and b[1][1] == 3
+    assert o.rays(a, {2: "h", 3: "v"}, False, None, order=order)[1][1] == 2

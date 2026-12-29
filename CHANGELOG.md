@@ -8,6 +8,47 @@ Les modules sont décrits dans [`docs/MODULES.md`](docs/MODULES.md).
 Règle commune à toutes les étapes : les réglages sont choisis sur des données d'entraînement ou de développement,
 et le test public n'est lancé qu'une fois, à la fin. Rien n'est préentraîné et aucun autre modèle n'est utilisé.
 
+## Étape 29 : rayons depuis la pointe des objets, priorité aux croisements (28 décembre 2026)
+
+Branche `eval/29-rays`.
+
+- **Quoi.** Les rayons peuvent partir seulement de la pointe de chaque objet dans leur direction, et l'ordre des
+  couleurs aux croisements est appris dans les exemples. Le choix d'un objet par propriété, réessayé, reste écarté
+  (évaluation 62 → 61).
+- **Pourquoi.** Beaucoup de tâches ratées ajoutent des lignes qui partent d'un coin ou qui se croisent.
+- **S'en servir.** Automatique ; étiquettes `rays:…:tips` et `rays:…:order…`.
+- **Mesures.** ARC-AGI-1 évaluation : 62/400 inchangé, 62 justes sur 65. Entraînement : 143 → 145/400.
+  378 tests passent.
+
+## Étape 28 : utiliser les trois essais (28 décembre 2026)
+
+Branche `eval/28-fill-attempts`.
+
+- **Quoi.** Tant que les programmes simples et les règles locales donnent moins de trois réponses différentes,
+  Genesis lance aussi ses outils puis la recherche en C, et leurs réponses prennent les essais restants.
+- **Pourquoi.** ARC accepte trois réponses ; Genesis n'en utilisait souvent qu'une.
+- **S'en servir.** Automatique dans `grids.solve`.
+- **Mesures.** ARC-AGI-1 évaluation : 60 → **62/400**, 62 justes sur 65 réponses. Entraînement : 140 → 143/400.
+  377 tests passent.
+
+## Étape 27 (écartée) : automate de règles locales, choix d'un objet par propriété (28 décembre 2026)
+
+- **Quoi.** Deux pistes essayées : une règle de voisinage répétée jusqu'à stabilité (apprend par cœur, aucune
+  tâche nouvelle), et 144 façons de choisir un objet ou une couleur (évaluation 60 → 59). Aucune n'est gardée ;
+  le détail est dans `docs/EVALUATION.md`.
+
+## Étape 26 : opérations sur les objets dans le moteur en C (28 décembre 2026)
+
+Branche `eval/26-object-search`.
+
+- **Quoi.** Module `grids` 2.2.0 : 16 opérations objet par objet entrent dans la recherche en C (extraire l'objet
+  qui se distingue, faire glisser, relier, symétriser chaque objet, remplir sa boîte), avec le même parcours des
+  cases que Python pour que les égalités tombent pareil.
+- **Pourquoi.** Les tâches ratées demandent surtout d'enchaîner des opérations sur les objets.
+- **S'en servir.** Automatique ; ces étapes apparaissent dans les étiquettes `deep[…]`.
+- **Mesures.** ARC-AGI-1 évaluation : 59 → **60/400**, 60 justes sur 63 réponses. Entraînement : 137 → 140/400.
+  376 tests passent.
+
 ## Étape 25 : recherche guidée aussi profonde que le temps le permet (28 décembre 2026)
 
 Branche `eval/25-guided-search`.

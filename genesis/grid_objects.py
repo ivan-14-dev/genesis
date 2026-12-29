@@ -193,26 +193,75 @@ def _ray_cells(g: Grid, i: int, j: int, dirs: tuple, stop: bool) -> list:
     return out
 
 
-def rays(g: Grid, plan: dict, stop: bool, cross: Optional[int]) -> Grid:
-    """``plan`` maps a colour to a key of ``RAY_SETS``. A cell reached by two colours takes ``cross`` if given."""
+def _sources(g: Grid, colour: int, dirs: tuple, tips: bool) -> list:
+    """(i, j, dirs) the rays of ``colour`` start from: every cell of that colour, or with ``tips`` only the cells of
+    each object (8-connected, one colour) that lie furthest in each direction, the tip the ray leaves from."""
+    cells = [(i, j) for i, row in enumerate(g) for j, c in enumerate(row) if c == colour]
+    if not tips:
+        return [(i, j, dirs) for i, j in cells]
+    out = []
+    for comp in objects(g, background(g), True, True):
+        if g[comp[0][0]][comp[0][1]] != colour:
+            continue
+        for di, dj in dirs:
+            best = max(di * i + dj * j for i, j in comp)
+            out += [(i, j, ((di, dj),)) for i, j in comp if di * i + dj * j == best]
+    return out
+
+
+def rays(g: Grid, plan: dict, stop: bool, cross: Optional[int], tips: bool = False,
+         order: Optional[tuple] = None) -> Grid:
+    """``plan`` maps a colour to a key of ``RAY_SETS``. A cell reached by two colours takes ``cross`` if given, else
+    the colour that comes first in ``order`` (learned from the crossings in the examples), else the highest."""
     out = [row[:] for row in g]
     owner: dict = {}
-    for i, row in enumerate(g):
-        for j, c in enumerate(row):
-            if c in plan:
-                for cell in _ray_cells(g, i, j, RAY_SETS[plan[c]], stop):
-                    owner.setdefault(cell, set()).add(c)
+    for c, key in plan.items():
+        for i, j, dirs in _sources(g, c, RAY_SETS[key], tips):
+            for cell in _ray_cells(g, i, j, dirs, stop):
+                owner.setdefault(cell, set()).add(c)
     for (x, y), cs in owner.items():
         if len(cs) == 1:
             out[x][y] = next(iter(cs))
         elif cross is not None:
             out[x][y] = cross
+        elif order is not None and all(c in order for c in cs):
+            out[x][y] = min(cs, key=order.index)
         else:
             out[x][y] = max(cs)
     return out
 
 
-def fit_rays(pairs: list, stop: bool) -> Optional[dict]:
+def fit_order(pairs: list, plan: dict, stop: bool, tips: bool) -> Optional[tuple]:
+    """The colours of ``plan`` ranked so that, wherever rays of several colours cross in an example, the output
+    shows the first-ranked one. None if no single ranking fits, or if no example has a crossing."""
+    beats: set = set()
+    for p in pairs:
+        a, b = p["input"], p["output"]
+        owner: dict = {}
+        for c, key in plan.items():
+            for i, j, dirs in _sources(a, c, RAY_SETS[key], tips):
+                for cell in _ray_cells(a, i, j, dirs, stop):
+                    owner.setdefault(cell, set()).add(c)
+        for (x, y), cs in owner.items():
+            if len(cs) > 1:
+                win = b[x][y]
+                if win not in cs:
+                    return None
+                beats.update((win, c) for c in cs if c != win)
+    if not beats:
+        return None
+    colours = sorted(plan)
+    ranked = []
+    while colours:  # a topological order of "beats"
+        free = [c for c in colours if not any((d, c) in beats for d in colours if d != c)]
+        if not free:
+            return None
+        ranked.append(free[0])
+        colours.remove(free[0])
+    return tuple(ranked)
+
+
+def fit_rays(pairs: list, stop: bool, tips: bool = False) -> Optional[dict]:
     """For every colour, the smallest set of directions whose lines cover what that colour added in each example."""
     if any(shape(p["input"]) != shape(p["output"]) for p in pairs):
         return None
@@ -227,10 +276,8 @@ def fit_rays(pairs: list, stop: bool) -> Optional[dict]:
                 bg = background(a)
                 added = {(i, j) for i, row in enumerate(b) for j, v in enumerate(row) if v == c and a[i][j] == bg}
                 reach = set()
-                for i, row in enumerate(a):
-                    for j, v in enumerate(row):
-                        if v == c:
-                            reach.update(_ray_cells(a, i, j, RAY_SETS[key], stop))
+                for i, j, dirs in _sources(a, c, RAY_SETS[key], tips):
+                    reach.update(_ray_cells(a, i, j, dirs, stop))
                 if not added <= reach or any(b[x][y] == bg for x, y in reach):
                     ok = False
                     break
@@ -313,16 +360,22 @@ def line_candidates(task: dict) -> list:
     if not all(shape(p["input"]) == shape(p["output"]) for p in train):
         return []
     out = []
-    for stop in (True, False):
-        plan = fit_rays(train, stop)
-        if plan:
-            label = ",".join(f"{c}{k}" for c, k in sorted(plan.items()))
+    for tips in (False, True):
+        for stop in (True, False):
+            plan = fit_rays(train, stop, tips)
+            if not plan:
+                continue
+            label = ",".join(f"{c}{k}" for c, k in sorted(plan.items())) + (":tips" if tips else "")
             out.append((f"rays:{label}:{'stop' if stop else 'through'}", 1,
-                        lambda g, pl=plan, s=stop: rays(g, pl, s, None)))
+                        lambda g, pl=plan, s=stop, t=tips: rays(g, pl, s, None, t)))
             colours = sorted({c for p in train for row in p["output"] for c in row})
             for x in colours:
                 out.append((f"rays:{label}:{'stop' if stop else 'through'}:cross{x}", 1,
-                            lambda g, pl=plan, s=stop, x=x: rays(g, pl, s, x)))
+                            lambda g, pl=plan, s=stop, x=x, t=tips: rays(g, pl, s, x, t)))
+            order = fit_order(train, plan, stop, tips)
+            if order:
+                out.append((f"rays:{label}:{'stop' if stop else 'through'}:order{''.join(map(str, order))}", 1,
+                            lambda g, pl=plan, s=stop, t=tips, o=order: rays(g, pl, s, None, t, o)))
     for diagonal in (False, True):
         out.append((f"connect:{'8' if diagonal else '4'}", 1, lambda g, d=diagonal: connect(g, d)))
     for u in sorted({c for p in train for row in p["input"] for c in row}):

@@ -787,3 +787,87 @@ recherche.
 pouvait pas atteindre, mais les tâches d'ARC demandent rarement de longues chaînes des mêmes opérations globales.
 Une longue chaîne qui colle à deux ou trois exemples est aussi plus souvent un hasard : une réponse fausse de plus
 à l'entraînement. Ce qui manque toujours, ce sont des opérations objet par objet dans ce moteur.
+
+## Étape 26 : les opérations sur les objets dans le moteur en C (28 décembre 2026)
+
+Branche `eval/26-object-search`, posée sur `main` après la PR #38. Code : `genesis/_grid_search.c` et
+`genesis/grid_search.py` (module `grids` 2.2.0). Rapport :
+[`eval-2026-12-28-grid-objects-c.json`](../results/eval-2026-12-28-grid-objects-c.json).
+
+**Ce qui change.** Le moteur en C ne connaissait que des opérations sur la grille entière. Il connaît maintenant
+16 opérations objet par objet, écrites comme leurs jumelles de `genesis/grid_objects.py` : extraire l'objet qui se
+distingue (forme unique, couleur unique, le plus grand, le plus petit, le plus de couleurs), faire glisser chaque
+objet dans une direction, relier les cases d'une même couleur, rendre chaque objet symétrique dans sa boîte et
+remplir la boîte de chaque objet. Elles s'enchaînent avec les autres dans la recherche complète comme dans la
+recherche guidée.
+
+**Mêmes résultats qu'en Python.** Quand deux couleurs sont à égalité dans un objet, ou que deux cases miroirs
+tombent au même endroit, le résultat dépend de l'ordre dans lequel Python parcourt les cases. Le noyau suit
+exactement ce parcours. Sur 300 grilles tirées au hasard, soit environ 3 300 essais, les 16 opérations donnent
+la même grille en C et en Python.
+
+| ARC-AGI-1, tâches résolues (3 essais) | Étape 25 | Étape 26 |
+|---|---:|---:|
+| 400 tâches d'évaluation publique | 59 | **60 (15 %)** |
+| Tâches où Genesis répond | 62, dont 59 justes | 63, dont **60 justes** |
+| 400 tâches d'entraînement | 137 | 140 |
+
+**Lecture honnête.** Le moteur trouve maintenant des chaînes comme « enlever les lignes répétées, remplir les
+boîtes des objets, recommencer », mais le gain reste d'une tâche en évaluation. La recherche par tâche prend aussi
+environ deux fois plus de temps, toujours dans la limite fixée.
+
+## Étape 27 (écartée) : un automate de règles locales, puis choisir un objet par propriété (28 décembre 2026)
+
+Deux pistes essayées sur les tâches d'entraînement, aucune gardée.
+
+- **Automate de règles locales répétées.** Apprendre une règle de voisinage (4 ou 8 voisins, leurs couleurs,
+  leur nombre) qui, répétée jusqu'à ce que plus rien ne change, mène de l'entrée à la sortie. La règle s'ajuste
+  sur 219 tâches d'entraînement, mais ne donne la bonne réponse que sur 2 tâches déjà résolues : elle apprend par
+  cœur au lieu de comprendre. Rien n'a été mesuré sur l'évaluation.
+- **Choisir un objet ou une couleur selon 9 propriétés** (cases, aire de la boîte, trous, couleurs, densité,
+  position), 144 réglages ajustés sur les exemples. Entraînement 140 → 143, mais évaluation 60 → **59** : un
+  réglage qui colle aux exemples par hasard empêche la recherche plus profonde de tourner. Mesuré deux fois (la
+  seconde en les rangeant après les programmes d'un pas), 59 les deux fois. Écarté.
+
+## Étape 28 : utiliser les trois essais (28 décembre 2026)
+
+Branche `eval/28-fill-attempts`, posée sur l'étape 26. Code : `genesis/grids.py`. Rapport :
+[`eval-2026-12-28-grid-fill.json`](../results/eval-2026-12-28-grid-fill.json).
+
+**Ce qui change.** ARC accepte trois réponses par grille de test. Avant, Genesis ne lançait ses outils et la
+recherche en C que si rien d'autre ne collait, même quand il ne proposait qu'une réponse. Maintenant, tant que
+les programmes simples et les règles locales donnent moins de trois réponses différentes, il lance aussi ses
+outils, puis la recherche en C, et leurs réponses prennent les essais restants, après les autres.
+
+| ARC-AGI-1, tâches résolues (3 essais) | Étape 26 | Étape 28 |
+|---|---:|---:|
+| 400 tâches d'évaluation publique | 60 | **62 (15,5 %)** |
+| Tâches où Genesis répond | 63, dont 60 justes | 65, dont **62 justes** |
+| 400 tâches d'entraînement | 140 | 143 |
+
+**Coût.** La recherche en C tourne plus souvent, donc le banc complet prend environ un tiers de temps en plus,
+toujours dans la limite par tâche.
+
+## Étape 29 : rayons depuis la pointe des objets, priorité aux croisements (28 décembre 2026)
+
+Branche `eval/29-rays`, posée sur l'étape 28. Code : `genesis/grid_objects.py`. Rapport :
+[`eval-2026-12-28-grid-rays.json`](../results/eval-2026-12-28-grid-rays.json).
+
+**Essayé d'abord, écarté.** Le choix d'un objet par propriété de l'étape 27, remis par-dessus l'étape 28 :
+entraînement 143 → 145, mais évaluation 62 → 61. Écarté pour de bon.
+
+**Ce qui est gardé.** Deux ajouts aux rayons (lignes tirées depuis les cases d'une couleur) :
+
+- **Depuis la pointe.** Un rayon peut partir seulement de la case de chaque objet qui est la plus avancée dans sa
+  direction, au lieu de toutes ses cases. Un carré de 2 × 2 tire ainsi une seule diagonale depuis son coin.
+- **Priorité aux croisements.** Quand des rayons de couleurs différentes se croisent, Genesis apprend dans les
+  exemples quelle couleur passe par-dessus laquelle, et en déduit un ordre.
+
+| ARC-AGI-1, tâches résolues (3 essais) | Étape 28 | Étape 29 |
+|---|---:|---:|
+| 400 tâches d'évaluation publique | 62 | 62 |
+| Tâches où Genesis répond | 65, dont 62 justes | 65, dont 62 justes |
+| 400 tâches d'entraînement | 143 | **145** |
+
+**Lecture honnête.** Deux tâches d'entraînement de plus, sans réponse fausse de plus, mais rien de nouveau sur
+l'évaluation. Gardé parce que ça ne coûte rien et généralise une opération existante.
