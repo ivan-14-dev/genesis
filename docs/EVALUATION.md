@@ -1006,3 +1006,30 @@ Parmi les 104, 65 tiennent en 2 pas, 29 en 3, 10 en 4 à 6. Environ 2,7 s par pr
 même quand il n'est pas sûr. Ce qui manque surtout : comprendre les phrases (qui a quoi, ce qui change), pas
 seulement repérer leurs nombres. Les grands modèles de langage dépassent 90 % ici, après un apprentissage sur des
 milliards de textes.
+
+## Étape 37 : le réseau de langage qui s'agrandit seul (29 décembre 2026)
+
+Branche `eval/37-growing`. Code : `genesis/nn/grow.py`, `genesis/nn/guard.py`, `genesis/resource_agent.py`,
+`genesis/nn/devices.py`.
+
+**Essai.** Même modèle que l'étape 32 (TinyGPT, dimension 128, 24 000 pas, mêmes romans), mais parti de 4 couches
+et libre d'en ajouter 2 chaque fois qu'il gagne moins de 3 % en 3 000 pas, si la mémoire et le temps donné
+(6 heures) le permettent. Mesures sur la partie de développement, jamais sur le test.
+
+| Pas | 4 couches fixes (étape 32) | Réseau qui s'agrandit | Couches après la mesure |
+|---:|---:|---:|---:|
+| 3 000 | 1,82 | 1,820 | 4 |
+| 9 000 | 1,60 | 1,599 | 4 |
+| 12 000 | | 1,552 | 6 |
+| 15 000 | 1,51 | 1,513 | 8 |
+| 18 000 | 1,48 | 1,480 | 10 |
+| 21 000 | 1,46 | 1,462 | 12 |
+| 24 000 | **1,451** | 1,452 | 12 |
+
+Le réseau a grandi comme prévu (2,65 millions de poids, 416 Mo pour l'apprentissage, toujours autorisé par la
+machine) sans rien oublier, mais les couches ajoutées tard, quand le pas d'apprentissage est déjà petit, n'ont pas
+eu le temps de servir. Le banc garde 4 couches. La croissance servira mieux plus tôt ou avec plus de pas.
+
+**Le gardien en vrai.** Quand la mesure ARC a chargé le processeur (charge 6 pour 4 cœurs), il a réduit les lots de
+moitié puis les a remis. La machine a redémarré deux fois (vers 17 h 20 et 18 h 10) : la première fois, avant les
+points de reprise, l'essai a été perdu ; la seconde, il a repris au pas 5 500 au lieu de repartir de zéro.

@@ -564,14 +564,37 @@ def _select(name: str) -> str:
     return "python"
 
 
-def ops() -> Kernels:
-    """The kernel set of the active backend."""
+_matmul_override = None
+_routed: Kernels | None = None
+
+
+def _cpu_ops() -> Kernels:
+    """The processor's kernels, whatever devices the products are routed to."""
     global _active, _ops
     if _ops is None:
         req = _requested or (os.environ.get("GENESIS_NN_BACKEND", "auto").strip().lower() or "auto")
         _active = _select(req)
         _ops = _c["ops"] if _active == "c" else PYTHON_KERNELS
     return _ops
+
+
+def ops() -> Kernels:
+    """The kernel set of the active backend (matrix products routed to other devices by
+    ``genesis.nn.devices.use``)."""
+    global _routed
+    base = _cpu_ops()
+    if _matmul_override is None:
+        return base
+    if _routed is None or _routed.base is not base:
+        _routed = Kernels(base.name + "+devices", **{k: v for k, v in base.__dict__.items() if k != "name"})
+        _routed.base = base
+        _routed.matmul = _matmul_override
+    return _routed
+
+
+def _set_matmul(fn) -> None:
+    global _matmul_override, _routed
+    _matmul_override, _routed = fn, None
 
 
 def kernels(name: str) -> Kernels:

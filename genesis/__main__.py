@@ -150,6 +150,8 @@ def main(argv=None) -> int:
     add_tools_parser(sub)
     from .word_problems import add_parser as add_words_parser
     add_words_parser(sub)
+    from .resource_agent import add_parser as add_agent_parser
+    add_agent_parser(sub)
     hw = sub.add_parser("hardware", help="what this machine offers and what GENESIS will use (cores, SIMD, GPU)")
     hw.add_argument("--json", action="store_true")
     fam = sub.add_parser("family", help="GENESIS modules, their versions and latest public scores")
@@ -204,6 +206,9 @@ def main(argv=None) -> int:
     if args.cmd == "tools":
         from .grid_tools import main as run_tools
         return run_tools(args)
+    if args.cmd == "agent":
+        from .resource_agent import main as run_agent
+        return run_agent(args)
     if args.cmd == "words":
         from .word_problems import main as run_words
         return run_words(args)
