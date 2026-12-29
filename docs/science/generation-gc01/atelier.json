@@ -1,0 +1,13 @@
+{
+  "facts": [
+    ["Talem emploie Miron.", "Talem", "emploie", "Miron"],
+    ["Miron produit Vorel.", "Miron", "produit", "Vorel"],
+    ["Vorel est produit par Miron.", "Miron", "produit", "Vorel"]
+  ],
+  "questions": [
+    ["Quel format produit", "l'outil employé par Talem", "Vorel"],
+    ["Quel format donne", "l'outil de Talem", "Vorel"],
+    ["Quel format fournit", "l'outil que Talem emploie", "Vorel"],
+    ["Quel outil", "est employé par Talem", "Miron"]
+  ]
+}

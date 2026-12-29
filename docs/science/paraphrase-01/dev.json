@@ -1,0 +1,11 @@
+{
+  "stops": [["Vaucreux", "Fontbrune"], ["Avelon", "Sompré"]],
+  "questions": {
+    "connu-phrase-neuve": [["Si on reprend l’itinéraire, quelle ville quitte le groupe ?", "Si on reprend l’itinéraire, quelle ville rejoint le groupe ?"]],
+    "historique-d20": [["Où le voyage débute-t-il ?", "Où le voyage finit-il ?"]]
+  },
+  "prose": [
+    {"domain":"émail","values":["ambre","cobalt"],"facts":["La plaque était ambre avant cuisson.","Une fois refroidie elle est cobalt."],"questions":["Quelle teinte avait la plaque crue ?","Quelle teinte a la pièce terminée ?"]},
+    {"domain":"décor","values":["Brume","Corail"],"facts":["La maquette portait le nom Brume.","Le décor livré s’appelle désormais Corail."],"questions":["Quel nom avait le projet au début ?","Quel nom porte le projet achevé ?"]}
+  ]
+}

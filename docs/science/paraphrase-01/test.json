@@ -1,0 +1,15 @@
+{
+  "stops": [["Ternac", "Sablon"], ["Préval", "Merlande"], ["Valrose", "Brélin"]],
+  "questions": {
+    "recombine-passager": [["Sur la fiche, quelle commune le passager quitte-t-il ?", "Sur la fiche, quelle commune le passager rejoint-il ?"]],
+    "recombine-ordre": [["Pour cette liaison, quel est le tout premier lieu visité ?", "Pour cette liaison, quel est le tout dernier lieu visité ?"]],
+    "inedit-amorce-achevement": [["Où s’amorce cette liaison ?", "Où s’achève cette liaison ?"]],
+    "inedit-provenance-aboutissement": [["Quelle commune est la provenance de cette liaison ?", "Quelle commune est l’aboutissement de cette liaison ?"]],
+    "inedit-elancer-immobiliser": [["Où le convoi s’élance-t-il ?", "Où le convoi s’immobilise-t-il au terme de sa course ?"]]
+  },
+  "prose": [
+    {"domain":"acoustique","values":["grave","aigu"],"facts":["Le carillon avait un timbre grave lors du premier essai.","Après accordage le timbre est aigu."],"questions":["Quel était le timbre de l’essai non corrigé ?","Quel timbre entend-on sur la version réglée ?"]},
+    {"domain":"voilerie","values":["lin","chanvre"],"facts":["La toile du prototype était en lin.","Sur le modèle livré elle est en chanvre."],"questions":["Quelle fibre composait le prototype ?","Quelle fibre compose la pièce livrée ?"]},
+    {"domain":"numismatique","values":["Nacre","Jais"],"facts":["L’épreuve de la médaille portait le titre Nacre.","La médaille définitive porte le titre Jais."],"questions":["Quel titre figurait sur l’épreuve ?","Quel titre figure sur la version définitive ?"]}
+  ]
+}

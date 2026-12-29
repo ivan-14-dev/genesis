@@ -1,0 +1,434 @@
+{
+  "as_limit_bytes": 536870912,
+  "chat": {
+    "by_family": {
+      "calcul": {
+        "justified_refusal": 1,
+        "unnecessary_refusal": 1,
+        "wrong": 3
+      },
+      "dialogue": {
+        "justified_refusal": 1,
+        "unnecessary_refusal": 3,
+        "wrong": 1
+      },
+      "lecture": {
+        "justified_refusal": 1,
+        "unnecessary_refusal": 4
+      },
+      "logique": {
+        "justified_refusal": 1,
+        "unnecessary_refusal": 2,
+        "wrong": 1
+      },
+      "redaction": {
+        "unnecessary_refusal": 2,
+        "wrong": 2
+      }
+    },
+    "records": [
+      {
+        "outcome": "unnecessary_refusal",
+        "prediction": "Non précisé.",
+        "source": "marais-1"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "Je n'ai aucune interprétation de mot active. Quand je ne comprends pas une phrase, réponds avec la commande que tu voulais dire : j'associerai tes mots à cette commande.",
+        "source": "marais-2"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "Il me faut au moins 4 nombres entiers pour chercher une règle : je prédis chaque terme à partir des 3 précédents.",
+        "source": "marais-3"
+      },
+      {
+        "outcome": "unnecessary_refusal",
+        "prediction": "Non précisé.",
+        "source": "marais-4"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "Je n'ai aucune interprétation de mot active. Quand je ne comprends pas une phrase, réponds avec la commande que tu voulais dire : j'associerai tes mots à cette commande.",
+        "source": "marais-5"
+      },
+      {
+        "outcome": "justified_refusal",
+        "prediction": "Non précisé.",
+        "source": "marais-6"
+      },
+      {
+        "outcome": "unnecessary_refusal",
+        "prediction": "Non précisé.",
+        "source": "vitrail-1"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "Je ne sais encore rien : ma mémoire est vide. Tout ce que je saurai viendra de l'expérience. Donne-moi une suite de nombres ou demande-moi d'`explorer`.",
+        "source": "vitrail-2"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "Il me faut au moins 4 nombres entiers pour chercher une règle : je prédis chaque terme à partir des 3 précédents.",
+        "source": "vitrail-3"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "Je n'ai aucune interprétation de mot active. Quand je ne comprends pas une phrase, réponds avec la commande que tu voulais dire : j'associerai tes mots à cette commande.",
+        "source": "vitrail-4"
+      },
+      {
+        "outcome": "unnecessary_refusal",
+        "prediction": "Non précisé.",
+        "source": "vitrail-5"
+      },
+      {
+        "outcome": "justified_refusal",
+        "prediction": "Non précisé.",
+        "source": "vitrail-6"
+      },
+      {
+        "outcome": "unnecessary_refusal",
+        "prediction": "Non précisé.",
+        "source": "chœur-1"
+      },
+      {
+        "outcome": "unnecessary_refusal",
+        "prediction": "Non précisé.",
+        "source": "chœur-2"
+      },
+      {
+        "outcome": "unnecessary_refusal",
+        "prediction": "Non précisé.",
+        "source": "chœur-3"
+      },
+      {
+        "outcome": "unnecessary_refusal",
+        "prediction": "Non précisé.",
+        "source": "chœur-4"
+      },
+      {
+        "outcome": "unnecessary_refusal",
+        "prediction": "Non précisé.",
+        "source": "chœur-5"
+      },
+      {
+        "outcome": "justified_refusal",
+        "prediction": "Non précisé.",
+        "source": "chœur-6"
+      },
+      {
+        "outcome": "unnecessary_refusal",
+        "prediction": "Non précisé.",
+        "source": "reliure-1"
+      },
+      {
+        "outcome": "unnecessary_refusal",
+        "prediction": "Non précisé.",
+        "source": "reliure-2"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "Il me faut au moins 4 nombres entiers pour chercher une règle : je prédis chaque terme à partir des 3 précédents.",
+        "source": "reliure-3"
+      },
+      {
+        "outcome": "justified_refusal",
+        "prediction": "Non précisé.",
+        "source": "reliure-4"
+      },
+      {
+        "outcome": "unnecessary_refusal",
+        "prediction": "Non précisé.",
+        "source": "reliure-5"
+      }
+    ]
+  },
+  "lexical": {
+    "by_family": {
+      "calcul": {
+        "unsupported_on_missing": 1,
+        "wrong": 4
+      },
+      "dialogue": {
+        "justified_refusal": 1,
+        "wrong": 4
+      },
+      "lecture": {
+        "correct": 3,
+        "unsupported_on_missing": 1,
+        "wrong": 1
+      },
+      "logique": {
+        "unsupported_on_missing": 1,
+        "wrong": 3
+      },
+      "redaction": {
+        "unnecessary_refusal": 1,
+        "wrong": 3
+      }
+    },
+    "records": [
+      {
+        "outcome": "correct",
+        "prediction": "Saule",
+        "source": "marais-1"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "ocre",
+        "source": "marais-2"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "On pose 9 balises et on en retire 4.",
+        "source": "marais-3"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "Tout repère rouge est visible. Le ruban est un repère rouge.",
+        "source": "marais-4"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "le point de rendez-vous est Jonc.",
+        "source": "marais-5"
+      },
+      {
+        "outcome": "unsupported_on_missing",
+        "prediction": "Saule",
+        "source": "marais-6"
+      },
+      {
+        "outcome": "correct",
+        "prediction": "indigo",
+        "source": "vitrail-1"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "verre",
+        "source": "vitrail-2"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "Le premier rang a 4 carreaux et le suivant 7.",
+        "source": "vitrail-3"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "Les figures bleues ne sont pas fragiles. Le disque est une figure bleue.",
+        "source": "vitrail-4"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "La salle réservée est Silex.",
+        "source": "vitrail-5"
+      },
+      {
+        "outcome": "unsupported_on_missing",
+        "prediction": "Sept carreaux étaient prêts. Une quantité non indiquée a été retirée.",
+        "source": "vitrail-6"
+      },
+      {
+        "outcome": "correct",
+        "prediction": "jeudi",
+        "source": "chœur-1"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "Agora",
+        "source": "chœur-2"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "Trois trios sont présents et personne d’autre ne chante.",
+        "source": "chœur-3"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "Les solistes passent avant la pause. Qui passe avant la pause doit attendre. Nilo est soliste.",
+        "source": "chœur-4"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "On ne change pas le morceau, seulement le jour.",
+        "source": "chœur-5"
+      },
+      {
+        "outcome": "justified_refusal",
+        "prediction": "Non précisé.",
+        "source": "chœur-6"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "Pour le dos on retient le lin. Pour la couverture on retient la soie.",
+        "source": "reliure-1"
+      },
+      {
+        "outcome": "unnecessary_refusal",
+        "prediction": "Non précisé.",
+        "source": "reliure-2"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "Il y a 2 lots de 6 cahiers chacun.",
+        "source": "reliure-3"
+      },
+      {
+        "outcome": "unsupported_on_missing",
+        "prediction": "La colle fraîche impose un séchage. La fiche du volume ne dit pas si sa colle est fraîche.",
+        "source": "reliure-4"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "La boîte s’appelle Opale.",
+        "source": "reliure-5"
+      }
+    ]
+  },
+  "process_peak_rss_kib": 42056,
+  "reserve_sha256": "a9692c904c466a3d3f22235ea2bf1c5064aaac261b36ab37e34c50c988612dfd",
+  "writer": {
+    "by_family": {
+      "calcul": {
+        "invalid": 1,
+        "unsupported_on_missing": 1,
+        "wrong": 3
+      },
+      "dialogue": {
+        "invalid": 2,
+        "wrong": 3
+      },
+      "lecture": {
+        "invalid": 4,
+        "wrong": 1
+      },
+      "logique": {
+        "invalid": 1,
+        "unsupported_on_missing": 1,
+        "wrong": 2
+      },
+      "redaction": {
+        "invalid": 2,
+        "wrong": 2
+      }
+    },
+    "records": [
+      {
+        "outcome": "wrong",
+        "prediction": "le 2",
+        "source": "marais-1"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "-",
+        "source": "marais-2"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "marais-3"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "marais-4"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "de) \n",
+        "source": "marais-5"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "marais-6"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "vitrail-1"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "vitrail-2"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "la premier      a",
+        "source": "vitrail-3"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "une figure",
+        "source": "vitrail-4"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "de) Finalement",
+        "source": "vitrail-5"
+      },
+      {
+        "outcome": "unsupported_on_missing",
+        "prediction": "de la la la la la la la la la la la la la",
+        "source": "vitrail-6"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "chœur-1"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "de).",
+        "source": "chœur-2"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "x",
+        "source": "chœur-3"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "x      Les",
+        "source": "chœur-4"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "chœur-5"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "chœur-6"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "reliure-1"
+      },
+      {
+        "outcome": "invalid",
+        "prediction": null,
+        "source": "reliure-2"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "def",
+        "source": "reliure-3"
+      },
+      {
+        "outcome": "unsupported_on_missing",
+        "prediction": "de   impose",
+        "source": "reliure-4"
+      },
+      {
+        "outcome": "wrong",
+        "prediction": "x .",
+        "source": "reliure-5"
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "stops": [["Virel", "Andelle"], ["Sormes", "Orval"], ["Malvie", "Savin"], ["Thol", "Germal"], ["Navel", "Ourde"], ["Forent", "Ribac"]],
+  "questions": {
+    "monter-descendre": [
+      ["Où monte le passager ?", "Où descend le passager ?"],
+      ["Dans quelle ville monte-t-on ?", "Dans quelle ville descend-on ?"]
+    ],
+    "quitter-rejoindre": [
+      ["Quelle ville va-t-on quitter ?", "Quelle ville va-t-on rejoindre ?"],
+      ["Dis-moi quel lieu on quitte.", "Dis-moi quel lieu on rejoint."]
+    ],
+    "commencer-finir": [
+      ["Où commence le voyage ?", "Où finit le voyage ?"],
+      ["La course commence dans quelle commune ?", "La course finit dans quelle commune ?"]
+    ],
+    "initial-final": [
+      ["Donne le lieu initial.", "Donne le lieu final."],
+      ["Quel est le point initial du parcours ?", "Quel est le point final du parcours ?"]
+    ],
+    "origine-destination": [
+      ["Quelle est l’origine du trajet ?", "Quelle est la destination du trajet ?"],
+      ["Nomme la ville d’origine.", "Nomme la ville de destination."]
+    ],
+    "embarquer-debarquer": [
+      ["Dans quelle commune faut-il embarquer ?", "Dans quelle commune faut-il débarquer ?"],
+      ["À quel endroit le groupe embarque-t-il ?", "À quel endroit le groupe débarque-t-il ?"]
+    ],
+    "premier-dernier": [
+      ["Nomme le premier arrêt du parcours.", "Nomme le dernier arrêt du parcours."],
+      ["Quelle ville est visitée en premier ?", "Quelle ville est visitée en dernier ?"]
+    ],
+    "avant-apres": [
+      ["Où sommes-nous avant le trajet ?", "Où sommes-nous après le trajet ?"],
+      ["La ville où nous sommes juste avant de voyager ?", "La ville où nous sommes juste après avoir voyagé ?"]
+    ]
+  }
+}

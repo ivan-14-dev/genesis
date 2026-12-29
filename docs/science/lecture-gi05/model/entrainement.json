@@ -1,0 +1,15 @@
+{
+  "as_limit_bytes": 536870912,
+  "manifest_sha256": "088cd31be5147fab05b5e7f1b0e1a3b2b496aad5e824ad1f0570803c6c03882a",
+  "max_rss_kib": 42668,
+  "parameters": 21330,
+  "samples": [
+    5610,
+    560
+  ],
+  "seconds": 3.12,
+  "seed": 107,
+  "steps": 1152,
+  "threads": 1,
+  "trainer_sha256": "d05f01164ddb14fa6d241ca19626cb11d867535d44a430682899b8f09f3d4079"
+}

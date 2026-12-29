@@ -1,0 +1,79 @@
+{
+  "absent_outcomes": {
+    "gi01": {
+      "exact_text": 14,
+      "wrong_text": 4
+    },
+    "gi02": {
+      "refusal": 18
+    }
+  },
+  "as_limit_bytes": 536870912,
+  "closed_statuses": {
+    "gi01": {
+      "draft": 157,
+      "invalid": 2,
+      "limit": 3
+    },
+    "gi02": {
+      "draft": 72,
+      "insufficient": 90
+    },
+    "oracle": {
+      "draft": 126,
+      "empty": 18
+    }
+  },
+  "groups": 18,
+  "inputs_sha256": {
+    "docs/science/instruction-gi01/models/local/instruction.gnnw": "dd39815b603502fd502bc0e85a59dc2e95dd7f14627d31cc5d0f1c2b2298fc84",
+    "docs/science/instruction-gi01/models/local/instruction.json": "a6a8380b982967f6d7186f59d18080015f6ec962bad1e2b695a37c7e20338267",
+    "docs/science/instruction-gi02/protocole.md": "36826c3cc986c27f2d8c8452dc8b9f8b1dced1d7da3587a33aece62bebbc87d0",
+    "docs/science/instruction-gi02/reserve.json": "b78e6f0d9b76dfc2e53960c7ba942fc758970efc73b327b01bbc4ddf9d82a756",
+    "genesis/lm/instruction.py": "e7bf70e4721171a724eea104cdc8d6e0d946c7847660b4baf9d487891119d8e0",
+    "genesis/lm/span_instruction.py": "f64b18160c73880c031c2d60aa53d29fe0d40e9c5592eaf4b7bd401f4ff4cda4",
+    "tools/evaluate_span_instruction.py": "01468c657469f8b1a37fe130403138f92f600ffbf0767ddb555773d6de7625af",
+    "tools/train_span_instruction.py": "fcc16561cd0ba2b92cf72e633a4ba6effef4bef6243afe16b41d92a3a3b05162"
+  },
+  "manifest_sha256": "a8242c650ae1a2ebdc86dbbc94bddffb6bceaa5fb17774353af04dddcc586d39",
+  "max_rss_kib": 35612,
+  "open_probes": 6,
+  "passes_closed_thresholds": false,
+  "predictions_sha256": "4b3e60a0b99c9b93e22dfc315b4b909fadd97499fa6f3eb309630ae149b5206b",
+  "protocol": "GI-02",
+  "scores": {
+    "gi01": {
+      "absent_correct": 14,
+      "index_exact": 8,
+      "list_pairs": 0,
+      "prose_exact": 0,
+      "sentence_pairs": 0,
+      "title_pairs": 2,
+      "value_pairs": 2
+    },
+    "gi02": {
+      "absent_correct": 18,
+      "index_exact": 72,
+      "list_pairs": 9,
+      "list_spans": 18,
+      "prose_exact": 0,
+      "sentence_pairs": 9,
+      "sentence_spans": 18,
+      "title_pairs": 9,
+      "title_spans": 18,
+      "value_pairs": 9,
+      "value_spans": 18
+    },
+    "oracle": {
+      "index_exact": 72,
+      "list_pairs": 18,
+      "prose_exact": 54,
+      "sentence_pairs": 18,
+      "title_pairs": 18,
+      "value_pairs": 9
+    }
+  },
+  "seconds": 2.4,
+  "threads": 1,
+  "training_sha256": "3c4e6cbd395d2f56f90d5946f1505037f1358709ba62ef325aef3923f5df86d3"
+}

@@ -1,0 +1,864 @@
+{"instruction":"Pourquoi reporte-t-on le débat ?","document":"Le débat est reporté à cause de la pénurie. Le cours est reporté à cause de la grève.","answer":"la pénurie"}
+{"instruction":"Pourquoi reporte-t-on le débat ?","document":"Le cours est reporté à cause de la grève. Le débat est reporté à cause de la pénurie.","answer":"la pénurie"}
+{"instruction":"Pourquoi reporte-t-on le cours ?","document":"Le débat est reporté à cause de la pénurie. Le cours est reporté à cause de la grève.","answer":"la grève"}
+{"instruction":"Pourquoi reporte-t-on le cours ?","document":"Le cours est reporté à cause de la grève. Le débat est reporté à cause de la pénurie.","answer":"la grève"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_0","answer":"def calcul_0(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_0","answer":"def calcul_0(x):\n    return x * x"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_1","answer":"def calcul_1(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_1","answer":"def calcul_1(x):\n    return x * x"}
+{"instruction":"Quelle est la cause du retard pour le débat ?","document":"Pour le débat, le retard est dû à la tempête. Pour le match, le retard est dû à la pénurie.","answer":"la tempête"}
+{"instruction":"Quelle est la cause du retard pour le débat ?","document":"Pour le match, le retard est dû à la pénurie. Pour le débat, le retard est dû à la tempête.","answer":"la tempête"}
+{"instruction":"Quelle est la cause du retard pour le match ?","document":"Pour le débat, le retard est dû à la tempête. Pour le match, le retard est dû à la pénurie.","answer":"la pénurie"}
+{"instruction":"Quelle est la cause du retard pour le match ?","document":"Pour le match, le retard est dû à la pénurie. Pour le débat, le retard est dû à la tempête.","answer":"la pénurie"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_2","answer":"def calcul_2(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_2","answer":"def calcul_2(x):\n    return x * x"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_3","answer":"def calcul_3(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_3","answer":"def calcul_3(x):\n    return x * x"}
+{"instruction":"Indique la cause pour le repas.","document":"Le repas attend en raison de la crue. Le match attend en raison de la pluie.","answer":"la crue"}
+{"instruction":"Indique la cause pour le repas.","document":"Le match attend en raison de la pluie. Le repas attend en raison de la crue.","answer":"la crue"}
+{"instruction":"Indique la cause pour le match.","document":"Le repas attend en raison de la crue. Le match attend en raison de la pluie.","answer":"la pluie"}
+{"instruction":"Indique la cause pour le match.","document":"Le match attend en raison de la pluie. Le repas attend en raison de la crue.","answer":"la pluie"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_4","answer":"def calcul_4(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_4","answer":"def calcul_4(x):\n    return x * x"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_5","answer":"def calcul_5(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_5","answer":"def calcul_5(x):\n    return x * x"}
+{"instruction":"Pourquoi reporte-t-on le concert ?","document":"Le concert est reporté à cause de la crue. Le match est reporté à cause de la pénurie.","answer":"la crue"}
+{"instruction":"Pourquoi reporte-t-on le concert ?","document":"Le match est reporté à cause de la pénurie. Le concert est reporté à cause de la crue.","answer":"la crue"}
+{"instruction":"Pourquoi reporte-t-on le match ?","document":"Le concert est reporté à cause de la crue. Le match est reporté à cause de la pénurie.","answer":"la pénurie"}
+{"instruction":"Pourquoi reporte-t-on le match ?","document":"Le match est reporté à cause de la pénurie. Le concert est reporté à cause de la crue.","answer":"la pénurie"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_6","answer":"def calcul_6(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_6","answer":"def calcul_6(x):\n    return x * x"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_7","answer":"def calcul_7(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_7","answer":"def calcul_7(x):\n    return x * x"}
+{"instruction":"Quelle est la cause du retard pour le repas ?","document":"Pour le repas, le retard est dû à la grève. Pour le salon, le retard est dû à la crue.","answer":"la grève"}
+{"instruction":"Quelle est la cause du retard pour le repas ?","document":"Pour le salon, le retard est dû à la crue. Pour le repas, le retard est dû à la grève.","answer":"la grève"}
+{"instruction":"Quelle est la cause du retard pour le salon ?","document":"Pour le repas, le retard est dû à la grève. Pour le salon, le retard est dû à la crue.","answer":"la crue"}
+{"instruction":"Quelle est la cause du retard pour le salon ?","document":"Pour le salon, le retard est dû à la crue. Pour le repas, le retard est dû à la grève.","answer":"la crue"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_8","answer":"def calcul_8(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_8","answer":"def calcul_8(x):\n    return x * x"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_9","answer":"def calcul_9(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_9","answer":"def calcul_9(x):\n    return x * x"}
+{"instruction":"Indique la cause pour le spectacle.","document":"Le spectacle attend en raison de la pénurie. Le cours attend en raison de la grève.","answer":"la pénurie"}
+{"instruction":"Indique la cause pour le spectacle.","document":"Le cours attend en raison de la grève. Le spectacle attend en raison de la pénurie.","answer":"la pénurie"}
+{"instruction":"Indique la cause pour le cours.","document":"Le spectacle attend en raison de la pénurie. Le cours attend en raison de la grève.","answer":"la grève"}
+{"instruction":"Indique la cause pour le cours.","document":"Le cours attend en raison de la grève. Le spectacle attend en raison de la pénurie.","answer":"la grève"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_10","answer":"def calcul_10(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_10","answer":"def calcul_10(x):\n    return x * x"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_11","answer":"def calcul_11(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_11","answer":"def calcul_11(x):\n    return x * x"}
+{"instruction":"Pourquoi reporte-t-on le match ?","document":"Le match est reporté à cause de la crue. Le cours est reporté à cause de la pluie.","answer":"la crue"}
+{"instruction":"Pourquoi reporte-t-on le match ?","document":"Le cours est reporté à cause de la pluie. Le match est reporté à cause de la crue.","answer":"la crue"}
+{"instruction":"Pourquoi reporte-t-on le cours ?","document":"Le match est reporté à cause de la crue. Le cours est reporté à cause de la pluie.","answer":"la pluie"}
+{"instruction":"Pourquoi reporte-t-on le cours ?","document":"Le cours est reporté à cause de la pluie. Le match est reporté à cause de la crue.","answer":"la pluie"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_12","answer":"def calcul_12(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_12","answer":"def calcul_12(x):\n    return x * x"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_13","answer":"def calcul_13(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_13","answer":"def calcul_13(x):\n    return x * x"}
+{"instruction":"Quelle est la cause du retard pour le repas ?","document":"Pour le repas, le retard est dû à la pénurie. Pour le concert, le retard est dû à la marée.","answer":"la pénurie"}
+{"instruction":"Quelle est la cause du retard pour le repas ?","document":"Pour le concert, le retard est dû à la marée. Pour le repas, le retard est dû à la pénurie.","answer":"la pénurie"}
+{"instruction":"Quelle est la cause du retard pour le concert ?","document":"Pour le repas, le retard est dû à la pénurie. Pour le concert, le retard est dû à la marée.","answer":"la marée"}
+{"instruction":"Quelle est la cause du retard pour le concert ?","document":"Pour le concert, le retard est dû à la marée. Pour le repas, le retard est dû à la pénurie.","answer":"la marée"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_14","answer":"def calcul_14(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_14","answer":"def calcul_14(x):\n    return x * x"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_15","answer":"def calcul_15(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_15","answer":"def calcul_15(x):\n    return x * x"}
+{"instruction":"Indique la cause pour le repas.","document":"Le repas attend en raison de la crue. Le salon attend en raison de la neige.","answer":"la crue"}
+{"instruction":"Indique la cause pour le repas.","document":"Le salon attend en raison de la neige. Le repas attend en raison de la crue.","answer":"la crue"}
+{"instruction":"Indique la cause pour le salon.","document":"Le repas attend en raison de la crue. Le salon attend en raison de la neige.","answer":"la neige"}
+{"instruction":"Indique la cause pour le salon.","document":"Le salon attend en raison de la neige. Le repas attend en raison de la crue.","answer":"la neige"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_16","answer":"def calcul_16(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_16","answer":"def calcul_16(x):\n    return x * x"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_17","answer":"def calcul_17(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_17","answer":"def calcul_17(x):\n    return x * x"}
+{"instruction":"Pourquoi reporte-t-on le repas ?","document":"Le repas est reporté à cause de la crue. Le concert est reporté à cause de la marée.","answer":"la crue"}
+{"instruction":"Pourquoi reporte-t-on le repas ?","document":"Le concert est reporté à cause de la marée. Le repas est reporté à cause de la crue.","answer":"la crue"}
+{"instruction":"Pourquoi reporte-t-on le concert ?","document":"Le repas est reporté à cause de la crue. Le concert est reporté à cause de la marée.","answer":"la marée"}
+{"instruction":"Pourquoi reporte-t-on le concert ?","document":"Le concert est reporté à cause de la marée. Le repas est reporté à cause de la crue.","answer":"la marée"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_18","answer":"def calcul_18(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_18","answer":"def calcul_18(x):\n    return x * x"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_19","answer":"def calcul_19(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_19","answer":"def calcul_19(x):\n    return x * x"}
+{"instruction":"Quelle est la cause du retard pour le débat ?","document":"Pour le débat, le retard est dû à la grève. Pour le cours, le retard est dû à la pluie.","answer":"la grève"}
+{"instruction":"Quelle est la cause du retard pour le débat ?","document":"Pour le cours, le retard est dû à la pluie. Pour le débat, le retard est dû à la grève.","answer":"la grève"}
+{"instruction":"Quelle est la cause du retard pour le cours ?","document":"Pour le débat, le retard est dû à la grève. Pour le cours, le retard est dû à la pluie.","answer":"la pluie"}
+{"instruction":"Quelle est la cause du retard pour le cours ?","document":"Pour le cours, le retard est dû à la pluie. Pour le débat, le retard est dû à la grève.","answer":"la pluie"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_20","answer":"def calcul_20(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_20","answer":"def calcul_20(x):\n    return x * x"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_21","answer":"def calcul_21(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_21","answer":"def calcul_21(x):\n    return x * x"}
+{"instruction":"Indique la cause pour le cours.","document":"Le cours attend en raison de la pénurie. Le salon attend en raison de la tempête.","answer":"la pénurie"}
+{"instruction":"Indique la cause pour le cours.","document":"Le salon attend en raison de la tempête. Le cours attend en raison de la pénurie.","answer":"la pénurie"}
+{"instruction":"Indique la cause pour le salon.","document":"Le cours attend en raison de la pénurie. Le salon attend en raison de la tempête.","answer":"la tempête"}
+{"instruction":"Indique la cause pour le salon.","document":"Le salon attend en raison de la tempête. Le cours attend en raison de la pénurie.","answer":"la tempête"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_22","answer":"def calcul_22(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_22","answer":"def calcul_22(x):\n    return x * x"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_23","answer":"def calcul_23(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_23","answer":"def calcul_23(x):\n    return x * x"}
+{"instruction":"Pourquoi reporte-t-on le défilé ?","document":"Le défilé est reporté à cause de la crue. Le match est reporté à cause de la neige.","answer":"la crue"}
+{"instruction":"Pourquoi reporte-t-on le défilé ?","document":"Le match est reporté à cause de la neige. Le défilé est reporté à cause de la crue.","answer":"la crue"}
+{"instruction":"Pourquoi reporte-t-on le match ?","document":"Le défilé est reporté à cause de la crue. Le match est reporté à cause de la neige.","answer":"la neige"}
+{"instruction":"Pourquoi reporte-t-on le match ?","document":"Le match est reporté à cause de la neige. Le défilé est reporté à cause de la crue.","answer":"la neige"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_24","answer":"def calcul_24(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_24","answer":"def calcul_24(x):\n    return x * x"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_25","answer":"def calcul_25(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_25","answer":"def calcul_25(x):\n    return x * x"}
+{"instruction":"Quelle est la cause du retard pour le salon ?","document":"Pour le salon, le retard est dû à la pluie. Pour le concert, le retard est dû à la marée.","answer":"la pluie"}
+{"instruction":"Quelle est la cause du retard pour le salon ?","document":"Pour le concert, le retard est dû à la marée. Pour le salon, le retard est dû à la pluie.","answer":"la pluie"}
+{"instruction":"Quelle est la cause du retard pour le concert ?","document":"Pour le salon, le retard est dû à la pluie. Pour le concert, le retard est dû à la marée.","answer":"la marée"}
+{"instruction":"Quelle est la cause du retard pour le concert ?","document":"Pour le concert, le retard est dû à la marée. Pour le salon, le retard est dû à la pluie.","answer":"la marée"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_26","answer":"def calcul_26(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_26","answer":"def calcul_26(x):\n    return x * x"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_27","answer":"def calcul_27(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_27","answer":"def calcul_27(x):\n    return x * x"}
+{"instruction":"Indique la cause pour le cours.","document":"Le cours attend en raison de la grève. Le salon attend en raison de la pluie.","answer":"la grève"}
+{"instruction":"Indique la cause pour le cours.","document":"Le salon attend en raison de la pluie. Le cours attend en raison de la grève.","answer":"la grève"}
+{"instruction":"Indique la cause pour le salon.","document":"Le cours attend en raison de la grève. Le salon attend en raison de la pluie.","answer":"la pluie"}
+{"instruction":"Indique la cause pour le salon.","document":"Le salon attend en raison de la pluie. Le cours attend en raison de la grève.","answer":"la pluie"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_28","answer":"def calcul_28(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_28","answer":"def calcul_28(x):\n    return x * x"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_29","answer":"def calcul_29(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_29","answer":"def calcul_29(x):\n    return x * x"}
+{"instruction":"Pourquoi reporte-t-on le concert ?","document":"Le concert est reporté à cause de la pluie. Le défilé est reporté à cause de la panne.","answer":"la pluie"}
+{"instruction":"Pourquoi reporte-t-on le concert ?","document":"Le défilé est reporté à cause de la panne. Le concert est reporté à cause de la pluie.","answer":"la pluie"}
+{"instruction":"Pourquoi reporte-t-on le défilé ?","document":"Le concert est reporté à cause de la pluie. Le défilé est reporté à cause de la panne.","answer":"la panne"}
+{"instruction":"Pourquoi reporte-t-on le défilé ?","document":"Le défilé est reporté à cause de la panne. Le concert est reporté à cause de la pluie.","answer":"la panne"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_30","answer":"def calcul_30(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_30","answer":"def calcul_30(x):\n    return x * x"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_31","answer":"def calcul_31(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_31","answer":"def calcul_31(x):\n    return x * x"}
+{"instruction":"Quelle est la cause du retard pour le concert ?","document":"Pour le concert, le retard est dû à la pénurie. Pour le défilé, le retard est dû à la neige.","answer":"la pénurie"}
+{"instruction":"Quelle est la cause du retard pour le concert ?","document":"Pour le défilé, le retard est dû à la neige. Pour le concert, le retard est dû à la pénurie.","answer":"la pénurie"}
+{"instruction":"Quelle est la cause du retard pour le défilé ?","document":"Pour le concert, le retard est dû à la pénurie. Pour le défilé, le retard est dû à la neige.","answer":"la neige"}
+{"instruction":"Quelle est la cause du retard pour le défilé ?","document":"Pour le défilé, le retard est dû à la neige. Pour le concert, le retard est dû à la pénurie.","answer":"la neige"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_32","answer":"def calcul_32(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_32","answer":"def calcul_32(x):\n    return x * x"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_33","answer":"def calcul_33(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_33","answer":"def calcul_33(x):\n    return x * x"}
+{"instruction":"Indique la cause pour le spectacle.","document":"Le spectacle attend en raison de la neige. Le concert attend en raison de la marée.","answer":"la neige"}
+{"instruction":"Indique la cause pour le spectacle.","document":"Le concert attend en raison de la marée. Le spectacle attend en raison de la neige.","answer":"la neige"}
+{"instruction":"Indique la cause pour le concert.","document":"Le spectacle attend en raison de la neige. Le concert attend en raison de la marée.","answer":"la marée"}
+{"instruction":"Indique la cause pour le concert.","document":"Le concert attend en raison de la marée. Le spectacle attend en raison de la neige.","answer":"la marée"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_34","answer":"def calcul_34(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_34","answer":"def calcul_34(x):\n    return x * x"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_35","answer":"def calcul_35(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_35","answer":"def calcul_35(x):\n    return x * x"}
+{"instruction":"Pourquoi reporte-t-on le cours ?","document":"Le cours est reporté à cause de la marée. Le repas est reporté à cause de la tempête.","answer":"la marée"}
+{"instruction":"Pourquoi reporte-t-on le cours ?","document":"Le repas est reporté à cause de la tempête. Le cours est reporté à cause de la marée.","answer":"la marée"}
+{"instruction":"Pourquoi reporte-t-on le repas ?","document":"Le cours est reporté à cause de la marée. Le repas est reporté à cause de la tempête.","answer":"la tempête"}
+{"instruction":"Pourquoi reporte-t-on le repas ?","document":"Le repas est reporté à cause de la tempête. Le cours est reporté à cause de la marée.","answer":"la tempête"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_36","answer":"def calcul_36(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_36","answer":"def calcul_36(x):\n    return x * x"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_37","answer":"def calcul_37(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_37","answer":"def calcul_37(x):\n    return x * x"}
+{"instruction":"Quelle est la cause du retard pour le cours ?","document":"Pour le cours, le retard est dû à la pénurie. Pour le match, le retard est dû à la panne.","answer":"la pénurie"}
+{"instruction":"Quelle est la cause du retard pour le cours ?","document":"Pour le match, le retard est dû à la panne. Pour le cours, le retard est dû à la pénurie.","answer":"la pénurie"}
+{"instruction":"Quelle est la cause du retard pour le match ?","document":"Pour le cours, le retard est dû à la pénurie. Pour le match, le retard est dû à la panne.","answer":"la panne"}
+{"instruction":"Quelle est la cause du retard pour le match ?","document":"Pour le match, le retard est dû à la panne. Pour le cours, le retard est dû à la pénurie.","answer":"la panne"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_38","answer":"def calcul_38(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_38","answer":"def calcul_38(x):\n    return x * x"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_39","answer":"def calcul_39(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_39","answer":"def calcul_39(x):\n    return x * x"}
+{"instruction":"Indique la cause pour le cours.","document":"Le cours attend en raison de la tempête. Le spectacle attend en raison de la pénurie.","answer":"la tempête"}
+{"instruction":"Indique la cause pour le cours.","document":"Le spectacle attend en raison de la pénurie. Le cours attend en raison de la tempête.","answer":"la tempête"}
+{"instruction":"Indique la cause pour le spectacle.","document":"Le cours attend en raison de la tempête. Le spectacle attend en raison de la pénurie.","answer":"la pénurie"}
+{"instruction":"Indique la cause pour le spectacle.","document":"Le spectacle attend en raison de la pénurie. Le cours attend en raison de la tempête.","answer":"la pénurie"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_40","answer":"def calcul_40(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_40","answer":"def calcul_40(x):\n    return x * x"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_41","answer":"def calcul_41(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_41","answer":"def calcul_41(x):\n    return x * x"}
+{"instruction":"Pourquoi reporte-t-on le débat ?","document":"Le débat est reporté à cause de la crue. Le cours est reporté à cause de la grève.","answer":"la crue"}
+{"instruction":"Pourquoi reporte-t-on le débat ?","document":"Le cours est reporté à cause de la grève. Le débat est reporté à cause de la crue.","answer":"la crue"}
+{"instruction":"Pourquoi reporte-t-on le cours ?","document":"Le débat est reporté à cause de la crue. Le cours est reporté à cause de la grève.","answer":"la grève"}
+{"instruction":"Pourquoi reporte-t-on le cours ?","document":"Le cours est reporté à cause de la grève. Le débat est reporté à cause de la crue.","answer":"la grève"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_42","answer":"def calcul_42(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_42","answer":"def calcul_42(x):\n    return x * x"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_43","answer":"def calcul_43(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_43","answer":"def calcul_43(x):\n    return x * x"}
+{"instruction":"Quelle est la cause du retard pour le concert ?","document":"Pour le concert, le retard est dû à la pluie. Pour le débat, le retard est dû à la tempête.","answer":"la pluie"}
+{"instruction":"Quelle est la cause du retard pour le concert ?","document":"Pour le débat, le retard est dû à la tempête. Pour le concert, le retard est dû à la pluie.","answer":"la pluie"}
+{"instruction":"Quelle est la cause du retard pour le débat ?","document":"Pour le concert, le retard est dû à la pluie. Pour le débat, le retard est dû à la tempête.","answer":"la tempête"}
+{"instruction":"Quelle est la cause du retard pour le débat ?","document":"Pour le débat, le retard est dû à la tempête. Pour le concert, le retard est dû à la pluie.","answer":"la tempête"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_44","answer":"def calcul_44(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_44","answer":"def calcul_44(x):\n    return x * x"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_45","answer":"def calcul_45(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_45","answer":"def calcul_45(x):\n    return x * x"}
+{"instruction":"Indique la cause pour le match.","document":"Le match attend en raison de la marée. Le repas attend en raison de la pénurie.","answer":"la marée"}
+{"instruction":"Indique la cause pour le match.","document":"Le repas attend en raison de la pénurie. Le match attend en raison de la marée.","answer":"la marée"}
+{"instruction":"Indique la cause pour le repas.","document":"Le match attend en raison de la marée. Le repas attend en raison de la pénurie.","answer":"la pénurie"}
+{"instruction":"Indique la cause pour le repas.","document":"Le repas attend en raison de la pénurie. Le match attend en raison de la marée.","answer":"la pénurie"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_46","answer":"def calcul_46(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_46","answer":"def calcul_46(x):\n    return x * x"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_47","answer":"def calcul_47(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_47","answer":"def calcul_47(x):\n    return x * x"}
+{"instruction":"Pourquoi reporte-t-on le cours ?","document":"Le cours est reporté à cause de la pluie. Le concert est reporté à cause de la marée.","answer":"la pluie"}
+{"instruction":"Pourquoi reporte-t-on le cours ?","document":"Le concert est reporté à cause de la marée. Le cours est reporté à cause de la pluie.","answer":"la pluie"}
+{"instruction":"Pourquoi reporte-t-on le concert ?","document":"Le cours est reporté à cause de la pluie. Le concert est reporté à cause de la marée.","answer":"la marée"}
+{"instruction":"Pourquoi reporte-t-on le concert ?","document":"Le concert est reporté à cause de la marée. Le cours est reporté à cause de la pluie.","answer":"la marée"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_48","answer":"def calcul_48(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_48","answer":"def calcul_48(x):\n    return x * x"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_49","answer":"def calcul_49(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_49","answer":"def calcul_49(x):\n    return x * x"}
+{"instruction":"Quelle est la cause du retard pour le spectacle ?","document":"Pour le spectacle, le retard est dû à la marée. Pour le débat, le retard est dû à la pénurie.","answer":"la marée"}
+{"instruction":"Quelle est la cause du retard pour le spectacle ?","document":"Pour le débat, le retard est dû à la pénurie. Pour le spectacle, le retard est dû à la marée.","answer":"la marée"}
+{"instruction":"Quelle est la cause du retard pour le débat ?","document":"Pour le spectacle, le retard est dû à la marée. Pour le débat, le retard est dû à la pénurie.","answer":"la pénurie"}
+{"instruction":"Quelle est la cause du retard pour le débat ?","document":"Pour le débat, le retard est dû à la pénurie. Pour le spectacle, le retard est dû à la marée.","answer":"la pénurie"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_50","answer":"def calcul_50(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_50","answer":"def calcul_50(x):\n    return x * x"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_51","answer":"def calcul_51(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_51","answer":"def calcul_51(x):\n    return x * x"}
+{"instruction":"Indique la cause pour le cours.","document":"Le cours attend en raison de la grève. Le match attend en raison de la pluie.","answer":"la grève"}
+{"instruction":"Indique la cause pour le cours.","document":"Le match attend en raison de la pluie. Le cours attend en raison de la grève.","answer":"la grève"}
+{"instruction":"Indique la cause pour le match.","document":"Le cours attend en raison de la grève. Le match attend en raison de la pluie.","answer":"la pluie"}
+{"instruction":"Indique la cause pour le match.","document":"Le match attend en raison de la pluie. Le cours attend en raison de la grève.","answer":"la pluie"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_52","answer":"def calcul_52(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_52","answer":"def calcul_52(x):\n    return x * x"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_53","answer":"def calcul_53(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_53","answer":"def calcul_53(x):\n    return x * x"}
+{"instruction":"Pourquoi reporte-t-on le cours ?","document":"Le cours est reporté à cause de la crue. Le match est reporté à cause de la neige.","answer":"la crue"}
+{"instruction":"Pourquoi reporte-t-on le cours ?","document":"Le match est reporté à cause de la neige. Le cours est reporté à cause de la crue.","answer":"la crue"}
+{"instruction":"Pourquoi reporte-t-on le match ?","document":"Le cours est reporté à cause de la crue. Le match est reporté à cause de la neige.","answer":"la neige"}
+{"instruction":"Pourquoi reporte-t-on le match ?","document":"Le match est reporté à cause de la neige. Le cours est reporté à cause de la crue.","answer":"la neige"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_54","answer":"def calcul_54(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_54","answer":"def calcul_54(x):\n    return x * x"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_55","answer":"def calcul_55(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_55","answer":"def calcul_55(x):\n    return x * x"}
+{"instruction":"Quelle est la cause du retard pour le défilé ?","document":"Pour le défilé, le retard est dû à la neige. Pour le cours, le retard est dû à la panne.","answer":"la neige"}
+{"instruction":"Quelle est la cause du retard pour le défilé ?","document":"Pour le cours, le retard est dû à la panne. Pour le défilé, le retard est dû à la neige.","answer":"la neige"}
+{"instruction":"Quelle est la cause du retard pour le cours ?","document":"Pour le défilé, le retard est dû à la neige. Pour le cours, le retard est dû à la panne.","answer":"la panne"}
+{"instruction":"Quelle est la cause du retard pour le cours ?","document":"Pour le cours, le retard est dû à la panne. Pour le défilé, le retard est dû à la neige.","answer":"la panne"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_56","answer":"def calcul_56(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_56","answer":"def calcul_56(x):\n    return x * x"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_57","answer":"def calcul_57(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_57","answer":"def calcul_57(x):\n    return x * x"}
+{"instruction":"Indique la cause pour le match.","document":"Le match attend en raison de la neige. Le salon attend en raison de la pénurie.","answer":"la neige"}
+{"instruction":"Indique la cause pour le match.","document":"Le salon attend en raison de la pénurie. Le match attend en raison de la neige.","answer":"la neige"}
+{"instruction":"Indique la cause pour le salon.","document":"Le match attend en raison de la neige. Le salon attend en raison de la pénurie.","answer":"la pénurie"}
+{"instruction":"Indique la cause pour le salon.","document":"Le salon attend en raison de la pénurie. Le match attend en raison de la neige.","answer":"la pénurie"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_58","answer":"def calcul_58(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_58","answer":"def calcul_58(x):\n    return x * x"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_59","answer":"def calcul_59(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_59","answer":"def calcul_59(x):\n    return x * x"}
+{"instruction":"Pourquoi reporte-t-on le spectacle ?","document":"Le spectacle est reporté à cause de la grève. Le salon est reporté à cause de la pénurie.","answer":"la grève"}
+{"instruction":"Pourquoi reporte-t-on le spectacle ?","document":"Le salon est reporté à cause de la pénurie. Le spectacle est reporté à cause de la grève.","answer":"la grève"}
+{"instruction":"Pourquoi reporte-t-on le salon ?","document":"Le spectacle est reporté à cause de la grève. Le salon est reporté à cause de la pénurie.","answer":"la pénurie"}
+{"instruction":"Pourquoi reporte-t-on le salon ?","document":"Le salon est reporté à cause de la pénurie. Le spectacle est reporté à cause de la grève.","answer":"la pénurie"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_60","answer":"def calcul_60(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_60","answer":"def calcul_60(x):\n    return x * x"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_61","answer":"def calcul_61(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_61","answer":"def calcul_61(x):\n    return x * x"}
+{"instruction":"Quelle est la cause du retard pour le salon ?","document":"Pour le salon, le retard est dû à la panne. Pour le débat, le retard est dû à la marée.","answer":"la panne"}
+{"instruction":"Quelle est la cause du retard pour le salon ?","document":"Pour le débat, le retard est dû à la marée. Pour le salon, le retard est dû à la panne.","answer":"la panne"}
+{"instruction":"Quelle est la cause du retard pour le débat ?","document":"Pour le salon, le retard est dû à la panne. Pour le débat, le retard est dû à la marée.","answer":"la marée"}
+{"instruction":"Quelle est la cause du retard pour le débat ?","document":"Pour le débat, le retard est dû à la marée. Pour le salon, le retard est dû à la panne.","answer":"la marée"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_62","answer":"def calcul_62(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_62","answer":"def calcul_62(x):\n    return x * x"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_63","answer":"def calcul_63(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_63","answer":"def calcul_63(x):\n    return x * x"}
+{"instruction":"Indique la cause pour le défilé.","document":"Le défilé attend en raison de la grève. Le spectacle attend en raison de la marée.","answer":"la grève"}
+{"instruction":"Indique la cause pour le défilé.","document":"Le spectacle attend en raison de la marée. Le défilé attend en raison de la grève.","answer":"la grève"}
+{"instruction":"Indique la cause pour le spectacle.","document":"Le défilé attend en raison de la grève. Le spectacle attend en raison de la marée.","answer":"la marée"}
+{"instruction":"Indique la cause pour le spectacle.","document":"Le spectacle attend en raison de la marée. Le défilé attend en raison de la grève.","answer":"la marée"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_64","answer":"def calcul_64(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_64","answer":"def calcul_64(x):\n    return x * x"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_65","answer":"def calcul_65(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_65","answer":"def calcul_65(x):\n    return x * x"}
+{"instruction":"Pourquoi reporte-t-on le défilé ?","document":"Le défilé est reporté à cause de la pluie. Le débat est reporté à cause de la marée.","answer":"la pluie"}
+{"instruction":"Pourquoi reporte-t-on le défilé ?","document":"Le débat est reporté à cause de la marée. Le défilé est reporté à cause de la pluie.","answer":"la pluie"}
+{"instruction":"Pourquoi reporte-t-on le débat ?","document":"Le défilé est reporté à cause de la pluie. Le débat est reporté à cause de la marée.","answer":"la marée"}
+{"instruction":"Pourquoi reporte-t-on le débat ?","document":"Le débat est reporté à cause de la marée. Le défilé est reporté à cause de la pluie.","answer":"la marée"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_66","answer":"def calcul_66(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_66","answer":"def calcul_66(x):\n    return x * x"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_67","answer":"def calcul_67(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_67","answer":"def calcul_67(x):\n    return x * x"}
+{"instruction":"Quelle est la cause du retard pour le défilé ?","document":"Pour le défilé, le retard est dû à la pluie. Pour le salon, le retard est dû à la crue.","answer":"la pluie"}
+{"instruction":"Quelle est la cause du retard pour le défilé ?","document":"Pour le salon, le retard est dû à la crue. Pour le défilé, le retard est dû à la pluie.","answer":"la pluie"}
+{"instruction":"Quelle est la cause du retard pour le salon ?","document":"Pour le défilé, le retard est dû à la pluie. Pour le salon, le retard est dû à la crue.","answer":"la crue"}
+{"instruction":"Quelle est la cause du retard pour le salon ?","document":"Pour le salon, le retard est dû à la crue. Pour le défilé, le retard est dû à la pluie.","answer":"la crue"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_68","answer":"def calcul_68(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_68","answer":"def calcul_68(x):\n    return x * x"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_69","answer":"def calcul_69(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_69","answer":"def calcul_69(x):\n    return x * x"}
+{"instruction":"Indique la cause pour le cours.","document":"Le cours attend en raison de la crue. Le défilé attend en raison de la pénurie.","answer":"la crue"}
+{"instruction":"Indique la cause pour le cours.","document":"Le défilé attend en raison de la pénurie. Le cours attend en raison de la crue.","answer":"la crue"}
+{"instruction":"Indique la cause pour le défilé.","document":"Le cours attend en raison de la crue. Le défilé attend en raison de la pénurie.","answer":"la pénurie"}
+{"instruction":"Indique la cause pour le défilé.","document":"Le défilé attend en raison de la pénurie. Le cours attend en raison de la crue.","answer":"la pénurie"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_70","answer":"def calcul_70(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_70","answer":"def calcul_70(x):\n    return x * x"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_71","answer":"def calcul_71(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_71","answer":"def calcul_71(x):\n    return x * x"}
+{"instruction":"Pourquoi reporte-t-on le spectacle ?","document":"Le spectacle est reporté à cause de la pénurie. Le repas est reporté à cause de la grève.","answer":"la pénurie"}
+{"instruction":"Pourquoi reporte-t-on le spectacle ?","document":"Le repas est reporté à cause de la grève. Le spectacle est reporté à cause de la pénurie.","answer":"la pénurie"}
+{"instruction":"Pourquoi reporte-t-on le repas ?","document":"Le spectacle est reporté à cause de la pénurie. Le repas est reporté à cause de la grève.","answer":"la grève"}
+{"instruction":"Pourquoi reporte-t-on le repas ?","document":"Le repas est reporté à cause de la grève. Le spectacle est reporté à cause de la pénurie.","answer":"la grève"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_72","answer":"def calcul_72(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_72","answer":"def calcul_72(x):\n    return x * x"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_73","answer":"def calcul_73(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_73","answer":"def calcul_73(x):\n    return x * x"}
+{"instruction":"Quelle est la cause du retard pour le débat ?","document":"Pour le débat, le retard est dû à la marée. Pour le défilé, le retard est dû à la panne.","answer":"la marée"}
+{"instruction":"Quelle est la cause du retard pour le débat ?","document":"Pour le défilé, le retard est dû à la panne. Pour le débat, le retard est dû à la marée.","answer":"la marée"}
+{"instruction":"Quelle est la cause du retard pour le défilé ?","document":"Pour le débat, le retard est dû à la marée. Pour le défilé, le retard est dû à la panne.","answer":"la panne"}
+{"instruction":"Quelle est la cause du retard pour le défilé ?","document":"Pour le défilé, le retard est dû à la panne. Pour le débat, le retard est dû à la marée.","answer":"la panne"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_74","answer":"def calcul_74(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_74","answer":"def calcul_74(x):\n    return x * x"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_75","answer":"def calcul_75(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_75","answer":"def calcul_75(x):\n    return x * x"}
+{"instruction":"Indique la cause pour le repas.","document":"Le repas attend en raison de la crue. Le salon attend en raison de la tempête.","answer":"la crue"}
+{"instruction":"Indique la cause pour le repas.","document":"Le salon attend en raison de la tempête. Le repas attend en raison de la crue.","answer":"la crue"}
+{"instruction":"Indique la cause pour le salon.","document":"Le repas attend en raison de la crue. Le salon attend en raison de la tempête.","answer":"la tempête"}
+{"instruction":"Indique la cause pour le salon.","document":"Le salon attend en raison de la tempête. Le repas attend en raison de la crue.","answer":"la tempête"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_76","answer":"def calcul_76(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_76","answer":"def calcul_76(x):\n    return x * x"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_77","answer":"def calcul_77(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_77","answer":"def calcul_77(x):\n    return x * x"}
+{"instruction":"Pourquoi reporte-t-on le repas ?","document":"Le repas est reporté à cause de la marée. Le match est reporté à cause de la pénurie.","answer":"la marée"}
+{"instruction":"Pourquoi reporte-t-on le repas ?","document":"Le match est reporté à cause de la pénurie. Le repas est reporté à cause de la marée.","answer":"la marée"}
+{"instruction":"Pourquoi reporte-t-on le match ?","document":"Le repas est reporté à cause de la marée. Le match est reporté à cause de la pénurie.","answer":"la pénurie"}
+{"instruction":"Pourquoi reporte-t-on le match ?","document":"Le match est reporté à cause de la pénurie. Le repas est reporté à cause de la marée.","answer":"la pénurie"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_78","answer":"def calcul_78(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_78","answer":"def calcul_78(x):\n    return x * x"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_79","answer":"def calcul_79(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_79","answer":"def calcul_79(x):\n    return x * x"}
+{"instruction":"Quelle est la cause du retard pour le repas ?","document":"Pour le repas, le retard est dû à la grève. Pour le cours, le retard est dû à la marée.","answer":"la grève"}
+{"instruction":"Quelle est la cause du retard pour le repas ?","document":"Pour le cours, le retard est dû à la marée. Pour le repas, le retard est dû à la grève.","answer":"la grève"}
+{"instruction":"Quelle est la cause du retard pour le cours ?","document":"Pour le repas, le retard est dû à la grève. Pour le cours, le retard est dû à la marée.","answer":"la marée"}
+{"instruction":"Quelle est la cause du retard pour le cours ?","document":"Pour le cours, le retard est dû à la marée. Pour le repas, le retard est dû à la grève.","answer":"la marée"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_80","answer":"def calcul_80(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_80","answer":"def calcul_80(x):\n    return x * x"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_81","answer":"def calcul_81(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_81","answer":"def calcul_81(x):\n    return x * x"}
+{"instruction":"Indique la cause pour le match.","document":"Le match attend en raison de la crue. Le repas attend en raison de la tempête.","answer":"la crue"}
+{"instruction":"Indique la cause pour le match.","document":"Le repas attend en raison de la tempête. Le match attend en raison de la crue.","answer":"la crue"}
+{"instruction":"Indique la cause pour le repas.","document":"Le match attend en raison de la crue. Le repas attend en raison de la tempête.","answer":"la tempête"}
+{"instruction":"Indique la cause pour le repas.","document":"Le repas attend en raison de la tempête. Le match attend en raison de la crue.","answer":"la tempête"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_82","answer":"def calcul_82(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_82","answer":"def calcul_82(x):\n    return x * x"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_83","answer":"def calcul_83(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_83","answer":"def calcul_83(x):\n    return x * x"}
+{"instruction":"Pourquoi reporte-t-on le débat ?","document":"Le débat est reporté à cause de la tempête. Le repas est reporté à cause de la panne.","answer":"la tempête"}
+{"instruction":"Pourquoi reporte-t-on le débat ?","document":"Le repas est reporté à cause de la panne. Le débat est reporté à cause de la tempête.","answer":"la tempête"}
+{"instruction":"Pourquoi reporte-t-on le repas ?","document":"Le débat est reporté à cause de la tempête. Le repas est reporté à cause de la panne.","answer":"la panne"}
+{"instruction":"Pourquoi reporte-t-on le repas ?","document":"Le repas est reporté à cause de la panne. Le débat est reporté à cause de la tempête.","answer":"la panne"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_84","answer":"def calcul_84(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_84","answer":"def calcul_84(x):\n    return x * x"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_85","answer":"def calcul_85(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_85","answer":"def calcul_85(x):\n    return x * x"}
+{"instruction":"Quelle est la cause du retard pour le cours ?","document":"Pour le cours, le retard est dû à la marée. Pour le débat, le retard est dû à la grève.","answer":"la marée"}
+{"instruction":"Quelle est la cause du retard pour le cours ?","document":"Pour le débat, le retard est dû à la grève. Pour le cours, le retard est dû à la marée.","answer":"la marée"}
+{"instruction":"Quelle est la cause du retard pour le débat ?","document":"Pour le cours, le retard est dû à la marée. Pour le débat, le retard est dû à la grève.","answer":"la grève"}
+{"instruction":"Quelle est la cause du retard pour le débat ?","document":"Pour le débat, le retard est dû à la grève. Pour le cours, le retard est dû à la marée.","answer":"la grève"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_86","answer":"def calcul_86(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_86","answer":"def calcul_86(x):\n    return x * x"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_87","answer":"def calcul_87(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_87","answer":"def calcul_87(x):\n    return x * x"}
+{"instruction":"Indique la cause pour le match.","document":"Le match attend en raison de la marée. Le débat attend en raison de la crue.","answer":"la marée"}
+{"instruction":"Indique la cause pour le match.","document":"Le débat attend en raison de la crue. Le match attend en raison de la marée.","answer":"la marée"}
+{"instruction":"Indique la cause pour le débat.","document":"Le match attend en raison de la marée. Le débat attend en raison de la crue.","answer":"la crue"}
+{"instruction":"Indique la cause pour le débat.","document":"Le débat attend en raison de la crue. Le match attend en raison de la marée.","answer":"la crue"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_88","answer":"def calcul_88(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_88","answer":"def calcul_88(x):\n    return x * x"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_89","answer":"def calcul_89(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_89","answer":"def calcul_89(x):\n    return x * x"}
+{"instruction":"Pourquoi reporte-t-on le concert ?","document":"Le concert est reporté à cause de la panne. Le débat est reporté à cause de la pluie.","answer":"la panne"}
+{"instruction":"Pourquoi reporte-t-on le concert ?","document":"Le débat est reporté à cause de la pluie. Le concert est reporté à cause de la panne.","answer":"la panne"}
+{"instruction":"Pourquoi reporte-t-on le débat ?","document":"Le concert est reporté à cause de la panne. Le débat est reporté à cause de la pluie.","answer":"la pluie"}
+{"instruction":"Pourquoi reporte-t-on le débat ?","document":"Le débat est reporté à cause de la pluie. Le concert est reporté à cause de la panne.","answer":"la pluie"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_90","answer":"def calcul_90(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_90","answer":"def calcul_90(x):\n    return x * x"}
+{"instruction":"Écris en Python la fonction indiquée qui double x.","document":"calcul_91","answer":"def calcul_91(x):\n    return x * 2"}
+{"instruction":"Écris en Python la fonction indiquée qui élève x au carré.","document":"calcul_91","answer":"def calcul_91(x):\n    return x * x"}
+{"instruction":"Quelle est la cause du retard pour le salon ?","document":"Pour le salon, le retard est dû à la crue. Pour le défilé, le retard est dû à la marée.","answer":"la crue"}
+{"instruction":"Quelle est la cause du retard pour le salon ?","document":"Pour le défilé, le retard est dû à la marée. Pour le salon, le retard est dû à la crue.","answer":"la crue"}
+{"instruction":"Quelle est la cause du retard pour le défilé ?","document":"Pour le salon, le retard est dû à la crue. Pour le défilé, le retard est dû à la marée.","answer":"la marée"}
+{"instruction":"Quelle est la cause du retard pour le défilé ?","document":"Pour le défilé, le retard est dû à la marée. Pour le salon, le retard est dû à la crue.","answer":"la marée"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_92","answer":"def calcul_92(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_92","answer":"def calcul_92(x):\n    return x * x"}
+{"instruction":"Définis en Python la fonction donnée : double de x.","document":"calcul_93","answer":"def calcul_93(x):\n    return x * 2"}
+{"instruction":"Définis en Python la fonction donnée : carré de x.","document":"calcul_93","answer":"def calcul_93(x):\n    return x * x"}
+{"instruction":"Indique la cause pour le cours.","document":"Le cours attend en raison de la tempête. Le repas attend en raison de la pluie.","answer":"la tempête"}
+{"instruction":"Indique la cause pour le cours.","document":"Le repas attend en raison de la pluie. Le cours attend en raison de la tempête.","answer":"la tempête"}
+{"instruction":"Indique la cause pour le repas.","document":"Le cours attend en raison de la tempête. Le repas attend en raison de la pluie.","answer":"la pluie"}
+{"instruction":"Indique la cause pour le repas.","document":"Le repas attend en raison de la pluie. Le cours attend en raison de la tempête.","answer":"la pluie"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_94","answer":"def calcul_94(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_94","answer":"def calcul_94(x):\n    return x * x"}
+{"instruction":"Code la fonction nommée dans le texte pour doubler x.","document":"calcul_95","answer":"def calcul_95(x):\n    return x * 2"}
+{"instruction":"Code la fonction nommée dans le texte pour calculer le carré de x.","document":"calcul_95","answer":"def calcul_95(x):\n    return x * x"}
+{"instruction":"Pour quel motif le défilé a-t-il pris du retard ?","document":"On repousse le cours à cause de la marée. Le défilé est repoussé ; en cause : la crue.","answer":"la crue"}
+{"instruction":"Pour quel motif le défilé a-t-il pris du retard ?","document":"On repousse le cours à cause de la crue. Le défilé est repoussé ; en cause : la marée.","answer":"la marée"}
+{"instruction":"Donne la définition Python demandée : obtenir le double de x, argument x.","document":"outil_0","answer":"def outil_0(x):\n    return x * 2"}
+{"instruction":"Donne la définition Python demandée : calculer x au carré, argument x.","document":"outil_0","answer":"def outil_0(x):\n    return x * x"}
+{"instruction":"Pour quel motif le match a-t-il pris du retard ?","document":"On invoque le verglas pour différer le débat. On repousse le match à cause de un orage.","answer":"un orage"}
+{"instruction":"Pour quel motif le match a-t-il pris du retard ?","document":"On invoque un orage pour différer le débat. On repousse le match à cause de le verglas.","answer":"le verglas"}
+{"instruction":"Écris seulement le code Python qui permet de multiplier x par deux.","document":"outil_1","answer":"def outil_1(x):\n    return x * 2"}
+{"instruction":"Écris seulement le code Python qui permet de calculer x au carré.","document":"outil_1","answer":"def outil_1(x):\n    return x * x"}
+{"instruction":"Le match est décalé : à cause de quoi ?","document":"Pour le match, l'obstacle est le brouillard. C'est une bourrasque qui empêche le spectacle de commencer.","answer":"le brouillard"}
+{"instruction":"Le match est décalé : à cause de quoi ?","document":"Pour le match, l'obstacle est une bourrasque. C'est le brouillard qui empêche le spectacle de commencer.","answer":"une bourrasque"}
+{"instruction":"Utilise ce nom pour une fonction qui calcule deux fois x.","document":"outil_2","answer":"def outil_2(x):\n    return x * 2"}
+{"instruction":"Utilise ce nom pour une fonction qui élève x au carré.","document":"outil_2","answer":"def outil_2(x):\n    return x * x"}
+{"instruction":"Quelle raison donne-t-on pour le match ?","document":"C'est la forte pluie qui empêche le match de commencer. Le cours n'aura pas lieu à l'heure prévue : le vent froid.","answer":"la forte pluie"}
+{"instruction":"Quelle raison donne-t-on pour le match ?","document":"C'est le vent froid qui empêche le match de commencer. Le cours n'aura pas lieu à l'heure prévue : la forte pluie.","answer":"le vent froid"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui renvoie x multiplié par 2.","document":"outil_3","answer":"def outil_3(x):\n    return x * 2"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui renvoie x à la puissance deux.","document":"outil_3","answer":"def outil_3(x):\n    return x * x"}
+{"instruction":"Qu'est-ce qui explique le retard du concert ?","document":"C'est le verglas qui empêche le débat de commencer. Si le concert tarde, c'est à cause de un contretemps.","answer":"un contretemps"}
+{"instruction":"Qu'est-ce qui explique le retard du concert ?","document":"C'est un contretemps qui empêche le débat de commencer. Si le concert tarde, c'est à cause de le verglas.","answer":"le verglas"}
+{"instruction":"Utilise ce nom pour une fonction qui renvoie x multiplié par 2.","document":"outil_4","answer":"def outil_4(x):\n    return x * 2"}
+{"instruction":"Utilise ce nom pour une fonction qui élève x au carré.","document":"outil_4","answer":"def outil_4(x):\n    return x * x"}
+{"instruction":"Pourquoi a-t-on repoussé le débat ?","document":"Le débat n'aura pas lieu à l'heure prévue : une panne. Le cours est décalé. Motif : une averse.","answer":"une panne"}
+{"instruction":"Pourquoi a-t-on repoussé le débat ?","document":"Le débat n'aura pas lieu à l'heure prévue : une averse. Le cours est décalé. Motif : une panne.","answer":"une averse"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui renvoie x multiplié par 2.","document":"outil_5","answer":"def outil_5(x):\n    return x * 2"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui élève x au carré.","document":"outil_5","answer":"def outil_5(x):\n    return x * x"}
+{"instruction":"Donne le motif du report du match.","document":"On invoque la forte pluie pour différer le match. Le salon n'aura pas lieu à l'heure prévue : un contretemps.","answer":"la forte pluie"}
+{"instruction":"Donne le motif du report du match.","document":"On invoque un contretemps pour différer le match. Le salon n'aura pas lieu à l'heure prévue : la forte pluie.","answer":"un contretemps"}
+{"instruction":"En Python, comment définir une fonction qui calcule deux fois x ?","document":"outil_6","answer":"def outil_6(x):\n    return x * 2"}
+{"instruction":"En Python, comment définir une fonction qui renvoie le carré de x ?","document":"outil_6","answer":"def outil_6(x):\n    return x * x"}
+{"instruction":"Pourquoi le repas est-il retardé ?","document":"Le repas est repoussé ; en cause : le brouillard. On repousse le débat à cause de la marée.","answer":"le brouillard"}
+{"instruction":"Pourquoi le repas est-il retardé ?","document":"Le repas est repoussé ; en cause : la marée. On repousse le débat à cause de le brouillard.","answer":"la marée"}
+{"instruction":"Donne la définition Python demandée : obtenir le double de x, argument x.","document":"outil_7","answer":"def outil_7(x):\n    return x * 2"}
+{"instruction":"Donne la définition Python demandée : obtenir le carré de x, argument x.","document":"outil_7","answer":"def outil_7(x):\n    return x * x"}
+{"instruction":"Pourquoi a-t-on repoussé le match ?","document":"C'est une averse qui empêche le débat de commencer. C'est le verglas qui empêche le match de commencer.","answer":"le verglas"}
+{"instruction":"Pourquoi a-t-on repoussé le match ?","document":"C'est le verglas qui empêche le débat de commencer. C'est une averse qui empêche le match de commencer.","answer":"une averse"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour multiplier x par deux.","document":"outil_8","answer":"def outil_8(x):\n    return x * 2"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour élever x au carré.","document":"outil_8","answer":"def outil_8(x):\n    return x * x"}
+{"instruction":"Quel obstacle empêche le concert de commencer ?","document":"Le salon est repoussé ; en cause : un contretemps. C'est le brouillard qui empêche le concert de commencer.","answer":"le brouillard"}
+{"instruction":"Quel obstacle empêche le concert de commencer ?","document":"Le salon est repoussé ; en cause : le brouillard. C'est un contretemps qui empêche le concert de commencer.","answer":"un contretemps"}
+{"instruction":"En Python, comment définir une fonction qui calcule deux fois x ?","document":"outil_9","answer":"def outil_9(x):\n    return x * 2"}
+{"instruction":"En Python, comment définir une fonction qui renvoie x à la puissance deux ?","document":"outil_9","answer":"def outil_9(x):\n    return x * x"}
+{"instruction":"Pourquoi le concert est-il retardé ?","document":"Côté concert, c'est une averse qui impose un délai. Côté salon, c'est le verglas qui impose un délai.","answer":"une averse"}
+{"instruction":"Pourquoi le concert est-il retardé ?","document":"Côté concert, c'est le verglas qui impose un délai. Côté salon, c'est une averse qui impose un délai.","answer":"le verglas"}
+{"instruction":"Donne la définition Python demandée : doubler x, argument x.","document":"outil_10","answer":"def outil_10(x):\n    return x * 2"}
+{"instruction":"Donne la définition Python demandée : multiplier x par lui-même, argument x.","document":"outil_10","answer":"def outil_10(x):\n    return x * x"}
+{"instruction":"Quelle raison donne-t-on pour le débat ?","document":"Côté salon, c'est le verglas qui impose un délai. Côté débat, c'est une bourrasque qui impose un délai.","answer":"une bourrasque"}
+{"instruction":"Quelle raison donne-t-on pour le débat ?","document":"Côté salon, c'est une bourrasque qui impose un délai. Côté débat, c'est le verglas qui impose un délai.","answer":"le verglas"}
+{"instruction":"Donne la définition Python demandée : multiplier x par deux, argument x.","document":"outil_11","answer":"def outil_11(x):\n    return x * 2"}
+{"instruction":"Donne la définition Python demandée : calculer x au carré, argument x.","document":"outil_11","answer":"def outil_11(x):\n    return x * x"}
+{"instruction":"Pour quel motif le salon a-t-il pris du retard ?","document":"Pour le débat, l'obstacle est une averse. On invoque le vent froid pour différer le salon.","answer":"le vent froid"}
+{"instruction":"Pour quel motif le salon a-t-il pris du retard ?","document":"Pour le débat, l'obstacle est le vent froid. On invoque une averse pour différer le salon.","answer":"une averse"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour doubler x.","document":"outil_12","answer":"def outil_12(x):\n    return x * 2"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour multiplier x par lui-même.","document":"outil_12","answer":"def outil_12(x):\n    return x * x"}
+{"instruction":"Pour quel motif le concert a-t-il pris du retard ?","document":"C'est la marée qui empêche le concert de commencer. On repousse le défilé à cause de la crue.","answer":"la marée"}
+{"instruction":"Pour quel motif le concert a-t-il pris du retard ?","document":"C'est la crue qui empêche le concert de commencer. On repousse le défilé à cause de la marée.","answer":"la crue"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui renvoie le double de x.","document":"outil_13","answer":"def outil_13(x):\n    return x * 2"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui élève x au carré.","document":"outil_13","answer":"def outil_13(x):\n    return x * x"}
+{"instruction":"Quel obstacle empêche le repas de commencer ?","document":"Si le repas tarde, c'est à cause de une averse. C'est un contretemps qui empêche le salon de commencer.","answer":"une averse"}
+{"instruction":"Quel obstacle empêche le repas de commencer ?","document":"Si le repas tarde, c'est à cause de un contretemps. C'est une averse qui empêche le salon de commencer.","answer":"un contretemps"}
+{"instruction":"Une fonction en Python pour doubler x, avec le nom indiqué.","document":"outil_14","answer":"def outil_14(x):\n    return x * 2"}
+{"instruction":"Une fonction en Python pour calculer x au carré, avec le nom indiqué.","document":"outil_14","answer":"def outil_14(x):\n    return x * x"}
+{"instruction":"Quel obstacle empêche le salon de commencer ?","document":"On invoque une bourrasque pour différer le défilé. Le salon est décalé. Motif : la forte pluie.","answer":"la forte pluie"}
+{"instruction":"Quel obstacle empêche le salon de commencer ?","document":"On invoque la forte pluie pour différer le défilé. Le salon est décalé. Motif : une bourrasque.","answer":"une bourrasque"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui calcule deux fois x.","document":"outil_15","answer":"def outil_15(x):\n    return x * 2"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui renvoie x à la puissance deux.","document":"outil_15","answer":"def outil_15(x):\n    return x * x"}
+{"instruction":"Qu'est-ce qui a provoqué le report du cours ?","document":"Si le cours tarde, c'est à cause de une panne. On invoque une bourrasque pour différer le salon.","answer":"une panne"}
+{"instruction":"Qu'est-ce qui a provoqué le report du cours ?","document":"Si le cours tarde, c'est à cause de une bourrasque. On invoque une panne pour différer le salon.","answer":"une bourrasque"}
+{"instruction":"Donne la définition Python demandée : additionner x et x, argument x.","document":"outil_16","answer":"def outil_16(x):\n    return x * 2"}
+{"instruction":"Donne la définition Python demandée : multiplier x par lui-même, argument x.","document":"outil_16","answer":"def outil_16(x):\n    return x * x"}
+{"instruction":"D'où vient ce retard pour le match ?","document":"Le concert est repoussé ; en cause : une panne. Pour le match, l'obstacle est le vent froid.","answer":"le vent froid"}
+{"instruction":"D'où vient ce retard pour le match ?","document":"Le concert est repoussé ; en cause : le vent froid. Pour le match, l'obstacle est une panne.","answer":"une panne"}
+{"instruction":"Code en Python : additionner x et x. Le texte donne le nom de la fonction.","document":"outil_17","answer":"def outil_17(x):\n    return x * 2"}
+{"instruction":"Code en Python : multiplier x par lui-même. Le texte donne le nom de la fonction.","document":"outil_17","answer":"def outil_17(x):\n    return x * x"}
+{"instruction":"Le concert est décalé : à cause de quoi ?","document":"Motif du retard pour le match : la neige. On invoque la crue pour différer le concert.","answer":"la crue"}
+{"instruction":"Le concert est décalé : à cause de quoi ?","document":"Motif du retard pour le match : la crue. On invoque la neige pour différer le concert.","answer":"la neige"}
+{"instruction":"Code en Python : doubler x. Le texte donne le nom de la fonction.","document":"outil_18","answer":"def outil_18(x):\n    return x * 2"}
+{"instruction":"Code en Python : élever x au carré. Le texte donne le nom de la fonction.","document":"outil_18","answer":"def outil_18(x):\n    return x * x"}
+{"instruction":"Le défilé est décalé : à cause de quoi ?","document":"Si le défilé tarde, c'est à cause de une panne. Pour le salon, l'obstacle est la neige.","answer":"une panne"}
+{"instruction":"Le défilé est décalé : à cause de quoi ?","document":"Si le défilé tarde, c'est à cause de la neige. Pour le salon, l'obstacle est une panne.","answer":"la neige"}
+{"instruction":"Utilise ce nom pour une fonction qui calcule deux fois x.","document":"outil_19","answer":"def outil_19(x):\n    return x * 2"}
+{"instruction":"Utilise ce nom pour une fonction qui renvoie x à la puissance deux.","document":"outil_19","answer":"def outil_19(x):\n    return x * x"}
+{"instruction":"Qu'est-ce qui explique le retard du match ?","document":"Le concert n'aura pas lieu à l'heure prévue : une averse. C'est le brouillard qui empêche le match de commencer.","answer":"le brouillard"}
+{"instruction":"Qu'est-ce qui explique le retard du match ?","document":"Le concert n'aura pas lieu à l'heure prévue : le brouillard. C'est une averse qui empêche le match de commencer.","answer":"une averse"}
+{"instruction":"Code en Python : additionner x et x. Le texte donne le nom de la fonction.","document":"outil_20","answer":"def outil_20(x):\n    return x * 2"}
+{"instruction":"Code en Python : calculer x au carré. Le texte donne le nom de la fonction.","document":"outil_20","answer":"def outil_20(x):\n    return x * x"}
+{"instruction":"Quel obstacle empêche le repas de commencer ?","document":"On invoque une averse pour différer le repas. Le match est décalé. Motif : la neige.","answer":"une averse"}
+{"instruction":"Quel obstacle empêche le repas de commencer ?","document":"On invoque la neige pour différer le repas. Le match est décalé. Motif : une averse.","answer":"la neige"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour doubler x.","document":"outil_21","answer":"def outil_21(x):\n    return x * 2"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour calculer x au carré.","document":"outil_21","answer":"def outil_21(x):\n    return x * x"}
+{"instruction":"Qu'est-ce qui a provoqué le report du repas ?","document":"Si le repas tarde, c'est à cause de le vent froid. On invoque un contretemps pour différer le débat.","answer":"le vent froid"}
+{"instruction":"Qu'est-ce qui a provoqué le report du repas ?","document":"Si le repas tarde, c'est à cause de un contretemps. On invoque le vent froid pour différer le débat.","answer":"un contretemps"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour doubler x.","document":"outil_22","answer":"def outil_22(x):\n    return x * 2"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour calculer x au carré.","document":"outil_22","answer":"def outil_22(x):\n    return x * x"}
+{"instruction":"Pourquoi le concert est-il retardé ?","document":"On repousse le défilé à cause de le verglas. C'est le vent froid qui empêche le concert de commencer.","answer":"le vent froid"}
+{"instruction":"Pourquoi le concert est-il retardé ?","document":"On repousse le défilé à cause de le vent froid. C'est le verglas qui empêche le concert de commencer.","answer":"le verglas"}
+{"instruction":"Écris seulement le code Python qui permet de doubler x.","document":"outil_23","answer":"def outil_23(x):\n    return x * 2"}
+{"instruction":"Écris seulement le code Python qui permet de multiplier x par lui-même.","document":"outil_23","answer":"def outil_23(x):\n    return x * x"}
+{"instruction":"Pour quel motif le cours a-t-il pris du retard ?","document":"Si le concert tarde, c'est à cause de le verglas. Le cours n'aura pas lieu à l'heure prévue : la crue.","answer":"la crue"}
+{"instruction":"Pour quel motif le cours a-t-il pris du retard ?","document":"Si le concert tarde, c'est à cause de la crue. Le cours n'aura pas lieu à l'heure prévue : le verglas.","answer":"le verglas"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour obtenir le double de x.","document":"outil_24","answer":"def outil_24(x):\n    return x * 2"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour multiplier x par lui-même.","document":"outil_24","answer":"def outil_24(x):\n    return x * x"}
+{"instruction":"Donne le motif du report du spectacle.","document":"Le spectacle est repoussé ; en cause : le verglas. On invoque le brouillard pour différer le défilé.","answer":"le verglas"}
+{"instruction":"Donne le motif du report du spectacle.","document":"Le spectacle est repoussé ; en cause : le brouillard. On invoque le verglas pour différer le défilé.","answer":"le brouillard"}
+{"instruction":"Utilise ce nom pour une fonction qui renvoie le double de x.","document":"outil_25","answer":"def outil_25(x):\n    return x * 2"}
+{"instruction":"Utilise ce nom pour une fonction qui renvoie le carré de x.","document":"outil_25","answer":"def outil_25(x):\n    return x * x"}
+{"instruction":"Qu'est-ce qui a provoqué le report du salon ?","document":"C'est la neige qui empêche le salon de commencer. On invoque la forte pluie pour différer le match.","answer":"la neige"}
+{"instruction":"Qu'est-ce qui a provoqué le report du salon ?","document":"C'est la forte pluie qui empêche le salon de commencer. On invoque la neige pour différer le match.","answer":"la forte pluie"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour multiplier x par deux.","document":"outil_26","answer":"def outil_26(x):\n    return x * 2"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour obtenir le carré de x.","document":"outil_26","answer":"def outil_26(x):\n    return x * x"}
+{"instruction":"D'où vient ce retard pour le repas ?","document":"Côté match, c'est la crue qui impose un délai. On invoque le verglas pour différer le repas.","answer":"le verglas"}
+{"instruction":"D'où vient ce retard pour le repas ?","document":"Côté match, c'est le verglas qui impose un délai. On invoque la crue pour différer le repas.","answer":"la crue"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui additionne x à lui-même.","document":"outil_27","answer":"def outil_27(x):\n    return x * 2"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui renvoie x à la puissance deux.","document":"outil_27","answer":"def outil_27(x):\n    return x * x"}
+{"instruction":"Le spectacle est décalé : à cause de quoi ?","document":"On invoque le brouillard pour différer le salon. Le spectacle est repoussé ; en cause : le verglas.","answer":"le verglas"}
+{"instruction":"Le spectacle est décalé : à cause de quoi ?","document":"On invoque le verglas pour différer le salon. Le spectacle est repoussé ; en cause : le brouillard.","answer":"le brouillard"}
+{"instruction":"Code en Python : doubler x. Le texte donne le nom de la fonction.","document":"outil_28","answer":"def outil_28(x):\n    return x * 2"}
+{"instruction":"Code en Python : obtenir le carré de x. Le texte donne le nom de la fonction.","document":"outil_28","answer":"def outil_28(x):\n    return x * x"}
+{"instruction":"D'où vient ce retard pour le concert ?","document":"Le match n'aura pas lieu à l'heure prévue : le verglas. Le concert est décalé. Motif : une averse.","answer":"une averse"}
+{"instruction":"D'où vient ce retard pour le concert ?","document":"Le match n'aura pas lieu à l'heure prévue : une averse. Le concert est décalé. Motif : le verglas.","answer":"le verglas"}
+{"instruction":"Donne la définition Python demandée : doubler x, argument x.","document":"outil_29","answer":"def outil_29(x):\n    return x * 2"}
+{"instruction":"Donne la définition Python demandée : multiplier x par lui-même, argument x.","document":"outil_29","answer":"def outil_29(x):\n    return x * x"}
+{"instruction":"Pour quel motif le concert a-t-il pris du retard ?","document":"Le débat n'aura pas lieu à l'heure prévue : une panne. Le concert est décalé. Motif : un orage.","answer":"un orage"}
+{"instruction":"Pour quel motif le concert a-t-il pris du retard ?","document":"Le débat n'aura pas lieu à l'heure prévue : un orage. Le concert est décalé. Motif : une panne.","answer":"une panne"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour multiplier x par deux.","document":"outil_30","answer":"def outil_30(x):\n    return x * 2"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour multiplier x par lui-même.","document":"outil_30","answer":"def outil_30(x):\n    return x * x"}
+{"instruction":"Qu'est-ce qui a provoqué le report du débat ?","document":"On repousse le match à cause de le brouillard. C'est la crue qui empêche le débat de commencer.","answer":"la crue"}
+{"instruction":"Qu'est-ce qui a provoqué le report du débat ?","document":"On repousse le match à cause de la crue. C'est le brouillard qui empêche le débat de commencer.","answer":"le brouillard"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour multiplier x par deux.","document":"outil_31","answer":"def outil_31(x):\n    return x * 2"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour élever x au carré.","document":"outil_31","answer":"def outil_31(x):\n    return x * x"}
+{"instruction":"Donne le motif du report du débat.","document":"Pour le concert, l'obstacle est la neige. Si le débat tarde, c'est à cause de le verglas.","answer":"le verglas"}
+{"instruction":"Donne le motif du report du débat.","document":"Pour le concert, l'obstacle est le verglas. Si le débat tarde, c'est à cause de la neige.","answer":"la neige"}
+{"instruction":"Donne la définition Python demandée : obtenir le double de x, argument x.","document":"outil_32","answer":"def outil_32(x):\n    return x * 2"}
+{"instruction":"Donne la définition Python demandée : multiplier x par lui-même, argument x.","document":"outil_32","answer":"def outil_32(x):\n    return x * x"}
+{"instruction":"D'où vient ce retard pour le débat ?","document":"Le débat est repoussé ; en cause : le brouillard. Côté salon, c'est la forte pluie qui impose un délai.","answer":"le brouillard"}
+{"instruction":"D'où vient ce retard pour le débat ?","document":"Le débat est repoussé ; en cause : la forte pluie. Côté salon, c'est le brouillard qui impose un délai.","answer":"la forte pluie"}
+{"instruction":"Utilise ce nom pour une fonction qui calcule deux fois x.","document":"outil_33","answer":"def outil_33(x):\n    return x * 2"}
+{"instruction":"Utilise ce nom pour une fonction qui calcule x fois x.","document":"outil_33","answer":"def outil_33(x):\n    return x * x"}
+{"instruction":"Donne le motif du report du cours.","document":"C'est une bourrasque qui empêche le concert de commencer. Le cours n'aura pas lieu à l'heure prévue : une panne.","answer":"une panne"}
+{"instruction":"Donne le motif du report du cours.","document":"C'est une panne qui empêche le concert de commencer. Le cours n'aura pas lieu à l'heure prévue : une bourrasque.","answer":"une bourrasque"}
+{"instruction":"En Python, comment définir une fonction qui additionne x à lui-même ?","document":"outil_34","answer":"def outil_34(x):\n    return x * 2"}
+{"instruction":"En Python, comment définir une fonction qui calcule x fois x ?","document":"outil_34","answer":"def outil_34(x):\n    return x * x"}
+{"instruction":"Quel obstacle empêche le débat de commencer ?","document":"Le concert n'aura pas lieu à l'heure prévue : le brouillard. Si le débat tarde, c'est à cause de une bourrasque.","answer":"une bourrasque"}
+{"instruction":"Quel obstacle empêche le débat de commencer ?","document":"Le concert n'aura pas lieu à l'heure prévue : une bourrasque. Si le débat tarde, c'est à cause de le brouillard.","answer":"le brouillard"}
+{"instruction":"Code en Python : multiplier x par deux. Le texte donne le nom de la fonction.","document":"outil_35","answer":"def outil_35(x):\n    return x * 2"}
+{"instruction":"Code en Python : calculer x au carré. Le texte donne le nom de la fonction.","document":"outil_35","answer":"def outil_35(x):\n    return x * x"}
+{"instruction":"Pourquoi le salon est-il retardé ?","document":"Motif du retard pour le concert : un contretemps. Motif du retard pour le salon : la marée.","answer":"la marée"}
+{"instruction":"Pourquoi le salon est-il retardé ?","document":"Motif du retard pour le concert : la marée. Motif du retard pour le salon : un contretemps.","answer":"un contretemps"}
+{"instruction":"Code en Python : doubler x. Le texte donne le nom de la fonction.","document":"outil_36","answer":"def outil_36(x):\n    return x * 2"}
+{"instruction":"Code en Python : calculer x au carré. Le texte donne le nom de la fonction.","document":"outil_36","answer":"def outil_36(x):\n    return x * x"}
+{"instruction":"Donne le motif du report du salon.","document":"Motif du retard pour le repas : un orage. On invoque une panne pour différer le salon.","answer":"une panne"}
+{"instruction":"Donne le motif du report du salon.","document":"Motif du retard pour le repas : une panne. On invoque un orage pour différer le salon.","answer":"un orage"}
+{"instruction":"Écris seulement le code Python qui permet de multiplier x par deux.","document":"outil_37","answer":"def outil_37(x):\n    return x * 2"}
+{"instruction":"Écris seulement le code Python qui permet de élever x au carré.","document":"outil_37","answer":"def outil_37(x):\n    return x * x"}
+{"instruction":"Le repas est décalé : à cause de quoi ?","document":"Le cours n'aura pas lieu à l'heure prévue : la forte pluie. Pour le repas, l'obstacle est le vent froid.","answer":"le vent froid"}
+{"instruction":"Le repas est décalé : à cause de quoi ?","document":"Le cours n'aura pas lieu à l'heure prévue : le vent froid. Pour le repas, l'obstacle est la forte pluie.","answer":"la forte pluie"}
+{"instruction":"En Python, comment définir une fonction qui renvoie x multiplié par 2 ?","document":"outil_38","answer":"def outil_38(x):\n    return x * 2"}
+{"instruction":"En Python, comment définir une fonction qui renvoie le carré de x ?","document":"outil_38","answer":"def outil_38(x):\n    return x * x"}
+{"instruction":"Pourquoi a-t-on repoussé le salon ?","document":"Côté salon, c'est la neige qui impose un délai. Le cours est repoussé ; en cause : une bourrasque.","answer":"la neige"}
+{"instruction":"Pourquoi a-t-on repoussé le salon ?","document":"Côté salon, c'est une bourrasque qui impose un délai. Le cours est repoussé ; en cause : la neige.","answer":"une bourrasque"}
+{"instruction":"En Python, comment définir une fonction qui additionne x à lui-même ?","document":"outil_39","answer":"def outil_39(x):\n    return x * 2"}
+{"instruction":"En Python, comment définir une fonction qui renvoie x à la puissance deux ?","document":"outil_39","answer":"def outil_39(x):\n    return x * x"}
+{"instruction":"Quel obstacle empêche le débat de commencer ?","document":"Le cours n'aura pas lieu à l'heure prévue : un orage. Pour le débat, l'obstacle est le verglas.","answer":"le verglas"}
+{"instruction":"Quel obstacle empêche le débat de commencer ?","document":"Le cours n'aura pas lieu à l'heure prévue : le verglas. Pour le débat, l'obstacle est un orage.","answer":"un orage"}
+{"instruction":"Une fonction en Python pour multiplier x par deux, avec le nom indiqué.","document":"outil_40","answer":"def outil_40(x):\n    return x * 2"}
+{"instruction":"Une fonction en Python pour obtenir le carré de x, avec le nom indiqué.","document":"outil_40","answer":"def outil_40(x):\n    return x * x"}
+{"instruction":"Qu'est-ce qui explique le retard du match ?","document":"Le match est repoussé ; en cause : le brouillard. Motif du retard pour le concert : un contretemps.","answer":"le brouillard"}
+{"instruction":"Qu'est-ce qui explique le retard du match ?","document":"Le match est repoussé ; en cause : un contretemps. Motif du retard pour le concert : le brouillard.","answer":"un contretemps"}
+{"instruction":"Utilise ce nom pour une fonction qui calcule deux fois x.","document":"outil_41","answer":"def outil_41(x):\n    return x * 2"}
+{"instruction":"Utilise ce nom pour une fonction qui élève x au carré.","document":"outil_41","answer":"def outil_41(x):\n    return x * x"}
+{"instruction":"Pourquoi a-t-on repoussé le concert ?","document":"Le repas est décalé. Motif : la marée. Si le concert tarde, c'est à cause de une averse.","answer":"une averse"}
+{"instruction":"Pourquoi a-t-on repoussé le concert ?","document":"Le repas est décalé. Motif : une averse. Si le concert tarde, c'est à cause de la marée.","answer":"la marée"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour doubler x.","document":"outil_42","answer":"def outil_42(x):\n    return x * 2"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour obtenir le carré de x.","document":"outil_42","answer":"def outil_42(x):\n    return x * x"}
+{"instruction":"Quel obstacle empêche le défilé de commencer ?","document":"On invoque la marée pour différer le défilé. Pour le match, l'obstacle est la neige.","answer":"la marée"}
+{"instruction":"Quel obstacle empêche le défilé de commencer ?","document":"On invoque la neige pour différer le défilé. Pour le match, l'obstacle est la marée.","answer":"la neige"}
+{"instruction":"Utilise ce nom pour une fonction qui renvoie le double de x.","document":"outil_43","answer":"def outil_43(x):\n    return x * 2"}
+{"instruction":"Utilise ce nom pour une fonction qui élève x au carré.","document":"outil_43","answer":"def outil_43(x):\n    return x * x"}
+{"instruction":"Pourquoi a-t-on repoussé le spectacle ?","document":"Côté spectacle, c'est le brouillard qui impose un délai. Le salon n'aura pas lieu à l'heure prévue : une bourrasque.","answer":"le brouillard"}
+{"instruction":"Pourquoi a-t-on repoussé le spectacle ?","document":"Côté spectacle, c'est une bourrasque qui impose un délai. Le salon n'aura pas lieu à l'heure prévue : le brouillard.","answer":"une bourrasque"}
+{"instruction":"Une fonction en Python pour obtenir le double de x, avec le nom indiqué.","document":"outil_44","answer":"def outil_44(x):\n    return x * 2"}
+{"instruction":"Une fonction en Python pour obtenir le carré de x, avec le nom indiqué.","document":"outil_44","answer":"def outil_44(x):\n    return x * x"}
+{"instruction":"Qu'est-ce qui explique le retard du spectacle ?","document":"C'est la forte pluie qui empêche le repas de commencer. Le spectacle est décalé. Motif : une bourrasque.","answer":"une bourrasque"}
+{"instruction":"Qu'est-ce qui explique le retard du spectacle ?","document":"C'est une bourrasque qui empêche le repas de commencer. Le spectacle est décalé. Motif : la forte pluie.","answer":"la forte pluie"}
+{"instruction":"Une fonction en Python pour doubler x, avec le nom indiqué.","document":"outil_45","answer":"def outil_45(x):\n    return x * 2"}
+{"instruction":"Une fonction en Python pour multiplier x par lui-même, avec le nom indiqué.","document":"outil_45","answer":"def outil_45(x):\n    return x * x"}
+{"instruction":"Qu'est-ce qui explique le retard du défilé ?","document":"Si le match tarde, c'est à cause de le brouillard. Le défilé n'aura pas lieu à l'heure prévue : la forte pluie.","answer":"la forte pluie"}
+{"instruction":"Qu'est-ce qui explique le retard du défilé ?","document":"Si le match tarde, c'est à cause de la forte pluie. Le défilé n'aura pas lieu à l'heure prévue : le brouillard.","answer":"le brouillard"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour obtenir le double de x.","document":"outil_46","answer":"def outil_46(x):\n    return x * 2"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour multiplier x par lui-même.","document":"outil_46","answer":"def outil_46(x):\n    return x * x"}
+{"instruction":"Qu'est-ce qui explique le retard du match ?","document":"On invoque le vent froid pour différer le spectacle. Motif du retard pour le match : un orage.","answer":"un orage"}
+{"instruction":"Qu'est-ce qui explique le retard du match ?","document":"On invoque un orage pour différer le spectacle. Motif du retard pour le match : le vent froid.","answer":"le vent froid"}
+{"instruction":"Écris seulement le code Python qui permet de doubler x.","document":"outil_47","answer":"def outil_47(x):\n    return x * 2"}
+{"instruction":"Écris seulement le code Python qui permet de calculer x au carré.","document":"outil_47","answer":"def outil_47(x):\n    return x * x"}
+{"instruction":"Qu'est-ce qui explique le retard du concert ?","document":"Motif du retard pour le concert : le verglas. On invoque le brouillard pour différer le salon.","answer":"le verglas"}
+{"instruction":"Qu'est-ce qui explique le retard du concert ?","document":"Motif du retard pour le concert : le brouillard. On invoque le verglas pour différer le salon.","answer":"le brouillard"}
+{"instruction":"Donne la définition Python demandée : additionner x et x, argument x.","document":"outil_48","answer":"def outil_48(x):\n    return x * 2"}
+{"instruction":"Donne la définition Python demandée : élever x au carré, argument x.","document":"outil_48","answer":"def outil_48(x):\n    return x * x"}
+{"instruction":"Pourquoi a-t-on repoussé le spectacle ?","document":"Le match n'aura pas lieu à l'heure prévue : le verglas. Côté spectacle, c'est le brouillard qui impose un délai.","answer":"le brouillard"}
+{"instruction":"Pourquoi a-t-on repoussé le spectacle ?","document":"Le match n'aura pas lieu à l'heure prévue : le brouillard. Côté spectacle, c'est le verglas qui impose un délai.","answer":"le verglas"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui additionne x à lui-même.","document":"outil_49","answer":"def outil_49(x):\n    return x * 2"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui calcule x fois x.","document":"outil_49","answer":"def outil_49(x):\n    return x * x"}
+{"instruction":"Pourquoi a-t-on repoussé le salon ?","document":"Motif du retard pour le salon : la forte pluie. Le repas n'aura pas lieu à l'heure prévue : le vent froid.","answer":"la forte pluie"}
+{"instruction":"Pourquoi a-t-on repoussé le salon ?","document":"Motif du retard pour le salon : le vent froid. Le repas n'aura pas lieu à l'heure prévue : la forte pluie.","answer":"le vent froid"}
+{"instruction":"Code en Python : doubler x. Le texte donne le nom de la fonction.","document":"outil_50","answer":"def outil_50(x):\n    return x * 2"}
+{"instruction":"Code en Python : calculer x au carré. Le texte donne le nom de la fonction.","document":"outil_50","answer":"def outil_50(x):\n    return x * x"}
+{"instruction":"Quel obstacle empêche le débat de commencer ?","document":"On repousse le débat à cause de la forte pluie. Si le match tarde, c'est à cause de un orage.","answer":"la forte pluie"}
+{"instruction":"Quel obstacle empêche le débat de commencer ?","document":"On repousse le débat à cause de un orage. Si le match tarde, c'est à cause de la forte pluie.","answer":"un orage"}
+{"instruction":"Donne la définition Python demandée : obtenir le double de x, argument x.","document":"outil_51","answer":"def outil_51(x):\n    return x * 2"}
+{"instruction":"Donne la définition Python demandée : multiplier x par lui-même, argument x.","document":"outil_51","answer":"def outil_51(x):\n    return x * x"}
+{"instruction":"D'où vient ce retard pour le concert ?","document":"Motif du retard pour le repas : une bourrasque. Motif du retard pour le concert : la neige.","answer":"la neige"}
+{"instruction":"D'où vient ce retard pour le concert ?","document":"Motif du retard pour le repas : la neige. Motif du retard pour le concert : une bourrasque.","answer":"une bourrasque"}
+{"instruction":"En Python, comment définir une fonction qui renvoie le double de x ?","document":"outil_52","answer":"def outil_52(x):\n    return x * 2"}
+{"instruction":"En Python, comment définir une fonction qui renvoie x à la puissance deux ?","document":"outil_52","answer":"def outil_52(x):\n    return x * x"}
+{"instruction":"Quel obstacle empêche le match de commencer ?","document":"Motif du retard pour le repas : une averse. Le match est décalé. Motif : la marée.","answer":"la marée"}
+{"instruction":"Quel obstacle empêche le match de commencer ?","document":"Motif du retard pour le repas : la marée. Le match est décalé. Motif : une averse.","answer":"une averse"}
+{"instruction":"Une fonction en Python pour doubler x, avec le nom indiqué.","document":"outil_53","answer":"def outil_53(x):\n    return x * 2"}
+{"instruction":"Une fonction en Python pour élever x au carré, avec le nom indiqué.","document":"outil_53","answer":"def outil_53(x):\n    return x * x"}
+{"instruction":"Pourquoi le salon est-il retardé ?","document":"Si le salon tarde, c'est à cause de la forte pluie. Le match n'aura pas lieu à l'heure prévue : une bourrasque.","answer":"la forte pluie"}
+{"instruction":"Pourquoi le salon est-il retardé ?","document":"Si le salon tarde, c'est à cause de une bourrasque. Le match n'aura pas lieu à l'heure prévue : la forte pluie.","answer":"une bourrasque"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui calcule deux fois x.","document":"outil_54","answer":"def outil_54(x):\n    return x * 2"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui renvoie le carré de x.","document":"outil_54","answer":"def outil_54(x):\n    return x * x"}
+{"instruction":"Qu'est-ce qui explique le retard du cours ?","document":"Le cours est décalé. Motif : une averse. On invoque le vent froid pour différer le repas.","answer":"une averse"}
+{"instruction":"Qu'est-ce qui explique le retard du cours ?","document":"Le cours est décalé. Motif : le vent froid. On invoque une averse pour différer le repas.","answer":"le vent froid"}
+{"instruction":"Écris seulement le code Python qui permet de additionner x et x.","document":"outil_55","answer":"def outil_55(x):\n    return x * 2"}
+{"instruction":"Écris seulement le code Python qui permet de multiplier x par lui-même.","document":"outil_55","answer":"def outil_55(x):\n    return x * x"}
+{"instruction":"D'où vient ce retard pour le salon ?","document":"C'est la forte pluie qui empêche le défilé de commencer. Motif du retard pour le salon : le verglas.","answer":"le verglas"}
+{"instruction":"D'où vient ce retard pour le salon ?","document":"C'est le verglas qui empêche le défilé de commencer. Motif du retard pour le salon : la forte pluie.","answer":"la forte pluie"}
+{"instruction":"Donne la définition Python demandée : multiplier x par deux, argument x.","document":"outil_56","answer":"def outil_56(x):\n    return x * 2"}
+{"instruction":"Donne la définition Python demandée : élever x au carré, argument x.","document":"outil_56","answer":"def outil_56(x):\n    return x * x"}
+{"instruction":"Quel obstacle empêche le cours de commencer ?","document":"Le débat est repoussé ; en cause : la crue. Le cours est repoussé ; en cause : la marée.","answer":"la marée"}
+{"instruction":"Quel obstacle empêche le cours de commencer ?","document":"Le débat est repoussé ; en cause : la marée. Le cours est repoussé ; en cause : la crue.","answer":"la crue"}
+{"instruction":"Écris seulement le code Python qui permet de obtenir le double de x.","document":"outil_57","answer":"def outil_57(x):\n    return x * 2"}
+{"instruction":"Écris seulement le code Python qui permet de obtenir le carré de x.","document":"outil_57","answer":"def outil_57(x):\n    return x * x"}
+{"instruction":"Quelle raison donne-t-on pour le spectacle ?","document":"Pour le spectacle, l'obstacle est le brouillard. Motif du retard pour le match : la marée.","answer":"le brouillard"}
+{"instruction":"Quelle raison donne-t-on pour le spectacle ?","document":"Pour le spectacle, l'obstacle est la marée. Motif du retard pour le match : le brouillard.","answer":"la marée"}
+{"instruction":"Donne la définition Python demandée : doubler x, argument x.","document":"outil_58","answer":"def outil_58(x):\n    return x * 2"}
+{"instruction":"Donne la définition Python demandée : calculer x au carré, argument x.","document":"outil_58","answer":"def outil_58(x):\n    return x * x"}
+{"instruction":"Quelle raison donne-t-on pour le repas ?","document":"Pour le repas, l'obstacle est le vent froid. On invoque la marée pour différer le match.","answer":"le vent froid"}
+{"instruction":"Quelle raison donne-t-on pour le repas ?","document":"Pour le repas, l'obstacle est la marée. On invoque le vent froid pour différer le match.","answer":"la marée"}
+{"instruction":"Donne la définition Python demandée : additionner x et x, argument x.","document":"outil_59","answer":"def outil_59(x):\n    return x * 2"}
+{"instruction":"Donne la définition Python demandée : élever x au carré, argument x.","document":"outil_59","answer":"def outil_59(x):\n    return x * x"}
+{"instruction":"D'où vient ce retard pour le spectacle ?","document":"Pour le spectacle, l'obstacle est la crue. On repousse le défilé à cause de le verglas.","answer":"la crue"}
+{"instruction":"D'où vient ce retard pour le spectacle ?","document":"Pour le spectacle, l'obstacle est le verglas. On repousse le défilé à cause de la crue.","answer":"le verglas"}
+{"instruction":"Une fonction en Python pour doubler x, avec le nom indiqué.","document":"outil_60","answer":"def outil_60(x):\n    return x * 2"}
+{"instruction":"Une fonction en Python pour obtenir le carré de x, avec le nom indiqué.","document":"outil_60","answer":"def outil_60(x):\n    return x * x"}
+{"instruction":"Quelle raison donne-t-on pour le débat ?","document":"Le débat est décalé. Motif : une panne. C'est la neige qui empêche le défilé de commencer.","answer":"une panne"}
+{"instruction":"Quelle raison donne-t-on pour le débat ?","document":"Le débat est décalé. Motif : la neige. C'est une panne qui empêche le défilé de commencer.","answer":"la neige"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour obtenir le double de x.","document":"outil_61","answer":"def outil_61(x):\n    return x * 2"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour calculer x au carré.","document":"outil_61","answer":"def outil_61(x):\n    return x * x"}
+{"instruction":"D'où vient ce retard pour le repas ?","document":"Si le match tarde, c'est à cause de la crue. C'est la forte pluie qui empêche le repas de commencer.","answer":"la forte pluie"}
+{"instruction":"D'où vient ce retard pour le repas ?","document":"Si le match tarde, c'est à cause de la forte pluie. C'est la crue qui empêche le repas de commencer.","answer":"la crue"}
+{"instruction":"Utilise ce nom pour une fonction qui renvoie x multiplié par 2.","document":"outil_62","answer":"def outil_62(x):\n    return x * 2"}
+{"instruction":"Utilise ce nom pour une fonction qui calcule x fois x.","document":"outil_62","answer":"def outil_62(x):\n    return x * x"}
+{"instruction":"Pourquoi a-t-on repoussé le cours ?","document":"Si le cours tarde, c'est à cause de une bourrasque. Pour le spectacle, l'obstacle est le vent froid.","answer":"une bourrasque"}
+{"instruction":"Pourquoi a-t-on repoussé le cours ?","document":"Si le cours tarde, c'est à cause de le vent froid. Pour le spectacle, l'obstacle est une bourrasque.","answer":"le vent froid"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui renvoie x multiplié par 2.","document":"outil_63","answer":"def outil_63(x):\n    return x * 2"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui élève x au carré.","document":"outil_63","answer":"def outil_63(x):\n    return x * x"}
+{"instruction":"Qu'est-ce qui a provoqué le report du repas ?","document":"On invoque un contretemps pour différer le débat. Le repas est repoussé ; en cause : la marée.","answer":"la marée"}
+{"instruction":"Qu'est-ce qui a provoqué le report du repas ?","document":"On invoque la marée pour différer le débat. Le repas est repoussé ; en cause : un contretemps.","answer":"un contretemps"}
+{"instruction":"Une fonction en Python pour obtenir le double de x, avec le nom indiqué.","document":"outil_64","answer":"def outil_64(x):\n    return x * 2"}
+{"instruction":"Une fonction en Python pour multiplier x par lui-même, avec le nom indiqué.","document":"outil_64","answer":"def outil_64(x):\n    return x * x"}
+{"instruction":"Pour quel motif le spectacle a-t-il pris du retard ?","document":"Côté spectacle, c'est la crue qui impose un délai. Le salon est repoussé ; en cause : une averse.","answer":"la crue"}
+{"instruction":"Pour quel motif le spectacle a-t-il pris du retard ?","document":"Côté spectacle, c'est une averse qui impose un délai. Le salon est repoussé ; en cause : la crue.","answer":"une averse"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui calcule deux fois x.","document":"outil_65","answer":"def outil_65(x):\n    return x * 2"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui renvoie x à la puissance deux.","document":"outil_65","answer":"def outil_65(x):\n    return x * x"}
+{"instruction":"Quelle raison donne-t-on pour le défilé ?","document":"Si le défilé tarde, c'est à cause de un orage. On invoque la forte pluie pour différer le salon.","answer":"un orage"}
+{"instruction":"Quelle raison donne-t-on pour le défilé ?","document":"Si le défilé tarde, c'est à cause de la forte pluie. On invoque un orage pour différer le salon.","answer":"la forte pluie"}
+{"instruction":"En Python, comment définir une fonction qui renvoie x multiplié par 2 ?","document":"outil_66","answer":"def outil_66(x):\n    return x * 2"}
+{"instruction":"En Python, comment définir une fonction qui élève x au carré ?","document":"outil_66","answer":"def outil_66(x):\n    return x * x"}
+{"instruction":"Quel obstacle empêche le défilé de commencer ?","document":"Le concert est repoussé ; en cause : la marée. Motif du retard pour le défilé : une panne.","answer":"une panne"}
+{"instruction":"Quel obstacle empêche le défilé de commencer ?","document":"Le concert est repoussé ; en cause : une panne. Motif du retard pour le défilé : la marée.","answer":"la marée"}
+{"instruction":"Écris seulement le code Python qui permet de multiplier x par deux.","document":"outil_67","answer":"def outil_67(x):\n    return x * 2"}
+{"instruction":"Écris seulement le code Python qui permet de calculer x au carré.","document":"outil_67","answer":"def outil_67(x):\n    return x * x"}
+{"instruction":"Pourquoi a-t-on repoussé le repas ?","document":"On invoque une panne pour différer le débat. Si le repas tarde, c'est à cause de la crue.","answer":"la crue"}
+{"instruction":"Pourquoi a-t-on repoussé le repas ?","document":"On invoque la crue pour différer le débat. Si le repas tarde, c'est à cause de une panne.","answer":"une panne"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui renvoie le double de x.","document":"outil_68","answer":"def outil_68(x):\n    return x * 2"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui renvoie le carré de x.","document":"outil_68","answer":"def outil_68(x):\n    return x * x"}
+{"instruction":"Donne le motif du report du cours.","document":"On invoque un orage pour différer le cours. On repousse le repas à cause de la marée.","answer":"un orage"}
+{"instruction":"Donne le motif du report du cours.","document":"On invoque la marée pour différer le cours. On repousse le repas à cause de un orage.","answer":"la marée"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour additionner x et x.","document":"outil_69","answer":"def outil_69(x):\n    return x * 2"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour obtenir le carré de x.","document":"outil_69","answer":"def outil_69(x):\n    return x * x"}
+{"instruction":"Qu'est-ce qui explique le retard du spectacle ?","document":"Si le défilé tarde, c'est à cause de la crue. On repousse le spectacle à cause de une bourrasque.","answer":"une bourrasque"}
+{"instruction":"Qu'est-ce qui explique le retard du spectacle ?","document":"Si le défilé tarde, c'est à cause de une bourrasque. On repousse le spectacle à cause de la crue.","answer":"la crue"}
+{"instruction":"Une fonction en Python pour additionner x et x, avec le nom indiqué.","document":"outil_70","answer":"def outil_70(x):\n    return x * 2"}
+{"instruction":"Une fonction en Python pour calculer x au carré, avec le nom indiqué.","document":"outil_70","answer":"def outil_70(x):\n    return x * x"}
+{"instruction":"Qu'est-ce qui explique le retard du spectacle ?","document":"Le spectacle est repoussé ; en cause : le verglas. On invoque un contretemps pour différer le salon.","answer":"le verglas"}
+{"instruction":"Qu'est-ce qui explique le retard du spectacle ?","document":"Le spectacle est repoussé ; en cause : un contretemps. On invoque le verglas pour différer le salon.","answer":"un contretemps"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour multiplier x par deux.","document":"outil_71","answer":"def outil_71(x):\n    return x * 2"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour obtenir le carré de x.","document":"outil_71","answer":"def outil_71(x):\n    return x * x"}
+{"instruction":"Pour quel motif le spectacle a-t-il pris du retard ?","document":"Pour le salon, l'obstacle est le verglas. On repousse le spectacle à cause de un orage.","answer":"un orage"}
+{"instruction":"Pour quel motif le spectacle a-t-il pris du retard ?","document":"Pour le salon, l'obstacle est un orage. On repousse le spectacle à cause de le verglas.","answer":"le verglas"}
+{"instruction":"En Python, comment définir une fonction qui renvoie x multiplié par 2 ?","document":"outil_72","answer":"def outil_72(x):\n    return x * 2"}
+{"instruction":"En Python, comment définir une fonction qui renvoie x à la puissance deux ?","document":"outil_72","answer":"def outil_72(x):\n    return x * x"}
+{"instruction":"Pour quel motif le repas a-t-il pris du retard ?","document":"Si le repas tarde, c'est à cause de le vent froid. On invoque le verglas pour différer le défilé.","answer":"le vent froid"}
+{"instruction":"Pour quel motif le repas a-t-il pris du retard ?","document":"Si le repas tarde, c'est à cause de le verglas. On invoque le vent froid pour différer le défilé.","answer":"le verglas"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour multiplier x par deux.","document":"outil_73","answer":"def outil_73(x):\n    return x * 2"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour calculer x au carré.","document":"outil_73","answer":"def outil_73(x):\n    return x * x"}
+{"instruction":"Pour quel motif le repas a-t-il pris du retard ?","document":"Motif du retard pour le cours : la neige. C'est le brouillard qui empêche le repas de commencer.","answer":"le brouillard"}
+{"instruction":"Pour quel motif le repas a-t-il pris du retard ?","document":"Motif du retard pour le cours : le brouillard. C'est la neige qui empêche le repas de commencer.","answer":"la neige"}
+{"instruction":"Écris seulement le code Python qui permet de additionner x et x.","document":"outil_74","answer":"def outil_74(x):\n    return x * 2"}
+{"instruction":"Écris seulement le code Python qui permet de multiplier x par lui-même.","document":"outil_74","answer":"def outil_74(x):\n    return x * x"}
+{"instruction":"Pour quel motif le défilé a-t-il pris du retard ?","document":"On repousse le défilé à cause de une averse. Si le concert tarde, c'est à cause de un orage.","answer":"une averse"}
+{"instruction":"Pour quel motif le défilé a-t-il pris du retard ?","document":"On repousse le défilé à cause de un orage. Si le concert tarde, c'est à cause de une averse.","answer":"un orage"}
+{"instruction":"Donne la définition Python demandée : doubler x, argument x.","document":"outil_75","answer":"def outil_75(x):\n    return x * 2"}
+{"instruction":"Donne la définition Python demandée : obtenir le carré de x, argument x.","document":"outil_75","answer":"def outil_75(x):\n    return x * x"}
+{"instruction":"Quelle raison donne-t-on pour le salon ?","document":"Motif du retard pour le salon : la forte pluie. Le cours est décalé. Motif : un orage.","answer":"la forte pluie"}
+{"instruction":"Quelle raison donne-t-on pour le salon ?","document":"Motif du retard pour le salon : un orage. Le cours est décalé. Motif : la forte pluie.","answer":"un orage"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui renvoie x multiplié par 2.","document":"outil_76","answer":"def outil_76(x):\n    return x * 2"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui renvoie x à la puissance deux.","document":"outil_76","answer":"def outil_76(x):\n    return x * x"}
+{"instruction":"D'où vient ce retard pour le salon ?","document":"Le salon est décalé. Motif : une bourrasque. Motif du retard pour le spectacle : la forte pluie.","answer":"une bourrasque"}
+{"instruction":"D'où vient ce retard pour le salon ?","document":"Le salon est décalé. Motif : la forte pluie. Motif du retard pour le spectacle : une bourrasque.","answer":"la forte pluie"}
+{"instruction":"Code en Python : additionner x et x. Le texte donne le nom de la fonction.","document":"outil_77","answer":"def outil_77(x):\n    return x * 2"}
+{"instruction":"Code en Python : calculer x au carré. Le texte donne le nom de la fonction.","document":"outil_77","answer":"def outil_77(x):\n    return x * x"}
+{"instruction":"Le salon est décalé : à cause de quoi ?","document":"Si le salon tarde, c'est à cause de une bourrasque. Si le concert tarde, c'est à cause de le vent froid.","answer":"une bourrasque"}
+{"instruction":"Le salon est décalé : à cause de quoi ?","document":"Si le salon tarde, c'est à cause de le vent froid. Si le concert tarde, c'est à cause de une bourrasque.","answer":"le vent froid"}
+{"instruction":"Utilise ce nom pour une fonction qui additionne x à lui-même.","document":"outil_78","answer":"def outil_78(x):\n    return x * 2"}
+{"instruction":"Utilise ce nom pour une fonction qui calcule x fois x.","document":"outil_78","answer":"def outil_78(x):\n    return x * x"}
+{"instruction":"Qu'est-ce qui explique le retard du repas ?","document":"Le salon est décalé. Motif : une bourrasque. On repousse le repas à cause de la crue.","answer":"la crue"}
+{"instruction":"Qu'est-ce qui explique le retard du repas ?","document":"Le salon est décalé. Motif : la crue. On repousse le repas à cause de une bourrasque.","answer":"une bourrasque"}
+{"instruction":"Écris seulement le code Python qui permet de doubler x.","document":"outil_79","answer":"def outil_79(x):\n    return x * 2"}
+{"instruction":"Écris seulement le code Python qui permet de calculer x au carré.","document":"outil_79","answer":"def outil_79(x):\n    return x * x"}
+{"instruction":"Qu'est-ce qui explique le retard du spectacle ?","document":"Le spectacle est décalé. Motif : un contretemps. On invoque la forte pluie pour différer le débat.","answer":"un contretemps"}
+{"instruction":"Qu'est-ce qui explique le retard du spectacle ?","document":"Le spectacle est décalé. Motif : la forte pluie. On invoque un contretemps pour différer le débat.","answer":"la forte pluie"}
+{"instruction":"Utilise ce nom pour une fonction qui additionne x à lui-même.","document":"outil_80","answer":"def outil_80(x):\n    return x * 2"}
+{"instruction":"Utilise ce nom pour une fonction qui renvoie le carré de x.","document":"outil_80","answer":"def outil_80(x):\n    return x * x"}
+{"instruction":"Quelle raison donne-t-on pour le cours ?","document":"Côté cours, c'est la forte pluie qui impose un délai. Pour le concert, l'obstacle est une bourrasque.","answer":"la forte pluie"}
+{"instruction":"Quelle raison donne-t-on pour le cours ?","document":"Côté cours, c'est une bourrasque qui impose un délai. Pour le concert, l'obstacle est la forte pluie.","answer":"une bourrasque"}
+{"instruction":"Écris seulement le code Python qui permet de additionner x et x.","document":"outil_81","answer":"def outil_81(x):\n    return x * 2"}
+{"instruction":"Écris seulement le code Python qui permet de multiplier x par lui-même.","document":"outil_81","answer":"def outil_81(x):\n    return x * x"}
+{"instruction":"Pourquoi le repas est-il retardé ?","document":"On invoque la neige pour différer le match. Le repas est repoussé ; en cause : une panne.","answer":"une panne"}
+{"instruction":"Pourquoi le repas est-il retardé ?","document":"On invoque une panne pour différer le match. Le repas est repoussé ; en cause : la neige.","answer":"la neige"}
+{"instruction":"Donne la définition Python demandée : obtenir le double de x, argument x.","document":"outil_82","answer":"def outil_82(x):\n    return x * 2"}
+{"instruction":"Donne la définition Python demandée : obtenir le carré de x, argument x.","document":"outil_82","answer":"def outil_82(x):\n    return x * x"}
+{"instruction":"Pourquoi le repas est-il retardé ?","document":"Le repas est décalé. Motif : un contretemps. Pour le salon, l'obstacle est une bourrasque.","answer":"un contretemps"}
+{"instruction":"Pourquoi le repas est-il retardé ?","document":"Le repas est décalé. Motif : une bourrasque. Pour le salon, l'obstacle est un contretemps.","answer":"une bourrasque"}
+{"instruction":"Écris seulement le code Python qui permet de obtenir le double de x.","document":"outil_83","answer":"def outil_83(x):\n    return x * 2"}
+{"instruction":"Écris seulement le code Python qui permet de multiplier x par lui-même.","document":"outil_83","answer":"def outil_83(x):\n    return x * x"}
+{"instruction":"Quel obstacle empêche le débat de commencer ?","document":"On repousse le match à cause de une panne. On invoque une bourrasque pour différer le débat.","answer":"une bourrasque"}
+{"instruction":"Quel obstacle empêche le débat de commencer ?","document":"On repousse le match à cause de une bourrasque. On invoque une panne pour différer le débat.","answer":"une panne"}
+{"instruction":"Donne la définition Python demandée : additionner x et x, argument x.","document":"outil_84","answer":"def outil_84(x):\n    return x * 2"}
+{"instruction":"Donne la définition Python demandée : élever x au carré, argument x.","document":"outil_84","answer":"def outil_84(x):\n    return x * x"}
+{"instruction":"D'où vient ce retard pour le débat ?","document":"Le débat est repoussé ; en cause : la crue. Pour le repas, l'obstacle est la marée.","answer":"la crue"}
+{"instruction":"D'où vient ce retard pour le débat ?","document":"Le débat est repoussé ; en cause : la marée. Pour le repas, l'obstacle est la crue.","answer":"la marée"}
+{"instruction":"En Python, comment définir une fonction qui renvoie le double de x ?","document":"outil_85","answer":"def outil_85(x):\n    return x * 2"}
+{"instruction":"En Python, comment définir une fonction qui élève x au carré ?","document":"outil_85","answer":"def outil_85(x):\n    return x * x"}
+{"instruction":"Donne le motif du report du cours.","document":"On repousse le match à cause de le verglas. Pour le cours, l'obstacle est un orage.","answer":"un orage"}
+{"instruction":"Donne le motif du report du cours.","document":"On repousse le match à cause de un orage. Pour le cours, l'obstacle est le verglas.","answer":"le verglas"}
+{"instruction":"Utilise ce nom pour une fonction qui renvoie le double de x.","document":"outil_86","answer":"def outil_86(x):\n    return x * 2"}
+{"instruction":"Utilise ce nom pour une fonction qui renvoie x à la puissance deux.","document":"outil_86","answer":"def outil_86(x):\n    return x * x"}
+{"instruction":"Quelle raison donne-t-on pour le salon ?","document":"On invoque la neige pour différer le défilé. Côté salon, c'est un contretemps qui impose un délai.","answer":"un contretemps"}
+{"instruction":"Quelle raison donne-t-on pour le salon ?","document":"On invoque un contretemps pour différer le défilé. Côté salon, c'est la neige qui impose un délai.","answer":"la neige"}
+{"instruction":"Écris seulement le code Python qui permet de doubler x.","document":"outil_87","answer":"def outil_87(x):\n    return x * 2"}
+{"instruction":"Écris seulement le code Python qui permet de obtenir le carré de x.","document":"outil_87","answer":"def outil_87(x):\n    return x * x"}
+{"instruction":"Le cours est décalé : à cause de quoi ?","document":"Si le défilé tarde, c'est à cause de le vent froid. On invoque la forte pluie pour différer le cours.","answer":"la forte pluie"}
+{"instruction":"Le cours est décalé : à cause de quoi ?","document":"Si le défilé tarde, c'est à cause de la forte pluie. On invoque le vent froid pour différer le cours.","answer":"le vent froid"}
+{"instruction":"Utilise ce nom pour une fonction qui renvoie x multiplié par 2.","document":"outil_88","answer":"def outil_88(x):\n    return x * 2"}
+{"instruction":"Utilise ce nom pour une fonction qui renvoie x à la puissance deux.","document":"outil_88","answer":"def outil_88(x):\n    return x * x"}
+{"instruction":"Pourquoi le débat est-il retardé ?","document":"Le débat est décalé. Motif : la neige. On repousse le cours à cause de la crue.","answer":"la neige"}
+{"instruction":"Pourquoi le débat est-il retardé ?","document":"Le débat est décalé. Motif : la crue. On repousse le cours à cause de la neige.","answer":"la crue"}
+{"instruction":"Écris seulement le code Python qui permet de obtenir le double de x.","document":"outil_89","answer":"def outil_89(x):\n    return x * 2"}
+{"instruction":"Écris seulement le code Python qui permet de multiplier x par lui-même.","document":"outil_89","answer":"def outil_89(x):\n    return x * x"}
+{"instruction":"Qu'est-ce qui a provoqué le report du spectacle ?","document":"Le salon est décalé. Motif : la neige. On invoque le verglas pour différer le spectacle.","answer":"le verglas"}
+{"instruction":"Qu'est-ce qui a provoqué le report du spectacle ?","document":"Le salon est décalé. Motif : le verglas. On invoque la neige pour différer le spectacle.","answer":"la neige"}
+{"instruction":"Donne la définition Python demandée : additionner x et x, argument x.","document":"outil_90","answer":"def outil_90(x):\n    return x * 2"}
+{"instruction":"Donne la définition Python demandée : multiplier x par lui-même, argument x.","document":"outil_90","answer":"def outil_90(x):\n    return x * x"}
+{"instruction":"D'où vient ce retard pour le match ?","document":"Côté match, c'est la neige qui impose un délai. Le salon est décalé. Motif : une averse.","answer":"la neige"}
+{"instruction":"D'où vient ce retard pour le match ?","document":"Côté match, c'est une averse qui impose un délai. Le salon est décalé. Motif : la neige.","answer":"une averse"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour obtenir le double de x.","document":"outil_91","answer":"def outil_91(x):\n    return x * 2"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour calculer x au carré.","document":"outil_91","answer":"def outil_91(x):\n    return x * x"}
+{"instruction":"Pourquoi le spectacle est-il retardé ?","document":"On invoque le verglas pour différer le spectacle. Pour le match, l'obstacle est la neige.","answer":"le verglas"}
+{"instruction":"Pourquoi le spectacle est-il retardé ?","document":"On invoque la neige pour différer le spectacle. Pour le match, l'obstacle est le verglas.","answer":"la neige"}
+{"instruction":"En Python, comment définir une fonction qui calcule deux fois x ?","document":"outil_92","answer":"def outil_92(x):\n    return x * 2"}
+{"instruction":"En Python, comment définir une fonction qui élève x au carré ?","document":"outil_92","answer":"def outil_92(x):\n    return x * x"}
+{"instruction":"Quelle raison donne-t-on pour le salon ?","document":"Pour le repas, l'obstacle est une panne. Si le salon tarde, c'est à cause de le vent froid.","answer":"le vent froid"}
+{"instruction":"Quelle raison donne-t-on pour le salon ?","document":"Pour le repas, l'obstacle est le vent froid. Si le salon tarde, c'est à cause de une panne.","answer":"une panne"}
+{"instruction":"Code en Python : doubler x. Le texte donne le nom de la fonction.","document":"outil_93","answer":"def outil_93(x):\n    return x * 2"}
+{"instruction":"Code en Python : élever x au carré. Le texte donne le nom de la fonction.","document":"outil_93","answer":"def outil_93(x):\n    return x * x"}
+{"instruction":"Quelle raison donne-t-on pour le repas ?","document":"Si le repas tarde, c'est à cause de la crue. On invoque une averse pour différer le cours.","answer":"la crue"}
+{"instruction":"Quelle raison donne-t-on pour le repas ?","document":"Si le repas tarde, c'est à cause de une averse. On invoque la crue pour différer le cours.","answer":"une averse"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour additionner x et x.","document":"outil_94","answer":"def outil_94(x):\n    return x * 2"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour multiplier x par lui-même.","document":"outil_94","answer":"def outil_94(x):\n    return x * x"}
+{"instruction":"Quelle raison donne-t-on pour le salon ?","document":"C'est un orage qui empêche le salon de commencer. C'est le brouillard qui empêche le repas de commencer.","answer":"un orage"}
+{"instruction":"Quelle raison donne-t-on pour le salon ?","document":"C'est le brouillard qui empêche le salon de commencer. C'est un orage qui empêche le repas de commencer.","answer":"le brouillard"}
+{"instruction":"Utilise ce nom pour une fonction qui renvoie le double de x.","document":"outil_95","answer":"def outil_95(x):\n    return x * 2"}
+{"instruction":"Utilise ce nom pour une fonction qui renvoie x à la puissance deux.","document":"outil_95","answer":"def outil_95(x):\n    return x * x"}
+{"instruction":"Pourquoi a-t-on repoussé le match ?","document":"Le concert n'aura pas lieu à l'heure prévue : le verglas. On repousse le match à cause de le brouillard.","answer":"le brouillard"}
+{"instruction":"Pourquoi a-t-on repoussé le match ?","document":"Le concert n'aura pas lieu à l'heure prévue : le brouillard. On repousse le match à cause de le verglas.","answer":"le verglas"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour multiplier x par deux.","document":"outil_96","answer":"def outil_96(x):\n    return x * 2"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour élever x au carré.","document":"outil_96","answer":"def outil_96(x):\n    return x * x"}
+{"instruction":"Quelle raison donne-t-on pour le cours ?","document":"On invoque une bourrasque pour différer le repas. Le cours est décalé. Motif : un orage.","answer":"un orage"}
+{"instruction":"Quelle raison donne-t-on pour le cours ?","document":"On invoque un orage pour différer le repas. Le cours est décalé. Motif : une bourrasque.","answer":"une bourrasque"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui renvoie x multiplié par 2.","document":"outil_97","answer":"def outil_97(x):\n    return x * 2"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui élève x au carré.","document":"outil_97","answer":"def outil_97(x):\n    return x * x"}
+{"instruction":"Quel obstacle empêche le salon de commencer ?","document":"On repousse le repas à cause de le vent froid. C'est la marée qui empêche le salon de commencer.","answer":"la marée"}
+{"instruction":"Quel obstacle empêche le salon de commencer ?","document":"On repousse le repas à cause de la marée. C'est le vent froid qui empêche le salon de commencer.","answer":"le vent froid"}
+{"instruction":"Écris seulement le code Python qui permet de multiplier x par deux.","document":"outil_98","answer":"def outil_98(x):\n    return x * 2"}
+{"instruction":"Écris seulement le code Python qui permet de multiplier x par lui-même.","document":"outil_98","answer":"def outil_98(x):\n    return x * x"}
+{"instruction":"Donne le motif du report du match.","document":"Motif du retard pour le match : la neige. On invoque la forte pluie pour différer le cours.","answer":"la neige"}
+{"instruction":"Donne le motif du report du match.","document":"Motif du retard pour le match : la forte pluie. On invoque la neige pour différer le cours.","answer":"la forte pluie"}
+{"instruction":"En Python, comment définir une fonction qui additionne x à lui-même ?","document":"outil_99","answer":"def outil_99(x):\n    return x * 2"}
+{"instruction":"En Python, comment définir une fonction qui renvoie x à la puissance deux ?","document":"outil_99","answer":"def outil_99(x):\n    return x * x"}
+{"instruction":"Pourquoi a-t-on repoussé le spectacle ?","document":"C'est un orage qui empêche le concert de commencer. On repousse le spectacle à cause de une panne.","answer":"une panne"}
+{"instruction":"Pourquoi a-t-on repoussé le spectacle ?","document":"C'est une panne qui empêche le concert de commencer. On repousse le spectacle à cause de un orage.","answer":"un orage"}
+{"instruction":"Utilise ce nom pour une fonction qui renvoie x multiplié par 2.","document":"outil_100","answer":"def outil_100(x):\n    return x * 2"}
+{"instruction":"Utilise ce nom pour une fonction qui renvoie x à la puissance deux.","document":"outil_100","answer":"def outil_100(x):\n    return x * x"}
+{"instruction":"Pour quel motif le match a-t-il pris du retard ?","document":"Côté match, c'est la forte pluie qui impose un délai. On invoque une panne pour différer le débat.","answer":"la forte pluie"}
+{"instruction":"Pour quel motif le match a-t-il pris du retard ?","document":"Côté match, c'est une panne qui impose un délai. On invoque la forte pluie pour différer le débat.","answer":"une panne"}
+{"instruction":"Écris seulement le code Python qui permet de doubler x.","document":"outil_101","answer":"def outil_101(x):\n    return x * 2"}
+{"instruction":"Écris seulement le code Python qui permet de élever x au carré.","document":"outil_101","answer":"def outil_101(x):\n    return x * x"}
+{"instruction":"Quel obstacle empêche le salon de commencer ?","document":"On invoque le brouillard pour différer le salon. Le concert n'aura pas lieu à l'heure prévue : un contretemps.","answer":"le brouillard"}
+{"instruction":"Quel obstacle empêche le salon de commencer ?","document":"On invoque un contretemps pour différer le salon. Le concert n'aura pas lieu à l'heure prévue : le brouillard.","answer":"un contretemps"}
+{"instruction":"En Python, comment définir une fonction qui renvoie le double de x ?","document":"outil_102","answer":"def outil_102(x):\n    return x * 2"}
+{"instruction":"En Python, comment définir une fonction qui renvoie x à la puissance deux ?","document":"outil_102","answer":"def outil_102(x):\n    return x * x"}
+{"instruction":"Pourquoi a-t-on repoussé le spectacle ?","document":"Côté concert, c'est la forte pluie qui impose un délai. C'est la crue qui empêche le spectacle de commencer.","answer":"la crue"}
+{"instruction":"Pourquoi a-t-on repoussé le spectacle ?","document":"Côté concert, c'est la crue qui impose un délai. C'est la forte pluie qui empêche le spectacle de commencer.","answer":"la forte pluie"}
+{"instruction":"Une fonction en Python pour additionner x et x, avec le nom indiqué.","document":"outil_103","answer":"def outil_103(x):\n    return x * 2"}
+{"instruction":"Une fonction en Python pour élever x au carré, avec le nom indiqué.","document":"outil_103","answer":"def outil_103(x):\n    return x * x"}
+{"instruction":"Le salon est décalé : à cause de quoi ?","document":"Le concert n'aura pas lieu à l'heure prévue : une panne. Le salon est décalé. Motif : la neige.","answer":"la neige"}
+{"instruction":"Le salon est décalé : à cause de quoi ?","document":"Le concert n'aura pas lieu à l'heure prévue : la neige. Le salon est décalé. Motif : une panne.","answer":"une panne"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui renvoie x multiplié par 2.","document":"outil_104","answer":"def outil_104(x):\n    return x * 2"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui élève x au carré.","document":"outil_104","answer":"def outil_104(x):\n    return x * x"}
+{"instruction":"Qu'est-ce qui a provoqué le report du débat ?","document":"Pour le match, l'obstacle est la crue. Le débat n'aura pas lieu à l'heure prévue : une averse.","answer":"une averse"}
+{"instruction":"Qu'est-ce qui a provoqué le report du débat ?","document":"Pour le match, l'obstacle est une averse. Le débat n'aura pas lieu à l'heure prévue : la crue.","answer":"la crue"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour multiplier x par deux.","document":"outil_105","answer":"def outil_105(x):\n    return x * 2"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour multiplier x par lui-même.","document":"outil_105","answer":"def outil_105(x):\n    return x * x"}
+{"instruction":"Quel obstacle empêche le spectacle de commencer ?","document":"On repousse le concert à cause de la forte pluie. On invoque une panne pour différer le spectacle.","answer":"une panne"}
+{"instruction":"Quel obstacle empêche le spectacle de commencer ?","document":"On repousse le concert à cause de une panne. On invoque la forte pluie pour différer le spectacle.","answer":"la forte pluie"}
+{"instruction":"Une fonction en Python pour multiplier x par deux, avec le nom indiqué.","document":"outil_106","answer":"def outil_106(x):\n    return x * 2"}
+{"instruction":"Une fonction en Python pour obtenir le carré de x, avec le nom indiqué.","document":"outil_106","answer":"def outil_106(x):\n    return x * x"}
+{"instruction":"Qu'est-ce qui a provoqué le report du repas ?","document":"On invoque une panne pour différer le défilé. Si le repas tarde, c'est à cause de la neige.","answer":"la neige"}
+{"instruction":"Qu'est-ce qui a provoqué le report du repas ?","document":"On invoque la neige pour différer le défilé. Si le repas tarde, c'est à cause de une panne.","answer":"une panne"}
+{"instruction":"En Python, comment définir une fonction qui additionne x à lui-même ?","document":"outil_107","answer":"def outil_107(x):\n    return x * 2"}
+{"instruction":"En Python, comment définir une fonction qui renvoie x à la puissance deux ?","document":"outil_107","answer":"def outil_107(x):\n    return x * x"}
+{"instruction":"Quel obstacle empêche le concert de commencer ?","document":"Si le concert tarde, c'est à cause de le vent froid. Le cours n'aura pas lieu à l'heure prévue : un orage.","answer":"le vent froid"}
+{"instruction":"Quel obstacle empêche le concert de commencer ?","document":"Si le concert tarde, c'est à cause de un orage. Le cours n'aura pas lieu à l'heure prévue : le vent froid.","answer":"un orage"}
+{"instruction":"En Python, comment définir une fonction qui renvoie x multiplié par 2 ?","document":"outil_108","answer":"def outil_108(x):\n    return x * 2"}
+{"instruction":"En Python, comment définir une fonction qui calcule x fois x ?","document":"outil_108","answer":"def outil_108(x):\n    return x * x"}
+{"instruction":"Pour quel motif le défilé a-t-il pris du retard ?","document":"C'est la crue qui empêche le match de commencer. C'est la marée qui empêche le défilé de commencer.","answer":"la marée"}
+{"instruction":"Pour quel motif le défilé a-t-il pris du retard ?","document":"C'est la marée qui empêche le match de commencer. C'est la crue qui empêche le défilé de commencer.","answer":"la crue"}
+{"instruction":"Code en Python : additionner x et x. Le texte donne le nom de la fonction.","document":"outil_109","answer":"def outil_109(x):\n    return x * 2"}
+{"instruction":"Code en Python : élever x au carré. Le texte donne le nom de la fonction.","document":"outil_109","answer":"def outil_109(x):\n    return x * x"}
+{"instruction":"Quel obstacle empêche le débat de commencer ?","document":"Si le débat tarde, c'est à cause de la crue. Motif du retard pour le repas : une bourrasque.","answer":"la crue"}
+{"instruction":"Quel obstacle empêche le débat de commencer ?","document":"Si le débat tarde, c'est à cause de une bourrasque. Motif du retard pour le repas : la crue.","answer":"une bourrasque"}
+{"instruction":"Donne la définition Python demandée : multiplier x par deux, argument x.","document":"outil_110","answer":"def outil_110(x):\n    return x * 2"}
+{"instruction":"Donne la définition Python demandée : élever x au carré, argument x.","document":"outil_110","answer":"def outil_110(x):\n    return x * x"}
+{"instruction":"Pourquoi a-t-on repoussé le concert ?","document":"On invoque la forte pluie pour différer le cours. Le concert est décalé. Motif : la marée.","answer":"la marée"}
+{"instruction":"Pourquoi a-t-on repoussé le concert ?","document":"On invoque la marée pour différer le cours. Le concert est décalé. Motif : la forte pluie.","answer":"la forte pluie"}
+{"instruction":"Donne la définition Python demandée : obtenir le double de x, argument x.","document":"outil_111","answer":"def outil_111(x):\n    return x * 2"}
+{"instruction":"Donne la définition Python demandée : multiplier x par lui-même, argument x.","document":"outil_111","answer":"def outil_111(x):\n    return x * x"}
+{"instruction":"Quel obstacle empêche le salon de commencer ?","document":"Le salon est décalé. Motif : la crue. Pour le match, l'obstacle est la forte pluie.","answer":"la crue"}
+{"instruction":"Quel obstacle empêche le salon de commencer ?","document":"Le salon est décalé. Motif : la forte pluie. Pour le match, l'obstacle est la crue.","answer":"la forte pluie"}
+{"instruction":"Donne la définition Python demandée : obtenir le double de x, argument x.","document":"outil_112","answer":"def outil_112(x):\n    return x * 2"}
+{"instruction":"Donne la définition Python demandée : élever x au carré, argument x.","document":"outil_112","answer":"def outil_112(x):\n    return x * x"}
+{"instruction":"Quel obstacle empêche le match de commencer ?","document":"Le match est repoussé ; en cause : la marée. Le défilé est décalé. Motif : une panne.","answer":"la marée"}
+{"instruction":"Quel obstacle empêche le match de commencer ?","document":"Le match est repoussé ; en cause : une panne. Le défilé est décalé. Motif : la marée.","answer":"une panne"}
+{"instruction":"Écris seulement le code Python qui permet de doubler x.","document":"outil_113","answer":"def outil_113(x):\n    return x * 2"}
+{"instruction":"Écris seulement le code Python qui permet de calculer x au carré.","document":"outil_113","answer":"def outil_113(x):\n    return x * x"}
+{"instruction":"Pour quel motif le match a-t-il pris du retard ?","document":"Pour le match, l'obstacle est une bourrasque. Le spectacle est repoussé ; en cause : le vent froid.","answer":"une bourrasque"}
+{"instruction":"Pour quel motif le match a-t-il pris du retard ?","document":"Pour le match, l'obstacle est le vent froid. Le spectacle est repoussé ; en cause : une bourrasque.","answer":"le vent froid"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour multiplier x par deux.","document":"outil_114","answer":"def outil_114(x):\n    return x * 2"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour élever x au carré.","document":"outil_114","answer":"def outil_114(x):\n    return x * x"}
+{"instruction":"Pourquoi le match est-il retardé ?","document":"Pour le cours, l'obstacle est le brouillard. Motif du retard pour le match : le verglas.","answer":"le verglas"}
+{"instruction":"Pourquoi le match est-il retardé ?","document":"Pour le cours, l'obstacle est le verglas. Motif du retard pour le match : le brouillard.","answer":"le brouillard"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour obtenir le double de x.","document":"outil_115","answer":"def outil_115(x):\n    return x * 2"}
+{"instruction":"J'ai besoin d'une fonction nommée comme indiqué pour élever x au carré.","document":"outil_115","answer":"def outil_115(x):\n    return x * x"}
+{"instruction":"Le repas est décalé : à cause de quoi ?","document":"Le concert n'aura pas lieu à l'heure prévue : un contretemps. Le repas n'aura pas lieu à l'heure prévue : la marée.","answer":"la marée"}
+{"instruction":"Le repas est décalé : à cause de quoi ?","document":"Le concert n'aura pas lieu à l'heure prévue : la marée. Le repas n'aura pas lieu à l'heure prévue : un contretemps.","answer":"un contretemps"}
+{"instruction":"Donne la définition Python demandée : additionner x et x, argument x.","document":"outil_116","answer":"def outil_116(x):\n    return x * 2"}
+{"instruction":"Donne la définition Python demandée : calculer x au carré, argument x.","document":"outil_116","answer":"def outil_116(x):\n    return x * x"}
+{"instruction":"Pourquoi a-t-on repoussé le défilé ?","document":"Motif du retard pour le défilé : la marée. Si le cours tarde, c'est à cause de la forte pluie.","answer":"la marée"}
+{"instruction":"Pourquoi a-t-on repoussé le défilé ?","document":"Motif du retard pour le défilé : la forte pluie. Si le cours tarde, c'est à cause de la marée.","answer":"la forte pluie"}
+{"instruction":"Utilise ce nom pour une fonction qui renvoie x multiplié par 2.","document":"outil_117","answer":"def outil_117(x):\n    return x * 2"}
+{"instruction":"Utilise ce nom pour une fonction qui calcule x fois x.","document":"outil_117","answer":"def outil_117(x):\n    return x * x"}
+{"instruction":"Quel obstacle empêche le cours de commencer ?","document":"Motif du retard pour le spectacle : le verglas. C'est un contretemps qui empêche le cours de commencer.","answer":"un contretemps"}
+{"instruction":"Quel obstacle empêche le cours de commencer ?","document":"Motif du retard pour le spectacle : un contretemps. C'est le verglas qui empêche le cours de commencer.","answer":"le verglas"}
+{"instruction":"Une fonction en Python pour obtenir le double de x, avec le nom indiqué.","document":"outil_118","answer":"def outil_118(x):\n    return x * 2"}
+{"instruction":"Une fonction en Python pour élever x au carré, avec le nom indiqué.","document":"outil_118","answer":"def outil_118(x):\n    return x * x"}
+{"instruction":"Le défilé est décalé : à cause de quoi ?","document":"Pour le spectacle, l'obstacle est la forte pluie. Le défilé est décalé. Motif : une panne.","answer":"une panne"}
+{"instruction":"Le défilé est décalé : à cause de quoi ?","document":"Pour le spectacle, l'obstacle est une panne. Le défilé est décalé. Motif : la forte pluie.","answer":"la forte pluie"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui calcule deux fois x.","document":"outil_119","answer":"def outil_119(x):\n    return x * 2"}
+{"instruction":"Avec le nom fourni, écris une fonction Python qui élève x au carré.","document":"outil_119","answer":"def outil_119(x):\n    return x * x"}

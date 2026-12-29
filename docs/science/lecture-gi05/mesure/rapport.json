@@ -1,0 +1,82 @@
+{
+  "abstentions": {
+    "gpt": {
+      "missing": 0,
+      "no_motive": 0,
+      "repeated": 0
+    },
+    "proximity": {
+      "missing": 4,
+      "no_motive": 0,
+      "repeated": 4
+    },
+    "reader": {
+      "missing": 4,
+      "no_motive": 3,
+      "repeated": 4
+    }
+  },
+  "inputs_sha256": {
+    "docs/science/instruction-gi04/models/revision/instruction.json": "2b466a55b58ff54fbc80d41e7e6c86cefffe82c634b68ab3f5e61905595c9fd3",
+    "docs/science/instruction-gi04/reserve.json": "8c81091cee4da88c22a99f5d3f6dfebed6cbcc75edfc75876a0b34e16c17cb7c",
+    "docs/science/lecture-gi05/protocole.md": "4046c4e021d73218894111fff3ac930a0ae320d3a2a1247b33f89ec4cd27907e",
+    "docs/science/lecture-gi05/reserve.json": "5b96d7238a12181f26101dc5a6ff94a80f1ba8dcdd601ea9deeb87d10f8d89fb",
+    "genesis/lm/cause_reader.py": "46ca5a919de76b340c988e702762f9b31c8b84cd55e0d6d1460d0289f64f93da",
+    "tools/evaluate_cause_reader.py": "e9d41c6ab9d1c6e6521c1d1ad552ccdfed8788eadb27c0eeecaa2aff95ec8e84",
+    "tools/train_cause_reader.py": "d05f01164ddb14fa6d241ca19626cb11d867535d44a430682899b8f09f3d4079"
+  },
+  "manifest_sha256": "088cd31be5147fab05b5e7f1b0e1a3b2b496aad5e824ad1f0570803c6c03882a",
+  "predictions_sha256": "f14a489c3de4f791f243393aa1525227f9c5913b1d6d70b974d314638a93b9b9",
+  "qualified": false,
+  "scores": {
+    "known": {
+      "gpt": {
+        "answers": 0,
+        "groups": 0,
+        "one_target_pairs": 0
+      },
+      "proximity": {
+        "answers": 26,
+        "groups": 5,
+        "one_target_pairs": 7
+      },
+      "reader": {
+        "answers": 28,
+        "groups": 3,
+        "one_target_pairs": 7
+      }
+    },
+    "new": {
+      "gpt": {
+        "answers": 0,
+        "groups": 0,
+        "one_target_pairs": 0
+      },
+      "proximity": {
+        "answers": 10,
+        "groups": 1,
+        "one_target_pairs": 2
+      },
+      "reader": {
+        "answers": 9,
+        "groups": 0,
+        "one_target_pairs": 2
+      }
+    }
+  },
+  "statuses": {
+    "gpt": {
+      "draft": 107,
+      "limit": 1
+    },
+    "proximity": {
+      "extract": 80,
+      "insufficient": 28
+    },
+    "reader": {
+      "extract": 43,
+      "insufficient": 65
+    }
+  },
+  "version": "GI-05"
+}

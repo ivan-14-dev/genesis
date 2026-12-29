@@ -1,0 +1,30 @@
+{
+  "groups":[
+    ["archives","index","Liasse","Atlas","ruban jaune","pastille noire","Carnet des archives. Pour {b}, la fiche indique {y}. Pour {a}, la fiche indique {x}."],
+    ["archives","prose","Noria","Calame","lettre de novembre","carte du canal","À la réserve municipale, le carton {a} a pour légende « {x} ». Le carton {b} a pour légende « {y} »."],
+    ["archives","index","Delta","Herse","album gris","pli beige","La valeur de {a} est {x}. La valeur de {b} est {y}."],
+    ["archives","prose","Prisme","Opus","marque rouge","cachet vert","Les archivistes ont collé {y} sur {b} et {x} sur {a}."],
+    ["archives","index","Saule","Hêtre","carnet","registre humide","Inventaire. {b} : {y}. {a} : {x}."],
+    ["archives","prose","Pupitre","Crayon","mine grise","gomme rose","Dans la marge du relevé, {b} est accompagné de la mention {y}. Une ligne plus bas, {a} est accompagné de la mention {x}."],
+    ["céramique","index","Tesson","Émail","spirale bleue","feuille verte","Les pièces du four. {a} porte la mention « {x} ». {b} porte la mention « {y} »."],
+    ["céramique","prose","Raku","Grès","cendre fine","argile tendre","Le potier appelle {x} la finition de {a}. La finition de {b} s'appelle {y}."],
+    ["céramique","index","Jarre","Gobelet","bord lisse","grain de sable","Le dossier {b} retient {y}. Le dossier {a} retient {x}."],
+    ["céramique","prose","Aiguière","Bol","lune pâle","vent sec","Deux noms de glaçure sont inscrits au crayon : {x} pour {a}, {y} pour {b}."],
+    ["céramique","index","Tuile","Brique","noisette","tourbe","Au fournil. Pour {a}, la fiche indique {x}. Pour {b}, la fiche indique {y}."],
+    ["céramique","prose","Kintsugi","Faïence","grain de sel","limaille ocre","L'épreuve {a} présente un effet nommé {x}. Sur la seconde épreuve {b}, cet effet est nommé {y}."],
+    ["ciel","index","Lyre","Cygne","arche blanche","cercle cuivre","Carte nocturne. {b} : {y}. {a} : {x}."],
+    ["ciel","prose","Orion","Véga","courbe sombre","triangle froid","La légende de la carte associe les mots « {x} » au repère {a}. Les mots « {y} » signalent {b}."],
+    ["ciel","index","Corbeau","Flèche","nuage givré","disque rouge","La valeur de {b} est {y}. La valeur de {a} est {x}."],
+    ["ciel","prose","Antarès","Sirius","croix du large","anneau de brume","Sur le calque, {b} est signalé par {y}, tandis que {a} est signalé par {x}."],
+    ["ciel","index","Zénith","Nadir","crête","ruban mauve","Pour {a}, la fiche indique {x}. Pour {b}, la fiche indique {y}."],
+    ["ciel","prose","Pégase","Persée","aigrette grise","flot calme","La case {a} du carnet porte le libellé {x}. On a inscrit le libellé {y} dans la case {b}."]
+  ],
+  "open":[
+    ["lecture","Pourquoi Irma a-t-elle changé de quai ?","Irma attendait sur le quai nord. Une annonce lui a indiqué que son train partirait du quai sud.","l'annonce du départ au quai sud"],
+    ["lecture","Quel matériau est indiqué pour Joris ?","Le registre décrit d'abord Joris comme un objet en cuivre. Une rectification indique que Joris est en laiton.","laiton, pas cuivre"],
+    ["calcul","Il reste quinze sièges. Sept sont réservés. Combien restent libres ?","","8"],
+    ["rédaction","Écris deux phrases sur une barque au petit matin.","","deux phrases cohérentes sur la scène"],
+    ["programmation","Écris une fonction Python nommée carre qui renvoie le carré d'un nombre.","","une définition correcte de carre"],
+    ["résumé","Résume la décision en précisant sa cause.","Comme la salle résonne, les lectures auront lieu dehors. Le jour et l'heure ne changent pas.","lectures déplacées dehors en raison de la résonance"]
+  ]
+}

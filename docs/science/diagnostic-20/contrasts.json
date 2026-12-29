@@ -1,0 +1,1954 @@
+{
+  "fit": {
+    "records": [
+      {
+        "changed_value": {
+          "answer": "Figeac",
+          "document": "Départ : Figeac\nArrivée : Lille",
+          "exact": true,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Figeac",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Lyon",
+          "document": "Départ : Lyon\nArrivée : Lille",
+          "exact": true,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Lyon",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Arrivée : Lille",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "LilleLille",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Lyon",
+          "document": "Départ : Lyon\nArrivée : Lille",
+          "exact": false,
+          "instruction": "Où le voyage débute-t-il ?",
+          "prediction": "LyonLyon",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Lyon",
+          "document": "Arrivée : Lille\nDépart : Lyon",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Lille",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Figeac",
+          "document": "Départ : Lyon\nArrivée : Figeac",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Lyon",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Lille",
+          "document": "Départ : Lyon\nArrivée : Lille",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Lyon",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Départ : Lyon",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Lyon",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Lille",
+          "document": "Départ : Lyon\nArrivée : Lille",
+          "exact": false,
+          "instruction": "Où le voyage finit-il ?",
+          "prediction": "Lyon",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Lille",
+          "document": "Arrivée : Lille\nDépart : Lyon",
+          "exact": true,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Lille",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Orthez",
+          "document": "Arrivée : Tours\nDépart : Orthez",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Tours",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Dijon",
+          "document": "Arrivée : Tours\nDépart : Dijon",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Tours",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Arrivée : Tours",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "ToursTours",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Dijon",
+          "document": "Arrivée : Tours\nDépart : Dijon",
+          "exact": false,
+          "instruction": "Où le voyage débute-t-il ?",
+          "prediction": "ToursTours",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Dijon",
+          "document": "Départ : Dijon\nArrivée : Tours",
+          "exact": true,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Dijon",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Orthez",
+          "document": "Arrivée : Orthez\nDépart : Dijon",
+          "exact": true,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Orthez",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Tours",
+          "document": "Arrivée : Tours\nDépart : Dijon",
+          "exact": true,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Tours",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Départ : Dijon",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Dijon",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Tours",
+          "document": "Arrivée : Tours\nDépart : Dijon",
+          "exact": true,
+          "instruction": "Où le voyage finit-il ?",
+          "prediction": "Tours",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Tours",
+          "document": "Départ : Dijon\nArrivée : Tours",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Dijon",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Provins",
+          "document": "Départ : Provins\nArrivée : Nancy",
+          "exact": true,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Provins",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Niort",
+          "document": "Départ : Niort\nArrivée : Nancy",
+          "exact": true,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Niort",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Arrivée : Nancy",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "NancyNancy",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Niort",
+          "document": "Départ : Niort\nArrivée : Nancy",
+          "exact": false,
+          "instruction": "Où le voyage débute-t-il ?",
+          "prediction": "NiortNiort",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Niort",
+          "document": "Arrivée : Nancy\nDépart : Niort",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Nancy",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Provins",
+          "document": "Départ : Niort\nArrivée : Provins",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Niort",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Nancy",
+          "document": "Départ : Niort\nArrivée : Nancy",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Niort",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Départ : Niort",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Niort",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Nancy",
+          "document": "Départ : Niort\nArrivée : Nancy",
+          "exact": false,
+          "instruction": "Où le voyage finit-il ?",
+          "prediction": "Niort",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Nancy",
+          "document": "Arrivée : Nancy\nDépart : Niort",
+          "exact": true,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Nancy",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Senlis",
+          "document": "Arrivée : Brest\nDépart : Senlis",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Brest",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Metz",
+          "document": "Arrivée : Brest\nDépart : Metz",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Brest",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Arrivée : Brest",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "BrestBrest",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Metz",
+          "document": "Arrivée : Brest\nDépart : Metz",
+          "exact": false,
+          "instruction": "Où le voyage débute-t-il ?",
+          "prediction": "BrestBrest",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Metz",
+          "document": "Départ : Metz\nArrivée : Brest",
+          "exact": true,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Metz",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Senlis",
+          "document": "Arrivée : Senlis\nDépart : Metz",
+          "exact": true,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Senlis",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Brest",
+          "document": "Arrivée : Brest\nDépart : Metz",
+          "exact": true,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Brest",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Départ : Metz",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Metz",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Brest",
+          "document": "Arrivée : Brest\nDépart : Metz",
+          "exact": true,
+          "instruction": "Où le voyage finit-il ?",
+          "prediction": "Brest",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Brest",
+          "document": "Départ : Metz\nArrivée : Brest",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Metz",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Foix",
+          "document": "Départ : Foix\nArrivée : Caen",
+          "exact": true,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Foix",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Rouen",
+          "document": "Départ : Rouen\nArrivée : Caen",
+          "exact": true,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Rouen",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Arrivée : Caen",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "CaenCaen",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Rouen",
+          "document": "Départ : Rouen\nArrivée : Caen",
+          "exact": false,
+          "instruction": "Où le voyage débute-t-il ?",
+          "prediction": "RouenRouen",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Rouen",
+          "document": "Arrivée : Caen\nDépart : Rouen",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Caen",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Foix",
+          "document": "Départ : Rouen\nArrivée : Foix",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Rouen",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Caen",
+          "document": "Départ : Rouen\nArrivée : Caen",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Rouen",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Départ : Rouen",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Rouen",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Caen",
+          "document": "Départ : Rouen\nArrivée : Caen",
+          "exact": false,
+          "instruction": "Où le voyage finit-il ?",
+          "prediction": "Rouen",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Caen",
+          "document": "Arrivée : Caen\nDépart : Rouen",
+          "exact": true,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Caen",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Issoire",
+          "document": "Arrivée : Agen\nDépart : Issoire",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Agen",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Albi",
+          "document": "Arrivée : Agen\nDépart : Albi",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Agen",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Arrivée : Agen",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "AgenAgen",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Albi",
+          "document": "Arrivée : Agen\nDépart : Albi",
+          "exact": false,
+          "instruction": "Où le voyage débute-t-il ?",
+          "prediction": "AgenAgen",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Albi",
+          "document": "Départ : Albi\nArrivée : Agen",
+          "exact": true,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Albi",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Issoire",
+          "document": "Arrivée : Issoire\nDépart : Albi",
+          "exact": true,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Issoire",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Agen",
+          "document": "Arrivée : Agen\nDépart : Albi",
+          "exact": true,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Agen",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Départ : Albi",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Albi",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Agen",
+          "document": "Arrivée : Agen\nDépart : Albi",
+          "exact": true,
+          "instruction": "Où le voyage finit-il ?",
+          "prediction": "Agen",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Agen",
+          "document": "Départ : Albi\nArrivée : Agen",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Albi",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Lannion",
+          "document": "Départ : Lannion\nArrivée : Arles",
+          "exact": true,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Lannion",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Vannes",
+          "document": "Départ : Vannes\nArrivée : Arles",
+          "exact": true,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Vannes",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Arrivée : Arles",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "ArlesArles",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Vannes",
+          "document": "Départ : Vannes\nArrivée : Arles",
+          "exact": false,
+          "instruction": "Où le voyage débute-t-il ?",
+          "prediction": "VannesVannes",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Vannes",
+          "document": "Arrivée : Arles\nDépart : Vannes",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Arles",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Lannion",
+          "document": "Départ : Vannes\nArrivée : Lannion",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Vannes",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Arles",
+          "document": "Départ : Vannes\nArrivée : Arles",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Vannes",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Départ : Vannes",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Vannes",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Arles",
+          "document": "Départ : Vannes\nArrivée : Arles",
+          "exact": false,
+          "instruction": "Où le voyage finit-il ?",
+          "prediction": "Vannes",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Arles",
+          "document": "Arrivée : Arles\nDépart : Vannes",
+          "exact": true,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Arles",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Meaux",
+          "document": "Arrivée : Dieppe\nDépart : Meaux",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Dieppe",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Gap",
+          "document": "Arrivée : Dieppe\nDépart : Gap",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Dieppe",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Arrivée : Dieppe",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "DieppeDieppe",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Gap",
+          "document": "Arrivée : Dieppe\nDépart : Gap",
+          "exact": false,
+          "instruction": "Où le voyage débute-t-il ?",
+          "prediction": "DieppeDieppe",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Gap",
+          "document": "Départ : Gap\nArrivée : Dieppe",
+          "exact": true,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Gap",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Meaux",
+          "document": "Arrivée : Meaux\nDépart : Gap",
+          "exact": true,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Meaux",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Dieppe",
+          "document": "Arrivée : Dieppe\nDépart : Gap",
+          "exact": true,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Dieppe",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Départ : Gap",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Gap",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Dieppe",
+          "document": "Arrivée : Dieppe\nDépart : Gap",
+          "exact": true,
+          "instruction": "Où le voyage finit-il ?",
+          "prediction": "Dieppe",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Dieppe",
+          "document": "Départ : Gap\nArrivée : Dieppe",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Gap",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Aubusson",
+          "document": "Départ : Aubusson\nArrivée : Sète",
+          "exact": true,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Aubusson",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Dole",
+          "document": "Départ : Dole\nArrivée : Sète",
+          "exact": true,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Dole",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Arrivée : Sète",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "SèteSète",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Dole",
+          "document": "Départ : Dole\nArrivée : Sète",
+          "exact": false,
+          "instruction": "Où le voyage débute-t-il ?",
+          "prediction": "DoleDole",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Dole",
+          "document": "Arrivée : Sète\nDépart : Dole",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Sète",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Aubusson",
+          "document": "Départ : Dole\nArrivée : Aubusson",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Dole",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Sète",
+          "document": "Départ : Dole\nArrivée : Sète",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Dole",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Départ : Dole",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Dole",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Sète",
+          "document": "Départ : Dole\nArrivée : Sète",
+          "exact": false,
+          "instruction": "Où le voyage finit-il ?",
+          "prediction": "Dole",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Sète",
+          "document": "Arrivée : Sète\nDépart : Dole",
+          "exact": true,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Sète",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Saumur",
+          "document": "Arrivée : Chinon\nDépart : Saumur",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Chinon",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Troyes",
+          "document": "Arrivée : Chinon\nDépart : Troyes",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Chinon",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Arrivée : Chinon",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "ChinonChinon",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Troyes",
+          "document": "Arrivée : Chinon\nDépart : Troyes",
+          "exact": false,
+          "instruction": "Où le voyage débute-t-il ?",
+          "prediction": "ChinonChinon",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Troyes",
+          "document": "Départ : Troyes\nArrivée : Chinon",
+          "exact": true,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Troyes",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Saumur",
+          "document": "Arrivée : Saumur\nDépart : Troyes",
+          "exact": true,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Saumur",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Chinon",
+          "document": "Arrivée : Chinon\nDépart : Troyes",
+          "exact": true,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Chinon",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Départ : Troyes",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Troyes",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Chinon",
+          "document": "Arrivée : Chinon\nDépart : Troyes",
+          "exact": true,
+          "instruction": "Où le voyage finit-il ?",
+          "prediction": "Chinon",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Chinon",
+          "document": "Départ : Troyes\nArrivée : Chinon",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Troyes",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      }
+    ],
+    "stats": {
+      "changed_value": {
+        "both_exact": 10,
+        "exact": 10,
+        "same_input": 20,
+        "tested": 20
+      },
+      "known": {
+        "both_exact": 10,
+        "exact": 10,
+        "same_input": 20,
+        "tested": 20
+      },
+      "removed": {
+        "both_exact": 0,
+        "exact": 0,
+        "same_input": 0,
+        "tested": 20
+      },
+      "reworded": {
+        "both_exact": 5,
+        "exact": 5,
+        "same_input": 0,
+        "tested": 20
+      },
+      "swapped_lines": {
+        "both_exact": 0,
+        "exact": 10,
+        "same_input": 20,
+        "tested": 20
+      }
+    }
+  },
+  "parent": {
+    "records": [
+      {
+        "changed_value": {
+          "answer": "Figeac",
+          "document": "Départ : Figeac\nArrivée : Lille",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Lyon",
+          "document": "Départ : Lyon\nArrivée : Lille",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Arrivée : Lille",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non poui",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Lyon",
+          "document": "Départ : Lyon\nArrivée : Lille",
+          "exact": false,
+          "instruction": "Où le voyage débute-t-il ?",
+          "prediction": "oui",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Lyon",
+          "document": "Arrivée : Lille\nDépart : Lyon",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Figeac",
+          "document": "Départ : Lyon\nArrivée : Figeac",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Lille",
+          "document": "Départ : Lyon\nArrivée : Lille",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Départ : Lyon",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Non",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Lille",
+          "document": "Départ : Lyon\nArrivée : Lille",
+          "exact": false,
+          "instruction": "Où le voyage finit-il ?",
+          "prediction": "le",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Lille",
+          "document": "Arrivée : Lille\nDépart : Lyon",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Orthez",
+          "document": "Arrivée : Tours\nDépart : Orthez",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Dijon",
+          "document": "Arrivée : Tours\nDépart : Dijon",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Arrivée : Tours",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non poui",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Dijon",
+          "document": "Arrivée : Tours\nDépart : Dijon",
+          "exact": false,
+          "instruction": "Où le voyage débute-t-il ?",
+          "prediction": "oui",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Dijon",
+          "document": "Départ : Dijon\nArrivée : Tours",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Orthez",
+          "document": "Arrivée : Orthez\nDépart : Dijon",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Tours",
+          "document": "Arrivée : Tours\nDépart : Dijon",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Départ : Dijon",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Non",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Tours",
+          "document": "Arrivée : Tours\nDépart : Dijon",
+          "exact": false,
+          "instruction": "Où le voyage finit-il ?",
+          "prediction": "le",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Tours",
+          "document": "Départ : Dijon\nArrivée : Tours",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Provins",
+          "document": "Départ : Provins\nArrivée : Nancy",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Niort",
+          "document": "Départ : Niort\nArrivée : Nancy",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Arrivée : Nancy",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non poui",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Niort",
+          "document": "Départ : Niort\nArrivée : Nancy",
+          "exact": false,
+          "instruction": "Où le voyage débute-t-il ?",
+          "prediction": "oui",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Niort",
+          "document": "Arrivée : Nancy\nDépart : Niort",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Provins",
+          "document": "Départ : Niort\nArrivée : Provins",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Nancy",
+          "document": "Départ : Niort\nArrivée : Nancy",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Départ : Niort",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Non",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Nancy",
+          "document": "Départ : Niort\nArrivée : Nancy",
+          "exact": false,
+          "instruction": "Où le voyage finit-il ?",
+          "prediction": "le",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Nancy",
+          "document": "Arrivée : Nancy\nDépart : Niort",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Senlis",
+          "document": "Arrivée : Brest\nDépart : Senlis",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Metz",
+          "document": "Arrivée : Brest\nDépart : Metz",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Arrivée : Brest",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non poui",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Metz",
+          "document": "Arrivée : Brest\nDépart : Metz",
+          "exact": false,
+          "instruction": "Où le voyage débute-t-il ?",
+          "prediction": "oui",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Metz",
+          "document": "Départ : Metz\nArrivée : Brest",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Senlis",
+          "document": "Arrivée : Senlis\nDépart : Metz",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Brest",
+          "document": "Arrivée : Brest\nDépart : Metz",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Départ : Metz",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Non",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Brest",
+          "document": "Arrivée : Brest\nDépart : Metz",
+          "exact": false,
+          "instruction": "Où le voyage finit-il ?",
+          "prediction": "le",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Brest",
+          "document": "Départ : Metz\nArrivée : Brest",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Foix",
+          "document": "Départ : Foix\nArrivée : Caen",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Rouen",
+          "document": "Départ : Rouen\nArrivée : Caen",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Arrivée : Caen",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non poui",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Rouen",
+          "document": "Départ : Rouen\nArrivée : Caen",
+          "exact": false,
+          "instruction": "Où le voyage débute-t-il ?",
+          "prediction": "oui",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Rouen",
+          "document": "Arrivée : Caen\nDépart : Rouen",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Foix",
+          "document": "Départ : Rouen\nArrivée : Foix",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Caen",
+          "document": "Départ : Rouen\nArrivée : Caen",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Départ : Rouen",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Non",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Caen",
+          "document": "Départ : Rouen\nArrivée : Caen",
+          "exact": false,
+          "instruction": "Où le voyage finit-il ?",
+          "prediction": "le",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Caen",
+          "document": "Arrivée : Caen\nDépart : Rouen",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Issoire",
+          "document": "Arrivée : Agen\nDépart : Issoire",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Albi",
+          "document": "Arrivée : Agen\nDépart : Albi",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Arrivée : Agen",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non poui",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Albi",
+          "document": "Arrivée : Agen\nDépart : Albi",
+          "exact": false,
+          "instruction": "Où le voyage débute-t-il ?",
+          "prediction": "oui",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Albi",
+          "document": "Départ : Albi\nArrivée : Agen",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Issoire",
+          "document": "Arrivée : Issoire\nDépart : Albi",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Agen",
+          "document": "Arrivée : Agen\nDépart : Albi",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Départ : Albi",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Non",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Agen",
+          "document": "Arrivée : Agen\nDépart : Albi",
+          "exact": false,
+          "instruction": "Où le voyage finit-il ?",
+          "prediction": "le",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Agen",
+          "document": "Départ : Albi\nArrivée : Agen",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Lannion",
+          "document": "Départ : Lannion\nArrivée : Arles",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Vannes",
+          "document": "Départ : Vannes\nArrivée : Arles",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Arrivée : Arles",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non poui",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Vannes",
+          "document": "Départ : Vannes\nArrivée : Arles",
+          "exact": false,
+          "instruction": "Où le voyage débute-t-il ?",
+          "prediction": "oui",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Vannes",
+          "document": "Arrivée : Arles\nDépart : Vannes",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Lannion",
+          "document": "Départ : Vannes\nArrivée : Lannion",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Arles",
+          "document": "Départ : Vannes\nArrivée : Arles",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Départ : Vannes",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Non",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Arles",
+          "document": "Départ : Vannes\nArrivée : Arles",
+          "exact": false,
+          "instruction": "Où le voyage finit-il ?",
+          "prediction": "le",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Arles",
+          "document": "Arrivée : Arles\nDépart : Vannes",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Meaux",
+          "document": "Arrivée : Dieppe\nDépart : Meaux",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Gap",
+          "document": "Arrivée : Dieppe\nDépart : Gap",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Arrivée : Dieppe",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non poui",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Gap",
+          "document": "Arrivée : Dieppe\nDépart : Gap",
+          "exact": false,
+          "instruction": "Où le voyage débute-t-il ?",
+          "prediction": "oui",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Gap",
+          "document": "Départ : Gap\nArrivée : Dieppe",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Meaux",
+          "document": "Arrivée : Meaux\nDépart : Gap",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Dieppe",
+          "document": "Arrivée : Dieppe\nDépart : Gap",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Départ : Gap",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Non",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Dieppe",
+          "document": "Arrivée : Dieppe\nDépart : Gap",
+          "exact": false,
+          "instruction": "Où le voyage finit-il ?",
+          "prediction": "le",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Dieppe",
+          "document": "Départ : Gap\nArrivée : Dieppe",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Aubusson",
+          "document": "Départ : Aubusson\nArrivée : Sète",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Dole",
+          "document": "Départ : Dole\nArrivée : Sète",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Arrivée : Sète",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non poui",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Dole",
+          "document": "Départ : Dole\nArrivée : Sète",
+          "exact": false,
+          "instruction": "Où le voyage débute-t-il ?",
+          "prediction": "oui",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Dole",
+          "document": "Arrivée : Sète\nDépart : Dole",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Aubusson",
+          "document": "Départ : Dole\nArrivée : Aubusson",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Sète",
+          "document": "Départ : Dole\nArrivée : Sète",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Départ : Dole",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Non",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Sète",
+          "document": "Départ : Dole\nArrivée : Sète",
+          "exact": false,
+          "instruction": "Où le voyage finit-il ?",
+          "prediction": "le",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Sète",
+          "document": "Arrivée : Sète\nDépart : Dole",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Saumur",
+          "document": "Arrivée : Chinon\nDépart : Saumur",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Troyes",
+          "document": "Arrivée : Chinon\nDépart : Troyes",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Arrivée : Chinon",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non poui",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Troyes",
+          "document": "Arrivée : Chinon\nDépart : Troyes",
+          "exact": false,
+          "instruction": "Où le voyage débute-t-il ?",
+          "prediction": "oui",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Troyes",
+          "document": "Départ : Troyes\nArrivée : Chinon",
+          "exact": false,
+          "instruction": "Quelle est la ville de départ ?",
+          "prediction": "Non précisé.",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      },
+      {
+        "changed_value": {
+          "answer": "Saumur",
+          "document": "Arrivée : Saumur\nDépart : Troyes",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "known": {
+          "answer": "Chinon",
+          "document": "Arrivée : Chinon\nDépart : Troyes",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        },
+        "removed": {
+          "answer": "Non précisé.",
+          "document": "Départ : Troyes",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "Non",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "reworded": {
+          "answer": "Chinon",
+          "document": "Arrivée : Chinon\nDépart : Troyes",
+          "exact": false,
+          "instruction": "Où le voyage finit-il ?",
+          "prediction": "le",
+          "same_network_input": false,
+          "status": "draft"
+        },
+        "swapped_lines": {
+          "answer": "Chinon",
+          "document": "Départ : Troyes\nArrivée : Chinon",
+          "exact": false,
+          "instruction": "Quelle est la ville d’arrivée ?",
+          "prediction": "non",
+          "same_network_input": true,
+          "status": "draft"
+        }
+      }
+    ],
+    "stats": {
+      "changed_value": {
+        "both_exact": 0,
+        "exact": 0,
+        "same_input": 20,
+        "tested": 20
+      },
+      "known": {
+        "both_exact": 0,
+        "exact": 0,
+        "same_input": 20,
+        "tested": 20
+      },
+      "removed": {
+        "both_exact": 0,
+        "exact": 0,
+        "same_input": 0,
+        "tested": 20
+      },
+      "reworded": {
+        "both_exact": 0,
+        "exact": 0,
+        "same_input": 0,
+        "tested": 20
+      },
+      "swapped_lines": {
+        "both_exact": 0,
+        "exact": 0,
+        "same_input": 20,
+        "tested": 20
+      }
+    }
+  }
+}

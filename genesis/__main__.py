@@ -156,6 +156,45 @@ def main(argv=None) -> int:
     fam.add_argument("--reports", nargs="*", default=None, help="eval reports (default: results/eval-*.json)")
     fam.add_argument("--compare", nargs=2, metavar=("BEFORE", "AFTER"),
                      help="exit 1 if a module's score dropped between two eval reports")
+    from .chat_pilots import MODES
+    pilot = sub.add_parser("pilot", help="run a bundled chat engine once in an empty, temporary memory")
+    pilot.add_argument("mode", choices=MODES)
+    pilot.add_argument("--instruction", required=True)
+    pilot.add_argument("--text", default="", help="optional source document")
+    pilot.add_argument("--event", default="", help="optional target for cause mode")
+    reason = sub.add_parser("reason", help="experimental French story reader; no chat memory or network")
+    reason.add_argument("--model", required=True, help="directory containing a frozen R-02 reader")
+    reason.add_argument("--text", help="facts then question; otherwise read one independent story per line")
+    reason.add_argument("--json", action="store_true", help="include directed relations and exact source spans")
+    reason.add_argument("--compose", help="opt in to a frozen GC-01 French generator (directory)")
+    reason.add_argument("--lesson", help="local JSON teaching examples for a new domain; requires --compose")
+    reason.add_argument("--style", choices=("bref", "explique"), help="generated answer style; requires --compose")
+    reason.add_argument("--dialogue", action="store_true", help="keep a bounded, revisable scene in terminal memory")
+    writer = sub.add_parser("write", help="experimental native instruction GPT; unverified local drafts")
+    writer.add_argument("--model", required=True, help="frozen GI-01 directory (GI-02 with --spans)")
+    writing_mode = writer.add_mutually_exclusive_group()
+    writing_mode.add_argument("--spans", action="store_true", help="use a GI-02 learned source-span reader before writing")
+    writing_mode.add_argument("--paraphrases", help="use an explicitly supplied local example JSONL to rephrase supported requests")
+    writer.add_argument("--instruction", required=True)
+    source = writer.add_mutually_exclusive_group()
+    source.add_argument("--text", default="", help="optional source text")
+    source.add_argument("--stdin", action="store_true", help="read optional source text from standard input")
+    writer.add_argument("--max-new", type=int, default=48, help="maximum output tokens (1–48)")
+    writer.add_argument("--json", action="store_true")
+    cause = sub.add_parser("extract-cause", help="experimental French reader; return a proposed source extract")
+    cause.add_argument("--model", required=True, help="frozen GI-05 reader directory")
+    cause.add_argument("--question", required=True)
+    cause.add_argument("--event", help="explicitly identify one word from the question; it must occur once in the note")
+    note = cause.add_mutually_exclusive_group(required=True)
+    note.add_argument("--text", help="short note containing the activity named in the question")
+    note.add_argument("--stdin", action="store_true", help="read one note from standard input")
+    cause.add_argument("--json", action="store_true", help="include character offsets or an abstention reason")
+    adapt = sub.add_parser("adapt", help="train a separate instruction GPT on an authorized local JSONL file (Linux)")
+    adapt.add_argument("--model", required=True, help="frozen write model to copy (without --spans)")
+    adapt.add_argument("--examples", required=True, help="training JSONL: instruction, optional document, answer")
+    adapt.add_argument("--replay", help="authorized old training JSONL; replace one of four examples per update")
+    adapt.add_argument("--out", required=True, help="new directory for the candidate; never activates it")
+    adapt.add_argument("--steps", type=int, default=256, help="updates of four examples (1–1200)")
     from .cli_admin import add_parsers, run as run_admin
     add_parsers(sub)
     args = ap.parse_args(argv)
@@ -175,6 +214,55 @@ def main(argv=None) -> int:
         return 0
     if args.cmd == "family":
         return _family(args)
+    if args.cmd == "pilot":
+        from .agent import Genesis
+        from .chat import ChatEngine, InvalidChatInput
+        agent = Genesis(":memory:")
+        try:
+            engine = ChatEngine(agent)
+            reply = engine.send(engine.new_conversation("fr")["id"], args.instruction, mode=args.mode,
+                                document=args.text, event=args.event)["reply"]
+        except InvalidChatInput as exc:
+            ap.exit(2, f"genesis pilot: {exc}\n")
+        finally:
+            agent.close()
+        print(json.dumps({"text": reply["text"], "meta": reply["meta"]}, ensure_ascii=False))
+        meta = reply["meta"]
+        return int(meta.get("intent") == "policy-denied" or
+                   meta.get("status") in {"unavailable", "invalid_input", "limit", "withheld", "invalid", "rejected", "empty"})
+    if args.cmd == "extract-cause":
+        from .lm import cause_reader
+        try:
+            return cause_reader.cli(args)
+        except (OSError, ValueError) as exc:
+            ap.exit(2, f"genesis extract-cause: {exc}\n")
+    if args.cmd == "adapt":
+        from .lm.instruction_adaptation import adapt as adapt_model
+        try:
+            receipt = adapt_model(args.model, args.examples, args.out, args.steps, replay=args.replay)
+        except (OSError, ValueError) as exc:
+            ap.exit(2, f"genesis adapt: {exc}\n")
+        print(json.dumps(receipt))
+        return 0
+    if args.cmd == "write":
+        from .lm import instruction
+        try:
+            return instruction.cli(args)
+        except (OSError, ValueError) as exc:
+            ap.exit(2, f"genesis write: {exc}\n")
+    if args.cmd == "reason":
+        from .lm import relation_reader
+        try:
+            if args.compose:
+                if args.dialogue and args.text is not None:
+                    ap.error("--dialogue reads turns from stdin; omit --text")
+                from .lm import grounded_reply
+                return grounded_reply.cli(args)
+            if args.lesson or args.style or args.dialogue:
+                ap.error("--lesson, --style and --dialogue require --compose")
+            return relation_reader.cli(args)
+        except (OSError, ValueError) as exc:
+            ap.exit(2, f"genesis reason: {exc}\n")
     if args.cmd in ("admin", "audit", "corpus", "lm"):
         return run_admin(args)
     if getattr(args, "db", None) and args.cmd in ("improve", "approve", "rollback", "dashboard") \

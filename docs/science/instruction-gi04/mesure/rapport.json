@@ -1,0 +1,414 @@
+{
+  "inputs_sha256": {
+    "docs/science/instruction-gi01/reserve.json": "b1b686d7b92b7dc9f9e14cc60c5bd77752a72a4a576163068780f2418cc15f24",
+    "docs/science/instruction-gi02/reserve.json": "b78e6f0d9b76dfc2e53960c7ba942fc758970efc73b327b01bbc4ddf9d82a756",
+    "docs/science/instruction-gi03/reserve.json": "635ecfebda1bab59435f2fffae63f44b148f97b5ece98fd5e8060a6037cae28d",
+    "docs/science/instruction-gi03/train.jsonl": "facad3ce81f5d22fe98f4d1351e18bf2de0aa81e26b157d691c62457430b7416",
+    "docs/science/instruction-gi04/data/revision.jsonl": "fe361ba7400515ac60ebf75a9f72b3b619df8ceedc689d4ad5ad445979412e28",
+    "docs/science/instruction-gi04/data/varie.jsonl": "9f8566e11e3c48a33307c9ce970844e4f7647ed02070efe709ed51f77a58de53",
+    "docs/science/instruction-gi04/protocole.md": "f8590df8d43efb60abcef69563c25b3c81c797ec9bdad7760abeee068d26490b",
+    "docs/science/instruction-gi04/reserve.json": "8c81091cee4da88c22a99f5d3f6dfebed6cbcc75edfc75876a0b34e16c17cb7c",
+    "genesis/lm/instruction.py": "e7bf70e4721171a724eea104cdc8d6e0d946c7847660b4baf9d487891119d8e0",
+    "genesis/lm/instruction_adaptation.py": "61c6fe713938d7690efa16011d5c827f074a7f4f7910ad3eee72a392a46ebf78",
+    "tools/evaluate_instruction_replay.py": "0eef3ed05bab705b31c917061aefea39a48d8572df0cdd8f96a3a434efe6fcab",
+    "tools/prepare_instruction_replay.py": "3e5f54b45799c48f2570c64e8f024428794f30b1f4ae75cf3f4803ab5cd7a208",
+    "tools/study_instruction_adaptation.py": "7295a0e355d468b85dd8cef59965d67d6b2bcfd6cec52a8ed6f51f74e87f723c",
+    "tools/train_instruction.py": "785e1571d5aa0f96595c5f0c0318c0a07fa2a6be1728a72157b349a238f3b0ff"
+  },
+  "keeps_all_parent_successes": false,
+  "models_sha256": {
+    "gi03": "23278190615efd3c4414ea5d39d1e32edfc9fc80b726939ca8bec14042bac459",
+    "parent": "a6a8380b982967f6d7186f59d18080015f6ec962bad1e2b695a37c7e20338267",
+    "revision": "2b466a55b58ff54fbc80d41e7e6c86cefffe82c634b68ab3f5e61905595c9fd3",
+    "varie": "079695dabd5d3b2a7987fec373c6597fde1ac60f7ef5b8bd05b44185c2caffa5"
+  },
+  "passes_joint": false,
+  "passes_transfer": false,
+  "predictions_sha256": "9bb14ef5f2bba58ff8c7163d0b1634eba65e336529bf121a9ef2a8f7aaf1bddb",
+  "retention": {
+    "old01": {
+      "gi03": {
+        "absent": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            18,
+            19,
+            20,
+            21,
+            22
+          ]
+        },
+        "list": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": []
+        },
+        "sentence": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": [
+            12,
+            16
+          ]
+        },
+        "title": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": [
+            20
+          ]
+        },
+        "value": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": [
+            10,
+            20
+          ]
+        }
+      },
+      "parent": {
+        "absent": {
+          "correct": 22,
+          "gained": [],
+          "kept": 22,
+          "lost": []
+        },
+        "list": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": []
+        },
+        "sentence": {
+          "correct": 2,
+          "gained": [],
+          "kept": 2,
+          "lost": []
+        },
+        "title": {
+          "correct": 1,
+          "gained": [],
+          "kept": 1,
+          "lost": []
+        },
+        "value": {
+          "correct": 2,
+          "gained": [],
+          "kept": 2,
+          "lost": []
+        }
+      },
+      "revision": {
+        "absent": {
+          "correct": 16,
+          "gained": [
+            23
+          ],
+          "kept": 15,
+          "lost": [
+            5,
+            7,
+            9,
+            11,
+            14,
+            19,
+            21
+          ]
+        },
+        "list": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": []
+        },
+        "sentence": {
+          "correct": 1,
+          "gained": [
+            20
+          ],
+          "kept": 0,
+          "lost": [
+            12,
+            16
+          ]
+        },
+        "title": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": [
+            20
+          ]
+        },
+        "value": {
+          "correct": 1,
+          "gained": [],
+          "kept": 1,
+          "lost": [
+            10
+          ]
+        }
+      },
+      "varie": {
+        "absent": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            18,
+            19,
+            20,
+            21,
+            22
+          ]
+        },
+        "list": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": []
+        },
+        "sentence": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": [
+            12,
+            16
+          ]
+        },
+        "title": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": [
+            20
+          ]
+        },
+        "value": {
+          "correct": 1,
+          "gained": [
+            18
+          ],
+          "kept": 0,
+          "lost": [
+            10,
+            20
+          ]
+        }
+      }
+    },
+    "old03": {
+      "gi03": {
+        "cause": {
+          "correct": 6,
+          "gained": [],
+          "kept": 6,
+          "lost": []
+        },
+        "code": {
+          "correct": 6,
+          "gained": [],
+          "kept": 6,
+          "lost": []
+        }
+      },
+      "parent": {
+        "cause": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "code": {
+          "correct": 0,
+          "gained": [],
+          "kept": 0,
+          "lost": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      },
+      "revision": {
+        "cause": {
+          "correct": 6,
+          "gained": [],
+          "kept": 6,
+          "lost": []
+        },
+        "code": {
+          "correct": 6,
+          "gained": [],
+          "kept": 6,
+          "lost": []
+        }
+      },
+      "varie": {
+        "cause": {
+          "correct": 6,
+          "gained": [],
+          "kept": 6,
+          "lost": []
+        },
+        "code": {
+          "correct": 6,
+          "gained": [],
+          "kept": 6,
+          "lost": []
+        }
+      }
+    }
+  },
+  "scores": {
+    "fresh": {
+      "gi03": {
+        "cause_both": 0,
+        "cause_document": 0,
+        "cause_familiar": 0,
+        "cause_question": 0,
+        "code_familiar": 12,
+        "code_new": 0
+      },
+      "parent": {
+        "cause_both": 0,
+        "cause_document": 0,
+        "cause_familiar": 0,
+        "cause_question": 0,
+        "code_familiar": 0,
+        "code_new": 0
+      },
+      "revision": {
+        "cause_both": 0,
+        "cause_document": 0,
+        "cause_familiar": 0,
+        "cause_question": 0,
+        "code_familiar": 12,
+        "code_new": 0
+      },
+      "varie": {
+        "cause_both": 0,
+        "cause_document": 0,
+        "cause_familiar": 0,
+        "cause_question": 0,
+        "code_familiar": 12,
+        "code_new": 0
+      }
+    },
+    "old01": {
+      "gi03": {
+        "absent": 0,
+        "list": 0,
+        "sentence": 0,
+        "title": 0,
+        "value": 0
+      },
+      "parent": {
+        "absent": 22,
+        "list": 0,
+        "sentence": 2,
+        "title": 1,
+        "value": 2
+      },
+      "revision": {
+        "absent": 16,
+        "list": 0,
+        "sentence": 1,
+        "title": 0,
+        "value": 1
+      },
+      "varie": {
+        "absent": 0,
+        "list": 0,
+        "sentence": 0,
+        "title": 0,
+        "value": 1
+      }
+    },
+    "old03": {
+      "gi03": {
+        "cause": 6,
+        "code": 6
+      },
+      "parent": {
+        "cause": 0,
+        "code": 0
+      },
+      "revision": {
+        "cause": 6,
+        "code": 6
+      },
+      "varie": {
+        "cause": 6,
+        "code": 6
+      }
+    },
+    "rule": {
+      "gi03": {
+        "local_convention": 0
+      },
+      "parent": {
+        "local_convention": 0
+      },
+      "revision": {
+        "local_convention": 0
+      },
+      "varie": {
+        "local_convention": 0
+      }
+    }
+  },
+  "version": "GI-04"
+}

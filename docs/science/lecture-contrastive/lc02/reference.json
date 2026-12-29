@@ -1,0 +1,1703 @@
+{
+  "diagnostic": "replay, not primary or independent",
+  "historical_weights_sha256": "6a615ce8b8c86664d75e5ede86f5cb2b01ec506314765408bd6056dd930c6724",
+  "original_evaluation_sha256": "d953df0ee2b1cf05a3c2109a27a91d3d1f31d1a25e57da4131a39b4a46ea1c34",
+  "pairs": {
+    "original_exact": 0,
+    "lc02_exact": 47
+  },
+  "groups": {
+    "reference:cube:rouge|sac:jaune": [
+      {
+        "passages": [
+          "Le cube est rouge.",
+          "Le sac est jaune."
+        ],
+        "question": "Quelle couleur a le cube ?",
+        "source": 0,
+        "word": "rouge",
+        "original": "rouge.",
+        "original_exact": true,
+        "lc02": {
+          "source": 0,
+          "answer": "rouge",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le cube est rouge.",
+          "Le sac est jaune."
+        ],
+        "question": "Quelle couleur a le sac ?",
+        "source": 1,
+        "word": "jaune",
+        "original": "rouge.",
+        "original_exact": false,
+        "lc02": {
+          "source": 1,
+          "answer": "jaune",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:cube:vert|sac:noir": [
+      {
+        "passages": [
+          "Le cube est vert.",
+          "Le sac est noir."
+        ],
+        "question": "Quelle couleur a le cube ?",
+        "source": 0,
+        "word": "vert",
+        "original": "vert.",
+        "original_exact": true,
+        "lc02": {
+          "source": 0,
+          "answer": "vert",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le cube est vert.",
+          "Le sac est noir."
+        ],
+        "question": "Quelle couleur a le sac ?",
+        "source": 1,
+        "word": "noir",
+        "original": "vert.",
+        "original_exact": false,
+        "lc02": {
+          "source": 1,
+          "answer": "noir",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:cube:jaune|sac:vert": [
+      {
+        "passages": [
+          "Le sac est vert.",
+          "Le cube est jaune."
+        ],
+        "question": "Quelle couleur a le sac ?",
+        "source": 0,
+        "word": "vert",
+        "original": "jaune.",
+        "original_exact": false,
+        "lc02": {
+          "source": 0,
+          "answer": "vert",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le sac est vert.",
+          "Le cube est jaune."
+        ],
+        "question": "Quelle couleur a le cube ?",
+        "source": 1,
+        "word": "jaune",
+        "original": "jaune.",
+        "original_exact": true,
+        "lc02": {
+          "source": 1,
+          "answer": "jaune",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:cube:jaune|sac:blanc": [
+      {
+        "passages": [
+          "Le cube est jaune.",
+          "Le sac est blanc."
+        ],
+        "question": "Quelle couleur a le cube ?",
+        "source": 0,
+        "word": "jaune",
+        "original": "blanc.",
+        "original_exact": false,
+        "lc02": {
+          "source": 0,
+          "answer": "jaune",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le cube est jaune.",
+          "Le sac est blanc."
+        ],
+        "question": "Quelle couleur a le sac ?",
+        "source": 1,
+        "word": "blanc",
+        "original": "blanc.",
+        "original_exact": true,
+        "lc02": {
+          "source": 1,
+          "answer": "blanc",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:cube:noir|sac:jaune": [
+      {
+        "passages": [
+          "Le cube est noir.",
+          "Le sac est jaune."
+        ],
+        "question": "Quelle couleur a le cube ?",
+        "source": 0,
+        "word": "noir",
+        "original": "noir.",
+        "original_exact": true,
+        "lc02": {
+          "source": 0,
+          "answer": "noir",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le cube est noir.",
+          "Le sac est jaune."
+        ],
+        "question": "Quelle couleur a le sac ?",
+        "source": 1,
+        "word": "jaune",
+        "original": "noir.",
+        "original_exact": false,
+        "lc02": {
+          "source": 1,
+          "answer": "jaune",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:cube:noir|sac:blanc": [
+      {
+        "passages": [
+          "Le cube est noir.",
+          "Le sac est blanc."
+        ],
+        "question": "Quelle couleur a le cube ?",
+        "source": 0,
+        "word": "noir",
+        "original": "noir.",
+        "original_exact": true,
+        "lc02": {
+          "source": 0,
+          "answer": "noir",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le cube est noir.",
+          "Le sac est blanc."
+        ],
+        "question": "Quelle couleur a le sac ?",
+        "source": 1,
+        "word": "blanc",
+        "original": "noir.",
+        "original_exact": false,
+        "lc02": {
+          "source": 1,
+          "answer": "blanc",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:cube:blanc|sac:bleu": [
+      {
+        "passages": [
+          "Le cube est blanc.",
+          "Le sac est bleu."
+        ],
+        "question": "Quelle couleur a le cube ?",
+        "source": 0,
+        "word": "blanc",
+        "original": "bleu.",
+        "original_exact": false,
+        "lc02": {
+          "source": 0,
+          "answer": "blanc",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le cube est blanc.",
+          "Le sac est bleu."
+        ],
+        "question": "Quelle couleur a le sac ?",
+        "source": 1,
+        "word": "bleu",
+        "original": "bleu.",
+        "original_exact": true,
+        "lc02": {
+          "source": 1,
+          "answer": "bleu",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:cube:rouge|bol:blanc": [
+      {
+        "passages": [
+          "Le cube est rouge.",
+          "Le bol est blanc."
+        ],
+        "question": "Quelle couleur a le cube ?",
+        "source": 0,
+        "word": "rouge",
+        "original": "blanc.",
+        "original_exact": false,
+        "lc02": {
+          "source": 0,
+          "answer": "rouge",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le cube est rouge.",
+          "Le bol est blanc."
+        ],
+        "question": "Quelle couleur a le bol ?",
+        "source": 1,
+        "word": "blanc",
+        "original": "blanc.",
+        "original_exact": true,
+        "lc02": {
+          "source": 1,
+          "answer": "blanc",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:cube:vert|bol:jaune": [
+      {
+        "passages": [
+          "Le bol est jaune.",
+          "Le cube est vert."
+        ],
+        "question": "Quelle couleur a le bol ?",
+        "source": 0,
+        "word": "jaune",
+        "original": "jaune.",
+        "original_exact": true,
+        "lc02": {
+          "source": 0,
+          "answer": "jaune",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le bol est jaune.",
+          "Le cube est vert."
+        ],
+        "question": "Quelle couleur a le cube ?",
+        "source": 1,
+        "word": "vert",
+        "original": "jaune.",
+        "original_exact": false,
+        "lc02": {
+          "source": 1,
+          "answer": "vert",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:cube:vert|vase:bleu": [
+      {
+        "passages": [
+          "Le cube est vert.",
+          "Le vase est bleu."
+        ],
+        "question": "Quelle couleur a le cube ?",
+        "source": 0,
+        "word": "vert",
+        "original": "vert.",
+        "original_exact": true,
+        "lc02": {
+          "source": 0,
+          "answer": "vert",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le cube est vert.",
+          "Le vase est bleu."
+        ],
+        "question": "Quelle couleur a le vase ?",
+        "source": 1,
+        "word": "bleu",
+        "original": "vert.",
+        "original_exact": false,
+        "lc02": {
+          "source": 1,
+          "answer": "bleu",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:cube:jaune|vase:noir": [
+      {
+        "passages": [
+          "Le cube est jaune.",
+          "Le vase est noir."
+        ],
+        "question": "Quelle couleur a le cube ?",
+        "source": 0,
+        "word": "jaune",
+        "original": "noir.",
+        "original_exact": false,
+        "lc02": {
+          "source": 0,
+          "answer": "jaune",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le cube est jaune.",
+          "Le vase est noir."
+        ],
+        "question": "Quelle couleur a le vase ?",
+        "source": 1,
+        "word": "noir",
+        "original": "noir.",
+        "original_exact": true,
+        "lc02": {
+          "source": 1,
+          "answer": "noir",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:cube:blanc|vase:noir": [
+      {
+        "passages": [
+          "Le cube est blanc.",
+          "Le vase est noir."
+        ],
+        "question": "Quelle couleur a le cube ?",
+        "source": 0,
+        "word": "blanc",
+        "original": "noir.",
+        "original_exact": false,
+        "lc02": {
+          "source": 0,
+          "answer": "blanc",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le cube est blanc.",
+          "Le vase est noir."
+        ],
+        "question": "Quelle couleur a le vase ?",
+        "source": 1,
+        "word": "noir",
+        "original": "noir.",
+        "original_exact": true,
+        "lc02": {
+          "source": 1,
+          "answer": "noir",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:cube:bleu|stylo:jaune": [
+      {
+        "passages": [
+          "Le cube est bleu.",
+          "Le stylo est jaune."
+        ],
+        "question": "Quelle couleur a le cube ?",
+        "source": 0,
+        "word": "bleu",
+        "original": "jaune.",
+        "original_exact": false,
+        "lc02": {
+          "source": 0,
+          "answer": "bleu",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le cube est bleu.",
+          "Le stylo est jaune."
+        ],
+        "question": "Quelle couleur a le stylo ?",
+        "source": 1,
+        "word": "jaune",
+        "original": "jaune.",
+        "original_exact": true,
+        "lc02": {
+          "source": 1,
+          "answer": "jaune",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:cube:vert|stylo:jaune": [
+      {
+        "passages": [
+          "Le stylo est jaune.",
+          "Le cube est vert."
+        ],
+        "question": "Quelle couleur a le stylo ?",
+        "source": 0,
+        "word": "jaune",
+        "original": "jaune.",
+        "original_exact": true,
+        "lc02": {
+          "source": 0,
+          "answer": "jaune",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le stylo est jaune.",
+          "Le cube est vert."
+        ],
+        "question": "Quelle couleur a le cube ?",
+        "source": 1,
+        "word": "vert",
+        "original": "jaune.",
+        "original_exact": false,
+        "lc02": {
+          "source": 1,
+          "answer": "vert",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:cube:jaune|stylo:blanc": [
+      {
+        "passages": [
+          "Le stylo est blanc.",
+          "Le cube est jaune."
+        ],
+        "question": "Quelle couleur a le stylo ?",
+        "source": 0,
+        "word": "blanc",
+        "original": "jaune.",
+        "original_exact": false,
+        "lc02": {
+          "source": 0,
+          "answer": "blanc",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le stylo est blanc.",
+          "Le cube est jaune."
+        ],
+        "question": "Quelle couleur a le cube ?",
+        "source": 1,
+        "word": "jaune",
+        "original": "jaune.",
+        "original_exact": true,
+        "lc02": {
+          "source": 1,
+          "answer": "jaune",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:livre:bleu|sac:noir": [
+      {
+        "passages": [
+          "Le livre est bleu.",
+          "Le sac est noir."
+        ],
+        "question": "Quelle couleur a le livre ?",
+        "source": 0,
+        "word": "bleu",
+        "original": "bleu.",
+        "original_exact": true,
+        "lc02": {
+          "source": 0,
+          "answer": "bleu",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le livre est bleu.",
+          "Le sac est noir."
+        ],
+        "question": "Quelle couleur a le sac ?",
+        "source": 1,
+        "word": "noir",
+        "original": "bleu.",
+        "original_exact": false,
+        "lc02": {
+          "source": 1,
+          "answer": "noir",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:livre:rouge|sac:jaune": [
+      {
+        "passages": [
+          "Le sac est jaune.",
+          "Le livre est rouge."
+        ],
+        "question": "Quelle couleur a le sac ?",
+        "source": 0,
+        "word": "jaune",
+        "original": "rouge.",
+        "original_exact": false,
+        "lc02": {
+          "source": 0,
+          "answer": "jaune",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le sac est jaune.",
+          "Le livre est rouge."
+        ],
+        "question": "Quelle couleur a le livre ?",
+        "source": 1,
+        "word": "rouge",
+        "original": "rouge.",
+        "original_exact": true,
+        "lc02": {
+          "source": 1,
+          "answer": "rouge",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:livre:jaune|sac:rouge": [
+      {
+        "passages": [
+          "Le livre est jaune.",
+          "Le sac est rouge."
+        ],
+        "question": "Quelle couleur a le livre ?",
+        "source": 0,
+        "word": "jaune",
+        "original": "rouge.",
+        "original_exact": false,
+        "lc02": {
+          "source": 0,
+          "answer": "jaune",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le livre est jaune.",
+          "Le sac est rouge."
+        ],
+        "question": "Quelle couleur a le sac ?",
+        "source": 1,
+        "word": "rouge",
+        "original": "rouge.",
+        "original_exact": true,
+        "lc02": {
+          "source": 1,
+          "answer": "rouge",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:livre:blanc|sac:noir": [
+      {
+        "passages": [
+          "Le livre est blanc.",
+          "Le sac est noir."
+        ],
+        "question": "Quelle couleur a le livre ?",
+        "source": 0,
+        "word": "blanc",
+        "original": "noir.",
+        "original_exact": false,
+        "lc02": {
+          "source": 0,
+          "answer": "blanc",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le livre est blanc.",
+          "Le sac est noir."
+        ],
+        "question": "Quelle couleur a le sac ?",
+        "source": 1,
+        "word": "noir",
+        "original": "noir.",
+        "original_exact": true,
+        "lc02": {
+          "source": 1,
+          "answer": "noir",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:livre:bleu|bol:blanc": [
+      {
+        "passages": [
+          "Le bol est blanc.",
+          "Le livre est bleu."
+        ],
+        "question": "Quelle couleur a le bol ?",
+        "source": 0,
+        "word": "blanc",
+        "original": "bleu.",
+        "original_exact": false,
+        "lc02": {
+          "source": 0,
+          "answer": "blanc",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le bol est blanc.",
+          "Le livre est bleu."
+        ],
+        "question": "Quelle couleur a le livre ?",
+        "source": 1,
+        "word": "bleu",
+        "original": "bleu.",
+        "original_exact": true,
+        "lc02": {
+          "source": 1,
+          "answer": "bleu",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:livre:rouge|vase:vert": [
+      {
+        "passages": [
+          "Le vase est vert.",
+          "Le livre est rouge."
+        ],
+        "question": "Quelle couleur a le vase ?",
+        "source": 0,
+        "word": "vert",
+        "original": "vert.",
+        "original_exact": true,
+        "lc02": {
+          "source": 0,
+          "answer": "vert",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le vase est vert.",
+          "Le livre est rouge."
+        ],
+        "question": "Quelle couleur a le livre ?",
+        "source": 1,
+        "word": "rouge",
+        "original": "vert.",
+        "original_exact": false,
+        "lc02": {
+          "source": 1,
+          "answer": "rouge",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:livre:vert|vase:noir": [
+      {
+        "passages": [
+          "Le vase est noir.",
+          "Le livre est vert."
+        ],
+        "question": "Quelle couleur a le vase ?",
+        "source": 0,
+        "word": "noir",
+        "original": "vert.",
+        "original_exact": false,
+        "lc02": {
+          "source": 0,
+          "answer": "noir",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le vase est noir.",
+          "Le livre est vert."
+        ],
+        "question": "Quelle couleur a le livre ?",
+        "source": 1,
+        "word": "vert",
+        "original": "vert.",
+        "original_exact": true,
+        "lc02": {
+          "source": 1,
+          "answer": "vert",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:livre:noir|vase:jaune": [
+      {
+        "passages": [
+          "Le livre est noir.",
+          "Le vase est jaune."
+        ],
+        "question": "Quelle couleur a le livre ?",
+        "source": 0,
+        "word": "noir",
+        "original": "noir.",
+        "original_exact": true,
+        "lc02": {
+          "source": 0,
+          "answer": "noir",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le livre est noir.",
+          "Le vase est jaune."
+        ],
+        "question": "Quelle couleur a le vase ?",
+        "source": 1,
+        "word": "jaune",
+        "original": "noir.",
+        "original_exact": false,
+        "lc02": {
+          "source": 1,
+          "answer": "jaune",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:livre:noir|stylo:rouge": [
+      {
+        "passages": [
+          "Le livre est noir.",
+          "Le stylo est rouge."
+        ],
+        "question": "Quelle couleur a le livre ?",
+        "source": 0,
+        "word": "noir",
+        "original": "noir.",
+        "original_exact": true,
+        "lc02": {
+          "source": 0,
+          "answer": "noir",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le livre est noir.",
+          "Le stylo est rouge."
+        ],
+        "question": "Quelle couleur a le stylo ?",
+        "source": 1,
+        "word": "rouge",
+        "original": "noir.",
+        "original_exact": false,
+        "lc02": {
+          "source": 1,
+          "answer": "rouge",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:livre:blanc|stylo:vert": [
+      {
+        "passages": [
+          "Le livre est blanc.",
+          "Le stylo est vert."
+        ],
+        "question": "Quelle couleur a le livre ?",
+        "source": 0,
+        "word": "blanc",
+        "original": "blanc.",
+        "original_exact": true,
+        "lc02": {
+          "source": 0,
+          "answer": "blanc",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le livre est blanc.",
+          "Le stylo est vert."
+        ],
+        "question": "Quelle couleur a le stylo ?",
+        "source": 1,
+        "word": "vert",
+        "original": "blanc.",
+        "original_exact": false,
+        "lc02": {
+          "source": 1,
+          "answer": "vert",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:sac:rouge|bol:jaune": [
+      {
+        "passages": [
+          "Le sac est rouge.",
+          "Le bol est jaune."
+        ],
+        "question": "Quelle couleur a le sac ?",
+        "source": 0,
+        "word": "rouge",
+        "original": "rouge.",
+        "original_exact": true,
+        "lc02": {
+          "source": 0,
+          "answer": "rouge",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le sac est rouge.",
+          "Le bol est jaune."
+        ],
+        "question": "Quelle couleur a le bol ?",
+        "source": 1,
+        "word": "jaune",
+        "original": "rouge.",
+        "original_exact": false,
+        "lc02": {
+          "source": 1,
+          "answer": "jaune",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:sac:vert|bol:blanc": [
+      {
+        "passages": [
+          "Le sac est vert.",
+          "Le bol est blanc."
+        ],
+        "question": "Quelle couleur a le sac ?",
+        "source": 0,
+        "word": "vert",
+        "original": "blanc.",
+        "original_exact": false,
+        "lc02": {
+          "source": 0,
+          "answer": "vert",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le sac est vert.",
+          "Le bol est blanc."
+        ],
+        "question": "Quelle couleur a le bol ?",
+        "source": 1,
+        "word": "blanc",
+        "original": "blanc.",
+        "original_exact": true,
+        "lc02": {
+          "source": 1,
+          "answer": "blanc",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:sac:jaune|bol:vert": [
+      {
+        "passages": [
+          "Le sac est jaune.",
+          "Le bol est vert."
+        ],
+        "question": "Quelle couleur a le sac ?",
+        "source": 0,
+        "word": "jaune",
+        "original": "jaune.",
+        "original_exact": true,
+        "lc02": {
+          "source": 0,
+          "answer": "jaune",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le sac est jaune.",
+          "Le bol est vert."
+        ],
+        "question": "Quelle couleur a le bol ?",
+        "source": 1,
+        "word": "vert",
+        "original": "jaune.",
+        "original_exact": false,
+        "lc02": {
+          "source": 1,
+          "answer": "vert",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:sac:noir|bol:blanc": [
+      {
+        "passages": [
+          "Le bol est blanc.",
+          "Le sac est noir."
+        ],
+        "question": "Quelle couleur a le bol ?",
+        "source": 0,
+        "word": "blanc",
+        "original": "noir.",
+        "original_exact": false,
+        "lc02": {
+          "source": 0,
+          "answer": "blanc",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le bol est blanc.",
+          "Le sac est noir."
+        ],
+        "question": "Quelle couleur a le sac ?",
+        "source": 1,
+        "word": "noir",
+        "original": "noir.",
+        "original_exact": true,
+        "lc02": {
+          "source": 1,
+          "answer": "noir",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:sac:blanc|bol:vert": [
+      {
+        "passages": [
+          "Le sac est blanc.",
+          "Le bol est vert."
+        ],
+        "question": "Quelle couleur a le sac ?",
+        "source": 0,
+        "word": "blanc",
+        "original": "blanc.",
+        "original_exact": true,
+        "lc02": {
+          "source": 0,
+          "answer": "blanc",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le sac est blanc.",
+          "Le bol est vert."
+        ],
+        "question": "Quelle couleur a le bol ?",
+        "source": 1,
+        "word": "vert",
+        "original": "blanc.",
+        "original_exact": false,
+        "lc02": {
+          "source": 1,
+          "answer": "vert",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:sac:rouge|vase:bleu": [
+      {
+        "passages": [
+          "Le vase est bleu.",
+          "Le sac est rouge."
+        ],
+        "question": "Quelle couleur a le vase ?",
+        "source": 0,
+        "word": "bleu",
+        "original": "rouge.",
+        "original_exact": false,
+        "lc02": {
+          "source": 0,
+          "answer": "bleu",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le vase est bleu.",
+          "Le sac est rouge."
+        ],
+        "question": "Quelle couleur a le sac ?",
+        "source": 1,
+        "word": "rouge",
+        "original": "rouge.",
+        "original_exact": true,
+        "lc02": {
+          "source": 1,
+          "answer": "rouge",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:sac:jaune|vase:rouge": [
+      {
+        "passages": [
+          "Le vase est rouge.",
+          "Le sac est jaune."
+        ],
+        "question": "Quelle couleur a le vase ?",
+        "source": 0,
+        "word": "rouge",
+        "original": "rouge.",
+        "original_exact": true,
+        "lc02": {
+          "source": 0,
+          "answer": "rouge",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le vase est rouge.",
+          "Le sac est jaune."
+        ],
+        "question": "Quelle couleur a le sac ?",
+        "source": 1,
+        "word": "jaune",
+        "original": "rouge.",
+        "original_exact": false,
+        "lc02": {
+          "source": 1,
+          "answer": "jaune",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:sac:jaune|vase:blanc": [
+      {
+        "passages": [
+          "Le sac est jaune.",
+          "Le vase est blanc."
+        ],
+        "question": "Quelle couleur a le sac ?",
+        "source": 0,
+        "word": "jaune",
+        "original": "jaune.",
+        "original_exact": true,
+        "lc02": {
+          "source": 0,
+          "answer": "jaune",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le sac est jaune.",
+          "Le vase est blanc."
+        ],
+        "question": "Quelle couleur a le vase ?",
+        "source": 1,
+        "word": "blanc",
+        "original": "jaune.",
+        "original_exact": false,
+        "lc02": {
+          "source": 1,
+          "answer": "blanc",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:sac:noir|vase:bleu": [
+      {
+        "passages": [
+          "Le sac est noir.",
+          "Le vase est bleu."
+        ],
+        "question": "Quelle couleur a le sac ?",
+        "source": 0,
+        "word": "noir",
+        "original": "bleu.",
+        "original_exact": false,
+        "lc02": {
+          "source": 0,
+          "answer": "noir",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le sac est noir.",
+          "Le vase est bleu."
+        ],
+        "question": "Quelle couleur a le vase ?",
+        "source": 1,
+        "word": "bleu",
+        "original": "bleu.",
+        "original_exact": true,
+        "lc02": {
+          "source": 1,
+          "answer": "bleu",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:sac:vert|stylo:noir": [
+      {
+        "passages": [
+          "Le sac est vert.",
+          "Le stylo est noir."
+        ],
+        "question": "Quelle couleur a le sac ?",
+        "source": 0,
+        "word": "vert",
+        "original": "vert.",
+        "original_exact": true,
+        "lc02": {
+          "source": 0,
+          "answer": "vert",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le sac est vert.",
+          "Le stylo est noir."
+        ],
+        "question": "Quelle couleur a le stylo ?",
+        "source": 1,
+        "word": "noir",
+        "original": "vert.",
+        "original_exact": false,
+        "lc02": {
+          "source": 1,
+          "answer": "noir",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:sac:jaune|stylo:bleu": [
+      {
+        "passages": [
+          "Le stylo est bleu.",
+          "Le sac est jaune."
+        ],
+        "question": "Quelle couleur a le stylo ?",
+        "source": 0,
+        "word": "bleu",
+        "original": "jaune.",
+        "original_exact": false,
+        "lc02": {
+          "source": 0,
+          "answer": "bleu",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le stylo est bleu.",
+          "Le sac est jaune."
+        ],
+        "question": "Quelle couleur a le sac ?",
+        "source": 1,
+        "word": "jaune",
+        "original": "jaune.",
+        "original_exact": true,
+        "lc02": {
+          "source": 1,
+          "answer": "jaune",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:sac:jaune|stylo:vert": [
+      {
+        "passages": [
+          "Le sac est jaune.",
+          "Le stylo est vert."
+        ],
+        "question": "Quelle couleur a le sac ?",
+        "source": 0,
+        "word": "jaune",
+        "original": "jaune.",
+        "original_exact": true,
+        "lc02": {
+          "source": 0,
+          "answer": "jaune",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le sac est jaune.",
+          "Le stylo est vert."
+        ],
+        "question": "Quelle couleur a le stylo ?",
+        "source": 1,
+        "word": "vert",
+        "original": "jaune.",
+        "original_exact": false,
+        "lc02": {
+          "source": 1,
+          "answer": "vert",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:sac:jaune|stylo:noir": [
+      {
+        "passages": [
+          "Le stylo est noir.",
+          "Le sac est jaune."
+        ],
+        "question": "Quelle couleur a le stylo ?",
+        "source": 0,
+        "word": "noir",
+        "original": "noir.",
+        "original_exact": true,
+        "lc02": {
+          "source": 0,
+          "answer": "noir",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le stylo est noir.",
+          "Le sac est jaune."
+        ],
+        "question": "Quelle couleur a le sac ?",
+        "source": 1,
+        "word": "jaune",
+        "original": "noir.",
+        "original_exact": false,
+        "lc02": {
+          "source": 1,
+          "answer": "jaune",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:sac:noir|stylo:rouge": [
+      {
+        "passages": [
+          "Le stylo est rouge.",
+          "Le sac est noir."
+        ],
+        "question": "Quelle couleur a le stylo ?",
+        "source": 0,
+        "word": "rouge",
+        "original": "noir.",
+        "original_exact": false,
+        "lc02": {
+          "source": 0,
+          "answer": "rouge",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le stylo est rouge.",
+          "Le sac est noir."
+        ],
+        "question": "Quelle couleur a le sac ?",
+        "source": 1,
+        "word": "noir",
+        "original": "noir.",
+        "original_exact": true,
+        "lc02": {
+          "source": 1,
+          "answer": "noir",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:sac:blanc|stylo:vert": [
+      {
+        "passages": [
+          "Le stylo est vert.",
+          "Le sac est blanc."
+        ],
+        "question": "Quelle couleur a le stylo ?",
+        "source": 0,
+        "word": "vert",
+        "original": "blanc.",
+        "original_exact": false,
+        "lc02": {
+          "source": 0,
+          "answer": "vert",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le stylo est vert.",
+          "Le sac est blanc."
+        ],
+        "question": "Quelle couleur a le sac ?",
+        "source": 1,
+        "word": "blanc",
+        "original": "blanc.",
+        "original_exact": true,
+        "lc02": {
+          "source": 1,
+          "answer": "blanc",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:bol:rouge|vase:jaune": [
+      {
+        "passages": [
+          "Le bol est rouge.",
+          "Le vase est jaune."
+        ],
+        "question": "Quelle couleur a le bol ?",
+        "source": 0,
+        "word": "rouge",
+        "original": "rouge.",
+        "original_exact": true,
+        "lc02": {
+          "source": 0,
+          "answer": "rouge",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le bol est rouge.",
+          "Le vase est jaune."
+        ],
+        "question": "Quelle couleur a le vase ?",
+        "source": 1,
+        "word": "jaune",
+        "original": "rouge.",
+        "original_exact": false,
+        "lc02": {
+          "source": 1,
+          "answer": "jaune",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:bol:vert|vase:rouge": [
+      {
+        "passages": [
+          "Le bol est vert.",
+          "Le vase est rouge."
+        ],
+        "question": "Quelle couleur a le bol ?",
+        "source": 0,
+        "word": "vert",
+        "original": "vert.",
+        "original_exact": true,
+        "lc02": {
+          "source": 0,
+          "answer": "vert",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le bol est vert.",
+          "Le vase est rouge."
+        ],
+        "question": "Quelle couleur a le vase ?",
+        "source": 1,
+        "word": "rouge",
+        "original": "vert.",
+        "original_exact": false,
+        "lc02": {
+          "source": 1,
+          "answer": "rouge",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:bol:rouge|stylo:blanc": [
+      {
+        "passages": [
+          "Le bol est rouge.",
+          "Le stylo est blanc."
+        ],
+        "question": "Quelle couleur a le bol ?",
+        "source": 0,
+        "word": "rouge",
+        "original": "blanc.",
+        "original_exact": false,
+        "lc02": {
+          "source": 0,
+          "answer": "rouge",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le bol est rouge.",
+          "Le stylo est blanc."
+        ],
+        "question": "Quelle couleur a le stylo ?",
+        "source": 1,
+        "word": "blanc",
+        "original": "blanc.",
+        "original_exact": true,
+        "lc02": {
+          "source": 1,
+          "answer": "blanc",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:vase:bleu|stylo:vert": [
+      {
+        "passages": [
+          "Le stylo est vert.",
+          "Le vase est bleu."
+        ],
+        "question": "Quelle couleur a le stylo ?",
+        "source": 0,
+        "word": "vert",
+        "original": "vert.",
+        "original_exact": true,
+        "lc02": {
+          "source": 0,
+          "answer": "vert",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le stylo est vert.",
+          "Le vase est bleu."
+        ],
+        "question": "Quelle couleur a le vase ?",
+        "source": 1,
+        "word": "bleu",
+        "original": "vert.",
+        "original_exact": false,
+        "lc02": {
+          "source": 1,
+          "answer": "bleu",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:vase:bleu|stylo:jaune": [
+      {
+        "passages": [
+          "Le vase est bleu.",
+          "Le stylo est jaune."
+        ],
+        "question": "Quelle couleur a le vase ?",
+        "source": 0,
+        "word": "bleu",
+        "original": "jaune.",
+        "original_exact": false,
+        "lc02": {
+          "source": 0,
+          "answer": "bleu",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le vase est bleu.",
+          "Le stylo est jaune."
+        ],
+        "question": "Quelle couleur a le stylo ?",
+        "source": 1,
+        "word": "jaune",
+        "original": "jaune.",
+        "original_exact": true,
+        "lc02": {
+          "source": 1,
+          "answer": "jaune",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:vase:jaune|stylo:bleu": [
+      {
+        "passages": [
+          "Le stylo est bleu.",
+          "Le vase est jaune."
+        ],
+        "question": "Quelle couleur a le stylo ?",
+        "source": 0,
+        "word": "bleu",
+        "original": "jaune.",
+        "original_exact": false,
+        "lc02": {
+          "source": 0,
+          "answer": "bleu",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le stylo est bleu.",
+          "Le vase est jaune."
+        ],
+        "question": "Quelle couleur a le vase ?",
+        "source": 1,
+        "word": "jaune",
+        "original": "jaune.",
+        "original_exact": true,
+        "lc02": {
+          "source": 1,
+          "answer": "jaune",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ],
+    "reference:vase:blanc|stylo:noir": [
+      {
+        "passages": [
+          "Le vase est blanc.",
+          "Le stylo est noir."
+        ],
+        "question": "Quelle couleur a le vase ?",
+        "source": 0,
+        "word": "blanc",
+        "original": "noir.",
+        "original_exact": false,
+        "lc02": {
+          "source": 0,
+          "answer": "blanc",
+          "clarify": false
+        },
+        "lc02_exact": true
+      },
+      {
+        "passages": [
+          "Le vase est blanc.",
+          "Le stylo est noir."
+        ],
+        "question": "Quelle couleur a le stylo ?",
+        "source": 1,
+        "word": "noir",
+        "original": "noir.",
+        "original_exact": true,
+        "lc02": {
+          "source": 1,
+          "answer": "noir",
+          "clarify": false
+        },
+        "lc02_exact": true
+      }
+    ]
+  }
+}
