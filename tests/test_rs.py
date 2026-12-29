@@ -98,3 +98,61 @@ def test_rust_backend_reports_a_missing_module(monkeypatch):
     finally:
         rs.set_backend(None)
         rs._reset_for_tests()
+
+
+# ------------------------------------------------------------- shape instances
+SHAPES = ["V", "C", "add(V,C)", "mul(V,V)", "add(mul(V,V),C)", "mod(add(V,C),C)", "sub(V,mul(V,C))",
+          "if_eq(V,C,C,V)", "if_eq(V,C,V,V)", "if_eq(V,C,add(V,V),V)", "if_eq(V,C,add(V,C),V)",
+          "if_eq(add(V,C),C,V,C)", "if_eq(V,V,C,V)", "add(if_eq(V,C,V,C),C)", "mul(if_eq(V,C,V,V),V)"]
+
+
+def _reference(tree, var_names, inputs, ys, consts, tol, fit_bias):
+    """The loop of RuleLearner._library_search, without dedupe and filters (applied after, in both paths)."""
+    import itertools
+    from collections import Counter
+
+    from genesis.expressions import fill_shape, shape_slots
+
+    nv, nc = shape_slots(tree)
+    hits, evaluated = [], 0
+    for vi in itertools.product(range(len(var_names)), repeat=nv):
+        for ci in itertools.product(range(len(consts)), repeat=nc):
+            vs, cs = [var_names[i] for i in vi], [consts[i] for i in ci]
+            e = fill_shape(tree, vs, cs)
+            if fit_bias:
+                if e is None:
+                    continue
+                sig = [e.evaluate(d) for d in inputs]
+                if None in sig:
+                    continue
+                r = Counter(y - v for y, v in zip(ys, sig)).most_common(1)[0][0]
+                e = app("add", e, const(r))
+            evaluated += 1
+            if e is None:
+                continue
+            bad = count_mismatches(e, zip(inputs, ys), False, tol)
+            if bad <= tol:
+                hits.append((list(vi), list(ci), r if fit_bias else None, bad))
+    return hits, evaluated
+
+
+def test_shape_instances_match_the_python_loop(rust):
+    from genesis.expressions import parse_shape
+
+    mod = rs.module()
+    rng = random.Random(11)
+    names = ["x", "y", "t"]
+    for _ in range(250):
+        tree = parse_shape(rng.choice(SHAPES))
+        n = rng.randint(1, 9)
+        base = rng.choice([1, 3, 10**17, 10**18, 2**70])
+        inputs = [{k: rng.choice([rng.randint(-4, 4), base, -base, None if rng.random() < 0.05 else 2])
+                   for k in names} for _ in range(n)]
+        ys = [rng.choice([rng.randint(-8, 8), base, 2 * base]) for _ in range(n)]
+        consts = sorted(rng.sample([0, 1, 2, 3, 5, -1, 7], rng.randint(1, 4)))
+        tol = rng.randint(0, 3)
+        for fit_bias in (False, True):
+            want = _reference(tree, names, inputs, ys, consts, tol, fit_bias)
+            rows = [[d.get(v) for v in names] for d in inputs]
+            got = mod.shape_instances(tree, len(names), rows, ys, consts, tol, fit_bias)
+            assert (got[0], got[1]) == want, (tree, fit_bias)

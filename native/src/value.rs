@@ -11,7 +11,7 @@ use num_traits::{Signed, ToPrimitive};
 pub const EXACT_BITS: u64 = 4096;
 pub const VALUE_LIMIT: i128 = 1_000_000_000_000_000_000;
 
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub enum Val {
     S(i128),
     B(BigInt),
@@ -82,6 +82,11 @@ fn raw(op: Op, a: &Val, b: &Val) -> Val {
         Op::Mul => x * y,
         Op::Mod => x.mod_floor(&y),
     })
+}
+
+/// `a - b` with no bound (Python's int subtraction).
+pub fn raw_sub(a: &Val, b: &Val) -> Val {
+    raw(Op::Sub, a, b)
 }
 
 /// `expressions._exact`.

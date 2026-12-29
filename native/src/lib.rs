@@ -4,6 +4,7 @@
 //! `genesis.rs` self-tests this module against it before use and falls back to Python on any failure.
 
 mod expr;
+mod shape;
 mod value;
 
 use std::sync::Arc;
@@ -11,9 +12,10 @@ use std::sync::Arc;
 use num_bigint::BigInt;
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
-use pyo3::types::PyString;
+use pyo3::types::{PyString, PyTuple};
 
 use expr::{Node, Prog};
+use shape::{SNode, Shape};
 use value::{Op, Val};
 
 /// An `Expr` compiled once; kept on the expression so later calls skip the conversion.
@@ -171,12 +173,108 @@ fn evaluate(
         .collect())
 }
 
+fn shape_walk(t: &Bound<'_, PyAny>, s: &mut Shape, depth: usize) -> PyResult<usize> {
+    if depth > 1_000 {
+        return Err(PyValueError::new_err("shape too deep"));
+    }
+    if let Ok(leaf) = t.downcast::<PyString>() {
+        let node = match leaf.to_str()? {
+            "V" => {
+                s.n_vars += 1;
+                SNode::V(s.n_vars - 1)
+            }
+            "C" => {
+                s.n_consts += 1;
+                SNode::C(s.n_consts - 1)
+            }
+            other => return Err(PyValueError::new_err(format!("bad shape leaf {other:?}"))),
+        };
+        s.nodes.push(node);
+        return Ok(s.nodes.len() - 1);
+    }
+    let pair = t.downcast::<PyTuple>()?;
+    if pair.len() != 2 {
+        return Err(PyValueError::new_err("shape node must be (op, args)"));
+    }
+    let op: String = pair.get_item(0)?.extract()?;
+    let args: Vec<Bound<'_, PyAny>> = pair.get_item(1)?.extract()?;
+    let node = if op == "if_eq" {
+        if args.len() != 4 {
+            return Err(PyValueError::new_err("if_eq takes 4 arguments"));
+        }
+        let q = shape_walk(&args[0], s, depth + 1)?;
+        let c_node = shape_walk(&args[1], s, depth + 1)?;
+        let c = match s.nodes[c_node] {
+            SNode::C(k) => Some(k),
+            _ => None,
+        };
+        let a = shape_walk(&args[2], s, depth + 1)?;
+        let b = shape_walk(&args[3], s, depth + 1)?;
+        SNode::IfEq(q, c, a, b)
+    } else {
+        let op = op_of(&op).ok_or_else(|| PyValueError::new_err(format!("unknown operator {op:?}")))?;
+        if args.len() != 2 {
+            return Err(PyValueError::new_err("binary operator takes 2 arguments"));
+        }
+        let a = shape_walk(&args[0], s, depth + 1)?;
+        let b = shape_walk(&args[1], s, depth + 1)?;
+        SNode::Bin(op, a, b)
+    };
+    s.nodes.push(node);
+    Ok(s.nodes.len() - 1)
+}
+
+/// Instances of a parsed shape (`expressions.parse_shape`) that explain all but `tol` rows, for the loop of
+/// `RuleLearner._library_search`: `rows[j][k]` is the value of the k-th variable choice on row j, `consts` the
+/// sorted constants. Returns `([(var_indices, const_indices, bias or None, n_bad)], evaluated)`.
+#[pyfunction]
+#[pyo3(signature = (tree, n_var_choices, rows, ys, consts, tol, fit_bias))]
+fn shape_instances(
+    py: Python<'_>,
+    tree: &Bound<'_, PyAny>,
+    n_var_choices: usize,
+    rows: Vec<Vec<Bound<'_, PyAny>>>,
+    ys: Vec<Bound<'_, PyAny>>,
+    consts: Vec<Bound<'_, PyAny>>,
+    tol: i64,
+    fit_bias: bool,
+) -> PyResult<(Vec<(Vec<usize>, Vec<usize>, PyObject, i64)>, u64)> {
+    let mut s = Shape::default();
+    shape_walk(tree, &mut s, 0)?;
+    if let Some(SNode::IfEq(..)) = s.nodes.last() {
+        let first_children_ok = match tree.downcast::<PyTuple>()?.get_item(1)?.extract::<Vec<Bound<'_, PyAny>>>() {
+            Ok(a) => {
+                a.len() == 4
+                    && a[0].extract::<String>().is_ok_and(|v| v == "V")
+                    && a[1].extract::<String>().is_ok_and(|v| v == "C")
+            }
+            Err(_) => false,
+        };
+        s.invalid_root = !first_children_ok;
+    }
+    if ys.len() != rows.len() {
+        return Err(PyValueError::new_err("rows and ys differ in length"));
+    }
+    let rows = rows_of(&rows, n_var_choices)?;
+    let ys: Vec<Option<Val>> = ys.iter().map(to_val).collect::<PyResult<_>>()?;
+    if fit_bias && ys.iter().any(|y| y.is_none()) {
+        return Err(PyValueError::new_err("a missing observation cannot be fitted"));
+    }
+    let consts: Vec<Val> = consts
+        .iter()
+        .map(|c| to_val(c)?.ok_or_else(|| PyValueError::new_err("constants must be integers")))
+        .collect::<PyResult<_>>()?;
+    let (hits, evaluated) = s.instances(&rows, &ys, n_var_choices, &consts, tol, fit_bias);
+    Ok((hits.into_iter().map(|h| (h.vars, h.consts, to_py(py, h.bias), h.bad)).collect(), evaluated))
+}
+
 #[pymodule]
 fn _rs(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<Program>()?;
     m.add_function(wrap_pyfunction!(compile, m)?)?;
     m.add_function(wrap_pyfunction!(mismatches, m)?)?;
     m.add_function(wrap_pyfunction!(evaluate, m)?)?;
-    m.add("ABI", 1)?;
+    m.add_function(wrap_pyfunction!(shape_instances, m)?)?;
+    m.add("ABI", 2)?;
     Ok(())
 }
