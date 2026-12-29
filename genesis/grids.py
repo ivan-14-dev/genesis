@@ -529,10 +529,13 @@ def solve(task: dict, max_attempts: int = MAX_ATTEMPTS, tools: Optional[list] = 
                 extra.append((len(steps) + (0 if fit[0] else 1), name if fit[0] else f"recolor∘{name}", f, fit[1]))
         extra.sort(key=lambda t: (t[0], t[1]))
         later += extra
-    learned = []
+    learned, grown = [], []
     if len(_distinct_answers(task, found + later, rules)) < max_attempts:
         from . import grid_learner  # last: a network trained on this task's examples alone
         learned = grid_learner.solve(task)
+        if len(_distinct_answers(task, found + later, rules)) + bool(learned) < max_attempts:
+            from . import grid_growing  # then a network that sees farther with every layer it adds
+            grown = grid_growing.solve(task)
     answers = []
     for t_index, case in enumerate(task["test"]):
         seen, outs = [], []
@@ -570,5 +573,8 @@ def solve(task: dict, max_attempts: int = MAX_ATTEMPTS, tools: Optional[list] = 
         if learned and len(outs) < max_attempts and learned[t_index] not in seen:
             seen.append(learned[t_index])
             outs.append({"grid": learned[t_index], "program": "learned:network"})
+        if grown and len(outs) < max_attempts and grown[t_index] not in seen:
+            seen.append(grown[t_index])
+            outs.append({"grid": grown[t_index], "program": "learned:growing-network"})
         answers.append(outs)
     return answers

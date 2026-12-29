@@ -9,6 +9,10 @@ and forgotten afterwards: nothing is borrowed from other tasks or from any outsi
 
 Its answer is offered only if the trained network reproduces every example output exactly; otherwise it abstains.
 At the test input, its predictions under the eight symmetries are averaged before each cell takes its colour.
+
+The network grows when the task asks for it: it starts small, and while it cannot yet reproduce the examples it
+adds a residual layer (which changes nothing at first) and trains on, as long as the time and memory the machine
+gives this task allow (``GROW``). There is no fixed size: the machine sets the ceiling.
 """
 
 from __future__ import annotations
@@ -27,6 +31,7 @@ LR = 3e-3
 MAX_CELLS = 4000    # training cells kept per task (after the symmetries), sampled when there are more
 COLOUR_PERMS = 0      # swapping colours (tried: fewer right answers) is off
 CHECK_HELD_OUT = True  # with three examples or more, one is held out: the network must predict it unseen
+GROW = {"layers": 0, "steps": 300, "seconds": 0.0, "memory_share": 0.25}  # 0 layers: no growth
 SYMS = ("id", "rot90", "rot180", "rot270", "flip_h", "flip_v", "transpose", "anti_transpose")
 INV = {"id": "id", "rot90": "rot270", "rot270": "rot90", "rot180": "rot180", "flip_h": "flip_h",
        "flip_v": "flip_v", "transpose": "transpose", "anti_transpose": "anti_transpose"}
@@ -85,36 +90,73 @@ def _dense(idx_rows: list) -> array:
 class _Net:
     def __init__(self, rng: random.Random):
         from .nn import tensor as T
-        self.T = T
+        self.T, self.rng = T, rng
         self.w1 = T.randn((N_IN, HIDDEN), rng, (2.0 / 25) ** 0.5, requires_grad=True)
         self.b1 = T.zeros((HIDDEN,), requires_grad=True)
         self.w2 = T.randn((HIDDEN, 10), rng, (1.0 / HIDDEN) ** 0.5, requires_grad=True)
         self.b2 = T.zeros((10,), requires_grad=True)
+        self.blocks = []  # residual layers added while learning: h + relu(h W + b) V
 
     def params(self):
-        return [self.w1, self.b1, self.w2, self.b2]
+        return [self.w1, self.b1, self.w2, self.b2] + [t for blk in self.blocks for t in blk]
+
+    def deepen(self) -> None:
+        """One more residual layer whose output weights are zero: the predictions do not change."""
+        T = self.T
+        self.blocks.append((T.randn((HIDDEN, HIDDEN), self.rng, (2.0 / HIDDEN) ** 0.5, requires_grad=True),
+                            T.zeros((HIDDEN,), requires_grad=True), T.zeros((HIDDEN, HIDDEN), requires_grad=True)))
 
     def logits(self, idx_rows: list):
         T = self.T
         x = T.Tensor(_dense(idx_rows), (len(idx_rows), N_IN))
         h = T.relu(T.add(T.matmul(x, self.w1), self.b1))
+        for w, b, v in self.blocks:
+            h = T.add(h, T.matmul(T.relu(T.add(T.matmul(h, w), b)), v))
         return T.add(T.matmul(h, self.w2), self.b2)
 
 
+def _fits(net, task) -> bool:
+    return all(predict(net, p["input"]) == p["output"] for p in task["train"])
+
+
+def _room_for_a_layer(n_samples: int) -> bool:
+    """Whether the machine has memory for one more layer's training (weights, moments and activations)."""
+    try:
+        from .resource_agent import ResourceAgent
+        free = ResourceAgent(disk_paths=()).reading()["mem_free"]
+    except Exception:
+        return True
+    need = 8 * (4 * HIDDEN * HIDDEN * (1 + 1) + 6 * BATCH * HIDDEN)
+    return free is None or need < GROW["memory_share"] * free
+
+
 def train(task: dict, seed: int = 0) -> Optional[_Net]:
+    import time
     from .nn.optim import AdamW
     rng = random.Random(seed)
     samples = _samples(task, rng)
     if not samples:
         return None
     net = _Net(rng)
-    opt = AdamW(net.params(), lr=LR, weight_decay=0.0)
-    for _ in range(STEPS):
-        batch = [samples[rng.randrange(len(samples))] for _ in range(BATCH)]
-        loss = net.T.cross_entropy(net.logits([x for x, _ in batch]), [y for _, y in batch])
-        opt.zero_grad()
-        loss.backward()
-        opt.step()
+    t0 = time.monotonic()
+
+    def fit(net, steps):
+        opt = AdamW(net.params(), lr=LR, weight_decay=0.0)
+        for _ in range(steps):
+            batch = [samples[rng.randrange(len(samples))] for _ in range(BATCH)]
+            loss = net.T.cross_entropy(net.logits([x for x, _ in batch]), [y for _, y in batch])
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+
+    fit(net, STEPS)
+    while GROW["layers"] and len(net.blocks) < GROW["layers"] and not _fits(net, task):
+        if GROW["seconds"] and time.monotonic() - t0 > GROW["seconds"]:
+            break  # the time this task may take is spent
+        if not _room_for_a_layer(len(samples)):
+            break
+        net.deepen()
+        fit(net, GROW["steps"])
     return net
 
 
