@@ -373,8 +373,8 @@ def _arith(terms):
             if vals[i] != vals[j]:
                 sol = _solve([[vals[i], 1, terms[i]], [vals[j], 1, terms[j]]])
                 break
-        if sol is None or sol[0] == 0:
-            continue
+        if sol is None or sol[0] == 0 or sol[0].denominator != 1 or sol[1].denominator != 1:
+            continue  # whole coefficients only: a fraction of an innate function fits sparse terms by chance
         u, v = sol
 
         def step(s, n, F=F, shift=shift, u=u, v=v):
@@ -401,8 +401,11 @@ def _fits(terms: list) -> list:
     out = []
     for family in BASIC:
         for h, start in family(terms):
-            # a pattern that repeats is fitted by its first terms: they are not counted twice
-            if len(terms) - start - (0 if h.in_start else h.params) >= MARGIN and h.explains(terms, start):
+            # a pattern that repeats is fitted by its first terms: they are not counted twice, but most of the
+            # pattern must be seen again
+            seen_again = len(terms) - start
+            need = max(MARGIN, min(h.params, 6)) if h.in_start else MARGIN + h.params
+            if seen_again >= need and h.explains(terms, start):
                 out.append(h)
     return sorted(out, key=lambda h: h.params)
 
