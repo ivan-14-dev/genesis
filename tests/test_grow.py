@@ -53,3 +53,12 @@ def test_training_grows_when_learning_slows_and_keeps_learning():
     assert [g["to_layers"] for g in h["growth"]] == [3]
     assert m.config["n_layers"] == 3
     assert all(x == x for x in h["train_loss"])  # no NaN after growing
+
+
+def test_time_budget_stops_growth():
+    m = _model()
+    r = grow.Resources(time_budget=60.0)
+    ok, why = r.allows(m.config, grow.grow_plan(m.config, "depth", 2), step_seconds=0.5, steps_left=1000)
+    assert not ok and why.startswith("time")
+    ok, _ = r.allows(m.config, grow.grow_plan(m.config, "depth", 2), step_seconds=0.001, steps_left=1000)
+    assert ok

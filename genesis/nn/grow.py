@@ -117,13 +117,19 @@ class Resources:
     ``memory_share``: the largest part of the memory free now that training may take.
     ``max_step_seconds``: the slowest training step allowed; the step time is assumed to grow with the parameters.
     ``max_params``: a hard ceiling, if any.
+    ``time_budget``: the seconds the whole training may take; a move is refused when the steps left, at the
+    slower pace of the grown model, would not fit in the time left.
+
+    There is no fixed number of layers: on a larger machine the same rules let the network grow much deeper.
     """
 
     def __init__(self, memory_share: float = 0.5, max_step_seconds: Optional[float] = None,
-                 max_params: Optional[int] = None, bytes_per_value: int = 8):
+                 max_params: Optional[int] = None, bytes_per_value: int = 8, time_budget: Optional[float] = None):
         self.memory_share = memory_share
         self.max_step_seconds = max_step_seconds
         self.max_params = max_params
+        self.time_budget = time_budget  # seconds the whole training may take, if the machine is lent for a while
+        self.started = time.time()
         self.bytes_per_value = bytes_per_value  # Genesis's tensors hold Python floats in arrays of doubles
 
     def training_bytes(self, cfg: dict, batch: int = 1) -> int:
@@ -133,7 +139,8 @@ class Resources:
         acts = batch * L * T * (12 * D + 2 * F + 2 * T * cfg["n_heads"])
         return (4 * P + acts) * self.bytes_per_value
 
-    def allows(self, cfg_now: dict, cfg_next: dict, step_seconds: Optional[float] = None, batch: int = 1) -> tuple:
+    def allows(self, cfg_now: dict, cfg_next: dict, step_seconds: Optional[float] = None, batch: int = 1,
+               steps_left: Optional[int] = None) -> tuple:
         """``(True, why)`` if growing from ``cfg_now`` to ``cfg_next`` fits, else ``(False, why)``."""
         need = self.training_bytes(cfg_next, batch)
         free = _available_memory()
@@ -149,6 +156,12 @@ class Resources:
             expected = step_seconds * p_next / p_now
             if expected > self.max_step_seconds:
                 return False, f"time: a step would take about {expected:.2f} s, {self.max_step_seconds} s allowed"
+        if self.time_budget and step_seconds and steps_left:
+            left = self.time_budget - (time.time() - self.started)
+            expected = steps_left * step_seconds * p_next / p_now
+            if expected > left:
+                return False, f"time: the {steps_left} steps left would take about {expected / 60:.0f} min, " \
+                              f"{max(0, left) / 60:.0f} min left"
         return True, f"fits: {p_next} parameters, about {need >> 20} MiB for training"
 
 
@@ -202,13 +215,14 @@ def _carry_moments(opt, model, before: dict) -> None:
 
 def train_lm_growing(model, ids, steps: int, batch_size: int = 4, lr: float = 3e-3, seed: int = 0,
                      valid_ids=None, check_every: int = 1500, min_gain: float = 0.03, grow_layers: int = 2,
-                     max_layers: int = 12, resources: Optional[Resources] = None, warmup: int = 0,
+                     max_layers: Optional[int] = None, resources: Optional[Resources] = None, warmup: int = 0,
                      clip: float = 1.0, log=None) -> dict:
     """Train like ``train_lm``, and let the network decide when to grow.
 
     Every ``check_every`` steps the loss on ``valid_ids`` is measured. When it fell by less than ``min_gain``
     (relative) since the previous check, the model has stopped making good use of its size: it adds
-    ``grow_layers`` identity blocks, if ``resources`` says the machine can hold and run the larger model. Growth is
+    ``grow_layers`` identity blocks, if ``resources`` says the machine can hold and run the larger model. There is
+    no fixed depth unless ``max_layers`` is given: the machine sets the ceiling. Growth is
     recorded in ``hist["growth"]``. The learning-rate schedule runs over the whole of ``steps``.
     """
     from .optim import AdamW, clip_grad_norm, cosine_lr
@@ -243,9 +257,9 @@ def train_lm_growing(model, ids, steps: int, batch_size: int = 4, lr: float = 3e
             hist["valid"].append({"step": step + 1, "nll": nll, "n_layers": model.config["n_layers"]})
             rec["valid_nll"] = nll
             slow = last is not None and (last - nll) / last < min_gain
-            if slow and step + 1 < steps and model.config["n_layers"] < max_layers:
+            if slow and step + 1 < steps and (max_layers is None or model.config["n_layers"] < max_layers):
                 nxt = grow_plan(model.config, "depth", grow_layers)
-                ok, why = resources.allows(model.config, nxt, t_step, batch_size)
+                ok, why = resources.allows(model.config, nxt, t_step, batch_size, steps - step - 1)
                 event = {"step": step + 1, "from_layers": model.config["n_layers"], "allowed": ok, "why": why}
                 if ok:
                     before = dict(model.named_parameters())
