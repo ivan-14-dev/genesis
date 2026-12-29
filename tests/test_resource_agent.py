@@ -76,7 +76,7 @@ def test_advice_keeps_the_work_on_what_genesis_can_use(tmp_path):
     a = ResourceAgent(root=_machine(tmp_path), run=_gpu_run, disk_paths=())
     adv = a.handle({"cmd": "advise", "need_bytes": 1 << 30})
     assert adv["ok"] and adv["device"] == "cpu" and adv["fits"] and adv["threads"] == 8
-    assert "GPU backend" in adv["why"]
+    assert "libraries" in adv["why"]  # a card is there, but no CUDA or ROCm libraries on the test machine
     assert not a.advise(10 << 30)["fits"]
 
 

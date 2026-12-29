@@ -7,6 +7,8 @@ Genesis sends it messages (``agent.handle({"cmd": ...})``) and it answers with w
 - ``status``: one reading of all of them (memory, processor, disks, graphics cards, temperature, battery);
 - ``advise``: for a piece of work Genesis is about to run (the memory it needs), where to run it (processor or
   graphics card), how many threads, and whether it fits now;
+- ``plan``: where Genesis computes: the processor, one or several graphics cards, or both, weighted by the speed
+  it measures, with the processor as fallback (``genesis.nn.devices``);
 - ``watch``: adjusts Genesis's own training (batch, threads, pause, restart point, layers given back) from one
   reading, as ``genesis.nn.guard.Guard`` does; the guard reads the machine through this agent;
 - ``settings`` / ``proposals`` / ``set``: Genesis finds by itself the settings the machine offers (processor
@@ -208,8 +210,7 @@ class GpuProbe(Probe):
         if not cards:
             return {"found": False, "why": "no graphics card: no nvidia-smi, no rocm-smi, nothing in /sys/class/drm"}
         return {"found": True, "cards": cards,
-                "usable_by_genesis": False,
-                "why_not_used": "Genesis's neural engine computes on the processor; it has no GPU backend yet"}
+                "computing_libraries": _gpu_libs()}
 
 
 class ThermalProbe(Probe):
@@ -241,6 +242,11 @@ class BatteryProbe(Probe):
                     return {"found": True, "name": name, "percent": int(cap) if cap and cap.strip().isdigit()
                             else None, "charging": status in ("Charging", "Full")}
         return {"found": False, "why": "no battery (mains power, or not exposed in /sys/class/power_supply)"}
+
+
+def _gpu_libs() -> dict:
+    from .nn import devices as D
+    return {"cuda": D.CudaDevice.available(), "rocm": D.RocmDevice.available()}
 
 
 def _num(x):
@@ -456,10 +462,12 @@ class ResourceAgent:
         free = r["mem_free"]
         fits = free is None or need_bytes <= (1 - self.tight_memory) * free
         gpu = st["graphics cards"]
-        device = "cpu"
-        why = "Genesis's neural engine computes on the processor"
-        if gpu["found"]:
-            why = gpu["why_not_used"]
+        from .nn import devices as D
+        usable = D.CudaDevice.available() or D.RocmDevice.available()
+        device = "cpu+gpu" if gpu["found"] and usable else "cpu"
+        why = "the processor and the graphics cards, through their drivers' libraries" if device != "cpu" else \
+            ("a graphics card is present but its driver's computing libraries (CUDA or ROCm) are not installed"
+             if gpu["found"] else "no graphics card: the processor alone")
         return {"device": device, "threads": threads, "fits": fits, "level": lvl,
                 "need_mib": need_bytes >> 20, "free_mib": None if free is None else free >> 20, "why": why}
 
@@ -582,6 +590,32 @@ class ResourceAgent:
         """Genesis tries each proposal for ``goal`` in turn and keeps what helps."""
         return [self.try_setting(p["target"], p["to"], measure, reason=goal) for p in self.proposals(goal)]
 
+    # -------------------------------------------------------------- where to compute
+    def compute_plan(self, mode: str = "auto", gpus=None, bench_n: int = 192):
+        """A ``genesis.nn.devices.Plan`` for ``mode``: ``"cpu"``, ``"gpu"`` (cards only, the processor as fallback),
+        ``"cpu+gpu"`` (all of them), or ``"auto"`` (every card that works, with the processor, weighted by the
+        speed measured here). ``gpus``: the cards to use (default: the real ones whose drivers load). A card whose
+        memory is nearly full now is left out. Returns ``(plan, report)``."""
+        from .nn import devices as D
+        cards = D.find_gpus() if gpus is None else list(gpus)
+        st = self.status().get("graphics cards", {})
+        busy = {c["name"] for c in st.get("cards", []) if c.get("memory_total_mib") and c.get("memory_used_mib")
+                and c["memory_used_mib"] > 0.9 * c["memory_total_mib"]}
+        left_out = [c.name for c in cards if c.name in busy]
+        cards = [c for c in cards if c.name not in busy]
+        report = {"mode": mode, "cards": [c.name for c in cards], "left_out_full": left_out}
+        if mode == "cpu" or not cards:
+            report["using"] = "processor" + ("" if mode == "cpu" else " (no graphics card Genesis can use)")
+            return D.Plan([D.CpuDevice()]), report
+        speeds = [_bench(dev, bench_n) for dev in [D.CpuDevice()] + cards]
+        weights = [s / speeds[0] for s in speeds]
+        if mode == "gpu":
+            weights[0] = 0.0
+        plan = D.Plan([D.CpuDevice()] + cards, weights)
+        report["using"] = plan.describe()
+        report["speed_vs_processor"] = [round(w, 2) for w in weights]
+        return plan, report
+
     # -------------------------------------------------------------- commands
     def handle(self, msg: dict) -> dict:
         cmd = msg.get("cmd")
@@ -597,6 +631,9 @@ class ResourceAgent:
             reply = self.set(str(msg.get("target", "?")), msg.get("value"), str(msg.get("reason", "")))
         elif cmd == "proposals":
             reply = {"ok": True, "proposals": self.proposals(str(msg.get("goal", "speed")))}
+        elif cmd == "plan":
+            _, rep = self.compute_plan(str(msg.get("mode", "auto")))
+            reply = {"ok": True, **rep}
         elif cmd == "check":
             reply = {"ok": True, **self.check()}
         elif cmd == "revert":
@@ -607,9 +644,24 @@ class ResourceAgent:
         return reply
 
 
+def _bench(dev, n: int) -> float:
+    """Products per second of an n x n x n product on ``dev`` (0 if it fails)."""
+    from array import array
+    a = array("d", [0.5] * (n * n))
+    try:
+        dev.matmul(a, a, n, n, n, False, False, None, False)  # warm up (a card loads its code)
+        t0 = time.perf_counter()
+        for _ in range(3):
+            dev.matmul(a, a, n, n, n, False, False, None, False)
+        return 3 / max(1e-9, time.perf_counter() - t0)
+    except Exception:
+        return 0.0
+
+
 def add_parser(sub) -> None:
     p = sub.add_parser("agent", help="the resource agent: what hardware Genesis can read, and its state now")
-    p.add_argument("action", choices=["inventory", "status", "advise", "settings"])
+    p.add_argument("action", choices=["inventory", "status", "advise", "settings", "plan"])
+    p.add_argument("--mode", default="auto", choices=["auto", "cpu", "gpu", "cpu+gpu"])
     p.add_argument("--need-mib", type=int, default=0, help="memory the work needs (advise)")
 
 
@@ -620,6 +672,8 @@ def main(args) -> int:
         print(json.dumps(agent.inventory(), indent=2))
     elif args.action == "status":
         print(json.dumps(agent.status(), indent=2))
+    elif args.action == "plan":
+        print(json.dumps(agent.compute_plan(args.mode)[1], indent=2))
     elif args.action == "settings":
         print(json.dumps(agent.settings(), indent=2))
     else:

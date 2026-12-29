@@ -5,8 +5,8 @@ instructions its C kernels picked (scalar, 2-wide, AVX, AVX-512), the memory, an
 is present. ``profile()`` names the class of machine; ``apply()`` sets what GENESIS itself controls: the threads
 of its neural kernels and the workers of the benchmark runner.
 
-GENESIS computes on the processor. A graphics card is reported when one is found, but not used: its engine has no
-GPU backend yet, and the report says so rather than pretend.
+A graphics card is used when its driver's computing libraries (CUDA or ROCm) load: the resource agent then spreads
+matrix products over the processor and the cards (``genesis.nn.devices``, ``python -m genesis agent plan``).
 """
 
 from __future__ import annotations
@@ -45,6 +45,15 @@ def _memory() -> Optional[int]:
     return None
 
 
+def _usable(info: dict) -> dict:
+    from .nn import devices
+    ok = devices.CudaDevice.available() or devices.RocmDevice.available()
+    info["used"] = ok
+    if not ok:
+        info["why"] = "its driver's computing libraries (CUDA cuBLAS or ROCm rocBLAS) are not installed"
+    return info
+
+
 def _gpu() -> dict:
     exe = shutil.which("nvidia-smi")
     if exe:
@@ -53,13 +62,11 @@ def _gpu() -> dict:
                                  capture_output=True, text=True, timeout=5)
             names = [line.strip() for line in out.stdout.splitlines() if line.strip()]
             if out.returncode == 0 and names:
-                return {"present": True, "devices": names, "used": False,
-                        "why": "GENESIS computes on the processor: its engine has no GPU backend yet"}
+                return _usable({"present": True, "devices": names})
         except (OSError, subprocess.SubprocessError):
             pass
     if os.path.isdir("/proc/driver/nvidia/gpus") and os.listdir("/proc/driver/nvidia/gpus"):
-        return {"present": True, "devices": ["NVIDIA (driver present)"], "used": False,
-                "why": "GENESIS computes on the processor: its engine has no GPU backend yet"}
+        return _usable({"present": True, "devices": ["NVIDIA (driver present)"]})
     return {"present": False, "devices": [], "used": False}
 
 
