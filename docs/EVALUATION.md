@@ -1033,3 +1033,23 @@ eu le temps de servir. Le banc garde 4 couches. La croissance servira mieux plus
 **Le gardien en vrai.** Quand la mesure ARC a chargé le processeur (charge 6 pour 4 cœurs), il a réduit les lots de
 moitié puis les a remis. La machine a redémarré deux fois (vers 17 h 20 et 18 h 10) : la première fois, avant les
 points de reprise, l'essai a été perdu ; la seconde, il a repris au pas 5 500 au lieu de repartir de zéro.
+
+## Étape 38 (écartée) : un réseau de grilles qui voit plus loin à chaque couche (29 décembre 2026)
+
+Branche `eval/38-grid-growing`. Code : `genesis/grid_growing.py`.
+
+**Idée.** Le réseau de l'étape 33 ne voit qu'une fenêtre de 5 × 5 cases. Ici, chaque case part de son voisinage
+3 × 3 et chaque couche écoute ses quatre voisines : après L couches, une case a entendu les cases à L pas. Le réseau
+commence avec 2 couches et en ajoute tant qu'il ne retrouve pas les exemples, dans la limite de 40 s par tâche et de
+la mémoire libre. Il passe après tous les autres solveurs, pour les essais restants.
+
+| Entraînement (400 tâches) | Justes | Réponses |
+|---|---:|---:|
+| Réseau de l'étape 33 seul | 15 | 23 |
+| Même réseau, jusqu'à 4 couches de plus | 15 | 24 |
+| Réseau qui voit plus loin, seul | 17 | 53 |
+| Genesis complet, avant → après | 149 → **151** | |
+
+**Évaluation (lancée une fois).** 62/400 avant et après ; 86 réponses au lieu de 67, toutes les nouvelles fausses.
+Comme le contexte de l'étape 34, ce que le réseau apprend sur l'entraînement ne passe pas aux tâches d'évaluation.
+Écarté.
