@@ -1,0 +1,68 @@
+{
+  "as_limit_bytes": 536870912,
+  "closed_statuses": {
+    "bpe": {
+      "draft": 161,
+      "limit": 55
+    },
+    "initial": {
+      "invalid": 205,
+      "limit": 11
+    },
+    "local": {
+      "draft": 204,
+      "invalid": 12
+    }
+  },
+  "groups": 24,
+  "inputs_sha256": {
+    "docs/science/instruction-gi01/protocole.md": "d0848a68818d9dd12d5fab2f8ceac513b64a7c3a53ba7a78468ce2f682f3f2ff",
+    "docs/science/instruction-gi01/reserve.json": "b1b686d7b92b7dc9f9e14cc60c5bd77752a72a4a576163068780f2418cc15f24",
+    "genesis/lm/instruction.py": "10c5c8d542d01df7921f721233c15766f72559017bc2110fe73db5a5feaf0184",
+    "tools/evaluate_instruction.py": "43aa1165eccfca122fda8581893fe43ff6e90b523a71979aab7f45085ed20b54",
+    "tools/train_instruction.py": "785e1571d5aa0f96595c5f0c0318c0a07fa2a6be1728a72157b349a238f3b0ff"
+  },
+  "max_rss_kib": 35356,
+  "open_probes": 8,
+  "passes_closed_thresholds": false,
+  "predictions_sha256": "612e8fb174c5a8a23e5d51e0d8459fe263de6045ea9315b65cb33acf9159e714",
+  "protocol": "GI-01",
+  "scores": {
+    "bpe": {
+      "absent_correct": 16,
+      "list_exact": 0,
+      "list_pairs": 0,
+      "sentence_exact": 0,
+      "sentence_pairs": 0,
+      "title_exact": 0,
+      "title_pairs": 0,
+      "value_exact": 0,
+      "value_pairs": 0
+    },
+    "initial": {
+      "absent_correct": 0,
+      "list_exact": 0,
+      "list_pairs": 0,
+      "sentence_exact": 0,
+      "sentence_pairs": 0,
+      "title_exact": 0,
+      "title_pairs": 0,
+      "value_exact": 0,
+      "value_pairs": 0
+    },
+    "local": {
+      "absent_correct": 22,
+      "list_exact": 0,
+      "list_pairs": 0,
+      "sentence_exact": 4,
+      "sentence_pairs": 2,
+      "title_exact": 2,
+      "title_pairs": 1,
+      "value_exact": 4,
+      "value_pairs": 2
+    }
+  },
+  "seconds": 12.08,
+  "threads": 1,
+  "training_sha256": "6ac29a0c67b9c0bd0befe2fa2f887bfc5b0549298961bf5ad04835970f2b7b56"
+}

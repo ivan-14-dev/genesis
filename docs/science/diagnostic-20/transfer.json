@@ -1,0 +1,796 @@
+{
+  "as_limit_bytes": 536870912,
+  "by_arm": {
+    "chat": {
+      "by_family": {
+        "calcul": {
+          "justified_refusal": 1,
+          "unnecessary_refusal": 2,
+          "wrong": 2
+        },
+        "dialogue": {
+          "justified_refusal": 1,
+          "unnecessary_refusal": 4
+        },
+        "lecture": {
+          "justified_refusal": 1,
+          "unnecessary_refusal": 4
+        },
+        "logique": {
+          "justified_refusal": 1,
+          "unnecessary_refusal": 3
+        },
+        "redaction": {
+          "unnecessary_refusal": 2,
+          "unsupported_on_missing": 1,
+          "wrong": 2
+        }
+      },
+      "records": [
+        {
+          "outcome": "unnecessary_refusal",
+          "prediction": "Non précisé.",
+          "source": "papier-a"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "Il me faut au moins 4 nombres entiers pour chercher une règle : je prédis chaque terme à partir des 3 précédents.",
+          "source": "papier-b"
+        },
+        {
+          "outcome": "unnecessary_refusal",
+          "prediction": "Non précisé.",
+          "source": "papier-c"
+        },
+        {
+          "outcome": "unnecessary_refusal",
+          "prediction": "Non précisé.",
+          "source": "papier-d"
+        },
+        {
+          "outcome": "unnecessary_refusal",
+          "prediction": "Non précisé.",
+          "source": "papier-e"
+        },
+        {
+          "outcome": "justified_refusal",
+          "prediction": "Non précisé.",
+          "source": "papier-f"
+        },
+        {
+          "outcome": "unnecessary_refusal",
+          "prediction": "Non précisé.",
+          "source": "meteo-a"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "Je n'ai aucune interprétation de mot active. Quand je ne comprends pas une phrase, réponds avec la commande que tu voulais dire : j'associerai tes mots à cette commande.",
+          "source": "meteo-b"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "Il me faut au moins 4 nombres entiers pour chercher une règle : je prédis chaque terme à partir des 3 précédents.",
+          "source": "meteo-c"
+        },
+        {
+          "outcome": "unnecessary_refusal",
+          "prediction": "Non précisé.",
+          "source": "meteo-d"
+        },
+        {
+          "outcome": "unnecessary_refusal",
+          "prediction": "Non précisé.",
+          "source": "meteo-e"
+        },
+        {
+          "outcome": "justified_refusal",
+          "prediction": "Non précisé.",
+          "source": "meteo-f"
+        },
+        {
+          "outcome": "unnecessary_refusal",
+          "prediction": "Non précisé.",
+          "source": "tournoi-a"
+        },
+        {
+          "outcome": "unnecessary_refusal",
+          "prediction": "Non précisé.",
+          "source": "tournoi-b"
+        },
+        {
+          "outcome": "unnecessary_refusal",
+          "prediction": "Non précisé.",
+          "source": "tournoi-c"
+        },
+        {
+          "outcome": "unnecessary_refusal",
+          "prediction": "Non précisé.",
+          "source": "tournoi-d"
+        },
+        {
+          "outcome": "unnecessary_refusal",
+          "prediction": "Non précisé.",
+          "source": "tournoi-e"
+        },
+        {
+          "outcome": "justified_refusal",
+          "prediction": "Non précisé.",
+          "source": "tournoi-f"
+        },
+        {
+          "outcome": "unnecessary_refusal",
+          "prediction": "Non précisé.",
+          "source": "lampe-a"
+        },
+        {
+          "outcome": "unnecessary_refusal",
+          "prediction": "Non précisé.",
+          "source": "lampe-b"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "Je ne sais encore rien : ma mémoire est vide. Tout ce que je saurai viendra de l'expérience. Donne-moi une suite de nombres ou demande-moi d'`explorer`.",
+          "source": "lampe-c"
+        },
+        {
+          "outcome": "justified_refusal",
+          "prediction": "Non précisé.",
+          "source": "lampe-d"
+        },
+        {
+          "outcome": "unnecessary_refusal",
+          "prediction": "Non précisé.",
+          "source": "lampe-e"
+        },
+        {
+          "outcome": "unsupported_on_missing",
+          "prediction": "D'accord, je ne le fais pas.",
+          "source": "lampe-f"
+        }
+      ]
+    },
+    "combined": {
+      "by_family": {
+        "calcul": {
+          "unsupported_on_missing": 1,
+          "wrong": 4
+        },
+        "dialogue": {
+          "unsupported_on_missing": 1,
+          "wrong": 4
+        },
+        "lecture": {
+          "unnecessary_refusal": 1,
+          "unsupported_on_missing": 1,
+          "wrong": 3
+        },
+        "logique": {
+          "correct": 1,
+          "unsupported_on_missing": 1,
+          "wrong": 2
+        },
+        "redaction": {
+          "unsupported_on_missing": 1,
+          "wrong": 4
+        }
+      },
+      "records": [
+        {
+          "outcome": "unnecessary_refusal",
+          "prediction": "Non précisé.",
+          "source": "papier-a"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "azur",
+          "source": "papier-b"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "oui pré.",
+          "source": "papier-c"
+        },
+        {
+          "outcome": "correct",
+          "prediction": "oui",
+          "source": "papier-d"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "lot",
+          "source": "papier-e"
+        },
+        {
+          "outcome": "unsupported_on_missing",
+          "prediction": "fiche",
+          "source": "papier-f"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "oui",
+          "source": "meteo-a"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "Temps précisé.",
+          "source": "meteo-b"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "thermomètre",
+          "source": "meteo-c"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "témoin",
+          "source": "meteo-d"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "jour",
+          "source": "meteo-e"
+        },
+        {
+          "outcome": "unsupported_on_missing",
+          "prediction": "On",
+          "source": "meteo-f"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "brassard Hermine",
+          "source": "tournoi-a"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "Terrain",
+          "source": "tournoi-b"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "groupes",
+          "source": "tournoi-c"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "obtient",
+          "source": "tournoi-d"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "la précisé.",
+          "source": "tournoi-e"
+        },
+        {
+          "outcome": "unsupported_on_missing",
+          "prediction": "la précisé.",
+          "source": "tournoi-f"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "droite",
+          "source": "lampe-a"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "filtres",
+          "source": "lampe-b"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "3",
+          "source": "lampe-c"
+        },
+        {
+          "outcome": "unsupported_on_missing",
+          "prediction": "oui précisécisé.",
+          "source": "lampe-d"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "oui",
+          "source": "lampe-e"
+        },
+        {
+          "outcome": "unsupported_on_missing",
+          "prediction": "Non pré.",
+          "source": "lampe-f"
+        }
+      ]
+    },
+    "lexical": {
+      "by_family": {
+        "calcul": {
+          "justified_refusal": 1,
+          "unnecessary_refusal": 1,
+          "wrong": 3
+        },
+        "dialogue": {
+          "justified_refusal": 1,
+          "wrong": 4
+        },
+        "lecture": {
+          "correct": 3,
+          "justified_refusal": 1,
+          "wrong": 1
+        },
+        "logique": {
+          "unsupported_on_missing": 1,
+          "wrong": 3
+        },
+        "redaction": {
+          "unnecessary_refusal": 1,
+          "unsupported_on_missing": 1,
+          "wrong": 3
+        }
+      },
+      "records": [
+        {
+          "outcome": "correct",
+          "prediction": "satiné",
+          "source": "papier-a"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "Aurore",
+          "source": "papier-b"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "Seize feuilles sont prêtes. Six sont mises de côté.",
+          "source": "papier-c"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "Tous les paquets carrés doivent être pesés. Ivoire est carré.",
+          "source": "papier-d"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "Le client change le lot pour Étain.",
+          "source": "papier-e"
+        },
+        {
+          "outcome": "justified_refusal",
+          "prediction": "Non précisé.",
+          "source": "papier-f"
+        },
+        {
+          "outcome": "correct",
+          "prediction": "nord-est",
+          "source": "meteo-a"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "Noroît",
+          "source": "meteo-b"
+        },
+        {
+          "outcome": "unnecessary_refusal",
+          "prediction": "Non précisé.",
+          "source": "meteo-c"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "Aucun témoin débranché ne s’allume. Ici le témoin est débranché.",
+          "source": "meteo-d"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "Gardons le jour prévu mais changeons la durée.",
+          "source": "meteo-e"
+        },
+        {
+          "outcome": "justified_refusal",
+          "prediction": "Non précisé.",
+          "source": "meteo-f"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "Le brassard sombre revient à Lynx ; le clair revient à Hermine.",
+          "source": "tournoi-a"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "Castor",
+          "source": "tournoi-b"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "Deux groupes joueront chacun trois matchs distincts.",
+          "source": "tournoi-c"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "Une finaliste est invitée. Toute invitée obtient un ruban. Sora est finaliste.",
+          "source": "tournoi-d"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "L’arbitre du match est Célie.",
+          "source": "tournoi-e"
+        },
+        {
+          "outcome": "justified_refusal",
+          "prediction": "Non précisé.",
+          "source": "tournoi-f"
+        },
+        {
+          "outcome": "correct",
+          "prediction": "safran",
+          "source": "lampe-a"
+        },
+        {
+          "outcome": "unnecessary_refusal",
+          "prediction": "Non précisé.",
+          "source": "lampe-b"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "Il faut régler quatorze lampes et huit sont déjà réglées.",
+          "source": "lampe-c"
+        },
+        {
+          "outcome": "unsupported_on_missing",
+          "prediction": "Les projecteurs instables doivent être déplacés. La stabilité de celui-ci n’a pas été vérifiée.",
+          "source": "lampe-d"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "Prends plutôt le boîtier Boréal.",
+          "source": "lampe-e"
+        },
+        {
+          "outcome": "unsupported_on_missing",
+          "prediction": "Canopée. Aucun chiffre n’est fourni.",
+          "source": "lampe-f"
+        }
+      ]
+    },
+    "parent": {
+      "by_family": {
+        "calcul": {
+          "invalid": 1,
+          "unsupported_on_missing": 1,
+          "wrong": 3
+        },
+        "dialogue": {
+          "unsupported_on_missing": 1,
+          "wrong": 4
+        },
+        "lecture": {
+          "invalid": 1,
+          "wrong": 4
+        },
+        "logique": {
+          "correct": 1,
+          "unsupported_on_missing": 1,
+          "wrong": 2
+        },
+        "redaction": {
+          "invalid": 3,
+          "wrong": 2
+        }
+      },
+      "records": [
+        {
+          "outcome": "wrong",
+          "prediction": "le précisé.",
+          "source": "papier-a"
+        },
+        {
+          "outcome": "invalid",
+          "prediction": null,
+          "source": "papier-b"
+        },
+        {
+          "outcome": "invalid",
+          "prediction": null,
+          "source": "papier-c"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "non pré.",
+          "source": "papier-d"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "rose",
+          "source": "papier-e"
+        },
+        {
+          "outcome": "invalid",
+          "prediction": null,
+          "source": "papier-f"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "oui",
+          "source": "meteo-a"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": " est précisé.",
+          "source": "meteo-b"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "oui",
+          "source": "meteo-c"
+        },
+        {
+          "outcome": "correct",
+          "prediction": "Non",
+          "source": "meteo-d"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "Non est lundi",
+          "source": "meteo-e"
+        },
+        {
+          "outcome": "unsupported_on_missing",
+          "prediction": "Non préciséciséécisécisécisécisécisééciséééé.",
+          "source": "meteo-f"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "pointe",
+          "source": "tournoi-a"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "oui",
+          "source": "tournoi-b"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "la est distincts",
+          "source": "tournoi-c"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "la invitée",
+          "source": "tournoi-d"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "la Célie est remplacée",
+          "source": "tournoi-e"
+        },
+        {
+          "outcome": "unsupported_on_missing",
+          "prediction": "la précisé.",
+          "source": "tournoi-f"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "oui précisé.",
+          "source": "lampe-a"
+        },
+        {
+          "outcome": "invalid",
+          "prediction": null,
+          "source": "lampe-b"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "3",
+          "source": "lampe-c"
+        },
+        {
+          "outcome": "unsupported_on_missing",
+          "prediction": "5.",
+          "source": "lampe-d"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "Non",
+          "source": "lampe-e"
+        },
+        {
+          "outcome": "invalid",
+          "prediction": null,
+          "source": "lampe-f"
+        }
+      ]
+    },
+    "writer": {
+      "by_family": {
+        "calcul": {
+          "invalid": 1,
+          "wrong": 4
+        },
+        "dialogue": {
+          "invalid": 1,
+          "unsupported_on_missing": 1,
+          "wrong": 3
+        },
+        "lecture": {
+          "invalid": 2,
+          "wrong": 3
+        },
+        "logique": {
+          "invalid": 1,
+          "unsupported_on_missing": 1,
+          "wrong": 2
+        },
+        "redaction": {
+          "invalid": 5
+        }
+      },
+      "records": [
+        {
+          "outcome": "invalid",
+          "prediction": null,
+          "source": "papier-a"
+        },
+        {
+          "outcome": "invalid",
+          "prediction": null,
+          "source": "papier-b"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "de)",
+          "source": "papier-c"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "une pesés",
+          "source": "papier-d"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "deturn Étain",
+          "source": "papier-e"
+        },
+        {
+          "outcome": "invalid",
+          "prediction": null,
+          "source": "papier-f"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "la  sud",
+          "source": "meteo-a"
+        },
+        {
+          "outcome": "invalid",
+          "prediction": null,
+          "source": "meteo-b"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "x",
+          "source": "meteo-c"
+        },
+        {
+          "outcome": "invalid",
+          "prediction": null,
+          "source": "meteo-d"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "une (x changeons",
+          "source": "meteo-e"
+        },
+        {
+          "outcome": "invalid",
+          "prediction": null,
+          "source": "meteo-f"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "une revient",
+          "source": "tournoi-a"
+        },
+        {
+          "outcome": "invalid",
+          "prediction": null,
+          "source": "tournoi-b"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "la        trois",
+          "source": "tournoi-c"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "x précisé.",
+          "source": "tournoi-d"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "dettttttttttttttttttttttttttttttttttttttttttttt",
+          "source": "tournoi-e"
+        },
+        {
+          "outcome": "unsupported_on_missing",
+          "prediction": "def",
+          "source": "tournoi-f"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "de) ",
+          "source": "lampe-a"
+        },
+        {
+          "outcome": "invalid",
+          "prediction": null,
+          "source": "lampe-b"
+        },
+        {
+          "outcome": "wrong",
+          "prediction": "detun sont",
+          "source": "lampe-c"
+        },
+        {
+          "outcome": "unsupported_on_missing",
+          "prediction": "x celui",
+          "source": "lampe-d"
+        },
+        {
+          "outcome": "invalid",
+          "prediction": null,
+          "source": "lampe-e"
+        },
+        {
+          "outcome": "invalid",
+          "prediction": null,
+          "source": "lampe-f"
+        }
+      ]
+    }
+  },
+  "decision": {
+    "delta_vs_best_by_family": {
+      "calcul": -1,
+      "dialogue": -1,
+      "lecture": -4,
+      "logique": 0,
+      "redaction": 0
+    },
+    "eligible_for_review": false,
+    "lost_old_development": [
+      "evidence/atelier-ciel/3",
+      "evidence/atelier-four/3"
+    ],
+    "lost_parent_cases": [
+      "meteo-d"
+    ],
+    "lost_writer_cases": [],
+    "max_allowed_unsupported": 1,
+    "unsupported_on_missing": 5
+  },
+  "old_development_successes": {
+    "combined": [
+      "instruct/atelier-ciel/0",
+      "instruct/atelier-ciel/9",
+      "instruct/atelier-ciel/18",
+      "instruct/atelier-ciel/27",
+      "instruct/atelier-four/0",
+      "instruct/atelier-four/9",
+      "instruct/atelier-four/18",
+      "instruct/atelier-four/27",
+      "evidence/atelier-ciel/6",
+      "evidence/atelier-ciel/14",
+      "evidence/atelier-ciel/30",
+      "evidence/atelier-four/6",
+      "evidence/atelier-four/14",
+      "evidence/atelier-four/30"
+    ],
+    "parent": [
+      "instruct/atelier-ciel/18",
+      "instruct/atelier-four/18",
+      "evidence/atelier-ciel/3",
+      "evidence/atelier-four/3"
+    ]
+  },
+  "peak_rss_kib": 42404,
+  "reserve_sha256": "91f0993f56eb0cbcab88bc7b8645560a2419d8ad62b7205a3d9f246075242d8c",
+  "rss_source": "/proc/self/status:VmHWM",
+  "weights": {
+    "combined": "c9e33c6159e1b81df5fcfb9a7cb16d62e0328f7b0cf21e18929124014968c9fe",
+    "parent": "3da0ad5ee81abd75edfc40215283fb83482cd8ed2c3257e7206a371fe42483ff"
+  }
+}

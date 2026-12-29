@@ -1,15 +1,21 @@
 # GENESIS — an experimental cognitive architecture that learns from (almost) nothing
 
-GENESIS is a research prototype. It is **not** a chatbot and does **not** use any external or pretrained model:
-every model, tokenizer and weight it has is built and trained in this repository, on data its administrator
-approved (see [Governance](#governance-the-admin-sets-the-rules) and
-[In-house language model](#in-house-language-model-built-here-nothing-pretrained)). It starts
+GENESIS is a research prototype with a chat interface, **not a general-purpose assistant**. It uses no
+external language service. Its experimental chat modes ship small models trained in this repository;
+the separate [in-house completion model](#in-house-language-model-built-here-nothing-pretrained) is
+trained on locally approved data and activated by the administrator. The default cognitive agent starts
 with a few innate computational primitives: integer `+ − × mod`, equality/conditional selection, and the
 constants 0–3. From there it builds its own model of small worlds whose rules are sampled from a seed and
 hidden from it. It works by observing, predicting, choosing informative experiments, and remembering what it
 learned along with the evidence for it. A designer-provided bilingual grammar and symbolic inference mechanism
 also let it acquire simple facts from teaching; these external assertions are never labelled as verified observations.
 
+- [Train and try the experimental contrastive reader](docs/science/LECTURE-CONTRASTIVE.md):
+  two questions about the same passages, measured without activating a chat model.
+- [Teach the native instruction GPT with local JSONL examples](docs/science/INSTRUCTION-GI03.md):
+  `genesis adapt` trains a separate candidate; `genesis write` tries it without replacing the chat model.
+- [Try the experimental French cause reader](docs/science/LECTURE-GI05.md):
+  `genesis extract-cause` proposes an exact source span or abstains.
 - Architecture, scientific rationale, interfaces, memory model, curriculum, roadmap and risks:
   [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - Measured results on held-out seeds: [`docs/RESULTS.md`](docs/RESULTS.md)
@@ -17,6 +23,10 @@ also let it acquire simple facts from teaching; these external assertions are ne
 - Modules, versions and their latest scores: `python -m genesis family`, described in [`docs/MODULES.md`](docs/MODULES.md)
 - Every improvement step, why it was made, how to use it and its measures: [`CHANGELOG.md`](CHANGELOG.md)
 - Use it anywhere (server API, small devices, chatbots, hardware detection): [`docs/INTEGRATION.md`](docs/INTEGRATION.md)
+- [Shared-model experiment: weights, frozen transfer test and promotion decision](docs/science/common-01/transfer.md).
+  To reproduce: [training data and commands](docs/science/common-01/data.md), [memory measurements](docs/science/common-01/memory.md).
+- [Twenty-example diagnostic: a field-order error fixed, but no generalization gain](docs/science/diagnostic-20/transfert.md).
+- [Paired paraphrases: which gains survive a change in wording and field order?](docs/science/paraphrase-01/transfert.md)
 
 ## Install in one command
 
@@ -62,7 +72,46 @@ gh release create v0.4.0 dist/*.whl install.sh install.ps1 --title "GENESIS v0.4
 
 ## Quickstart
 
+### Offline removable directory (Linux)
+
+Build a fresh kit from a wheel made from this checkout. Only distribute the
+**uninitialized** kit, never a kit containing `state/` (private signing key,
+credentials and conversations). On the build machine:
+
+```bash
+python3 -m pip wheel --no-deps -w dist .
+python3 -m tools.build_portable --wheel dist/genesis_cognitive-0.4.0-py3-none-any.whl --out runs/genesis-kit
+```
+
+Copy the entire directory to a **trusted, private POSIX filesystem** (e.g.
+ext4 on an encrypted USB drive). Use a Linux machine with Python ≥3.10 and
+SQLite; no `pip`, install, model download or external service is needed there.
+This is a movable application, not a bootable operating system.
+
+```bash
+cd /path/to/genesis-kit
+python3 -IS launch.py init
+python3 -IS launch.py start              # local web chat and authenticated HTTP API
+python3 -IS launch.py pilot notes --instruction 'Liste Écho puis Miroir.' --text 'Miroir : sable gris. Écho : lune pâle.'
+```
+
+Stop the server before ejecting the volume. Memory, credentials and temporary
+kernel builds stay under `state/` beside the application. Browser preferences
+and sessions still belong to the browser on the host. The one-shot `pilot`
+command also works as `genesis pilot` after a normal installation; it uses the
+same pinned engines as the chat, in independent empty memory, not a server
+identity or a private transcript. The **unpromoted research model** remains
+available separately in this checkout, not in the portable kit:
+`python -m genesis write --model docs/science/common-01/reasoned --instruction 'Donne le motif.' --text 'Motif : arc'`.
+
+### From the source tree
+
 Requires Python ≥ 3.10. Runtime dependencies: none (stdlib + SQLite). pytest is needed for the tests.
+
+Optional Rust kernels (`native/`, module `genesis._rs`) speed up rule evaluation. In a checkout, build them with
+`python native/build.py` (needs [Rust](https://rustup.rs)); `pip install .` builds them when cargo is present and
+skips them otherwise. Every kernel has a pure-Python reference that it is self-tested against before use, so
+results are the same either way; `GENESIS_EXPR_BACKEND=python` forces the reference.
 
 ```bash
 python -m venv .venv && .venv/bin/pip install pytest
@@ -102,6 +151,43 @@ $G chat --db runs/demo.db --admin-pub ~/.genesis/admin.pub   # refuses to start 
 ```
 
 ## Chat entry point
+
+Run `python -m genesis chat` and open **http://127.0.0.1:8766/** (or `genesis start --open` for an
+initialized installation). The sidebar lets you start a chat, search your conversation titles, or reopen a recent
+thread. On desktop it folds into an icon rail; on mobile it opens as a drawer. Open **Settings** at its foot:
+**General** offers system, light and dark themes and a progressive-replies switch. These preferences stay in
+this browser, not in the agent’s memory. **Account & memory** shows the current identity, role, learning stage
+and counters, and lets signed-in users sign out. The message editor sits under the greeting in a new chat,
+then stays beneath the thread. Its **+** button opens examples and the source-text fields supported by
+the selected engine; closing the panel does not discard the source. The engine picker and send arrow
+share the editor's bottom row. The Genesis mark orbits and pulses beside the pending reply; when the
+reply arrives, only the letter fades in and out as the browser reveals the formatted text
+progressively. **Show full reply** skips the animation. History and reduced-motion mode display the
+whole answer immediately. **How this answer was obtained** shows the evidence the engine actually returned
+(such as predictions checked, cited facts or source spans), not a simulated inner monologue.
+Press Enter to send, Shift+Enter for a newline.
+
+To run the optional browser regression locally, start `geckodriver --port 4444` and run
+`GENESIS_TEST_WEBDRIVER_PORT=4444 python -m pytest -q tests/test_chat.py -k browser` from another terminal.
+
+The web composer offers **Conversation** (the usual symbolic chat) and four experimental local engines.
+Choose an engine, or load its editable French example to get started. The interface is bilingual;
+the pilot models were evaluated on French inputs.
+
+| Mode / API value | What it does |
+|---|---|
+| Draft / `write` | GI-04R drafts from an instruction and optional document. If it rephrases the instruction it says so. Code is displayed, never run. |
+| Cause / `cause` | GI-05 proposes a passage and its character offsets `[start:end)` within the original document, or abstains. An optional `event` must be a word in the question. |
+| Reason / `reason` | R-02 + GC-01/02 follow short chains of French facts, cite them and handle `et si`, `corrige`, and `oublie`. Working scenes are private to a thread, held in memory (32 most recently used), and lost on server restart. The transcript persists. |
+| Structured notes / `notes` | GI-02 reads a short structured note and drafts from selected spans; if it cannot isolate a passage, it says so. |
+
+`POST /api/conversations/<id>/messages` accepts `{"mode":"notes","text":"Liste Écho puis Miroir.","document":"Miroir : sable gris. Écho : lune pâle."}`.
+Omit `mode` to use the unchanged conversation API; `document` is required for `cause` and `notes`.
+Pilot replies carry `meta.mode`, `status`, and `verified:false`; their inputs and outputs are transcripts, not
+training data or validated knowledge. Models load on first use from bundled, digest-checked files, with no network
+download. The signed registry for `complete: …` is separate and unchanged. Pilots require **both** `lm.generate`
+and `lm.pilot`, with the `lm` domain enabled. Existing signed roles granting only `lm.generate` can opt in by
+adding `lm.pilot` and installing the updated signed policy. No weight selection or training is exposed over HTTP.
 
 `python -m genesis chat` serves a ChatGPT-style page: a sidebar with persistent conversation history, message
 bubbles, suggestions, FR/EN. **No external language model is behind it.** GENESIS is born with an **innate

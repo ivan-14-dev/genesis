@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import random
 
+from .. import rs
 from .causal_world import CausalWorld
 
 SLOTS = 8  # 8 x 8 glyph slots per panel
@@ -71,9 +72,28 @@ class PixelCausalWorld:
     # ----------------------------------------------------------- rendering
     def _image(self, state: dict, rng: random.Random) -> dict:
         width = PANEL * len(self.props)
+        mod = rs.module()
+        if mod is not None and type(rng) is random.Random:
+            # Rendering and quantisation in the Rust kernels, on this very stream: they continue CPython's
+            # Mersenne Twister from rng.getstate() draw for draw, and the stream resumes from their state.
+            version, words, gauss_next = rng.getstate()
+            try:
+                pixels, words, gauss_next = mod.render_image(
+                    [state[p] for p in self.props], list(words), gauss_next, self.pixel_noise, SLOTS, SLOT, PANEL,
+                    MAX_DISTRACTORS, list(PLUS), list(CROSS), list(RING))
+            except (TypeError, ValueError, OverflowError):
+                pass  # the Python reference below decides, from the untouched stream
+            else:
+                rng.setstate((version, tuple(words), gauss_next))
+                return {"height": PANEL, "width": width, "pixels": pixels}
+        panels = [render_panel(state[p], rng, self.pixel_noise) for p in self.props]
+        if mod is not None:
+            try:
+                return {"height": PANEL, "width": width, "pixels": mod.compose_panels(panels, PANEL)}
+            except (TypeError, ValueError, OverflowError):
+                pass  # the Python loop below decides (and raises on a non-finite intensity, as before)
         rows = [bytearray(width) for _ in range(PANEL)]
-        for k, p in enumerate(self.props):
-            panel = render_panel(state[p], rng, self.pixel_noise)
+        for k, panel in enumerate(panels):
             for y in range(PANEL):
                 rows[y][k * PANEL:(k + 1) * PANEL] = bytes(
                     max(0, min(255, int(round(v * 255)))) for v in panel[y * PANEL:(y + 1) * PANEL])

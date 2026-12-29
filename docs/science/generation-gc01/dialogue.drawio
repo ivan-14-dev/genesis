@@ -1,0 +1,16 @@
+<mxfile host="Electron"><diagram id="gc02" name="Mémoire de travail">
+  <mxGraphModel page="1" pageWidth="900" pageHeight="460"><root>
+    <mxCell id="0"/><mxCell id="1" parent="0"/>
+    <mxCell id="input" value="Tour explicite : contexte, question, hypothèse, correction ou oubli" style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;" vertex="1" parent="1"><mxGeometry x="240" y="20" width="420" height="52" as="geometry"/></mxCell>
+    <mxCell id="parse" value="Valider avant toute mutation. Refus : contexte inchangé." style="rounded=1;whiteSpace=wrap;fillColor=#fff2cc;" vertex="1" parent="1"><mxGeometry x="240" y="115" width="420" height="52" as="geometry"/></mxCell>
+    <mxCell id="base" value="Mémoire locale : 12 faits au plus, sources par tour, une question. Correction explicite ou oubli → nouvelle révision." style="rounded=1;whiteSpace=wrap;fillColor=#d5e8d4;" vertex="1" parent="1"><mxGeometry x="30" y="237" width="365" height="74" as="geometry"/></mxCell>
+    <mxCell id="copy" value="Et si… : substituer le fait sur une copie de la scène, citer le tour hypothétique, ne rien conserver." style="rounded=1;whiteSpace=wrap;fillColor=#f8cecc;" vertex="1" parent="1"><mxGeometry x="500" y="237" width="365" height="74" as="geometry"/></mxCell>
+    <mxCell id="reply" value="Même raisonneur et même TinyGPT gelés : verdict, phrase française et origine de chaque citation" style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;" vertex="1" parent="1"><mxGeometry x="200" y="375" width="500" height="60" as="geometry"/></mxCell>
+    <mxCell id="a" edge="1" parent="1" source="input" target="parse"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="b" edge="1" parent="1" source="parse" target="base"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="c" edge="1" parent="1" source="parse" target="copy"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="d" edge="1" parent="1" source="base" target="copy" style="dashed=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e" edge="1" parent="1" source="base" target="reply"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="f" edge="1" parent="1" source="copy" target="reply"><mxGeometry relative="1" as="geometry"/></mxCell>
+  </root></mxGraphModel>
+</diagram></mxfile>

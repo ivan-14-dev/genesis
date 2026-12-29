@@ -1,0 +1,16 @@
+{
+  "epoch": 3,
+  "updates": 110,
+  "texts": 438,
+  "parent_sha256": "f2b0c38d16e8fc11204e2d8b3f0302850b3c1a6f270bc57a04b3b2d66aebab1a",
+  "training_sha256": "616e7734d1608b35e90111c44c4896ce459504faa646a313a873c37a87bda824",
+  "tokenizer_sha256": "c88763d54cfe326fa0f16a4ed2b82323e9cf5015361617d7694a099fe9a7b4a1",
+  "parameters": 31136,
+  "dev_nll_before": 3.4845347989549778,
+  "dev_nll_after": 3.427524143970299,
+  "threads": 1,
+  "as_limit_bytes": 536870912,
+  "backend": "c",
+  "peak_rss_kib": 34076,
+  "weights_sha256": "9020ae33ac89f3c981ab8943d88b418ff0700362e4327760b72b50ddda9428d0"
+}

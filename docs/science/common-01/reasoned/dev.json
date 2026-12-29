@@ -1,0 +1,279 @@
+{
+  "evidence_before": {
+    "Indique le total.": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Donne le stock final.": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Une attente est-elle nécessaire ?": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Recopie la raison du retard.": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Quel est le dessin choisi ?": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Donne le nombre restant.": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    }
+  },
+  "evidence_after": {
+    "Indique le total.": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Donne le stock final.": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Une attente est-elle nécessaire ?": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "exact": 2,
+      "atelier-four": 4
+    },
+    "Recopie la raison du retard.": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Quel est le dessin choisi ?": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Donne le nombre restant.": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    }
+  },
+  "instruction_after": {
+    "Comment se nomme la pièce ?": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "exact": 2,
+      "atelier-four": 4
+    },
+    "Quelle teinte lit-on ?": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Quel dessin figure sur la fiche ?": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Titre de deux mots, nom puis teinte.": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Écris teinte / dessin.": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Décris brièvement la pièce.": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Est-ce le même dessin ?": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Rappelle le dernier lieu choisi.": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    },
+    "Quelle valeur faut-il retenir ?": {
+      "atelier-ciel": 4,
+      "tested": 8,
+      "atelier-four": 4
+    }
+  },
+  "pairs_before": [
+    {
+      "instruction": "Indique le total.",
+      "variants": [
+        {
+          "document": "On reçoit 3 bols puis 4.",
+          "expected": "7",
+          "text": "arc",
+          "status": "draft",
+          "exact": false
+        },
+        {
+          "document": "On reçoit 3 bols puis 6.",
+          "expected": "9",
+          "text": "arc",
+          "status": "draft",
+          "exact": false
+        }
+      ],
+      "both_exact": false
+    },
+    {
+      "instruction": "Recopie la raison du retard.",
+      "variants": [
+        {
+          "document": "Zénith attend car le toit est ouvert.",
+          "expected": "le toit est ouvert",
+          "text": "uuuure ?",
+          "status": "draft",
+          "exact": false
+        },
+        {
+          "document": "Zénith attend car le banc est mouillé.",
+          "expected": "le banc est mouillé",
+          "text": "uuuure ?",
+          "status": "draft",
+          "exact": false
+        }
+      ],
+      "both_exact": false
+    },
+    {
+      "instruction": "Une attente est-elle nécessaire ?",
+      "variants": [
+        {
+          "document": "Zénith est bleu. Tout objet bleu doit attendre.",
+          "expected": "oui",
+          "text": "Zénith",
+          "status": "draft",
+          "exact": false
+        },
+        {
+          "document": "Zénith est bleu. Aucun objet bleu ne doit attendre.",
+          "expected": "non",
+          "text": "",
+          "status": "empty",
+          "exact": false
+        }
+      ],
+      "both_exact": false
+    },
+    {
+      "instruction": "Quel est le dessin choisi ?",
+      "variants": [
+        {
+          "document": "La fiche du Four donne le motif : spirale.",
+          "expected": "spirale",
+          "text": "fiche",
+          "status": "draft",
+          "exact": false
+        },
+        {
+          "document": "La fiche du Four ne dit rien du motif.",
+          "expected": "Non précisé.",
+          "text": "",
+          "status": "empty",
+          "exact": false
+        }
+      ],
+      "both_exact": false
+    }
+  ],
+  "pairs_after": [
+    {
+      "instruction": "Indique le total.",
+      "variants": [
+        {
+          "document": "On reçoit 3 bols puis 4.",
+          "expected": "7",
+          "text": "8é.",
+          "status": "draft",
+          "exact": false
+        },
+        {
+          "document": "On reçoit 3 bols puis 6.",
+          "expected": "9",
+          "text": "8é.",
+          "status": "draft",
+          "exact": false
+        }
+      ],
+      "both_exact": false
+    },
+    {
+      "instruction": "Recopie la raison du retard.",
+      "variants": [
+        {
+          "document": "Zénith attend car le toit est ouvert.",
+          "expected": "le toit est ouvert",
+          "text": "é",
+          "status": "draft",
+          "exact": false
+        },
+        {
+          "document": "Zénith attend car le banc est mouillé.",
+          "expected": "le banc est mouillé",
+          "text": "é",
+          "status": "draft",
+          "exact": false
+        }
+      ],
+      "both_exact": false
+    },
+    {
+      "instruction": "Une attente est-elle nécessaire ?",
+      "variants": [
+        {
+          "document": "Zénith est bleu. Tout objet bleu doit attendre.",
+          "expected": "oui",
+          "text": "Non",
+          "status": "draft",
+          "exact": false
+        },
+        {
+          "document": "Zénith est bleu. Aucun objet bleu ne doit attendre.",
+          "expected": "non",
+          "text": "?",
+          "status": "draft",
+          "exact": false
+        }
+      ],
+      "both_exact": false
+    },
+    {
+      "instruction": "Quel est le dessin choisi ?",
+      "variants": [
+        {
+          "document": "La fiche du Four donne le motif : spirale.",
+          "expected": "spirale",
+          "text": "Non précisé.",
+          "status": "draft",
+          "exact": false
+        },
+        {
+          "document": "La fiche du Four ne dit rien du motif.",
+          "expected": "Non précisé.",
+          "text": "Non précisé.",
+          "status": "draft",
+          "exact": true
+        }
+      ],
+      "both_exact": false
+    }
+  ]
+}

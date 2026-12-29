@@ -11,6 +11,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Iterable, Optional
 
+from . import rs
 from .innate import ARITHMETIC_PRIMITIVES
 
 # Beliefs (prediction, scoring, replay) use exact integers: a validated x*2 stays right past 10^18. The search
@@ -37,6 +38,10 @@ class Expr:
     args: tuple = ()
     value: object = None
     size: int = 1
+    # Compiled form for the optional Rust kernels (genesis.rs), filled on first use; not part of the value.
+    native: object = field(default=None, compare=False, hash=False, repr=False)
+    # str(self), computed once (rules are keyed by their text in pools, dedupe sets and memory).
+    text: object = field(default=None, compare=False, hash=False, repr=False)
 
     def evaluate(self, env: dict, exact: bool = False) -> Optional[int]:
         """Bounded innate arithmetic by default (search semantics); ``exact=True`` for beliefs."""
@@ -59,14 +64,17 @@ class Expr:
         return ARITHMETIC_PRIMITIVES[self.op].fn(a, b)
 
     def __str__(self) -> str:
-        if self.op == "var":
-            return str(self.value)
-        if self.op == "const":
-            return str(self.value)
-        if self.op == "if_eq":
-            q, c, e1, e2 = self.args
-            return f"if {q} == {c} then {e1} else {e2}"
-        return f"({self.args[0]} {ARITHMETIC_PRIMITIVES[self.op].symbol} {self.args[1]})"
+        text = self.text
+        if text is None:
+            if self.op == "var" or self.op == "const":
+                text = str(self.value)
+            elif self.op == "if_eq":
+                q, c, e1, e2 = self.args
+                text = f"if {q} == {c} then {e1} else {e2}"
+            else:
+                text = f"({self.args[0]} {ARITHMETIC_PRIMITIVES[self.op].symbol} {self.args[1]})"
+            object.__setattr__(self, "text", text)
+        return text
 
     def shape(self) -> str:
         """Structure with variables/constants abstracted (used by procedural memory)."""
@@ -111,7 +119,10 @@ def const(c: int) -> Expr:
 
 
 def app(op: str, *args: Expr) -> Expr:
-    return Expr(op, tuple(args), None, 1 + sum(a.size for a in args))
+    size = 1
+    for a in args:
+        size += a.size
+    return Expr(op, args, None, size)
 
 
 def if_eq(q: str, c: int, e1: Expr, e2: Expr) -> Expr:
@@ -154,6 +165,98 @@ def shape_slots(tree) -> tuple:
         v, c = shape_slots(a)
         nv, nc = nv + v, nc + c
     return nv, nc
+
+
+def count_mismatches(e: Expr, rows, exact: bool = False, limit: Optional[int] = None) -> int:
+    """Number of ``(inputs, y)`` rows on which ``e`` disagrees with ``y`` (``None`` counts as a mismatch).
+
+    With ``limit``, counting stops at the first mismatch past it: the result is exact while it is at most
+    ``limit`` and only known to exceed it otherwise, which is all a caller that keeps ``bad <= limit`` needs."""
+    bad = 0
+    ev = e.evaluate
+    if limit is None:
+        for d, y in rows:
+            if ev(d, exact) != y:
+                bad += 1
+        return bad
+    for d, y in rows:
+        if ev(d, exact) != y:
+            bad += 1
+            if bad > limit:
+                break
+    return bad
+
+
+def _program(mod, e: Expr):
+    prog = e.native
+    if prog is None:
+        prog = mod.compile(e)
+        object.__setattr__(e, "native", prog)
+    return prog
+
+
+def _layout(rows) -> list:
+    names: dict = {}
+    for d, _ in rows:
+        for k in d:
+            names.setdefault(k, None)
+    return list(names)
+
+
+def count_mismatches_many(exprs, rows, exact: bool = False, limits=None) -> list:
+    """``[count_mismatches(e, rows, exact, limit) ...]`` for each expression (``limits``: one limit, or one per
+    expression). Runs in the Rust kernels when they are available and the rows are plain integers, else in
+    Python; both stop at the same place, so they return the same list."""
+    exprs = list(exprs)
+    rows = list(rows)
+    per = limits if isinstance(limits, (list, tuple)) else [limits] * len(exprs)
+    mod = rs.module() if exprs and rows else None
+    if mod is not None:
+        try:
+            names = _layout(rows)
+            return mod.mismatches([_program(mod, e) for e in exprs], names,
+                                  [[d.get(n) for n in names] for d, _ in rows], [y for _, y in rows], exact,
+                                  [None if lim is None else int(lim) for lim in per])
+        except (TypeError, ValueError, OverflowError):
+            pass  # non-integer data or an operator the kernels do not know: the Python reference decides
+    return [count_mismatches(e, rows, exact, lim) for e, lim in zip(exprs, per)]
+
+
+def evaluate_many(exprs, env: dict, exact: bool = False) -> list:
+    """``[e.evaluate(env, exact) for e in exprs]``, in the Rust kernels when available."""
+    exprs = list(exprs)
+    mod = rs.module() if exprs else None
+    if mod is not None:
+        try:
+            names = list(env)
+            return mod.evaluate([_program(mod, e) for e in exprs], names, [env[n] for n in names], exact)
+        except (TypeError, ValueError, OverflowError):
+            pass
+    return [e.evaluate(env, exact) for e in exprs]
+
+
+def evaluate_rows(e: Expr, layout: tuple, exact: bool = False) -> list:
+    """``[e.evaluate(d, exact) for d in rows]`` where ``layout = row_layout(rows)``, in the Rust kernels when
+    available. Building the layout once lets a caller evaluate many expressions on the same rows cheaply."""
+    rows, names, matrix = layout
+    mod = rs.module() if rows else None
+    if mod is not None and matrix is not None:
+        try:
+            return mod.evaluate_rows(_program(mod, e), names, matrix, exact)
+        except (TypeError, ValueError, OverflowError):
+            pass
+    return [e.evaluate(d, exact) for d in rows]
+
+
+def row_layout(rows) -> tuple:
+    """``(rows, names, matrix)`` for :func:`evaluate_rows` (matrix None when a row is not a dict)."""
+    rows = list(rows)
+    try:
+        names = _layout([(d, None) for d in rows])
+        matrix = [[d.get(n) for n in names] for d in rows]
+    except AttributeError:
+        names, matrix = [], None
+    return rows, names, matrix
 
 
 def fill_shape(tree, vs: Iterable[str], cs: Iterable[int]) -> Optional[Expr]:

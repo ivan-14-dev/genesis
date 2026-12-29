@@ -1,0 +1,17 @@
+{
+  "facts": [
+    ["Noma reçoit le coffret de Teral.", "Noma", "recoit", "le coffret de Teral"],
+    ["Le coffret de Teral contient du cuivre.", "le coffret de Teral", "contenu", "cuivre"],
+    ["Eloan dépend de Syral.", "Eloan", "relais", "Syral"],
+    ["Syral dessert Havo.", "Syral", "destination", "Havo"],
+    ["Havo expose le signe opale.", "Havo", "signe", "opale"]
+  ],
+  "questions": [
+    ["De quoi est rempli", "le coffret remis à Noma", "cuivre"],
+    ["Quelle matière contient", "le coffret qui aboutit chez Noma", "cuivre"],
+    ["Qu'y a-t-il dans", "le coffret destiné à Noma", "cuivre"],
+    ["Si je pars de Eloan,", "quel signe vais-je découvrir", "opale"],
+    ["Au départ de Eloan,", "quel symbole vais-je apercevoir", "opale"],
+    ["En passant par Eloan,", "quel emblème est visible", "opale"]
+  ]
+}

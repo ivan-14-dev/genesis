@@ -1,0 +1,48 @@
+{
+  "facts": {
+    "@atom dessert @atom": "destination:0",
+    "@atom dépend de @atom": "relais:0",
+    "@atom est accessible depuis @atom": "destination:1",
+    "@atom expose le signe @atom": "signe:0",
+    "@atom reçoit @owned": "recoit:0",
+    "@atom se trouve dans @owned": "contenu:1",
+    "@atom sert de relais pour @atom": "relais:1",
+    "@owned contient du @atom": "contenu:0",
+    "@owned revient à @atom": "recoit:1",
+    "le signe @atom est visible à @atom": "signe:1"
+  },
+  "questions": {
+    "en partant de @start , quel signe verra-t-on": [
+      [
+        "relais",
+        "destination",
+        "signe"
+      ],
+      -1
+    ],
+    "quel est le contenu du @kind reçu par @start": [
+      [
+        "recoit",
+        "contenu"
+      ],
+      0
+    ],
+    "quel matériau @start trouvera-t-elle dans son @kind": [
+      [
+        "recoit",
+        "contenu"
+      ],
+      0
+    ],
+    "quel signe @start permet-il de retrouver": [
+      [
+        "relais",
+        "destination",
+        "signe"
+      ],
+      -1
+    ]
+  },
+  "sha256": "624cacf9340468373f0ea7e0d00bb1565543a1564a0f341077878e5216b94d3f",
+  "version": "R-02"
+}

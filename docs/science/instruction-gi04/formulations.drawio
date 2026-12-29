@@ -1,0 +1,15 @@
+<mxfile host="Electron"><diagram id="gi04r" name="Reformuler sans toucher aux poids">
+<mxGraphModel page="1" pageWidth="820" pageHeight="460"><root><mxCell id="0"/><mxCell id="1" parent="0"/>
+<mxCell id="data" value="Exemples autorisés : déduire des formats par position du nom dans la réponse et des indices lexicaux contrastifs dans la consigne." style="rounded=1;whiteSpace=wrap;fillColor=#fff2cc;" vertex="1" parent="1"><mxGeometry x="24" y="24" width="370" height="72" as="geometry"/></mxCell>
+<mxCell id="query" value="Consigne réelle et document inchangé. Aucun poids mis à jour ; pas de mémoire privée interrogée." style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;" vertex="1" parent="1"><mxGeometry x="436" y="24" width="355" height="72" as="geometry"/></mxCell>
+<mxCell id="match" value="Nom seul + contexte partagé + un seul format soutenu + aucune restriction détectée ?" style="rounded=1;whiteSpace=wrap;fillColor=#d5e8d4;" vertex="1" parent="1"><mxGeometry x="195" y="145" width="430" height="60" as="geometry"/></mxCell>
+<mxCell id="yes" value="Oui : proposer une consigne illustrée, identifiée comme reformulation." style="rounded=1;whiteSpace=wrap;fillColor=#fff2cc;" vertex="1" parent="1"><mxGeometry x="24" y="252" width="350" height="60" as="geometry"/></mxCell>
+<mxCell id="no" value="Sinon : conserver mot pour mot la consigne originale." style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;" vertex="1" parent="1"><mxGeometry x="445" y="252" width="346" height="60" as="geometry"/></mxCell>
+<mxCell id="gpt" value="Le même GPT gelé écrit chaque jeton ; brouillon non vérifié. Le JSON expose le choix et l’empreinte des exemples." style="rounded=1;whiteSpace=wrap;fillColor=#f8cecc;" vertex="1" parent="1"><mxGeometry x="150" y="371" width="520" height="68" as="geometry"/></mxCell>
+<mxCell id="a" edge="1" parent="1" source="data" target="match"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="b" edge="1" parent="1" source="query" target="match"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="c" edge="1" parent="1" source="match" target="yes"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="d" edge="1" parent="1" source="match" target="no"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e" edge="1" parent="1" source="yes" target="gpt"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="f" edge="1" parent="1" source="no" target="gpt"><mxGeometry relative="1" as="geometry"/></mxCell>
+</root></mxGraphModel></diagram></mxfile>

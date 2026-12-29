@@ -38,7 +38,9 @@ from typing import Callable, Optional
 
 import itertools
 
-from .expressions import (Expr, _trivial, app, const, enumerate_programs, fill_shape, if_eq, parse_shape,
+from . import rs
+from .expressions import (Expr, _trivial, app, const, count_mismatches, count_mismatches_many, enumerate_programs,
+                          evaluate_many, evaluate_rows, fill_shape, if_eq, parse_shape, row_layout,
                           shape_slots)
 from .library import RESERVED, features as task_features, inline
 from .innate import INNATE_CONSTANTS, VALUE_LIMIT
@@ -345,6 +347,7 @@ class RuleLearner:
         self.refutations: list = []
         self._prev_top: Optional[Hypothesis] = None
         self._probes: list = []
+        self._probe_layout: Optional[tuple] = None  # (probes list, row_layout of it)
         self._status = "unknown"
         self.last_search: dict = {}
         # Memos of posterior(), best() and predict(), valid while the posterior is unchanged (same object).
@@ -353,6 +356,7 @@ class RuleLearner:
         self._inc_memo: Optional[tuple] = None
         self._best_memo: Optional[tuple] = None
         self._pred_memo: Optional[tuple] = None
+        self._post_exprs: Optional[tuple] = None  # (posterior result, its rules) for predict()
 
     # ------------------------------------------------------------------ beliefs
     def posterior(self) -> tuple:
@@ -576,10 +580,11 @@ class RuleLearner:
             return memo[2]
         post, p_null = result
         dist: dict = defaultdict(float)
-        values = []
-        for h, p in post:
-            v = h.expr.evaluate(inputs, True)
-            values.append(v)
+        exprs = self._post_exprs
+        if exprs is None or exprs[0] is not result:
+            exprs = self._post_exprs = (result, [h.expr for h, _ in post])
+        values = evaluate_many(exprs[1], inputs, True)
+        for (h, p), v in zip(post, values):
             if v is None:
                 p_null += p
             else:
@@ -791,7 +796,7 @@ class RuleLearner:
         for e, _ in sr.matches:
             if _has_trivial(e) or all(e.evaluate(p, True) == v for p, v in labelled):
                 continue
-            exact = sum(e.evaluate(d, True) != y for d, y in self.data)
+            exact = count_mismatches(e, self.data, True, top_bad + extra)
             if exact > top_bad:
                 if exact > top_bad + extra:
                     continue
@@ -810,7 +815,7 @@ class RuleLearner:
             seen = {str(e) for e, _, _ in rivals}
             for e, _, lp in found:
                 if str(e) not in seen and not _has_trivial(e):
-                    exact = sum(e.evaluate(d, True) != y for d, y in self.data)
+                    exact = count_mismatches(e, self.data, True, top_bad)
                     if exact < top_bad:
                         seen.add(str(e))
                         rivals.append((e, exact, lp))
@@ -928,7 +933,10 @@ class RuleLearner:
         self._probes = [{v: rng.randint(*ranges[v]) for v in self.var_names} for _ in range(self.cfg.n_probes)]
 
     def _probe_sig(self, e: Expr) -> tuple:
-        return tuple(e.evaluate(p, True) for p in self._probes)
+        layout = self._probe_layout
+        if layout is None or layout[0] is not self._probes:
+            layout = self._probe_layout = (self._probes, row_layout(self._probes))
+        return tuple(evaluate_rows(e, layout[1], True))
 
     def _base_prior(self, e: Expr, counts: dict) -> float:
         return -2 * math.log(e.size) - math.log(counts.get(e.size, 1))
@@ -981,9 +989,10 @@ class RuleLearner:
         """Exact mismatches on ``check``: added to the search count (``partial``) or replacing it."""
         if not check:
             return found
+        misses = count_mismatches_many([e for e, _, _ in found], check, True,
+                                       [tol - bad if partial else tol for _, bad, _ in found])
         out = []
-        for e, bad, lp in found:
-            miss = sum(e.evaluate(d, True) != y for d, y in check)
+        for (e, bad, lp), miss in zip(found, misses):
             bad = bad + miss if partial else miss
             if bad <= tol:
                 out.append((e, bad, lp))
@@ -1048,6 +1057,28 @@ class RuleLearner:
                                 break
                 found += [item for _, item in sorted(taken, key=lambda t: t[0])]
                 continue
+            native = self._native_shape(tree, nv, n_c_enum, inputs, ys, consts, tol, fit_bias)
+            if native is not None:
+                # Same loop in the Rust kernels (genesis.rs): only instances within tolerance come back, in
+                # product order, with the count of instances evaluated as below; filters and order are unchanged.
+                hits, evaluated = native
+                self.expressions_evaluated += evaluated
+                for vi, ci, r, bad in hits:
+                    vs = [self.var_names[i] for i in vi]
+                    cs = [consts[i] for i in ci]
+                    if fit_bias:
+                        e = app("add", fill_shape(tree[1][0], vs, cs), const(r))
+                    else:
+                        e = fill_shape(tree, vs, cs)
+                    if e is None or _has_trivial(e) or e.size > size_bound + (
+                            2 + 2 * cfg.branch_max_size if e.op == "if_eq" else 0):
+                        continue
+                    k = str(e)
+                    if k in seen:
+                        continue
+                    seen.add(k)
+                    found.append((e, bad, self._approx_prior(e, n_leaves)))
+                continue
             for vs in itertools.product(self.var_names, repeat=nv):
                 for cs in itertools.product(consts, repeat=n_c_enum):
                     if fit_bias:
@@ -1069,10 +1100,24 @@ class RuleLearner:
                     if k in seen:
                         continue
                     seen.add(k)
-                    bad = sum(e.evaluate(d) != y for d, y in zip(inputs, ys))
+                    bad = count_mismatches(e, zip(inputs, ys), False, tol)
                     if bad <= tol:
                         found.append((e, bad, self._approx_prior(e, n_leaves)))
         return found
+
+    def _native_shape(self, tree, nv: int, n_c: int, inputs: list, ys: tuple, consts: list, tol: int,
+                      fit_bias: bool):
+        """The instance loop of :meth:`_library_search` in the Rust kernels, or None (Python loop). Returns
+        ``(hits, evaluated)``, hits = ``(variable indices, constant indices, fitted constant, n_bad)``."""
+        mod = rs.module()
+        if mod is None or not ys:
+            return None
+        body = tree[1][0] if fit_bias else tree
+        try:
+            rows = [[d.get(v) for v in self.var_names] for d in inputs]
+            return mod.shape_instances(body, len(self.var_names), rows, list(ys), consts, tol, fit_bias)
+        except (TypeError, ValueError, OverflowError):
+            return None
 
     def _full_search(self, inputs: list, ys: tuple, tol: int, consts: set) -> list:
         cfg = self.cfg

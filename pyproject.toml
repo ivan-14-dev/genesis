@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=61", "setuptools-rust>=1.9"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -23,6 +23,22 @@ include = ["genesis*"]
 "genesis" = ["_search.c", "_grid_search.c", "data/*.json"]
 "genesis.nn" = ["_kernels.c"]
 
+[tool.setuptools.data-files]
+"share/genesis/pilots/writer" = ["docs/science/instruction-gi04/models/revision/instruction.json", "docs/science/instruction-gi04/models/revision/instruction.gnnw", "docs/science/instruction-gi04/data/varie.jsonl"]
+"share/genesis/pilots/cause" = ["docs/science/lecture-gi05/model/reader.json", "docs/science/lecture-gi05/model/reader.gnnw"]
+"share/genesis/pilots/notes" = ["docs/science/instruction-gi02/model/spans.json", "docs/science/instruction-gi02/model/reader.gnnw", "docs/science/instruction-gi02/model/writer.gnnw"]
+"share/genesis/pilots/relations" = ["docs/science/relations-r02/reader/reader.json", "docs/science/relations-r02/reader/roles.gnnw"]
+"share/genesis/pilots/speaker" = ["docs/science/generation-gc01/generator/generator.json", "docs/science/generation-gc01/generator/speaker.gnnw"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+# Optional Rust kernels (native/, module genesis._rs). Built when a Rust toolchain is present; otherwise the
+# package installs without them and runs the pure-Python reference (see genesis/rs.py).
+[[tool.setuptools-rust.ext-modules]]
+target = "genesis._rs"
+path = "native/Cargo.toml"
+binding = "PyO3"
+py-limited-api = "auto"
+optional = true

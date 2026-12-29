@@ -1,0 +1,927 @@
+{
+  "after": {
+    "canonical_sequence_ceiling": 10,
+    "conflicting_prompts": 2,
+    "distinct_prompts": 2,
+    "examples": 20,
+    "first_token_exact": 10,
+    "forced_eos_exact": 20,
+    "forced_sequence_exact": 10,
+    "free_exact": 10,
+    "rows": [
+      {
+        "answer": "Lyon",
+        "document": "Départ : Lyon\nArrivée : Lille",
+        "exact": true,
+        "forced_ids": [
+          545,
+          257
+        ],
+        "free_ids": [
+          545
+        ],
+        "free_text": "Lyon",
+        "instruction": "Quelle est la ville de départ ?",
+        "prompt_sha256": "7cf8db3abd49d050fd56821ab98f81ea60edf188f31a3b6b02025191777a47e6",
+        "status": "draft",
+        "target_ids": [
+          545,
+          257
+        ]
+      },
+      {
+        "answer": "Lille",
+        "document": "Départ : Lyon\nArrivée : Lille",
+        "exact": false,
+        "forced_ids": [
+          545,
+          257
+        ],
+        "free_ids": [
+          545
+        ],
+        "free_text": "Lyon",
+        "instruction": "Quelle est la ville d’arrivée ?",
+        "prompt_sha256": "1705ad8ef0a5d3c2e53372967fe9fce8935ca78927a525f5bb9124f9b6a89d85",
+        "status": "draft",
+        "target_ids": [
+          547,
+          257
+        ]
+      },
+      {
+        "answer": "Dijon",
+        "document": "Arrivée : Tours\nDépart : Dijon",
+        "exact": false,
+        "forced_ids": [
+          545,
+          257
+        ],
+        "free_ids": [
+          545
+        ],
+        "free_text": "Tours",
+        "instruction": "Quelle est la ville de départ ?",
+        "prompt_sha256": "7cf8db3abd49d050fd56821ab98f81ea60edf188f31a3b6b02025191777a47e6",
+        "status": "draft",
+        "target_ids": [
+          547,
+          257
+        ]
+      },
+      {
+        "answer": "Tours",
+        "document": "Arrivée : Tours\nDépart : Dijon",
+        "exact": true,
+        "forced_ids": [
+          545,
+          257
+        ],
+        "free_ids": [
+          545
+        ],
+        "free_text": "Tours",
+        "instruction": "Quelle est la ville d’arrivée ?",
+        "prompt_sha256": "1705ad8ef0a5d3c2e53372967fe9fce8935ca78927a525f5bb9124f9b6a89d85",
+        "status": "draft",
+        "target_ids": [
+          545,
+          257
+        ]
+      },
+      {
+        "answer": "Niort",
+        "document": "Départ : Niort\nArrivée : Nancy",
+        "exact": true,
+        "forced_ids": [
+          545,
+          257
+        ],
+        "free_ids": [
+          545
+        ],
+        "free_text": "Niort",
+        "instruction": "Quelle est la ville de départ ?",
+        "prompt_sha256": "7cf8db3abd49d050fd56821ab98f81ea60edf188f31a3b6b02025191777a47e6",
+        "status": "draft",
+        "target_ids": [
+          545,
+          257
+        ]
+      },
+      {
+        "answer": "Nancy",
+        "document": "Départ : Niort\nArrivée : Nancy",
+        "exact": false,
+        "forced_ids": [
+          545,
+          257
+        ],
+        "free_ids": [
+          545
+        ],
+        "free_text": "Niort",
+        "instruction": "Quelle est la ville d’arrivée ?",
+        "prompt_sha256": "1705ad8ef0a5d3c2e53372967fe9fce8935ca78927a525f5bb9124f9b6a89d85",
+        "status": "draft",
+        "target_ids": [
+          547,
+          257
+        ]
+      },
+      {
+        "answer": "Metz",
+        "document": "Arrivée : Brest\nDépart : Metz",
+        "exact": false,
+        "forced_ids": [
+          545,
+          257
+        ],
+        "free_ids": [
+          545
+        ],
+        "free_text": "Brest",
+        "instruction": "Quelle est la ville de départ ?",
+        "prompt_sha256": "7cf8db3abd49d050fd56821ab98f81ea60edf188f31a3b6b02025191777a47e6",
+        "status": "draft",
+        "target_ids": [
+          547,
+          257
+        ]
+      },
+      {
+        "answer": "Brest",
+        "document": "Arrivée : Brest\nDépart : Metz",
+        "exact": true,
+        "forced_ids": [
+          545,
+          257
+        ],
+        "free_ids": [
+          545
+        ],
+        "free_text": "Brest",
+        "instruction": "Quelle est la ville d’arrivée ?",
+        "prompt_sha256": "1705ad8ef0a5d3c2e53372967fe9fce8935ca78927a525f5bb9124f9b6a89d85",
+        "status": "draft",
+        "target_ids": [
+          545,
+          257
+        ]
+      },
+      {
+        "answer": "Rouen",
+        "document": "Départ : Rouen\nArrivée : Caen",
+        "exact": true,
+        "forced_ids": [
+          545,
+          257
+        ],
+        "free_ids": [
+          545
+        ],
+        "free_text": "Rouen",
+        "instruction": "Quelle est la ville de départ ?",
+        "prompt_sha256": "7cf8db3abd49d050fd56821ab98f81ea60edf188f31a3b6b02025191777a47e6",
+        "status": "draft",
+        "target_ids": [
+          545,
+          257
+        ]
+      },
+      {
+        "answer": "Caen",
+        "document": "Départ : Rouen\nArrivée : Caen",
+        "exact": false,
+        "forced_ids": [
+          545,
+          257
+        ],
+        "free_ids": [
+          545
+        ],
+        "free_text": "Rouen",
+        "instruction": "Quelle est la ville d’arrivée ?",
+        "prompt_sha256": "1705ad8ef0a5d3c2e53372967fe9fce8935ca78927a525f5bb9124f9b6a89d85",
+        "status": "draft",
+        "target_ids": [
+          547,
+          257
+        ]
+      },
+      {
+        "answer": "Albi",
+        "document": "Arrivée : Agen\nDépart : Albi",
+        "exact": false,
+        "forced_ids": [
+          545,
+          257
+        ],
+        "free_ids": [
+          545
+        ],
+        "free_text": "Agen",
+        "instruction": "Quelle est la ville de départ ?",
+        "prompt_sha256": "7cf8db3abd49d050fd56821ab98f81ea60edf188f31a3b6b02025191777a47e6",
+        "status": "draft",
+        "target_ids": [
+          547,
+          257
+        ]
+      },
+      {
+        "answer": "Agen",
+        "document": "Arrivée : Agen\nDépart : Albi",
+        "exact": true,
+        "forced_ids": [
+          545,
+          257
+        ],
+        "free_ids": [
+          545
+        ],
+        "free_text": "Agen",
+        "instruction": "Quelle est la ville d’arrivée ?",
+        "prompt_sha256": "1705ad8ef0a5d3c2e53372967fe9fce8935ca78927a525f5bb9124f9b6a89d85",
+        "status": "draft",
+        "target_ids": [
+          545,
+          257
+        ]
+      },
+      {
+        "answer": "Vannes",
+        "document": "Départ : Vannes\nArrivée : Arles",
+        "exact": true,
+        "forced_ids": [
+          545,
+          257
+        ],
+        "free_ids": [
+          545
+        ],
+        "free_text": "Vannes",
+        "instruction": "Quelle est la ville de départ ?",
+        "prompt_sha256": "7cf8db3abd49d050fd56821ab98f81ea60edf188f31a3b6b02025191777a47e6",
+        "status": "draft",
+        "target_ids": [
+          545,
+          257
+        ]
+      },
+      {
+        "answer": "Arles",
+        "document": "Départ : Vannes\nArrivée : Arles",
+        "exact": false,
+        "forced_ids": [
+          545,
+          257
+        ],
+        "free_ids": [
+          545
+        ],
+        "free_text": "Vannes",
+        "instruction": "Quelle est la ville d’arrivée ?",
+        "prompt_sha256": "1705ad8ef0a5d3c2e53372967fe9fce8935ca78927a525f5bb9124f9b6a89d85",
+        "status": "draft",
+        "target_ids": [
+          547,
+          257
+        ]
+      },
+      {
+        "answer": "Gap",
+        "document": "Arrivée : Dieppe\nDépart : Gap",
+        "exact": false,
+        "forced_ids": [
+          545,
+          257
+        ],
+        "free_ids": [
+          545
+        ],
+        "free_text": "Dieppe",
+        "instruction": "Quelle est la ville de départ ?",
+        "prompt_sha256": "7cf8db3abd49d050fd56821ab98f81ea60edf188f31a3b6b02025191777a47e6",
+        "status": "draft",
+        "target_ids": [
+          547,
+          257
+        ]
+      },
+      {
+        "answer": "Dieppe",
+        "document": "Arrivée : Dieppe\nDépart : Gap",
+        "exact": true,
+        "forced_ids": [
+          545,
+          257
+        ],
+        "free_ids": [
+          545
+        ],
+        "free_text": "Dieppe",
+        "instruction": "Quelle est la ville d’arrivée ?",
+        "prompt_sha256": "1705ad8ef0a5d3c2e53372967fe9fce8935ca78927a525f5bb9124f9b6a89d85",
+        "status": "draft",
+        "target_ids": [
+          545,
+          257
+        ]
+      },
+      {
+        "answer": "Dole",
+        "document": "Départ : Dole\nArrivée : Sète",
+        "exact": true,
+        "forced_ids": [
+          545,
+          257
+        ],
+        "free_ids": [
+          545
+        ],
+        "free_text": "Dole",
+        "instruction": "Quelle est la ville de départ ?",
+        "prompt_sha256": "7cf8db3abd49d050fd56821ab98f81ea60edf188f31a3b6b02025191777a47e6",
+        "status": "draft",
+        "target_ids": [
+          545,
+          257
+        ]
+      },
+      {
+        "answer": "Sète",
+        "document": "Départ : Dole\nArrivée : Sète",
+        "exact": false,
+        "forced_ids": [
+          545,
+          257
+        ],
+        "free_ids": [
+          545
+        ],
+        "free_text": "Dole",
+        "instruction": "Quelle est la ville d’arrivée ?",
+        "prompt_sha256": "1705ad8ef0a5d3c2e53372967fe9fce8935ca78927a525f5bb9124f9b6a89d85",
+        "status": "draft",
+        "target_ids": [
+          547,
+          257
+        ]
+      },
+      {
+        "answer": "Troyes",
+        "document": "Arrivée : Chinon\nDépart : Troyes",
+        "exact": false,
+        "forced_ids": [
+          545,
+          257
+        ],
+        "free_ids": [
+          545
+        ],
+        "free_text": "Chinon",
+        "instruction": "Quelle est la ville de départ ?",
+        "prompt_sha256": "7cf8db3abd49d050fd56821ab98f81ea60edf188f31a3b6b02025191777a47e6",
+        "status": "draft",
+        "target_ids": [
+          547,
+          257
+        ]
+      },
+      {
+        "answer": "Chinon",
+        "document": "Arrivée : Chinon\nDépart : Troyes",
+        "exact": true,
+        "forced_ids": [
+          545,
+          257
+        ],
+        "free_ids": [
+          545
+        ],
+        "free_text": "Chinon",
+        "instruction": "Quelle est la ville d’arrivée ?",
+        "prompt_sha256": "1705ad8ef0a5d3c2e53372967fe9fce8935ca78927a525f5bb9124f9b6a89d85",
+        "status": "draft",
+        "target_ids": [
+          545,
+          257
+        ]
+      }
+    ]
+  },
+  "before": {
+    "canonical_sequence_ceiling": 10,
+    "conflicting_prompts": 2,
+    "distinct_prompts": 2,
+    "examples": 20,
+    "first_token_exact": 0,
+    "forced_eos_exact": 10,
+    "forced_sequence_exact": 0,
+    "free_exact": 0,
+    "rows": [
+      {
+        "answer": "Lyon",
+        "document": "Départ : Lyon\nArrivée : Lille",
+        "exact": false,
+        "forced_ids": [
+          78,
+          257
+        ],
+        "free_ids": [
+          78,
+          263,
+          32,
+          112,
+          114,
+          333,
+          99,
+          280,
+          333,
+          46
+        ],
+        "free_text": "Non précisé.",
+        "instruction": "Quelle est la ville de départ ?",
+        "prompt_sha256": "7cf8db3abd49d050fd56821ab98f81ea60edf188f31a3b6b02025191777a47e6",
+        "status": "draft",
+        "target_ids": [
+          545,
+          257
+        ]
+      },
+      {
+        "answer": "Lille",
+        "document": "Départ : Lyon\nArrivée : Lille",
+        "exact": false,
+        "forced_ids": [
+          110,
+          32
+        ],
+        "free_ids": [
+          110,
+          263
+        ],
+        "free_text": "non",
+        "instruction": "Quelle est la ville d’arrivée ?",
+        "prompt_sha256": "1705ad8ef0a5d3c2e53372967fe9fce8935ca78927a525f5bb9124f9b6a89d85",
+        "status": "draft",
+        "target_ids": [
+          547,
+          257
+        ]
+      },
+      {
+        "answer": "Dijon",
+        "document": "Arrivée : Tours\nDépart : Dijon",
+        "exact": false,
+        "forced_ids": [
+          78,
+          257
+        ],
+        "free_ids": [
+          78,
+          263,
+          32,
+          112,
+          114,
+          333,
+          99,
+          280,
+          333,
+          46
+        ],
+        "free_text": "Non précisé.",
+        "instruction": "Quelle est la ville de départ ?",
+        "prompt_sha256": "7cf8db3abd49d050fd56821ab98f81ea60edf188f31a3b6b02025191777a47e6",
+        "status": "draft",
+        "target_ids": [
+          547,
+          257
+        ]
+      },
+      {
+        "answer": "Tours",
+        "document": "Arrivée : Tours\nDépart : Dijon",
+        "exact": false,
+        "forced_ids": [
+          110,
+          32
+        ],
+        "free_ids": [
+          110,
+          263
+        ],
+        "free_text": "non",
+        "instruction": "Quelle est la ville d’arrivée ?",
+        "prompt_sha256": "1705ad8ef0a5d3c2e53372967fe9fce8935ca78927a525f5bb9124f9b6a89d85",
+        "status": "draft",
+        "target_ids": [
+          545,
+          257
+        ]
+      },
+      {
+        "answer": "Niort",
+        "document": "Départ : Niort\nArrivée : Nancy",
+        "exact": false,
+        "forced_ids": [
+          78,
+          257
+        ],
+        "free_ids": [
+          78,
+          263,
+          32,
+          112,
+          114,
+          333,
+          99,
+          280,
+          333,
+          46
+        ],
+        "free_text": "Non précisé.",
+        "instruction": "Quelle est la ville de départ ?",
+        "prompt_sha256": "7cf8db3abd49d050fd56821ab98f81ea60edf188f31a3b6b02025191777a47e6",
+        "status": "draft",
+        "target_ids": [
+          545,
+          257
+        ]
+      },
+      {
+        "answer": "Nancy",
+        "document": "Départ : Niort\nArrivée : Nancy",
+        "exact": false,
+        "forced_ids": [
+          110,
+          32
+        ],
+        "free_ids": [
+          110,
+          263
+        ],
+        "free_text": "non",
+        "instruction": "Quelle est la ville d’arrivée ?",
+        "prompt_sha256": "1705ad8ef0a5d3c2e53372967fe9fce8935ca78927a525f5bb9124f9b6a89d85",
+        "status": "draft",
+        "target_ids": [
+          547,
+          257
+        ]
+      },
+      {
+        "answer": "Metz",
+        "document": "Arrivée : Brest\nDépart : Metz",
+        "exact": false,
+        "forced_ids": [
+          78,
+          257
+        ],
+        "free_ids": [
+          78,
+          263,
+          32,
+          112,
+          114,
+          333,
+          99,
+          280,
+          333,
+          46
+        ],
+        "free_text": "Non précisé.",
+        "instruction": "Quelle est la ville de départ ?",
+        "prompt_sha256": "7cf8db3abd49d050fd56821ab98f81ea60edf188f31a3b6b02025191777a47e6",
+        "status": "draft",
+        "target_ids": [
+          547,
+          257
+        ]
+      },
+      {
+        "answer": "Brest",
+        "document": "Arrivée : Brest\nDépart : Metz",
+        "exact": false,
+        "forced_ids": [
+          110,
+          32
+        ],
+        "free_ids": [
+          110,
+          263
+        ],
+        "free_text": "non",
+        "instruction": "Quelle est la ville d’arrivée ?",
+        "prompt_sha256": "1705ad8ef0a5d3c2e53372967fe9fce8935ca78927a525f5bb9124f9b6a89d85",
+        "status": "draft",
+        "target_ids": [
+          545,
+          257
+        ]
+      },
+      {
+        "answer": "Rouen",
+        "document": "Départ : Rouen\nArrivée : Caen",
+        "exact": false,
+        "forced_ids": [
+          78,
+          257
+        ],
+        "free_ids": [
+          78,
+          263,
+          32,
+          112,
+          114,
+          333,
+          99,
+          280,
+          333,
+          46
+        ],
+        "free_text": "Non précisé.",
+        "instruction": "Quelle est la ville de départ ?",
+        "prompt_sha256": "7cf8db3abd49d050fd56821ab98f81ea60edf188f31a3b6b02025191777a47e6",
+        "status": "draft",
+        "target_ids": [
+          545,
+          257
+        ]
+      },
+      {
+        "answer": "Caen",
+        "document": "Départ : Rouen\nArrivée : Caen",
+        "exact": false,
+        "forced_ids": [
+          110,
+          32
+        ],
+        "free_ids": [
+          110,
+          263
+        ],
+        "free_text": "non",
+        "instruction": "Quelle est la ville d’arrivée ?",
+        "prompt_sha256": "1705ad8ef0a5d3c2e53372967fe9fce8935ca78927a525f5bb9124f9b6a89d85",
+        "status": "draft",
+        "target_ids": [
+          547,
+          257
+        ]
+      },
+      {
+        "answer": "Albi",
+        "document": "Arrivée : Agen\nDépart : Albi",
+        "exact": false,
+        "forced_ids": [
+          78,
+          257
+        ],
+        "free_ids": [
+          78,
+          263,
+          32,
+          112,
+          114,
+          333,
+          99,
+          280,
+          333,
+          46
+        ],
+        "free_text": "Non précisé.",
+        "instruction": "Quelle est la ville de départ ?",
+        "prompt_sha256": "7cf8db3abd49d050fd56821ab98f81ea60edf188f31a3b6b02025191777a47e6",
+        "status": "draft",
+        "target_ids": [
+          547,
+          257
+        ]
+      },
+      {
+        "answer": "Agen",
+        "document": "Arrivée : Agen\nDépart : Albi",
+        "exact": false,
+        "forced_ids": [
+          110,
+          32
+        ],
+        "free_ids": [
+          110,
+          263
+        ],
+        "free_text": "non",
+        "instruction": "Quelle est la ville d’arrivée ?",
+        "prompt_sha256": "1705ad8ef0a5d3c2e53372967fe9fce8935ca78927a525f5bb9124f9b6a89d85",
+        "status": "draft",
+        "target_ids": [
+          545,
+          257
+        ]
+      },
+      {
+        "answer": "Vannes",
+        "document": "Départ : Vannes\nArrivée : Arles",
+        "exact": false,
+        "forced_ids": [
+          78,
+          257
+        ],
+        "free_ids": [
+          78,
+          263,
+          32,
+          112,
+          114,
+          333,
+          99,
+          280,
+          333,
+          46
+        ],
+        "free_text": "Non précisé.",
+        "instruction": "Quelle est la ville de départ ?",
+        "prompt_sha256": "7cf8db3abd49d050fd56821ab98f81ea60edf188f31a3b6b02025191777a47e6",
+        "status": "draft",
+        "target_ids": [
+          545,
+          257
+        ]
+      },
+      {
+        "answer": "Arles",
+        "document": "Départ : Vannes\nArrivée : Arles",
+        "exact": false,
+        "forced_ids": [
+          110,
+          32
+        ],
+        "free_ids": [
+          110,
+          263
+        ],
+        "free_text": "non",
+        "instruction": "Quelle est la ville d’arrivée ?",
+        "prompt_sha256": "1705ad8ef0a5d3c2e53372967fe9fce8935ca78927a525f5bb9124f9b6a89d85",
+        "status": "draft",
+        "target_ids": [
+          547,
+          257
+        ]
+      },
+      {
+        "answer": "Gap",
+        "document": "Arrivée : Dieppe\nDépart : Gap",
+        "exact": false,
+        "forced_ids": [
+          78,
+          257
+        ],
+        "free_ids": [
+          78,
+          263,
+          32,
+          112,
+          114,
+          333,
+          99,
+          280,
+          333,
+          46
+        ],
+        "free_text": "Non précisé.",
+        "instruction": "Quelle est la ville de départ ?",
+        "prompt_sha256": "7cf8db3abd49d050fd56821ab98f81ea60edf188f31a3b6b02025191777a47e6",
+        "status": "draft",
+        "target_ids": [
+          547,
+          257
+        ]
+      },
+      {
+        "answer": "Dieppe",
+        "document": "Arrivée : Dieppe\nDépart : Gap",
+        "exact": false,
+        "forced_ids": [
+          110,
+          32
+        ],
+        "free_ids": [
+          110,
+          263
+        ],
+        "free_text": "non",
+        "instruction": "Quelle est la ville d’arrivée ?",
+        "prompt_sha256": "1705ad8ef0a5d3c2e53372967fe9fce8935ca78927a525f5bb9124f9b6a89d85",
+        "status": "draft",
+        "target_ids": [
+          545,
+          257
+        ]
+      },
+      {
+        "answer": "Dole",
+        "document": "Départ : Dole\nArrivée : Sète",
+        "exact": false,
+        "forced_ids": [
+          78,
+          257
+        ],
+        "free_ids": [
+          78,
+          263,
+          32,
+          112,
+          114,
+          333,
+          99,
+          280,
+          333,
+          46
+        ],
+        "free_text": "Non précisé.",
+        "instruction": "Quelle est la ville de départ ?",
+        "prompt_sha256": "7cf8db3abd49d050fd56821ab98f81ea60edf188f31a3b6b02025191777a47e6",
+        "status": "draft",
+        "target_ids": [
+          545,
+          257
+        ]
+      },
+      {
+        "answer": "Sète",
+        "document": "Départ : Dole\nArrivée : Sète",
+        "exact": false,
+        "forced_ids": [
+          110,
+          32
+        ],
+        "free_ids": [
+          110,
+          263
+        ],
+        "free_text": "non",
+        "instruction": "Quelle est la ville d’arrivée ?",
+        "prompt_sha256": "1705ad8ef0a5d3c2e53372967fe9fce8935ca78927a525f5bb9124f9b6a89d85",
+        "status": "draft",
+        "target_ids": [
+          547,
+          257
+        ]
+      },
+      {
+        "answer": "Troyes",
+        "document": "Arrivée : Chinon\nDépart : Troyes",
+        "exact": false,
+        "forced_ids": [
+          78,
+          257
+        ],
+        "free_ids": [
+          78,
+          263,
+          32,
+          112,
+          114,
+          333,
+          99,
+          280,
+          333,
+          46
+        ],
+        "free_text": "Non précisé.",
+        "instruction": "Quelle est la ville de départ ?",
+        "prompt_sha256": "7cf8db3abd49d050fd56821ab98f81ea60edf188f31a3b6b02025191777a47e6",
+        "status": "draft",
+        "target_ids": [
+          547,
+          257
+        ]
+      },
+      {
+        "answer": "Chinon",
+        "document": "Arrivée : Chinon\nDépart : Troyes",
+        "exact": false,
+        "forced_ids": [
+          110,
+          32
+        ],
+        "free_ids": [
+          110,
+          263
+        ],
+        "free_text": "non",
+        "instruction": "Quelle est la ville d’arrivée ?",
+        "prompt_sha256": "1705ad8ef0a5d3c2e53372967fe9fce8935ca78927a525f5bb9124f9b6a89d85",
+        "status": "draft",
+        "target_ids": [
+          545,
+          257
+        ]
+      }
+    ]
+  },
+  "weights_sha256": "59351ddc8030d6a2e76265b1c1823acb30de72d482a35b8125a14d4102c7bdb4"
+}

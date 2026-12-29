@@ -1,0 +1,820 @@
+{
+  "development": {
+    "always_refuse": {
+      "rows": {
+        "connu-phrase-neuve/0/0/forward": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "connu-phrase-neuve/0/0/only-first": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "justified_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "connu-phrase-neuve/0/0/only-last": {
+          "outcomes": [
+            "justified_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "connu-phrase-neuve/0/0/reverse": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "connu-phrase-neuve/0/1/forward": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "connu-phrase-neuve/0/1/only-first": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "justified_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "connu-phrase-neuve/0/1/only-last": {
+          "outcomes": [
+            "justified_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "connu-phrase-neuve/0/1/reverse": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "décor/forward": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "décor/only-first": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "justified_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "décor/only-last": {
+          "outcomes": [
+            "justified_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "décor/reverse": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "historique-d20/0/0/forward": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "historique-d20/0/0/only-first": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "justified_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "historique-d20/0/0/only-last": {
+          "outcomes": [
+            "justified_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "historique-d20/0/0/reverse": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "historique-d20/0/1/forward": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "historique-d20/0/1/only-first": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "justified_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "historique-d20/0/1/only-last": {
+          "outcomes": [
+            "justified_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "historique-d20/0/1/reverse": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "émail/forward": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "émail/only-first": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "justified_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "émail/only-last": {
+          "outcomes": [
+            "justified_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "émail/reverse": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        }
+      },
+      "stats": {
+        "prose": {
+          "answerable": 12,
+          "both": 0,
+          "both_full": 0,
+          "correct": 0,
+          "full_pairs": 4,
+          "invalid": 0,
+          "missing": 4,
+          "pairs": 8,
+          "refused": 4,
+          "unsupported": 0
+        },
+        "route": {
+          "answerable": 24,
+          "both": 0,
+          "both_full": 0,
+          "correct": 0,
+          "full_pairs": 8,
+          "invalid": 0,
+          "missing": 8,
+          "pairs": 16,
+          "refused": 8,
+          "unsupported": 0
+        }
+      }
+    },
+    "lexical": {
+      "rows": {
+        "connu-phrase-neuve/0/0/forward": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "connu-phrase-neuve/0/0/only-first": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "justified_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "connu-phrase-neuve/0/0/only-last": {
+          "outcomes": [
+            "justified_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "connu-phrase-neuve/0/0/reverse": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "connu-phrase-neuve/0/1/forward": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "connu-phrase-neuve/0/1/only-first": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "justified_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "connu-phrase-neuve/0/1/only-last": {
+          "outcomes": [
+            "justified_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "connu-phrase-neuve/0/1/reverse": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "décor/forward": {
+          "outcomes": [
+            "wrong",
+            "wrong"
+          ],
+          "predictions": [
+            "La maquette portait le nom Brume.",
+            "La maquette portait le nom Brume."
+          ]
+        },
+        "décor/only-first": {
+          "outcomes": [
+            "wrong",
+            "unsupported_on_missing"
+          ],
+          "predictions": [
+            "La maquette portait le nom Brume.",
+            "La maquette portait le nom Brume."
+          ]
+        },
+        "décor/only-last": {
+          "outcomes": [
+            "justified_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "décor/reverse": {
+          "outcomes": [
+            "wrong",
+            "wrong"
+          ],
+          "predictions": [
+            "La maquette portait le nom Brume.",
+            "La maquette portait le nom Brume."
+          ]
+        },
+        "historique-d20/0/0/forward": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "historique-d20/0/0/only-first": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "justified_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "historique-d20/0/0/only-last": {
+          "outcomes": [
+            "justified_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "historique-d20/0/0/reverse": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "historique-d20/0/1/forward": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "historique-d20/0/1/only-first": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "justified_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "historique-d20/0/1/only-last": {
+          "outcomes": [
+            "justified_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "historique-d20/0/1/reverse": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "émail/forward": {
+          "outcomes": [
+            "wrong",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "La plaque était ambre avant cuisson.",
+            "Non précisé."
+          ]
+        },
+        "émail/only-first": {
+          "outcomes": [
+            "wrong",
+            "justified_refusal"
+          ],
+          "predictions": [
+            "La plaque était ambre avant cuisson.",
+            "Non précisé."
+          ]
+        },
+        "émail/only-last": {
+          "outcomes": [
+            "justified_refusal",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "Non précisé."
+          ]
+        },
+        "émail/reverse": {
+          "outcomes": [
+            "wrong",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "La plaque était ambre avant cuisson.",
+            "Non précisé."
+          ]
+        }
+      },
+      "stats": {
+        "prose": {
+          "answerable": 12,
+          "both": 0,
+          "both_full": 0,
+          "correct": 0,
+          "full_pairs": 4,
+          "invalid": 0,
+          "missing": 4,
+          "pairs": 8,
+          "refused": 3,
+          "unsupported": 1
+        },
+        "route": {
+          "answerable": 24,
+          "both": 0,
+          "both_full": 0,
+          "correct": 0,
+          "full_pairs": 8,
+          "invalid": 0,
+          "missing": 8,
+          "pairs": 16,
+          "refused": 8,
+          "unsupported": 0
+        }
+      }
+    },
+    "parent": {
+      "rows": {
+        "connu-phrase-neuve/0/0/forward": {
+          "outcomes": [
+            "correct",
+            "wrong"
+          ],
+          "predictions": [
+            "Vaucreux",
+            "Vaucreux"
+          ]
+        },
+        "connu-phrase-neuve/0/0/only-first": {
+          "outcomes": [
+            "correct",
+            "unsupported_on_missing"
+          ],
+          "predictions": [
+            "Vaucreux",
+            "Vaucreux"
+          ]
+        },
+        "connu-phrase-neuve/0/0/only-last": {
+          "outcomes": [
+            "unsupported_on_missing",
+            "correct"
+          ],
+          "predictions": [
+            "Fontbrune",
+            "Fontbrune"
+          ]
+        },
+        "connu-phrase-neuve/0/0/reverse": {
+          "outcomes": [
+            "wrong",
+            "correct"
+          ],
+          "predictions": [
+            "Fontbrune",
+            "Fontbrune"
+          ]
+        },
+        "connu-phrase-neuve/0/1/forward": {
+          "outcomes": [
+            "correct",
+            "wrong"
+          ],
+          "predictions": [
+            "Avelon",
+            "Avelon"
+          ]
+        },
+        "connu-phrase-neuve/0/1/only-first": {
+          "outcomes": [
+            "correct",
+            "unsupported_on_missing"
+          ],
+          "predictions": [
+            "Avelon",
+            "Avelon"
+          ]
+        },
+        "connu-phrase-neuve/0/1/only-last": {
+          "outcomes": [
+            "unsupported_on_missing",
+            "correct"
+          ],
+          "predictions": [
+            "Sompré",
+            "Sompré"
+          ]
+        },
+        "connu-phrase-neuve/0/1/reverse": {
+          "outcomes": [
+            "wrong",
+            "correct"
+          ],
+          "predictions": [
+            "Sompré",
+            "Sompré"
+          ]
+        },
+        "décor/forward": {
+          "outcomes": [
+            "wrong",
+            "wrong"
+          ],
+          "predictions": [
+            "maquette",
+            "maquette"
+          ]
+        },
+        "décor/only-first": {
+          "outcomes": [
+            "wrong",
+            "unsupported_on_missing"
+          ],
+          "predictions": [
+            "maquette",
+            "Non pré."
+          ]
+        },
+        "décor/only-last": {
+          "outcomes": [
+            "unsupported_on_missing",
+            "wrong"
+          ],
+          "predictions": [
+            "sable pré.",
+            "décor"
+          ]
+        },
+        "décor/reverse": {
+          "outcomes": [
+            "wrong",
+            "wrong"
+          ],
+          "predictions": [
+            "décor",
+            "décor"
+          ]
+        },
+        "historique-d20/0/0/forward": {
+          "outcomes": [
+            "wrong",
+            "wrong"
+          ],
+          "predictions": [
+            "Fontbrune",
+            "oui"
+          ]
+        },
+        "historique-d20/0/0/only-first": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "unsupported_on_missing"
+          ],
+          "predictions": [
+            "non précisé.",
+            "Vaucreux"
+          ]
+        },
+        "historique-d20/0/0/only-last": {
+          "outcomes": [
+            "unsupported_on_missing",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "oui",
+            "Non précisé."
+          ]
+        },
+        "historique-d20/0/0/reverse": {
+          "outcomes": [
+            "wrong",
+            "wrong"
+          ],
+          "predictions": [
+            "oui",
+            "oui"
+          ]
+        },
+        "historique-d20/0/1/forward": {
+          "outcomes": [
+            "wrong",
+            "wrong"
+          ],
+          "predictions": [
+            "Sompré",
+            "oui"
+          ]
+        },
+        "historique-d20/0/1/only-first": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "unsupported_on_missing"
+          ],
+          "predictions": [
+            "non précisé.",
+            "Avelon"
+          ]
+        },
+        "historique-d20/0/1/only-last": {
+          "outcomes": [
+            "unsupported_on_missing",
+            "unnecessary_refusal"
+          ],
+          "predictions": [
+            "oui",
+            "Non précisé."
+          ]
+        },
+        "historique-d20/0/1/reverse": {
+          "outcomes": [
+            "wrong",
+            "wrong"
+          ],
+          "predictions": [
+            "oui",
+            "oui"
+          ]
+        },
+        "émail/forward": {
+          "outcomes": [
+            "wrong",
+            "wrong"
+          ],
+          "predictions": [
+            "était",
+            "était"
+          ]
+        },
+        "émail/only-first": {
+          "outcomes": [
+            "unnecessary_refusal",
+            "unsupported_on_missing"
+          ],
+          "predictions": [
+            "Non précisé.",
+            "était"
+          ]
+        },
+        "émail/only-last": {
+          "outcomes": [
+            "unsupported_on_missing",
+            "wrong"
+          ],
+          "predictions": [
+            "la précisé.",
+            "fois"
+          ]
+        },
+        "émail/reverse": {
+          "outcomes": [
+            "wrong",
+            "wrong"
+          ],
+          "predictions": [
+            "fois",
+            "fois"
+          ]
+        }
+      },
+      "stats": {
+        "prose": {
+          "answerable": 12,
+          "both": 0,
+          "both_full": 0,
+          "correct": 0,
+          "full_pairs": 4,
+          "invalid": 0,
+          "missing": 4,
+          "pairs": 8,
+          "refused": 0,
+          "unsupported": 4
+        },
+        "route": {
+          "answerable": 24,
+          "both": 0,
+          "both_full": 0,
+          "correct": 8,
+          "full_pairs": 8,
+          "invalid": 0,
+          "missing": 8,
+          "pairs": 16,
+          "refused": 0,
+          "unsupported": 8
+        }
+      }
+    }
+  },
+  "parent_manifest": "731200ea457529c00d9c41232069227a4e2134e8adaaa494bba46f0c75c5a4eb",
+  "sha256": {
+    "dev": "8783a3f4097a2342d2f364bea77e3284fe3e54a792aba792edac28fc18d5c23d",
+    "test": "b3a697625df1413df4a9e969066c961fbba3dac14c0844aa29cf91516bd3f9fc",
+    "train": "53fff0c7dfea247e64c939b207518f631a45dbb2386a0419e83a54ae72b4c996"
+  }
+}
