@@ -80,5 +80,10 @@ L'historique des changements est dans [`../CHANGELOG.md`](../CHANGELOG.md).
 ## Autour de la famille
 
 - `hardware.py` : ce que la machine offre et le profil choisi (`python -m genesis hardware`).
+- `resource_agent.py` : l'agent des ressources, qui lit le matériel par ses pilotes, choisit où calculer et règle
+  le matériel dans ses limites (`python -m genesis agent`, voir [`INTEGRATION.md`](INTEGRATION.md)).
+- `nn/devices.py` : le calcul sur processeur, cartes graphiques NVIDIA ou AMD, ou les deux.
+- `nn/grow.py` et `nn/guard.py` : le réseau qui ajoute lui-même des couches quand il apprend moins vite, et le
+  gardien qui protège la machine pendant l'apprentissage.
 - `chat_server.py` : le serveur web, le chat et l'API `/api/v1/…`.
 - `genesis/bench` : les bancs publics (`python -m genesis eval`).

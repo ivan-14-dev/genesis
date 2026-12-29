@@ -1,7 +1,8 @@
 # Utiliser Genesis partout
 
-Genesis tourne avec Python 3 et sa bibliothèque standard, sur processeur. Les mêmes commandes servent sur un petit
-appareil, un ordinateur ou un serveur : Genesis regarde la machine au démarrage et s'y adapte.
+Genesis tourne avec Python 3 et sa bibliothèque standard, sur processeur, et sur cartes graphiques quand leurs
+bibliothèques de calcul sont installées. Les mêmes commandes servent sur un petit appareil, un ordinateur ou un
+serveur : Genesis regarde la machine au démarrage et s'y adapte.
 
 ## 1. Ce que Genesis utilise sur ta machine
 
@@ -23,8 +24,37 @@ profil :
 `genesis start` applique ce profil au démarrage. `GENESIS_NN_THREADS` fixe toujours le nombre de fils à la main.
 Les résultats sont identiques au bit près quel que soit le nombre de fils : seule la vitesse change.
 
-Une carte graphique est signalée mais pas utilisée : le moteur de Genesis n'a pas encore de version pour carte
-graphique, et le rapport le dit.
+Une carte graphique est utilisée quand les bibliothèques de calcul de son pilote se chargent (CUDA et cuBLAS pour
+NVIDIA, ROCm et rocBLAS pour AMD) ; sinon le rapport dit ce qui manque.
+
+## 1 bis. L'agent des ressources
+
+Genesis a un agent qui parle au matériel par ses pilotes et le garde de toute saturation :
+
+```bash
+python -m genesis agent inventory        # le matériel lu, ce qui manque et pourquoi
+python -m genesis agent status           # mémoire, processeur, disques, cartes graphiques, température, batterie
+python -m genesis agent plan --mode auto # où Genesis calcule : cpu, gpu, cpu+gpu ou auto
+python -m genesis agent settings         # les réglages que la machine offre et leurs limites
+```
+
+- **Où calculer.** En mode `auto`, l'agent mesure la vitesse du processeur et de chaque carte, et répartit les
+  grands produits de matrices en proportion (`genesis/nn/devices.py`). Les petits restent sur le processeur. Une
+  carte pleine ou en panne rend sa part au processeur, qui la refait. Sur le processeur et sur des cartes
+  simulées, le résultat est identique au bit près ; sur une vraie carte, il est égal aux dernières décimales près,
+  car la carte additionne dans un autre ordre.
+- **Pendant l'apprentissage.** Toutes les 15 secondes, le gardien (`genesis/nn/guard.py`) lit la machine par
+  l'agent. Machine chargée (moins de 15 % de mémoire libre, processeur surchargé, trop chaud, batterie faible) :
+  lots deux fois plus petits et un fil de moins. Mémoire presque épuisée (moins de 5 %) : point de reprise, pause,
+  puis les dernières couches ajoutées sont rendues. Un point de reprise est écrit tous les 500 pas : après un
+  redémarrage, l'apprentissage reprend là où il en était.
+- **Réglages du matériel.** Genesis trouve lui-même les réglages que la machine offre (mode et fréquence du
+  processeur, mémoire d'échange, lecture anticipée des disques, puissance des cartes NVIDIA) et leurs limites, lues
+  sur le matériel et ses pilotes, qu'il ne dépasse jamais. Il essaie un changement, mesure le travail avant et
+  après, et ne le garde que s'il aide et que la machine reste stable. Si la machine devient instable après un
+  changement, il remet lui-même les anciennes valeurs. Chaque changement est écrit dans un journal. C'est coupé
+  par défaut : le propriétaire de la machine l'active avec `GENESIS_ALLOW_HARDWARE_CHANGES=1`, et il faut les
+  droits d'administrateur.
 
 ## 2. Genesis comme service pour une application
 
