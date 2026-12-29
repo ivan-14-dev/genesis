@@ -156,6 +156,26 @@ def shape_slots(tree) -> tuple:
     return nv, nc
 
 
+def count_mismatches(e: Expr, rows, exact: bool = False, limit: Optional[int] = None) -> int:
+    """Number of ``(inputs, y)`` rows on which ``e`` disagrees with ``y`` (``None`` counts as a mismatch).
+
+    With ``limit``, counting stops at the first mismatch past it: the result is exact while it is at most
+    ``limit`` and only known to exceed it otherwise, which is all a caller that keeps ``bad <= limit`` needs."""
+    bad = 0
+    ev = e.evaluate
+    if limit is None:
+        for d, y in rows:
+            if ev(d, exact) != y:
+                bad += 1
+        return bad
+    for d, y in rows:
+        if ev(d, exact) != y:
+            bad += 1
+            if bad > limit:
+                break
+    return bad
+
+
 def fill_shape(tree, vs: Iterable[str], cs: Iterable[int]) -> Optional[Expr]:
     """Instantiate a shape with concrete variables/constants (in left-to-right slot order)."""
     vs, cs = iter(vs), iter(cs)
