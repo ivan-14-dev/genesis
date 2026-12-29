@@ -49,6 +49,8 @@ MODULES = (
            "that explain every example",
            ("grids.py", "grid_rules.py", "grid_objects.py", "grid_tools.py", "grid_learner.py",
             "data/grid_tools.json", "grid_search.py", "_grid_search.c"), ("arc",)),
+    Module("arithmetic", "1.0.0", "word problems read in English and solved by a calculation built step by step, "
+           "learned from worked solutions", ("word_problems.py", "data/word_problems.json"), ("gsm8k",)),
     Module("planning", "1.0.0", "action sequences toward one or several goals, through the learned world model",
            ("planner.py",), ("planning",)),
 )
@@ -148,6 +150,10 @@ def scores(report: dict) -> dict:
             bpb = s["gpt_after"]
             out["language"] = {"suite": "lm", "solved": None, "of": res["bytes"]["test"], "score": bpb,
                                "lower_is_better": True, "display": f"{bpb} bits/byte"}
+        elif suite == "gsm8k":
+            g = s["genesis"]
+            out["arithmetic"] = {"suite": "gsm8k", "solved": g["solved"], "of": g["of"],
+                                 "score": round(g["solved"] / g["of"], 4) if g["of"] else None}
         elif suite == "babi":
             n = s["questions"]
             out["reader"] = {"suite": "babi", "solved": s["genesis_correct"], "of": n,

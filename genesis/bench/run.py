@@ -6,15 +6,16 @@ import json
 import os
 import sys
 
-from . import arc, babi, lm, oeis, planning, sources
+from . import arc, babi, gsm8k, lm, oeis, planning, sources
 from .common import environment, git_commit
 
-SUITES = ("oeis", "arc", "babi", "planning", "lm")
+SUITES = ("oeis", "arc", "babi", "planning", "lm", "gsm8k")
 
 
 def _paths(root: str) -> dict:
     return {"oeis": os.path.join(root, "oeisdata"), "arc": os.path.join(root, "ARC-AGI"),
-            "babi": os.path.join(root, "babi", "tasks_1-20_v1-2"), "lm": os.path.join(root, "gutenberg-fr")}
+            "babi": os.path.join(root, "babi", "tasks_1-20_v1-2"), "lm": os.path.join(root, "gutenberg-fr"),
+            "gsm8k": os.path.join(root, "grade-school-math")}
 
 
 def run_suites(root: str, suites=SUITES, workers: int = 1, oeis_n: int = 500, seed: int = 2026,
@@ -46,6 +47,8 @@ def run_suites(root: str, suites=SUITES, workers: int = 1, oeis_n: int = 500, se
                            progress=progress)
         elif s == "arc":
             res = arc.run(p, workers=workers)
+        elif s == "gsm8k":
+            res = gsm8k.run(p, workers=workers)
         elif s == "lm":  # bit-identical results whatever the thread count; more threads only go faster
             res = lm.run(p, threads=max(1, min(4, os.cpu_count() or 1)))
         else:
@@ -79,6 +82,11 @@ def summary_lines(report: dict) -> list:
             lines.append(f"lm (French prose, bits per byte, lower is better): TinyGPT {s['gpt_after']} "
                          f"(defaults {s['gpt_before']}), n-gram {s['ngram_after']} (defaults {s['ngram_before']}), "
                          f"unigram {s['unigram']}, zlib {s['zlib']}")
+        elif name == "gsm8k":
+            g = s["genesis"]
+            base = ", ".join(f"{b} {v['solved']}" for b, v in s["baselines"].items())
+            lines.append(f"gsm8k (English word problems): GENESIS {g['solved']}/{g['of']}, {g['answered']} "
+                         f"answered (baselines: {base})")
         elif name == "planning":
             parts = ", ".join(f"{k} {v['plan']}" for k, v in s.items() if isinstance(v, dict) and "plan" in v
                               and k != "total")
