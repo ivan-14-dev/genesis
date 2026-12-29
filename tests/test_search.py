@@ -187,3 +187,30 @@ def test_remembered_deep_shapes_transfer_to_new_worlds():
     assert on["accuracy_per_world"] == off["accuracy_per_world"] == [1.0, 1.0, 1.0]
     assert on["late_worlds_mean"] < off["late_worlds_mean"]
     assert on["late_worlds_search_cost_per_rule_stream"] * 3 < off["late_worlds_search_cost_per_rule_stream"]
+
+
+def test_search_threads_do_not_change_results():
+    """The C deepening splits its meet in the middle over threads; any thread count gives the same search."""
+    import random as _random
+
+    from genesis import search as _search
+
+    if not _search._load_c():
+        return
+    rng = _random.Random(4)
+    # A size-9 rule beyond the enumerated sizes, one corrupted term: found by the deepening over ~18,000
+    # enumerated candidates, enough for the meet in the middle to use its threads.
+    inputs = [{"x": rng.randint(-9, 9), "t": t, "z": rng.randint(0, 5)} for t in range(30)]
+    ys = [(d["t"] * d["t"] + d["x"]) * (d["t"] + 3) for d in inputs]
+    ys[5] += 7
+    args = (inputs, ys, ["x", "t", "z"], [0, 1, 2, 3, 5], 2, 7, 200000, 1e9, 3)
+    kw = dict(deepen_bad=0, deep_size=9, deep_max_size=11)
+    outs = []
+    try:
+        for n in (1, 2, 4, 3):
+            _search.set_threads(n)
+            r = _search.search_programs(*args, **kw)
+            outs.append(([(str(e), b) for e, b in r.matches], [str(d) for d in r.deep], r.counts, r.evaluated))
+    finally:
+        _search.set_threads(_search._search_threads())
+    assert outs[0][1] and all(o == outs[0] for o in outs)
