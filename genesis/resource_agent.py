@@ -9,9 +9,14 @@ Genesis sends it messages (``agent.handle({"cmd": ...})``) and it answers with w
   graphics card), how many threads, and whether it fits now;
 - ``watch``: adjusts Genesis's own training (batch, threads, pause, restart point, layers given back) from one
   reading, as ``genesis.nn.guard.Guard`` does; the guard reads the machine through this agent;
-- ``set``: a change to the system or a driver (a governor, a fan, a clock, a power limit). Always refused unless
-  the agent was created with ``allow_system_changes=True`` by a person; even then it only records the request,
-  because Genesis has no code that writes to drivers.
+- ``settings`` / ``proposals`` / ``set``: Genesis finds by itself the settings the machine offers (processor
+  governors and frequencies, swappiness, disks' read-ahead, graphics cards' power limits) and the limits that the
+  hardware and its drivers report, which are the absolute bound. It decides what to change for a goal (speed,
+  cooling, saving memory or battery), measures the work before and after, keeps a change only if it helped and the
+  machine stayed stable, and otherwise puts the old value back (``try_setting``, ``tune``). Every change is written
+  to a journal. If the machine becomes unstable after a change, the old values come back by themselves
+  (``check``). Changing settings is off until the machine's owner turns it on for that machine
+  (``GENESIS_ALLOW_HARDWARE_CHANGES=1``, or ``allow_system_changes=True``), and it needs administrator rights.
 
 Each kind of hardware has its own probe, which goes through the interfaces the operating system and the drivers
 offer: ``/proc`` and ``/sys`` on Linux, ``os`` and ``shutil`` everywhere, ``nvidia-smi`` (NVIDIA driver),
@@ -22,6 +27,7 @@ agent can be tested on simulated hardware.
 
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import subprocess
@@ -244,6 +250,126 @@ def _num(x):
         return None
 
 
+# ------------------------------------------------------------------ settings the agent finds and may change
+class Setting:
+    """One changeable setting that Genesis found on the machine, with the limits the hardware or its driver reports.
+
+    ``limits()`` gives ``{"choices": [...]}`` or ``{"min": x, "max": y}``, read from the machine itself (the
+    manufacturer's or the driver's limits), never from a list written in advance. They are the absolute bound."""
+
+    def __init__(self, agent, target: str, kind: str):
+        self.agent, self.target, self.kind = agent, target, kind
+
+    def read(self):
+        raise NotImplementedError
+
+    def limits(self) -> Optional[dict]:
+        raise NotImplementedError
+
+    def write(self, value) -> None:
+        raise NotImplementedError
+
+    def check(self, value):
+        """``None`` if ``value`` is within what the hardware reports, else why not."""
+        lim = self.limits()
+        if self.read() is None or lim is None:
+            return f"{self.target} is not available on this machine"
+        if "choices" in lim:
+            return None if str(value) in lim["choices"] else f"{value!r} is not one of {lim['choices']}"
+        if not isinstance(value, (int, float)) or isinstance(value, bool):
+            return "a number is needed"
+        if not lim["min"] <= value <= lim["max"]:
+            return f"{value} is outside the limits the hardware reports, {lim['min']:g} to {lim['max']:g}"
+        return None
+
+
+class SysfsSetting(Setting):
+    """A file of ``/proc`` or ``/sys`` whose limits come from other files of the same driver."""
+
+    def __init__(self, agent, target, kind, rel, choices_rel=None, min_rel=None, max_rel=None, min_value=None,
+                 max_value=None, scale=1):
+        super().__init__(agent, target, kind)
+        self.rel, self.choices_rel, self.min_rel, self.max_rel = rel, choices_rel, min_rel, max_rel
+        self.min_value, self.max_value, self.scale = min_value, max_value, scale
+
+    def _text(self, rel):
+        try:
+            with open(os.path.join(self.agent.root, rel)) as fh:
+                return fh.read().strip()
+        except OSError:
+            return None
+
+    def read(self):
+        v = self._text(self.rel)
+        if v is None:
+            return None
+        return int(v) if v.lstrip("-").isdigit() else v
+
+    def limits(self):
+        if self.choices_rel:
+            ch = self._text(self.choices_rel)
+            return {"choices": ch.split()} if ch else None
+        lo = self._text(self.min_rel) if self.min_rel else None
+        hi = self._text(self.max_rel) if self.max_rel else None
+        lo = int(lo) * self.scale if lo and lo.isdigit() else self.min_value
+        hi = int(hi) * self.scale if hi and hi.isdigit() else self.max_value
+        return None if lo is None or hi is None else {"min": lo, "max": hi}
+
+    def write(self, value):
+        with open(os.path.join(self.agent.root, self.rel), "w") as fh:
+            fh.write(f"{value}\n")
+
+
+class GpuPowerLimit(Setting):
+    """An NVIDIA card's power limit, through ``nvidia-smi``, between the limits its driver reports."""
+
+    def _q(self):
+        out = self.agent.run(["nvidia-smi", "--query-gpu=power.limit,power.min_limit,power.max_limit",
+                              "--format=csv,noheader,nounits"])
+        if not out:
+            return None
+        f = [_num(x) for x in out.splitlines()[0].split(",")]
+        return f if len(f) == 3 and None not in f else None
+
+    def read(self):
+        q = self._q()
+        return None if q is None else q[0]
+
+    def limits(self):
+        q = self._q()
+        return None if q is None else {"min": q[1], "max": q[2]}
+
+    def write(self, value):
+        if self.agent.run(["nvidia-smi", "-pl", f"{value:g}"]) is None:
+            raise OSError("nvidia-smi refused the power limit")
+
+
+def discover(agent) -> dict:
+    """Find the settings this machine offers and the limits its hardware reports."""
+    root, found = agent.root, {}
+    cpu = os.path.join(root, "sys", "devices", "system", "cpu")
+    if os.path.isdir(cpu):
+        for c in sorted(n for n in os.listdir(cpu) if n.startswith("cpu") and n[3:].isdigit()):
+            f = f"sys/devices/system/cpu/{c}/cpufreq"
+            found[f"{c} governor"] = SysfsSetting(agent, f"{c} governor", "processor", f"{f}/scaling_governor",
+                                                  choices_rel=f"{f}/scaling_available_governors")
+            found[f"{c} max frequency"] = SysfsSetting(agent, f"{c} max frequency", "processor",
+                                                       f"{f}/scaling_max_freq", min_rel=f"{f}/cpuinfo_min_freq",
+                                                       max_rel=f"{f}/cpuinfo_max_freq")
+    # the kernel documents swappiness as 0 to 200 (0 to 100 before Linux 5.8)
+    found["swappiness"] = SysfsSetting(agent, "swappiness", "memory", "proc/sys/vm/swappiness", min_value=0,
+                                       max_value=200 if os.path.exists(os.path.join(root, "proc/sys/vm/watermark_boost_factor")) else 100)
+    block = os.path.join(root, "sys", "block")
+    if os.path.isdir(block):
+        for dev in sorted(os.listdir(block)):
+            if not dev.startswith(("loop", "ram")):
+                q = f"sys/block/{dev}/queue"
+                found[f"{dev} read-ahead"] = SysfsSetting(agent, f"{dev} read-ahead", "disks", f"{q}/read_ahead_kb",
+                                                          min_value=0, max_rel=f"{q}/max_hw_sectors_kb")
+    found["gpu power limit"] = GpuPowerLimit(agent, "gpu power limit", "graphics cards")
+    return {k: v for k, v in found.items() if v.read() is not None and v.limits() is not None}
+
+
 PROBES = (MemoryProbe, CpuProbe, DiskProbe, GpuProbe, ThermalProbe, BatteryProbe)
 
 
@@ -257,14 +383,23 @@ class ResourceAgent:
     def __init__(self, root: str = "/", run: Callable[[list], Optional[str]] = _run_command, disk_paths=(".",),
                  tight_memory: float = 0.15, critical_memory: float = 0.05, max_load: float = 1.5,
                  hot_c: float = 90.0, low_battery: int = 15, min_disk: int = 512 << 20,
-                 allow_system_changes: bool = False):
+                 allow_system_changes: Optional[bool] = None, journal: Optional[str] = None,
+                 is_admin: Optional[Callable[[], bool]] = None, clock: Callable[[], float] = time.time,
+                 settle: float = 60.0):
         self.probes = {}
         for cls in PROBES:
             p = cls(root, run, paths=disk_paths) if cls is DiskProbe else cls(root, run)
             self.probes[p.kind] = p
         self.tight_memory, self.critical_memory, self.max_load = tight_memory, critical_memory, max_load
         self.hot_c, self.low_battery, self.min_disk = hot_c, low_battery, min_disk
+        self.root, self.run = root, run
+        if allow_system_changes is None:  # the owner turns it on for this machine only
+            allow_system_changes = os.environ.get("GENESIS_ALLOW_HARDWARE_CHANGES", "").strip() == "1"
         self.allow_system_changes = allow_system_changes
+        self.journal = journal
+        self.is_admin = is_admin or (lambda: hasattr(os, "geteuid") and os.geteuid() == 0)
+        self.clock, self.settle = clock, settle
+        self.changes = []  # changes still in force, newest last: {"target", "before", "after", "at"}
         self.log = []
 
     # -------------------------------------------------------------- readings
@@ -328,6 +463,125 @@ class ResourceAgent:
         return {"device": device, "threads": threads, "fits": fits, "level": lvl,
                 "need_mib": need_bytes >> 20, "free_mib": None if free is None else free >> 20, "why": why}
 
+    # -------------------------------------------------------------- changing settings
+    def settings(self) -> dict:
+        """Every setting found on this machine: its value now and the limits its hardware reports."""
+        return {name: {"value": st.read(), "limits": st.limits(), "kind": st.kind}
+                for name, st in discover(self).items()}
+
+    def _journal(self, entry: dict) -> None:
+        entry = dict(entry, at=self.clock())
+        self.log.append(entry)
+        if self.journal:
+            with open(self.journal, "a") as fh:
+                fh.write(json.dumps(entry) + "\n")
+
+    def set(self, target: str, value, reason: str = "") -> dict:
+        if not self.allow_system_changes:
+            return {"ok": False, "refused": True,
+                    "why": "changing the hardware's settings is off: the machine's owner has to turn it on"}
+        if not self.is_admin():
+            return {"ok": False, "refused": True, "why": "changing the hardware's settings needs administrator rights"}
+        st = discover(self).get(target)
+        if st is None:
+            return {"ok": False, "refused": True, "why": f"{target!r} is not a setting this machine offers"}
+        bad = st.check(value)
+        if bad:
+            return {"ok": False, "refused": True, "why": bad}
+        before = st.read()
+        if before == value:
+            return {"ok": True, "unchanged": True, "target": target, "value": value}
+        try:
+            st.write(value)
+        except OSError as exc:
+            self._journal({"event": "failed", "target": target, "value": value, "why": str(exc)})
+            return {"ok": False, "why": f"the system refused: {exc}"}
+        if st.read() != value:  # the driver did not take it: put the old value back
+            try:
+                st.write(before)
+            except OSError:
+                pass
+            self._journal({"event": "not taken", "target": target, "value": value})
+            return {"ok": False, "why": "the driver did not keep the new value; the old one is back"}
+        self.changes.append({"target": target, "before": before, "after": value, "at": self.clock()})
+        self._journal({"event": "set", "target": target, "before": before, "after": value, "reason": reason})
+        return {"ok": True, "target": target, "before": before, "after": value}
+
+    def revert(self, why: str = "asked") -> list:
+        """Put back every value the agent changed, newest first."""
+        done = []
+        while self.changes:
+            ch = self.changes.pop()
+            st = discover(self).get(ch["target"])
+            try:
+                st.write(ch["before"])
+                done.append(ch["target"])
+                self._journal({"event": "reverted", "target": ch["target"], "value": ch["before"], "why": why})
+            except (OSError, AttributeError) as exc:
+                self._journal({"event": "revert failed", "target": ch["target"], "why": str(exc)})
+        return done
+
+    def check(self) -> dict:
+        """After a change: if the machine has become unstable (critical memory, too hot) while a change made in the
+        last ``settle`` seconds is in force, put the old values back."""
+        r = self.reading()
+        lvl = self.level(r)
+        recent = [c for c in self.changes if self.clock() - c["at"] <= self.settle]
+        unstable = lvl == "critical" or r.get("hot")
+        if unstable and recent:
+            return {"level": lvl, "reverted": self.revert("the machine became unstable after a change")}
+        return {"level": lvl, "reverted": []}
+
+    def proposals(self, goal: str = "speed") -> list:
+        """What Genesis would change for ``goal`` ("speed": go faster, "cool": less heat and power, "save": spare
+        memory and battery), each value taken from the limits the hardware reports."""
+        out = []
+        for name, st in discover(self).items():
+            lim, now = st.limits(), st.read()
+            if "choices" in lim:
+                want = {"speed": ("performance",), "cool": ("powersave", "conservative"),
+                        "save": ("powersave", "conservative")}[goal]
+                pick = next((c for c in want if c in lim["choices"]), None)
+            elif name.endswith("max frequency") or name == "gpu power limit":
+                pick = lim["max"] if goal == "speed" else lim["min"] + (lim["max"] - lim["min"]) // 2 \
+                    if isinstance(lim["min"], int) else (lim["min"] + lim["max"]) / 2
+            elif name.endswith("read-ahead"):
+                pick = min(lim["max"], max(now, 1024)) if goal == "speed" else now
+            elif name == "swappiness":
+                pick = 10 if goal in ("speed", "save") else now
+            else:
+                pick = None
+            if pick is not None and pick != now:
+                out.append({"target": name, "from": now, "to": pick})
+        return out
+
+    def try_setting(self, target: str, value, measure: Callable[[], float], reason: str = "") -> dict:
+        """Change one setting, measure the work again, and keep the change only if the work went faster and the
+        machine stayed stable; otherwise put the old value back. ``measure`` returns seconds (lower is better)."""
+        before_s = measure()
+        r = self.set(target, value, reason)
+        if not r.get("ok") or r.get("unchanged"):
+            return {**r, "kept": False}
+        after_s = measure()
+        stable = self.check()["reverted"] == []
+        if not stable:
+            return {**r, "kept": False, "why": "the machine became unstable", "before_s": before_s}
+        if after_s >= before_s:
+            self.changes = [c for c in self.changes if c["target"] != target] + \
+                [c for c in self.changes if c["target"] == target]
+            st = discover(self)[target]
+            st.write(r["before"])
+            self.changes = [c for c in self.changes if c["target"] != target]
+            self._journal({"event": "reverted", "target": target, "value": r["before"],
+                           "why": f"no gain ({before_s:.3f} s then {after_s:.3f} s)"})
+            return {**r, "kept": False, "before_s": before_s, "after_s": after_s}
+        self._journal({"event": "kept", "target": target, "before_s": before_s, "after_s": after_s})
+        return {**r, "kept": True, "before_s": before_s, "after_s": after_s}
+
+    def tune(self, goal: str, measure: Callable[[], float]) -> list:
+        """Genesis tries each proposal for ``goal`` in turn and keeps what helps."""
+        return [self.try_setting(p["target"], p["to"], measure, reason=goal) for p in self.proposals(goal)]
+
     # -------------------------------------------------------------- commands
     def handle(self, msg: dict) -> dict:
         cmd = msg.get("cmd")
@@ -337,15 +591,16 @@ class ResourceAgent:
             reply = {"ok": True, "status": self.status()}
         elif cmd == "advise":
             reply = {"ok": True, **self.advise(int(msg.get("need_bytes", 0)), msg.get("threads"))}
+        elif cmd == "settings":
+            reply = {"ok": True, "settings": self.settings(), "enabled": self.allow_system_changes}
         elif cmd == "set":
-            target = str(msg.get("target", "?"))
-            if not self.allow_system_changes:
-                reply = {"ok": False, "refused": True,
-                         "why": f"changing {target} is a change to the system or a driver: it needs a person's "
-                                "explicit agreement, and the agent only manages Genesis's own use"}
-            else:
-                reply = {"ok": False, "refused": True, "recorded": True,
-                         "why": "agreement recorded, but Genesis has no code that writes to drivers"}
+            reply = self.set(str(msg.get("target", "?")), msg.get("value"), str(msg.get("reason", "")))
+        elif cmd == "proposals":
+            reply = {"ok": True, "proposals": self.proposals(str(msg.get("goal", "speed")))}
+        elif cmd == "check":
+            reply = {"ok": True, **self.check()}
+        elif cmd == "revert":
+            reply = {"ok": True, "reverted": self.revert()}
         else:
             reply = {"ok": False, "why": f"unknown command {cmd!r}"}
         self.log.append({"msg": {k: v for k, v in msg.items() if k != "secret"}, "ok": reply["ok"]})
@@ -354,7 +609,7 @@ class ResourceAgent:
 
 def add_parser(sub) -> None:
     p = sub.add_parser("agent", help="the resource agent: what hardware Genesis can read, and its state now")
-    p.add_argument("action", choices=["inventory", "status", "advise"])
+    p.add_argument("action", choices=["inventory", "status", "advise", "settings"])
     p.add_argument("--need-mib", type=int, default=0, help="memory the work needs (advise)")
 
 
@@ -365,6 +620,8 @@ def main(args) -> int:
         print(json.dumps(agent.inventory(), indent=2))
     elif args.action == "status":
         print(json.dumps(agent.status(), indent=2))
+    elif args.action == "settings":
+        print(json.dumps(agent.settings(), indent=2))
     else:
         print(json.dumps(agent.advise(args.need_mib << 20), indent=2))
     return 0

@@ -1,3 +1,4 @@
+import json
 import os
 
 from genesis.resource_agent import ResourceAgent
@@ -79,14 +80,105 @@ def test_advice_keeps_the_work_on_what_genesis_can_use(tmp_path):
     assert not a.advise(10 << 30)["fits"]
 
 
-def test_system_changes_are_refused_without_agreement(tmp_path):
-    a = ResourceAgent(root=_machine(tmp_path), run=_gpu_run, disk_paths=())
-    r = a.handle({"cmd": "set", "target": "gpu power limit", "value": 450})
-    assert not r["ok"] and r["refused"] and "agreement" in r["why"]
-    b = ResourceAgent(root=_machine(tmp_path), run=_gpu_run, disk_paths=(), allow_system_changes=True)
-    r = b.handle({"cmd": "set", "target": "fan"})
-    assert not r["ok"] and r["recorded"]
-    assert a.handle({"cmd": "nope"})["ok"] is False
+def _settable(tmp_path):
+    root = _machine(tmp_path)
+    _write(root, "sys/devices/system/cpu/cpu0/cpufreq/scaling_governor", "powersave\n")
+    _write(root, "sys/devices/system/cpu/cpu0/cpufreq/scaling_available_governors", "performance powersave\n")
+    _write(root, "sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq", "2400000\n")
+    _write(root, "sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_min_freq", "800000\n")
+    _write(root, "sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq", "3600000\n")
+    _write(root, "proc/sys/vm/swappiness", "60\n")
+    _write(root, "sys/block/sda/queue/read_ahead_kb", "128\n")
+    _write(root, "sys/block/sda/queue/max_hw_sectors_kb", "2048\n")
+    return root
+
+
+class FakeNvidia:
+    def __init__(self):
+        self.limit = 300.0
+
+    def __call__(self, args):
+        if args[0] != "nvidia-smi":
+            return None
+        if args[1] == "-pl":
+            self.limit = float(args[2])
+            return "ok"
+        if "power.limit" in args[1]:
+            return f"{self.limit}, 150.0, 450.0\n"
+        return "NVIDIA RTX 4090, 24564, 1024, 5, 41\n"
+
+
+def test_settings_are_off_by_default_and_need_admin(tmp_path):
+    root = _settable(tmp_path)
+    a = ResourceAgent(root=root, run=FakeNvidia(), disk_paths=(), is_admin=lambda: True)
+    r = a.handle({"cmd": "set", "target": "swappiness", "value": 10})
+    assert not r["ok"] and r["refused"] and "owner" in r["why"]
+    b = ResourceAgent(root=root, run=FakeNvidia(), disk_paths=(), allow_system_changes=True, is_admin=lambda: False)
+    assert "administrator" in b.handle({"cmd": "set", "target": "swappiness", "value": 10})["why"]
+    assert open(os.path.join(root, "proc/sys/vm/swappiness")).read().strip() == "60"
+
+
+def test_genesis_finds_the_settings_and_the_hardware_limits(tmp_path):
+    root = _settable(tmp_path)
+    a = ResourceAgent(root=root, run=FakeNvidia(), disk_paths=(), allow_system_changes=True, is_admin=lambda: True)
+    st = a.settings()
+    assert set(st) == {"cpu0 governor", "cpu0 max frequency", "swappiness", "gpu power limit", "sda read-ahead"}
+    assert st["cpu0 max frequency"]["limits"] == {"min": 800000, "max": 3600000}
+    assert st["sda read-ahead"]["limits"] == {"min": 0, "max": 2048}
+    assert st["gpu power limit"]["limits"] == {"min": 150.0, "max": 450.0}
+    assert "not a setting" in a.set("fan speed", 100)["why"]
+    assert "outside" in a.set("cpu0 max frequency", 5000000)["why"]
+    assert "not one of" in a.set("cpu0 governor", "overclock")["why"]
+    assert "outside" in a.set("gpu power limit", 900)["why"]
+    props = {p["target"]: p["to"] for p in a.proposals("speed")}
+    assert props == {"cpu0 governor": "performance", "cpu0 max frequency": 3600000, "swappiness": 10,
+                     "gpu power limit": 450.0, "sda read-ahead": 1024}
+
+
+def test_genesis_keeps_only_the_changes_that_help(tmp_path):
+    root = _settable(tmp_path)
+    nv = FakeNvidia()
+    a = ResourceAgent(root=root, run=nv, disk_paths=(), allow_system_changes=True, is_admin=lambda: True)
+
+    def measure():  # the work runs faster with a higher power limit, and nothing else changes it
+        return 1.0 - nv.limit / 1000
+
+    res = {r["target"]: r["kept"] for r in a.tune("speed", measure)}
+    assert res["gpu power limit"] is True and res["swappiness"] is False
+    assert nv.limit == 450.0 and a.settings()["swappiness"]["value"] == 60
+    assert [c["target"] for c in a.changes] == ["gpu power limit"]
+
+
+def test_change_is_journaled_and_reverted(tmp_path):
+    root = _settable(tmp_path)
+    nv = FakeNvidia()
+    journal = str(tmp_path / "journal.jsonl")
+    a = ResourceAgent(root=root, run=nv, disk_paths=(), allow_system_changes=True, is_admin=lambda: True,
+                      journal=journal)
+    assert a.handle({"cmd": "set", "target": "cpu0 governor", "value": "performance", "reason": "training"})["ok"]
+    assert a.set("swappiness", 10) == {"ok": True, "target": "swappiness", "before": 60, "after": 10}
+    assert a.set("gpu power limit", 400.0)["ok"] and nv.limit == 400.0
+    assert a.set("sda read-ahead", 1024)["ok"]
+    assert a.handle({"cmd": "revert"})["reverted"] == ["sda read-ahead", "gpu power limit", "swappiness",
+                                                       "cpu0 governor"]
+    assert {k: v["value"] for k, v in a.settings().items()} == {
+        "cpu0 governor": "powersave", "cpu0 max frequency": 2400000, "swappiness": 60, "gpu power limit": 300.0,
+        "sda read-ahead": 128}
+    lines = [json.loads(x) for x in open(journal)]
+    assert [x["event"] for x in lines] == ["set"] * 4 + ["reverted"] * 4
+
+
+def test_unstable_machine_puts_the_old_values_back(tmp_path):
+    root = _settable(tmp_path)
+    now = [1000.0]
+    a = ResourceAgent(root=root, run=FakeNvidia(), disk_paths=(), allow_system_changes=True, is_admin=lambda: True,
+                      clock=lambda: now[0], settle=60)
+    assert a.set("swappiness", 0)["ok"]
+    assert a.check()["reverted"] == []
+    _write(root, "sys/class/thermal/thermal_zone0/temp", "97000\n")  # the card or processor overheats
+    now[0] += 10
+    assert a.check()["reverted"] == ["swappiness"]
+    assert a.settings()["swappiness"]["value"] == 60
 
 
 def test_the_training_guard_reads_through_the_agent(tmp_path):
@@ -95,3 +187,11 @@ def test_the_training_guard_reads_through_the_agent(tmp_path):
     st = {"batch": 8, "max_batch": 8, "threads": 4, "max_threads": 4}
     assert g.watch(st)["level"] == "tight" and st["batch"] == 4
     assert G.Guard().reader.__self__.__class__ is ResourceAgent
+
+
+def test_owner_switch_is_off_by_default_and_set_per_machine(tmp_path, monkeypatch):
+    root = _settable(tmp_path)
+    monkeypatch.delenv("GENESIS_ALLOW_HARDWARE_CHANGES", raising=False)
+    assert ResourceAgent(root=root, run=FakeNvidia(), disk_paths=()).allow_system_changes is False
+    monkeypatch.setenv("GENESIS_ALLOW_HARDWARE_CHANGES", "1")
+    assert ResourceAgent(root=root, run=FakeNvidia(), disk_paths=()).allow_system_changes is True
