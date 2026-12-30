@@ -1,0 +1,60 @@
+{"k": 0, "gold": "160", "qwen": "120", "qwen_ok": false, "qwen_calc": "120", "qwen_calc_ok": false, "genesis_ok": false, "calcs": ["100 + 20 = 120"], "sa": 103, "sb": 109}
+{"k": 1, "gold": "59", "qwen": "10", "qwen_ok": false, "qwen_calc": "10", "qwen_calc_ok": false, "genesis_ok": false, "calcs": [], "sa": 101, "sb": 93}
+{"k": 2, "gold": "168", "qwen": "168", "qwen_ok": true, "qwen_calc": "168", "qwen_calc_ok": true, "genesis_ok": false, "calcs": [], "sa": 46, "sb": 50}
+{"k": 3, "gold": "21", "qwen": "291", "qwen_ok": false, "qwen_calc": "291", "qwen_calc_ok": false, "genesis_ok": false, "calcs": ["10 + 4 = 14", "315 - 24 = 291"], "sa": 61, "sb": 58}
+{"k": 4, "gold": "7", "qwen": "7", "qwen_ok": true, "qwen_calc": "7", "qwen_calc_ok": true, "genesis_ok": true, "calcs": ["5 - 3 = 2", "5 + 2 = 7", "5 + 2 = 7"], "sa": 49, "sb": 56}
+{"k": 5, "gold": "2400", "qwen": "6", "qwen_ok": false, "qwen_calc": "6", "qwen_calc_ok": false, "genesis_ok": false, "calcs": ["60 + 60 = 120"], "sa": 98, "sb": 92}
+{"k": 6, "gold": "31", "qwen": "31", "qwen_ok": true, "qwen_calc": "23", "qwen_calc_ok": false, "genesis_ok": false, "calcs": ["3 + 2 = 5", "28 - 5 = 23"], "sa": 93, "sb": 96}
+{"k": 7, "gold": "142", "qwen": "142", "qwen_ok": true, "qwen_calc": "142", "qwen_calc_ok": true, "genesis_ok": false, "calcs": ["110 + 32 = 142"], "sa": 68, "sb": 80}
+{"k": 8, "gold": "25", "qwen": "3", "qwen_ok": false, "qwen_calc": "3", "qwen_calc_ok": false, "genesis_ok": false, "calcs": [], "sa": 118, "sb": 123}
+{"k": 9, "gold": "16", "qwen": "4", "qwen_ok": false, "qwen_calc": "4", "qwen_calc_ok": false, "genesis_ok": false, "calcs": [], "sa": 83, "sb": 83}
+{"k": 10, "gold": "420", "qwen": "420", "qwen_ok": true, "qwen_calc": "420", "qwen_calc_ok": true, "genesis_ok": false, "calcs": [], "sa": 66, "sb": 67}
+{"k": 11, "gold": "104", "qwen": "104", "qwen_ok": true, "qwen_calc": "104", "qwen_calc_ok": true, "genesis_ok": false, "calcs": ["5 + 2 = 7"], "sa": 124, "sb": 110}
+{"k": 12, "gold": "27", "qwen": "35", "qwen_ok": false, "qwen_calc": "35", "qwen_calc_ok": false, "genesis_ok": true, "calcs": ["21 - 4 = 17", "52 - 17 = 35"], "sa": 72, "sb": 72}
+{"k": 13, "gold": "10", "qwen": "10", "qwen_ok": true, "qwen_calc": "10", "qwen_calc_ok": true, "genesis_ok": false, "calcs": [], "sa": 98, "sb": 94}
+{"k": 14, "gold": "144", "qwen": "120", "qwen_ok": false, "qwen_calc": "108", "qwen_calc_ok": false, "genesis_ok": false, "calcs": ["36 + 72 = 108"], "sa": 50, "sb": 51}
+{"k": 15, "gold": "3360", "qwen": "3360", "qwen_ok": true, "qwen_calc": "3360", "qwen_calc_ok": true, "genesis_ok": false, "calcs": [], "sa": 64, "sb": 67}
+{"k": 16, "gold": "5", "qwen": "80", "qwen_ok": false, "qwen_calc": "80", "qwen_calc_ok": false, "genesis_ok": false, "calcs": [], "sa": 97, "sb": 88}
+{"k": 17, "gold": "276", "qwen": "276", "qwen_ok": true, "qwen_calc": "276", "qwen_calc_ok": true, "genesis_ok": false, "calcs": ["228 + 146 = 374", "650 - 374 = 276"], "sa": 77, "sb": 73}
+{"k": 18, "gold": "2", "qwen": "4", "qwen_ok": false, "qwen_calc": "4", "qwen_calc_ok": false, "genesis_ok": false, "calcs": ["27 - 15 = 12"], "sa": 93, "sb": 92}
+{"k": 19, "gold": "42", "qwen": "42", "qwen_ok": true, "qwen_calc": "42", "qwen_calc_ok": true, "genesis_ok": false, "calcs": ["20 + 10 = 30", "30 + 12 = 42"], "sa": 66, "sb": 62}
+{"k": 20, "gold": "14", "qwen": "14", "qwen_ok": true, "qwen_calc": "6", "qwen_calc_ok": false, "genesis_ok": false, "calcs": ["0.5 * 6 = 3", "11 + 3 = 14", "14 + 14 = 28"], "sa": 119, "sb": 111}
+{"k": 21, "gold": "16", "qwen": "-4", "qwen_ok": false, "qwen_calc": "0", "qwen_calc_ok": false, "genesis_ok": false, "calcs": ["8 + 6 = 14", "12 - 14 = -2"], "sa": 105, "sb": 97}
+{"k": 22, "gold": "330000", "qwen": "180000", "qwen_ok": false, "qwen_calc": "180000", "qwen_calc_ok": false, "genesis_ok": false, "calcs": ["15,000 \u00d7 12 = 180000", "5000 \u00d7 12 = 60000", "10000 \u00d7 12 = 120000"], "sa": 93, "sb": 94}
+{"k": 23, "gold": "1", "qwen": "1", "qwen_ok": true, "qwen_calc": "1", "qwen_calc_ok": true, "genesis_ok": false, "calcs": ["2 - 1 = 1"], "sa": 53, "sb": 58}
+{"k": 24, "gold": "20", "qwen": "9/2", "qwen_ok": false, "qwen_calc": "27/10", "qwen_calc_ok": false, "genesis_ok": false, "calcs": ["3 + 6 = 9"], "sa": 77, "sb": 63}
+{"k": 25, "gold": "3", "qwen": "2", "qwen_ok": false, "qwen_calc": "2", "qwen_calc_ok": false, "genesis_ok": false, "calcs": [], "sa": 83, "sb": 83}
+{"k": 26, "gold": "10", "qwen": "-15", "qwen_ok": false, "qwen_calc": "-15", "qwen_calc_ok": false, "genesis_ok": false, "calcs": ["1500 - 1800 = -300"], "sa": 87, "sb": 84}
+{"k": 27, "gold": "11", "qwen": "11", "qwen_ok": true, "qwen_calc": "11", "qwen_calc_ok": true, "genesis_ok": false, "calcs": [], "sa": 53, "sb": 57}
+{"k": 28, "gold": "6277", "qwen": "6277", "qwen_ok": true, "qwen_calc": "6277", "qwen_calc_ok": true, "genesis_ok": false, "calcs": ["23,786 - 17,509 = 6277"], "sa": 54, "sb": 59}
+{"k": 29, "gold": "3", "qwen": "6", "qwen_ok": false, "qwen_calc": "6", "qwen_calc_ok": false, "genesis_ok": false, "calcs": ["12 - 6 = 6"], "sa": 40, "sb": 45}
+{"k": 30, "gold": "220", "qwen": "220", "qwen_ok": true, "qwen_calc": "220", "qwen_calc_ok": true, "genesis_ok": false, "calcs": ["2000 + 200 = 2200", "2200 - 1980 = 220"], "sa": 90, "sb": 92}
+{"k": 31, "gold": "16", "qwen": "16", "qwen_ok": true, "qwen_calc": "16", "qwen_calc_ok": true, "genesis_ok": false, "calcs": [], "sa": 70, "sb": 65}
+{"k": 32, "gold": "40", "qwen": "80", "qwen_ok": false, "qwen_calc": "80", "qwen_calc_ok": false, "genesis_ok": false, "calcs": [], "sa": 95, "sb": 102}
+{"k": 33, "gold": "8000", "qwen": "8000", "qwen_ok": true, "qwen_calc": "8000", "qwen_calc_ok": true, "genesis_ok": false, "calcs": [], "sa": 72, "sb": 66}
+{"k": 34, "gold": "38", "qwen": "30", "qwen_ok": false, "qwen_calc": "30", "qwen_calc_ok": false, "genesis_ok": false, "calcs": ["60 - 8 = 52"], "sa": 63, "sb": 75}
+{"k": 35, "gold": "34", "qwen": "34", "qwen_ok": true, "qwen_calc": "25", "qwen_calc_ok": false, "genesis_ok": false, "calcs": ["9 + 5 = 14", "14 - 3 = 11", "14 + 11 = 25"], "sa": 59, "sb": 54}
+{"k": 36, "gold": "21", "qwen": "27", "qwen_ok": false, "qwen_calc": "27", "qwen_calc_ok": false, "genesis_ok": false, "calcs": ["2 \u00d7 6 = 12", "1 \u00d7 5 = 5"], "sa": 75, "sb": 76}
+{"k": 37, "gold": "40", "qwen": "48", "qwen_ok": false, "qwen_calc": "48", "qwen_calc_ok": false, "genesis_ok": false, "calcs": ["36 + 12 = 48"], "sa": 45, "sb": 44}
+{"k": 38, "gold": "54", "qwen": "4", "qwen_ok": false, "qwen_calc": "4", "qwen_calc_ok": false, "genesis_ok": false, "calcs": ["34 + 10 = 44", "68 + 17 = 85"], "sa": 78, "sb": 79}
+{"k": 39, "gold": "255", "qwen": "255", "qwen_ok": true, "qwen_calc": "255", "qwen_calc_ok": true, "genesis_ok": false, "calcs": ["150 \u00d7 5 = 750", "765 \u00f7 3 = 255"], "sa": 46, "sb": 45}
+{"k": 40, "gold": "16", "qwen": "16", "qwen_ok": true, "qwen_calc": "16", "qwen_calc_ok": true, "genesis_ok": true, "calcs": ["64 - 48 = 16"], "sa": 38, "sb": 37}
+{"k": 41, "gold": "5", "qwen": "5", "qwen_ok": true, "qwen_calc": "5", "qwen_calc_ok": true, "genesis_ok": true, "calcs": [], "sa": 72, "sb": 74}
+{"k": 42, "gold": "1400", "qwen": "8", "qwen_ok": false, "qwen_calc": "8", "qwen_calc_ok": false, "genesis_ok": false, "calcs": [], "sa": 81, "sb": 80}
+{"k": 43, "gold": "60", "qwen": "60", "qwen_ok": true, "qwen_calc": "60", "qwen_calc_ok": true, "genesis_ok": false, "calcs": ["50 + 10 = 60"], "sa": 42, "sb": 45}
+{"k": 44, "gold": "15", "qwen": "15", "qwen_ok": true, "qwen_calc": "15", "qwen_calc_ok": true, "genesis_ok": false, "calcs": ["40 - 20 = 20", "20 - 5 = 15"], "sa": 75, "sb": 72}
+{"k": 45, "gold": "12", "qwen": "12", "qwen_ok": true, "qwen_calc": "12", "qwen_calc_ok": true, "genesis_ok": false, "calcs": [], "sa": 58, "sb": 58}
+{"k": 46, "gold": "200", "qwen": "200", "qwen_ok": true, "qwen_calc": "200", "qwen_calc_ok": true, "genesis_ok": false, "calcs": [], "sa": 49, "sb": 51}
+{"k": 47, "gold": "4", "qwen": "4", "qwen_ok": true, "qwen_calc": "3", "qwen_calc_ok": false, "genesis_ok": false, "calcs": ["5 + 4 = 9"], "sa": 42, "sb": 40}
+{"k": 48, "gold": "6", "qwen": "12", "qwen_ok": false, "qwen_calc": "12", "qwen_calc_ok": false, "genesis_ok": false, "calcs": ["30 - 18 = 12"], "sa": 59, "sb": 51}
+{"k": 49, "gold": "13", "qwen": "13", "qwen_ok": true, "qwen_calc": "13", "qwen_calc_ok": true, "genesis_ok": false, "calcs": [], "sa": 62, "sb": 65}
+{"k": 50, "gold": "2", "qwen": "333/1000", "qwen_ok": false, "qwen_calc": "333/1000", "qwen_calc_ok": false, "genesis_ok": false, "calcs": [], "sa": 93, "sb": 87}
+{"k": 51, "gold": "3", "qwen": "4", "qwen_ok": false, "qwen_calc": "4", "qwen_calc_ok": false, "genesis_ok": false, "calcs": [], "sa": 29, "sb": 27}
+{"k": 52, "gold": "2", "qwen": "5/2", "qwen_ok": false, "qwen_calc": "5/2", "qwen_calc_ok": false, "genesis_ok": false, "calcs": ["1 + 1 = 2", "7 - 2 = 5"], "sa": 84, "sb": 78}
+{"k": 53, "gold": "80", "qwen": "80", "qwen_ok": true, "qwen_calc": "80", "qwen_calc_ok": true, "genesis_ok": false, "calcs": [], "sa": 52, "sb": 51}
+{"k": 54, "gold": "6", "qwen": "6", "qwen_ok": true, "qwen_calc": "6", "qwen_calc_ok": true, "genesis_ok": false, "calcs": [], "sa": 45, "sb": 43}
+{"k": 55, "gold": "30", "qwen": "30", "qwen_ok": true, "qwen_calc": "24", "qwen_calc_ok": false, "genesis_ok": false, "calcs": ["8 + 16 = 24"], "sa": 61, "sb": 60}
+{"k": 56, "gold": "9", "qwen": "3", "qwen_ok": false, "qwen_calc": "3", "qwen_calc_ok": false, "genesis_ok": false, "calcs": [], "sa": 93, "sb": 80}
+{"k": 57, "gold": "92", "qwen": "92", "qwen_ok": true, "qwen_calc": "92", "qwen_calc_ok": true, "genesis_ok": false, "calcs": ["140 - 48 = 92", "140 - 48 = 92"], "sa": 83, "sb": 86}
+{"k": 58, "gold": "40", "qwen": "40", "qwen_ok": true, "qwen_calc": "40", "qwen_calc_ok": true, "genesis_ok": false, "calcs": ["100 - 60 = 40"], "sa": 53, "sb": 53}
+{"k": 59, "gold": "160", "qwen": "160", "qwen_ok": true, "qwen_calc": "160", "qwen_calc_ok": true, "genesis_ok": false, "calcs": [], "sa": 96, "sb": 105}
