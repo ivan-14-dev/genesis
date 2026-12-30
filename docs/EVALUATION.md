@@ -1033,3 +1033,19 @@ eu le temps de servir. Le banc garde 4 couches. La croissance servira mieux plus
 **Le gardien en vrai.** Quand la mesure ARC a chargé le processeur (charge 6 pour 4 cœurs), il a réduit les lots de
 moitié puis les a remis. La machine a redémarré deux fois (vers 17 h 20 et 18 h 10) : la première fois, avant les
 points de reprise, l'essai a été perdu ; la seconde, il a repris au pas 5 500 au lieu de repartir de zéro.
+
+## Piste écartée : lire la phrase de chaque nombre dans les problèmes écrits (30 décembre 2026)
+
+Branche `eval/41-sentences`, non fusionnée. `word_problems.read()` donne à chaque nombre ce que dit sa phrase : le
+verbe qui l'entoure (perdre, gagner, chaque, partager…), si son sujet est celui de la question, la place de la
+phrase, et une comparaison (« de plus », « de moins », « fois plus »).
+
+| | Avant (étape 36) | Avec la phrase de chaque nombre |
+|---|---:|---:|
+| Développement (500 problèmes d'entraînement mis à part) | 43 | 45 |
+| Test GSM8K (1 319), mesuré une fois, appris sur les 7 473 d'entraînement | **104** | 100 |
+
+Le gain de 2 en développement n'était que du bruit : sur le test, la piste fait 4 de moins. Les poids de l'étape 36
+restent. Repérer quelques mots autour d'un nombre ne suffit pas à comprendre qui possède quoi ; il faudrait suivre
+chaque personne et chaque objet d'une phrase à l'autre.
+
