@@ -1060,6 +1060,7 @@ Remplacer un chiffre au milieu de sa phrase le fait parfois partir sur un autre 
 vaudrait mieux que Genesis vérifie la réponse finale (refaire le calcul avec les nombres du problème) plutôt que
 d'écrire à la place de Qwen. Le calcul reconnaît `a * b =` mais pas l'écriture LaTeX `\times`, que Qwen emploie
 parfois.
+
 ## Étape 39 : la règle construite par Genesis sur les grilles ARC (30 décembre 2026)
 
 Branche `eval/40-arc-new`. Code : `genesis/grid_tree.py`.
