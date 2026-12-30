@@ -8,6 +8,24 @@ Les modules sont décrits dans [`docs/MODULES.md`](docs/MODULES.md).
 Règle commune à toutes les étapes : les réglages sont choisis sur des données d'entraînement ou de développement,
 et le test public n'est lancé qu'une fois, à la fin. Rien n'est préentraîné et aucun autre modèle n'est utilisé.
 
+## Étape 39 : sur les grilles ARC, Genesis construit sa propre règle (30 décembre 2026)
+
+Branche `eval/40-arc-new`.
+
+- **Quoi.** `genesis/grid_tree.py` : au lieu de chercher la vue d'une case dans une table, Genesis construit lui-même
+  une règle, un petit arbre de questions sur ce que voit chaque case (« la case est-elle verte ? », « est-elle
+  enfermée ? », « quelle couleur rencontre-t-on en montant ? »). Les réponses possibles sont : garder la case, le
+  fond, une couleur, ou une couleur vue par la case (la plus proche, celle du voisin du bas…). Il pose d'abord la
+  question qui explique le plus de cases, et s'arrête quand tous les exemples sont expliqués, avec 8 réponses et
+  5 questions au plus. Une règle presque aussi longue que la liste des cases qu'elle change est refusée. Une couleur
+  jamais vue suit simplement la branche « non », donc la règle s'applique à des couleurs nouvelles.
+- **Pourquoi.** Que Genesis crée son chemin à partir de questions simples, plutôt que de reconnaître une vue déjà vue.
+- **Où.** `grids.solve` essaie la règle construite quand les programmes, les règles locales, les outils et la
+  recherche en C laissent une réponse libre, avant le réseau appris sur la tâche.
+- **Mesures.** Entraînement 149 → 158 sur 400, aucune tâche perdue. Évaluation, mesurée une fois : **62 → 68 sur
+  400** (68 justes sur 77 réponses, contre 62 sur 67). Des arbres plus grands n'ajoutent qu'une tâche
+  d'entraînement. `results/arc-eval-2026-12-30-built-rule.json`.
+
 ## Étape 37 : un réseau qui s'agrandit seul, et un agent qui protège la machine (29 décembre 2026)
 
 Branche `eval/37-growing`.
