@@ -1033,3 +1033,31 @@ eu le temps de servir. Le banc garde 4 couches. La croissance servira mieux plus
 **Le gardien en vrai.** Quand la mesure ARC a chargé le processeur (charge 6 pour 4 cœurs), il a réduit les lots de
 moitié puis les a remis. La machine a redémarré deux fois (vers 17 h 20 et 18 h 10) : la première fois, avant les
 points de reprise, l'essai a été perdu ; la seconde, il a repris au pas 5 500 au lieu de repartir de zéro.
+
+## Étape 38 : Qwen3 dans le moteur de Genesis (30 décembre 2026)
+
+Branche `eval/42-qwen`. Essai à part, demandé « pour voir » : un petit modèle ouvert déjà entraîné, Qwen3-0.6B
+(licence Apache 2.0), lancé sur le moteur de Genesis, et associé à Genesis qui fait les calculs.
+
+**Méthode.** 60 problèmes du test GSM8K tirés au hasard (graine 7), une seule passe, réponses gloutonnes, 220
+mots au plus. Consigne : « Solve the problem step by step. Write each calculation as `a * b = c`. End with: The
+answer is N. », sans phase de réflexion. Trois façons sur les mêmes problèmes : Qwen seul ; Qwen avec les calculs
+exacts de Genesis ; Genesis seul (l'étape 36). Machine : 4 cœurs, sans carte graphique, partagée avec un autre
+essai ; 3 à 5 minutes par problème.
+
+| | Justes sur 60 |
+|---|---:|
+| Qwen3-0.6B seul | **33** (55 %) |
+| Qwen3-0.6B, calculs faits par Genesis | 28 (47 %) |
+| Genesis seul (étape 36) | 4 (6,7 %) |
+
+Sur les 60 : 28 réussis par les deux façons de Qwen, 5 réussis par Qwen seul et ratés quand Genesis calcule,
+aucun dans l'autre sens. Genesis seul en réussit 1 que Qwen rate. 60 problèmes, c'est peu : l'écart de 5 entre les
+deux façons de Qwen reste dans l'incertitude, mais rien ne montre que les calculs exacts aident.
+
+**Ce que ça dit.** Qwen fait peu d'erreurs de calcul ; ses erreurs viennent de la lecture et du raisonnement.
+Remplacer un chiffre au milieu de sa phrase le fait parfois partir sur un autre chemin. Pour associer les deux, il
+vaudrait mieux que Genesis vérifie la réponse finale (refaire le calcul avec les nombres du problème) plutôt que
+d'écrire à la place de Qwen. Le calcul reconnaît `a * b =` mais pas l'écriture LaTeX `\times`, que Qwen emploie
+parfois.
+

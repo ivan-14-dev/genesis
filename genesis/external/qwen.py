@@ -362,3 +362,67 @@ def generate_with_calculator(model: Qwen3, prompt: str, max_new: int = 256, stop
                 continue
         logits = model.forward([nxt])
     return {"text": model.tok.decode(out), "calculations": calcs, "tokens": len(out)}
+
+
+# ------------------------------------------------------------------ command line: python -m genesis qwen ...
+def fetch(folder: str = DEFAULT_DIR, revision: str = "main") -> dict:
+    """Download Qwen3-0.6B's files from Qwen's official page into ``folder`` and check the weights' fingerprint."""
+    import hashlib
+    import urllib.request
+    os.makedirs(folder, exist_ok=True)
+    done = {}
+    for name in FILES:
+        dest = os.path.join(folder, name)
+        if not os.path.exists(dest):
+            url = f"https://huggingface.co/{REPO}/resolve/{revision}/{name}"
+            tmp = dest + ".part"
+            with urllib.request.urlopen(url, timeout=600) as r, open(tmp, "wb") as f:
+                while True:
+                    chunk = r.read(1 << 20)
+                    if not chunk:
+                        break
+                    f.write(chunk)
+            os.replace(tmp, dest)
+        if name in SHA256:
+            h = hashlib.sha256()
+            with open(dest, "rb") as f:
+                for chunk in iter(lambda: f.read(1 << 20), b""):
+                    h.update(chunk)
+            if h.hexdigest() != SHA256[name]:
+                os.remove(dest)
+                raise ValueError(f"{name}: fingerprint does not match Qwen's, file removed")
+        done[name] = os.path.getsize(dest)
+    return done
+
+
+def add_parser(sub) -> None:
+    q = sub.add_parser("qwen", help="Qwen3-0.6B (Apache 2.0) run on Genesis's own engine")
+    qs = q.add_subparsers(dest="qwen_cmd", required=True)
+    f = qs.add_parser("fetch", help="download Qwen3-0.6B from its official page")
+    f.add_argument("--dir", default=DEFAULT_DIR)
+    a = qs.add_parser("ask", help="ask Qwen a question")
+    a.add_argument("question")
+    a.add_argument("--dir", default=DEFAULT_DIR)
+    a.add_argument("--max-new", type=int, default=256)
+    a.add_argument("--calculator", action="store_true", help="let Genesis do the arithmetic Qwen writes")
+
+
+def main(args) -> int:
+    if args.qwen_cmd == "fetch":
+        for name, size in fetch(args.dir).items():
+            print(f"{name}: {size} bytes")
+        print("Qwen3 is under the Apache License 2.0: see genesis/external/LICENSES/Qwen3-APACHE-2.0.txt")
+        return 0
+    if not os.path.exists(os.path.join(args.dir, "model.safetensors")):
+        print("Qwen's weights are missing: run  python -m genesis qwen fetch")
+        return 1
+    model = Qwen3(args.dir)
+    if args.calculator:
+        msg = ("<|im_start|>user\n" + args.question + "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n")
+        r = generate_with_calculator(model, msg, args.max_new)
+        print(r["text"])
+        for c in r["calculations"]:
+            print("  Genesis:", c)
+    else:
+        print(model.chat(args.question, args.max_new))
+    return 0

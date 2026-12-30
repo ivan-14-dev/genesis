@@ -77,6 +77,12 @@ L'historique des changements est dans [`../CHANGELOG.md`](../CHANGELOG.md).
 - **Fichier.** `planner.py`. **S'en servir.** `python -m genesis eval run --suite planning`.
 - **Score.** 443 buts atteints sur 510 (étape 7).
 
+## `external.qwen` : Qwen3-0.6B sur le moteur de Genesis (essai, étape 38)
+
+Pas un module de la famille : un modèle d'Alibaba Cloud (licence Apache 2.0, jointe dans
+`genesis/external/LICENSES/`) que Genesis fait tourner sur son propre moteur. `Qwen3(dossier)`, `.chat(question)`,
+`generate_with_calculator(modèle, texte)`. Commandes : `python -m genesis qwen fetch|ask`.
+
 ## Autour de la famille
 
 - `hardware.py` : ce que la machine offre et le profil choisi (`python -m genesis hardware`).

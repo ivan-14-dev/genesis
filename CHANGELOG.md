@@ -8,6 +8,29 @@ Les modules sont décrits dans [`docs/MODULES.md`](docs/MODULES.md).
 Règle commune à toutes les étapes : les réglages sont choisis sur des données d'entraînement ou de développement,
 et le test public n'est lancé qu'une fois, à la fin. Rien n'est préentraîné et aucun autre modèle n'est utilisé.
 
+## Étape 38 : Qwen3 dans le moteur de Genesis, à côté de Genesis (30 décembre 2026)
+
+Branche `eval/42-qwen`. Essai à part : c'est la seule étape qui utilise un modèle préentraîné qui n'est pas Genesis.
+Genesis lui-même reste sans autre modèle.
+
+- **Quoi.** `genesis/external/qwen.py` fait tourner Qwen3-0.6B (0,6 milliard de paramètres, équipe Qwen d'Alibaba
+  Cloud) sur le moteur de Genesis, sans PyTorch ni autre bibliothèque : lecture des poids `model.safetensors`,
+  découpage des mots avec le vocabulaire de Qwen, couches de Qwen3 (RMSNorm, positions tournantes, attention à
+  têtes groupées, SwiGLU) et mémoire des clés et valeurs. `genesis/external/_qwen.c` calcule directement sur les
+  poids en bfloat16 (1,5 Go en mémoire au lieu de 6, chargement en 2 s, environ 3 fois plus rapide).
+  `generate_with_calculator` : chaque fois que Qwen écrit `a op b =`, Genesis calcule le résultat exact et l'écrit
+  à sa place.
+- **Licence.** Les poids sont sous licence Apache 2.0 (vérifiée sur la fiche et dans le fichier LICENSE du modèle,
+  révision `c1899de`). Ils ne sont pas dans le dépôt ; la licence de Qwen est jointe dans
+  `genesis/external/LICENSES/`, à côté de la licence de Genesis.
+- **S'en servir.** `python -m genesis qwen fetch` télécharge le modèle depuis sa page officielle et vérifie son
+  empreinte ; `python -m genesis qwen ask "…" [--calculator]`.
+- **Mesures** (60 problèmes du test GSM8K tirés au hasard, graine 7, `tools/qwen_gsm8k.py`, résultats dans
+  `results/qwen-gsm8k-60-2026-12-30.jsonl`) : Qwen seul **33/60** (55 %), Qwen avec les calculs de Genesis 28/60,
+  Genesis seul 4/60. Les calculs exacts de Genesis n'aident pas : ils ne corrigent aucun problème raté par Qwen et
+  en font rater 5, parce qu'un nombre changé en cours de route envoie Qwen sur une autre piste ; ses erreurs
+  viennent du raisonnement, pas du calcul. Genesis seul résout 1 problème que Qwen rate.
+
 ## Étape 37 : un réseau qui s'agrandit seul, et un agent qui protège la machine (29 décembre 2026)
 
 Branche `eval/37-growing`.
