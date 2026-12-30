@@ -1,0 +1,29 @@
+Copyright (c) 2025-2026 BAYIGA BOGMIS IVAN. Tous droits réservés.
+
+Ce logiciel, son code source, sa documentation, ses données et ses poids appris sont la propriété exclusive de
+BAYIGA BOGMIS IVAN.
+
+Aucune licence n'est accordée. Sans l'autorisation écrite et préalable du titulaire des droits, il est interdit
+de copier, modifier, fusionner, publier, distribuer, concéder en sous-licence, vendre, louer, héberger pour des
+tiers ou utiliser tout ou partie de ce logiciel, ou de créer des œuvres dérivées.
+
+LE LOGICIEL EST FOURNI « EN L'ÉTAT », SANS GARANTIE D'AUCUNE SORTE, EXPRESSE OU IMPLICITE. EN AUCUN CAS LE
+TITULAIRE DES DROITS NE POURRA ÊTRE TENU RESPONSABLE D'UN DOMMAGE QUELCONQUE LIÉ À SON UTILISATION.
+
+Exception : les licences de modèles tiers jointes dans `genesis/external/LICENSES/` (par exemple la licence
+Apache 2.0 de Qwen3) et les poids de ces modèles, que chacun télécharge lui-même, restent sous leur propre licence.
+
+---
+
+Copyright (c) 2025-2026 BAYIGA BOGMIS IVAN. All rights reserved.
+
+This software, its source code, documentation, data and learned weights are the exclusive property of BAYIGA
+BOGMIS IVAN. No licence is granted. Copying, modifying, merging, publishing, distributing, sublicensing,
+selling, renting, hosting for third parties, using all or part of this software, or creating derivative works
+is prohibited without the prior written permission of the copyright holder.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY DAMAGE ARISING FROM ITS USE.
+
+Exception: third-party model licences included in `genesis/external/LICENSES/` (such as Qwen3's Apache 2.0
+licence) and those models' weights, which each user downloads, remain under their own licence.
