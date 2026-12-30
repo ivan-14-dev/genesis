@@ -529,6 +529,11 @@ def solve(task: dict, max_attempts: int = MAX_ATTEMPTS, tools: Optional[list] = 
                 extra.append((len(steps) + (0 if fit[0] else 1), name if fit[0] else f"recolor∘{name}", f, fit[1]))
         extra.sort(key=lambda t: (t[0], t[1]))
         later += extra
+    if len(_distinct_answers(task, found + later, rules)) < max_attempts:
+        from . import grid_tree  # a rule Genesis builds itself: a small tree of questions about each cell
+        built = grid_tree.solve(task)
+        if built:
+            rules = rules + [("built rule", built)]
     learned = []
     if len(_distinct_answers(task, found + later, rules)) < max_attempts:
         from . import grid_learner  # last: a network trained on this task's examples alone
