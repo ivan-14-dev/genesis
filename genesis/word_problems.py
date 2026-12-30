@@ -33,6 +33,23 @@ WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven"
          "fifth": 5}
 MAX_STEPS = 8
 BEAM = 24
+# Words that say what happens to a quantity, read in the quantity's own sentence.
+CUES = {"minus": ("gave", "give", "gives", "lost", "lose", "loses", "spent", "spend", "spends", "ate", "eat", "eats",
+                  "sold", "sell", "sells", "used", "use", "uses", "left", "remaining", "remain", "remains", "paid",
+                  "pay", "pays", "broke", "broken", "missing", "away", "off", "discount", "cost", "costs"),
+        "plus": ("bought", "buy", "buys", "received", "receive", "receives", "found", "find", "earned", "earn",
+                 "earns", "got", "get", "gets", "gained", "gain", "added", "add", "adds", "collected", "picked",
+                 "total", "altogether", "together", "combined", "sum", "also"),
+        "times": ("each", "per", "every", "times", "twice", "double", "triple", "rate", "hourly", "weekly",
+                  "daily", "monthly", "dozen"),
+        "divide": ("split", "shared", "share", "divided", "divide", "half", "average", "equally", "evenly",
+                   "among", "between", "quarter", "third")}
+CUE_OF = {w: c for c, ws in CUES.items() for w in ws}
+COMPARE = {"more": "more", "less": "less", "fewer": "less", "times": "times", "longer": "more", "shorter": "less",
+           "older": "more", "younger": "less", "taller": "more", "cheaper": "less", "expensive": "more"}
+NOT_SUBJECTS = {"The", "A", "An", "If", "How", "What", "When", "In", "On", "At", "After", "Before", "Each", "Every",
+                "There", "This", "That", "It", "He", "She", "They", "His", "Her", "Their", "Then", "So", "But",
+                "And", "For", "Of", "To", "Mr", "Mrs", "Ms", "Dr", "One", "Two", "Three"}
 STOP_WORDS = {"the", "a", "an", "of", "to", "and", "in", "on", "for", "is", "are", "was", "were", "it", "at", "with",
               "that", "this", "his", "her", "their", "he", "she", "they", "by", "as", "be", "has", "have", "had"}
 
@@ -56,35 +73,58 @@ class Quantity:
         self.value, self.kind, self.feats, self.label = value, kind, feats, label
 
 
+def _subject(sentence: str) -> Optional[str]:
+    """The first name-like word of a sentence (a capitalised word that is not a common sentence opener)."""
+    for w in re.findall(r"[A-Za-z]+", sentence):
+        if w[0].isupper() and w not in NOT_SUBJECTS:
+            return w.lower()
+    return None
+
+
 def read(question: str) -> tuple:
-    """(quantities of the problem, words of the question sentence)."""
-    toks = _tokens(question)
+    """(quantities of the problem, words of the question sentence).
+
+    Each number also carries what its own sentence says about it: who the sentence is about (and whether the
+    question asks about the same person), the words that say what happens (given, spent, bought, each, shared...),
+    a comparison right after it (more than, less than, times as many), and where the sentence stands."""
+    sentences = [x for x in re.split(r"(?<=[.?!])\s+", question.strip()) if x]
+    asked = next((x for x in reversed(sentences) if "?" in x), sentences[-1] if sentences else "")
+    asked_subject = _subject(asked)
     quantities = []
-    for i, t in enumerate(toks):
-        value = None
-        if t[0] in "$0123456789":
-            raw = t.lstrip("$").rstrip("%").replace(",", "")
-            try:
-                value = Fraction(raw)
-            except (ValueError, ZeroDivisionError):
+    for si, sentence in enumerate(sentences):
+        toks = _tokens(sentence)
+        subject = _subject(sentence)
+        where = "q" if sentence is asked else ("first" if si == 0 else "mid")
+        cues_here = [(k, CUE_OF[w]) for k, w in enumerate(toks) if w in CUE_OF]
+        for i, t in enumerate(toks):
+            value = None
+            if t[0] in "$0123456789":
+                raw = t.lstrip("$").rstrip("%").replace(",", "")
+                try:
+                    value = Fraction(raw)
+                except (ValueError, ZeroDivisionError):
+                    continue
+                if t.endswith("%") or (i + 1 < len(toks) and toks[i + 1] == "percent"):
+                    kind = "percent"
+                elif t.startswith("$"):
+                    kind = "money"
+                else:
+                    kind = "number"
+            elif t in WORDS:
+                value, kind = Fraction(WORDS[t]), "word:" + t
+            if value is None:
                 continue
-            if t.endswith("%") or (i + 1 < len(toks) and toks[i + 1] == "percent"):
-                kind = "percent"
-            elif t.startswith("$"):
-                kind = "money"
-            else:
-                kind = "number"
-        elif t in WORDS:
-            value, kind = Fraction(WORDS[t]), "word:" + t
-        if value is None:
-            continue
-        after = [w for w in toks[i + 1:i + 4] if w.isalpha() and w not in STOP_WORDS][:2]
-        before = [w for w in toks[max(0, i - 4):i] if w.isalpha() and w not in STOP_WORDS][-2:]
-        unit = _stem(after[0]) if after else "-"
-        feats = ("src:q", "kind:" + kind, "unit:" + unit) + tuple("pre:" + w for w in before)
-        quantities.append(Quantity(value, kind, feats, t))
-    sentences = re.split(r"(?<=[.?!])\s+", question.strip())
-    asked = next((s for s in reversed(sentences) if "?" in s), sentences[-1] if sentences else "")
+            after = [w for w in toks[i + 1:i + 4] if w.isalpha() and w not in STOP_WORDS][:2]
+            before = [w for w in toks[max(0, i - 4):i] if w.isalpha() and w not in STOP_WORDS][-2:]
+            unit = _stem(after[0]) if after else "-"
+            near = sorted(cues_here, key=lambda kc: abs(kc[0] - i))[:2]
+            extra = tuple(sorted({"cue:" + c for _, c in near}))
+            cmp = next((COMPARE[w] for w in toks[i + 1:i + 4] if w in COMPARE), None)
+            extra += (f"sent:{where}", f"subj_asked:{subject is not None and subject == asked_subject}")
+            if cmp:
+                extra += ("cmp:" + cmp,)
+            feats = ("src:q", "kind:" + kind, "unit:" + unit) + tuple("pre:" + w for w in before) + extra
+            quantities.append(Quantity(value, kind, feats, t))
     qwords = tuple(sorted({w for w in _tokens(asked) if w.isalpha() and w not in STOP_WORDS}))
     for c in CONSTANTS:
         quantities.append(Quantity(Fraction(c), "const", ("src:const", f"const:{c}"), str(c)))
