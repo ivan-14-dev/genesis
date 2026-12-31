@@ -48,7 +48,7 @@ L'historique des changements est dans [`../CHANGELOG.md`](../CHANGELOG.md).
 - **S'en servir.** `python -m genesis lm …`, ou `python -m genesis eval run --suite lm` pour le mesurer.
 - **Score.** 1,402 bit par octet sur le texte de test, `TinyGPT` mélangé au n-gramme (étape 32).
 
-## `grids` 2.4.0 : grilles de couleurs (ARC)
+## `grids` 2.5.0 : grilles de couleurs (ARC)
 
 - **Rôle.** Déduire la transformation d'une grille à partir de 2 à 5 exemples.
 - **Fichiers.** `grids.py` (programmes globaux, liste dans `grids.OPERATIONS`), `grid_rules.py` (règles locales,
@@ -57,10 +57,11 @@ L'historique des changements est dans [`../CHANGELOG.md`](../CHANGELOG.md).
   solutions : `python -m genesis tools list`, `python -m genesis tools learn`), `grid_search.py` et `_grid_search.c`
   (chaînes d'opérations sur la grille et sur ses objets cherchées en C : toutes jusqu'à 3 pas, puis une recherche guidée jusqu'à 1000 pas), `grid_learner.py` (un réseau
   appris de zéro sur les seuls exemples de chaque tâche, au moment du test), `grid_tree.py` (une règle que Genesis
-  construit lui-même : un petit arbre de questions sur ce que voit chaque case).
+  construit lui-même : un petit arbre de questions sur ce que voit chaque case), `grid_resize.py` (la même règle
+  construite quand la réponse change de taille : parties, grille agrandie ou réduite).
 - **S'en servir.** `grids.solve(task)` donne jusqu'à 3 réponses par grille de test, chacune avec le nom du programme
   qui l'a produite ; par HTTP, `POST /api/v1/grid`. Genesis ne répond pas quand rien n'explique tous les exemples.
-- **Score.** ARC-AGI-1 évaluation : 68/400, 68 justes sur 77 réponses (étape 39).
+- **Score.** ARC-AGI-1 évaluation : 77/400, 77 justes sur 86 réponses (étape 40).
 
 ## `arithmetic` 1.0.0 : problèmes écrits
 

@@ -1088,3 +1088,24 @@ Exemples de règles construites (entraînement) : « si la case est de couleur 3
 garder » ; « si la case est du fond : si elle n'est pas enfermée : 3, sinon 2 ; sinon garder ». La règle construite
 explique 7 des 68 tâches d'évaluation résolues.
 
+## Étape 40 : les règles construites pour les grilles qui changent de taille (31 décembre 2026)
+
+Branche `eval/44-arc-resize`. Code : `genesis/grid_resize.py`.
+
+**Pourquoi.** Des tâches d'entraînement ratées après l'étape 39, 75 ont une réponse d'une autre taille que la
+question : 19 de taille fixe sans rapport simple, 18 de taille variable, une dizaine agrandies 2 ou 3 fois, et
+plusieurs coupées en parties.
+
+**Essai sur l'entraînement seul**, la règle construite pour une nouvelle taille seule : 28 tâches répondues,
+27 justes, 6 que Genesis ne résolvait pas encore et 1 réponse fausse sur une tâche qu'il ne résolvait pas.
+
+| | Étape 39 | Étape 40 |
+|---|---:|---:|
+| Entraînement (400) | 158 | 164 |
+| Évaluation (400), mesurée une fois | 68 (68 justes sur 77 réponses) | **77** (77 justes sur 86 réponses) |
+
+Les 9 tâches d'évaluation gagnées le sont toutes par la règle construite pour une nouvelle taille ; aucune n'est
+perdue. Exemples de règles construites (entraînement) : « 2 parties l'une sous l'autre avec une ligne : si la case
+de la partie 1 est du fond, la case de la partie 2, sinon garder » ; « agrandie 3 fois : si la case dont elle
+grandit est de couleur 2, la case qu'elle répète, sinon le fond ».
+
