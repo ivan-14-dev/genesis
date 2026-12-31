@@ -1088,3 +1088,20 @@ Exemples de règles construites (entraînement) : « si la case est de couleur 3
 garder » ; « si la case est du fond : si elle n'est pas enfermée : 3, sinon 2 ; sinon garder ». La règle construite
 explique 7 des 68 tâches d'évaluation résolues.
 
+## Piste écartée : plus de questions pour les règles construites sur ARC (31 décembre 2026)
+
+Branche `eval/43-arc-tree2`, non fusionnée. `grid_tree.py` reçoit 21 nouvelles questions : la case touche-t-elle
+une autre couleur, est-elle dans la boîte d'un objet (et de quelle couleur), sa ligne ou sa colonne contient-elle
+une couleur, la couleur du plus grand et du plus petit objet, la couleur la plus et la moins fréquente, et la sorte
+de chaque voisin (fond, même couleur, autre couleur, bord). Un second arbre par tâche, qui ne pose pas la même
+première question, a aussi été essayé.
+
+| | Étape 39 | Avec les nouvelles questions |
+|---|---:|---:|
+| Entraînement (400) | 158 | 159 (2 gagnées, 1 perdue) |
+| Évaluation (400), mesurée une fois | **68** (68 justes sur 77 réponses) | 68 (68 justes sur 78 réponses) |
+
+Le second arbre n'ajoute aucune tâche d'entraînement. Rien ne gagne sur l'évaluation : les tâches que les règles
+construites ne savent pas faire demandent autre chose qu'une question de plus sur une case, en particulier les 75
+tâches d'entraînement ratées dont la grille de sortie n'a pas la taille de l'entrée.
+
