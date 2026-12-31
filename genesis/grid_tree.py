@@ -17,7 +17,9 @@ from collections import deque
 from typing import Optional
 
 from .grid_rules import DIAG, DIRS4, OUT, _Context, _ray
-from .grids import Grid, shape
+from collections import Counter
+
+from .grids import Grid, objects, shape
 
 MAX_LEAVES = 8
 MAX_DEPTH = 5
@@ -78,6 +80,39 @@ def features(g: Grid) -> tuple:
     add("nearest other colour", True)
     add("only colour of its row", True)
     add("only colour of its column", True)
+    # Questions about objects and the whole grid.
+    add("touches another colour")
+    add("inside the box of an object")
+    add("colour of the object whose box holds it", True)
+    add("row holds a colour")
+    add("column holds a colour")
+    add("colour of the largest object", True)
+    add("colour of the smallest object", True)
+    add("most common colour", True)
+    add("least common colour", True)
+    for n in _DIR_NAMES + _DIAG_NAMES:
+        add(f"kind of neighbour {n}")
+    for n in _DIR_NAMES:
+        add(f"kind of colour met going {n}")
+    add("is the most common colour")
+    add("is the least common colour")
+    add("is the colour of the largest object")
+    comps = sorted(objects(g, x.bg, diagonal=True, by_colour=True), key=len)
+    boxes = []
+    for comp in comps:
+        if len(comp) < 2:
+            continue
+        r0, r1 = min(a for a, _ in comp), max(a for a, _ in comp)
+        c0, c1 = min(b for _, b in comp), max(b for _, b in comp)
+        boxes.append((r0, r1, c0, c1, g[comp[0][0]][comp[0][1]]))
+    largest = g[comps[-1][0][0]][comps[-1][0][1]] if comps and (len(comps) == 1 or len(comps[-1]) > len(comps[-2])) else None
+    smallest = g[comps[0][0][0]][comps[0][0][1]] if comps and (len(comps) == 1 or len(comps[0]) < len(comps[1])) else None
+    counts = Counter(c for r in g for c in r if c != x.bg)
+    ranked = counts.most_common()
+    most = ranked[0][0] if ranked and (len(ranked) == 1 or ranked[0][1] > ranked[1][1]) else None
+    least = ranked[-1][0] if ranked and (len(ranked) == 1 or ranked[-1][1] < ranked[-2][1]) else None
+    row_has = [any(c != x.bg for c in r) for r in g]
+    col_has = [any(g[i][j] != x.bg for i in range(x.h)) for j in range(x.w)]
     rows = []
     for i in range(x.h):
         for j in range(x.w):
@@ -91,6 +126,13 @@ def features(g: Grid) -> tuple:
                  sum(c not in (OUT, x.bg) for c in n4), sum(c not in (OUT, x.bg) for c in n4 + nd),
                  i in (0, x.h - 1) or j in (0, x.w - 1), i % 2, j % 2,
                  x.nearest_other(i, j), rowc[i], colc[j]]
+            inside = [b for b in boxes if b[0] < i < b[1] and b[2] < j < b[3]]
+            box_colours = {b[4] for b in inside}
+            v += [any(c not in (OUT, x.bg, g[i][j]) for c in n4), bool(inside),
+                  box_colours.pop() if len(box_colours) == 1 else None, row_has[i], col_has[j],
+                  largest, smallest, most, least]
+            v += [x.kind(c, g[i][j]) for c in n4 + nd] + [x.kind(c, g[i][j]) for c in r8[:4]]
+            v += [g[i][j] == most, g[i][j] == least, g[i][j] == largest]
             rows.append(v)
     return names, colour_names, rows, x.bg
 
