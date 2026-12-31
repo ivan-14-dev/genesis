@@ -534,6 +534,11 @@ def solve(task: dict, max_attempts: int = MAX_ATTEMPTS, tools: Optional[list] = 
         built = grid_tree.solve(task)
         if built:
             rules = rules + [("built rule", built)]
+        else:
+            from . import grid_resize  # the answer has another size: a rule built over where each cell comes from
+            built = grid_resize.solve(task)
+            if built:
+                rules = rules + [("built rule, new size", built)]
     learned = []
     if len(_distinct_answers(task, found + later, rules)) < max_attempts:
         from . import grid_learner  # last: a network trained on this task's examples alone

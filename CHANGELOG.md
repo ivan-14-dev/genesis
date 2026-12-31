@@ -8,6 +8,21 @@ Les modules sont décrits dans [`docs/MODULES.md`](docs/MODULES.md).
 Règle commune à toutes les étapes : les réglages sont choisis sur des données d'entraînement ou de développement,
 et le test public n'est lancé qu'une fois, à la fin. Rien n'est préentraîné et aucun autre modèle n'est utilisé.
 
+## Étape 40 : sur ARC, Genesis construit aussi les règles des grilles qui changent de taille (31 décembre 2026)
+
+Branche `eval/44-arc-resize`.
+
+- **Quoi.** `genesis/grid_resize.py` : quand la réponse n'a pas la taille de la question, Genesis cherche d'abord
+  d'où vient chaque case de la réponse, puis construit le même petit arbre de questions que `grid_tree` sur ce
+  qu'elle voit là. Trois façons : la question coupée en 2, 3 ou 4 parties égales, côte à côte ou l'une sous l'autre,
+  avec ou sans ligne entre elles (chaque case voit sa place dans chaque partie) ; la question agrandie ou répétée
+  (chaque case voit la case dont elle grandit, celle qu'elle répète, ses miroirs, et la case qui nomme son bloc) ;
+  la question réduite (chaque case voit ce que contient son bloc). `grid_tree.build` et `grid_tree.walk` sont
+  maintenant partagés par les deux.
+- **Pourquoi.** 75 des tâches d'entraînement ratées avaient une réponse d'une autre taille que la question.
+- **Mesures.** Entraînement 158 → 164 sur 400, aucune perdue. Évaluation, mesurée une fois : **68 → 77 sur 400**
+  (77 justes sur 86 réponses). `results/arc-eval-2026-12-31-new-size.json`.
+
 ## Étape 39 : sur les grilles ARC, Genesis construit sa propre règle (30 décembre 2026)
 
 Branche `eval/40-arc-new`.
