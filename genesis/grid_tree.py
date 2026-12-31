@@ -136,6 +136,12 @@ def learn(task: dict) -> Optional[dict]:
         bgs += [bg] * len(rows)
     if all(v[0] == o for v, o in zip(cells, outs)):
         return None  # nothing changes
+    return build(names, colour_names, cells, outs, bgs, out_colours)
+
+
+def build(names, colour_names, cells, outs, bgs, out_colours) -> Optional[dict]:
+    """The smallest tree of ``feature == value`` questions, found greedily, whose answers give ``outs`` for
+    ``cells``; None when no tree within the limits explains every cell."""
     N = len(cells)
     full = (1 << N) - 1
     # Which cells each answer explains, and which cells each question says yes to.
@@ -204,16 +210,21 @@ def _rank(a):
     return {"keep": (0,), "background": (1,), "feature": (2,), "colour": (3,)}[a[0]] + tuple(a[1:])
 
 
+def walk(rule: dict, v: list, bg: int):
+    """The colour the tree gives a cell with values ``v`` (None when its answer is a colour the cell lacks)."""
+    t = rule["tree"]
+    while t[0] == "ask":
+        (f, val), yes, no = t[1], t[2], t[3]
+        t = yes if v[f] == val else no
+    return _value(t[1], v, bg)
+
+
 def apply(rule: dict, g: Grid) -> Optional[Grid]:
     names, _, rows, bg = features(g)
     h, w = shape(g)
     out = []
     for v in rows:
-        t = rule["tree"]
-        while t[0] == "ask":
-            (f, val), yes, no = t[1], t[2], t[3]
-            t = yes if v[f] == val else no
-        c = _value(t[1], v, bg)
+        c = walk(rule, v, bg)
         if c is None:
             return None
         out.append(c)
