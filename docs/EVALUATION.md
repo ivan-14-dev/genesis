@@ -1088,3 +1088,20 @@ Exemples de règles construites (entraînement) : « si la case est de couleur 3
 garder » ; « si la case est du fond : si elle n'est pas enfermée : 3, sinon 2 ; sinon garder ». La règle construite
 explique 7 des 68 tâches d'évaluation résolues.
 
+## Piste écartée : Genesis vérifie après coup les calculs de Qwen (31 décembre 2026)
+
+Branche `eval/45-qwen-check`, non fusionnée. `genesis/external/check.py` : Qwen écrit toute sa réponse sans qu'on
+y touche ; Genesis lit ensuite chaque calcul (`a op b = c`, aussi à plusieurs nombres, avec parenthèses et écriture
+LaTeX), le refait exactement, reporte chaque correction sur les calculs suivants et sur la réponse finale, et répond
+lui-même quand Qwen ne donne aucun nombre. Mêmes 60 problèmes du test GSM8K qu'à l'étape 38 (graine 7), même
+consigne, `tools/qwen_check.py`, réponses dans `results/qwen-check-60-2026-12-31.jsonl`.
+
+| | Justes sur 60 |
+|---|---:|
+| Qwen3-0.6B seul | 33 |
+| Qwen3-0.6B, vérifié après coup par Genesis | 33 |
+
+Genesis trouve une erreur de calcul dans 6 réponses, mais aucune correction ne change le résultat : dans ces
+réponses, le raisonnement de Qwen était déjà faux, ou le calcul fautif n'était pas celui de la réponse finale.
+Qwen3 fait très peu d'erreurs de calcul qui décident de sa réponse ; ce qui lui manque est la lecture du problème.
+
