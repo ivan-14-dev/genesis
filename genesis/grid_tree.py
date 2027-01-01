@@ -78,6 +78,18 @@ def features(g: Grid) -> tuple:
     add("nearest other colour", True)
     add("only colour of its row", True)
     add("only colour of its column", True)
+    # Questions about the block of a grid cut by full lines, when it is.
+    for n in ("is on a line", "block row", "block column", "only colour of its block", "coloured cells in its block",
+              "place in its block"):
+        add(n, n == "only colour of its block")
+    for n in _DIR_NAMES:
+        add(f"only colour of the block {n}", True)
+    add("between two blocks of the same colour", True)
+    add("same place in the first block", True)
+    add("same place in the fullest block", True)
+    add("same place in the first block is coloured")
+    add("same place in the fullest block is coloured")
+    blocks = _block_view(g, x.bg)
     rows = []
     for i in range(x.h):
         for j in range(x.w):
@@ -91,8 +103,63 @@ def features(g: Grid) -> tuple:
                  sum(c not in (OUT, x.bg) for c in n4), sum(c not in (OUT, x.bg) for c in n4 + nd),
                  i in (0, x.h - 1) or j in (0, x.w - 1), i % 2, j % 2,
                  x.nearest_other(i, j), rowc[i], colc[j]]
+            v += blocks(i, j)
             rows.append(v)
     return names, colour_names, rows, x.bg
+
+
+def _block_view(g, bg):
+    """For a grid cut by full lines into blocks, what each cell knows of its block and of the blocks around it."""
+    from .grid_resize import _split
+    sp = _split(g)
+    none = [None] * 15
+    if not sp:
+        return lambda i, j: none
+    rs, cs, line = sp
+
+    def where(k, spans):
+        return next((n for n, (a, b) in enumerate(spans) if a <= k < b), None)
+
+    only = {}
+    count = {}
+    for bi, (a, b) in enumerate(rs):
+        for bj, (c, d) in enumerate(cs):
+            cells = [g[i][j] for i in range(a, b) for j in range(c, d) if g[i][j] not in (bg, line)]
+            kinds = set(cells)
+            only[bi, bj] = kinds.pop() if len(kinds) == 1 else (None if not cells else "many")
+            count[bi, bj] = len(cells)
+
+    first = (0, 0)
+    best = max(count.values())
+    full = [k for k, v in count.items() if v == best]
+    fullest = full[0] if len(full) == 1 and best else None
+
+    def view(i, j):
+        bi, bj = where(i, rs), where(j, cs)
+        if bi is None or bj is None:
+            return [True] + [None] * 14
+        around = [only.get((bi - 1, bj)), only.get((bi + 1, bj)), only.get((bi, bj - 1)), only.get((bi, bj + 1))]
+        between = None
+        for p, q in ((0, 1), (2, 3)):
+            k = lambda d: next((only[bi + d * (1 if p == 0 else 0) * t, bj + d * (0 if p == 0 else 1) * t]
+                                for t in range(1, 30)
+                                if (bi + d * (1 if p == 0 else 0) * t, bj + d * (0 if p == 0 else 1) * t) in only
+                                and only[bi + d * (1 if p == 0 else 0) * t, bj + d * (0 if p == 0 else 1) * t]
+                                not in (None, "many")), None)
+            a, b = k(-1), k(1)
+            if a is not None and a == b:
+                between = a
+        di, dj = i - rs[bi][0], j - cs[bj][0]
+        same = []
+        for b in (first, fullest):
+            if b is None or di >= rs[b[0]][1] - rs[b[0]][0] or dj >= cs[b[1]][1] - cs[b[1]][0]:
+                same.append(None)
+            else:
+                same.append(g[rs[b[0]][0] + di][cs[b[1]][0] + dj])
+        return ([False, bi, bj, only[bi, bj], count[bi, bj], (di, dj)] + around + [between] + same
+                + [None if c is None else c not in (bg, line) for c in same])
+
+    return view
 
 
 def _answers(names, colour_names, v, out, bg, out_colours) -> set:
