@@ -1109,3 +1109,20 @@ perdue. Exemples de règles construites (entraînement) : « 2 parties l'une sou
 de la partie 1 est du fond, la case de la partie 2, sinon garder » ; « agrandie 3 fois : si la case dont elle
 grandit est de couleur 2, la case qu'elle répète, sinon le fond ».
 
+## Étape 41 : les grilles coupées par des lignes (1er janvier 2027)
+
+Branche `eval/46-arc-blocks`. Code : `genesis/grid_resize.py` (`_split`, `_blocks_way`, `_block_parts_way`).
+
+**Pourquoi.** Sur les 236 tâches d'entraînement encore ratées après l'étape 40, 143 gardent la taille, 57 la
+changent, et 36 ont des lignes pleines qui coupent la grille en blocs (24 de même taille, 12 de taille nouvelle).
+Cette étape traite les 12 de taille nouvelle.
+
+| | Étape 40 | Étape 41 |
+|---|---:|---:|
+| Entraînement (400) | 164 | 166 |
+| Évaluation (400), mesurée une fois | 77 (77 justes sur 86 réponses) | **78** (78 justes sur 87 réponses) |
+
+Règles construites (entraînement) : « une case par bloc : colorée si son bloc a 2 cases colorées, sinon le fond » ;
+« la taille d'un bloc : la première couleur trouvée dans les blocs 1, 2, 3 puis 4 ». Les 24 tâches de même taille
+avec des lignes restent à faire : elles demandent que les règles par case voient aussi leur bloc.
+

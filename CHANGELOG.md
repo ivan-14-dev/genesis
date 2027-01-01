@@ -8,6 +8,18 @@ Les modules sont décrits dans [`docs/MODULES.md`](docs/MODULES.md).
 Règle commune à toutes les étapes : les réglages sont choisis sur des données d'entraînement ou de développement,
 et le test public n'est lancé qu'une fois, à la fin. Rien n'est préentraîné et aucun autre modèle n'est utilisé.
 
+## Étape 41 : sur ARC, les grilles coupées par des lignes (1er janvier 2027)
+
+Branche `eval/46-arc-blocks`.
+
+- **Quoi.** `grid_resize.py` reconnaît les grilles coupées en blocs par des lignes pleines d'une couleur. Deux
+  nouvelles façons : une case de réponse par bloc (la case voit ce que son bloc contient : sa seule couleur, sa
+  couleur la plus fréquente, le nombre de cases colorées, s'il contient la couleur la plus rare), ou une réponse de
+  la taille d'un bloc (chaque case voit sa place dans chaque bloc).
+- **Pourquoi.** 36 des 236 tâches d'entraînement encore ratées ont des lignes de séparation.
+- **Mesures.** Entraînement 164 → 166 sur 400, aucune perdue. Évaluation, mesurée une fois : **77 → 78 sur 400**
+  (78 justes sur 87 réponses). `results/arc-eval-2027-01-01-blocks.json`.
+
 ## Étape 40 : sur ARC, Genesis construit aussi les règles des grilles qui changent de taille (31 décembre 2026)
 
 Branche `eval/44-arc-resize`.
