@@ -1126,3 +1126,18 @@ Règles construites (entraînement) : « une case par bloc : colorée si son blo
 « la taille d'un bloc : la première couleur trouvée dans les blocs 1, 2, 3 puis 4 ». Les 24 tâches de même taille
 avec des lignes restent à faire : elles demandent que les règles par case voient aussi leur bloc.
 
+## Piste écartée : les règles par case voient leur bloc (1er janvier 2027)
+
+Branche `eval/47-arc-block-cells`, non fusionnée. Pour les 24 tâches d'entraînement ratées dont la grille, coupée
+par des lignes pleines, garde sa taille, `grid_tree.py` donne à chaque case 15 questions de plus : est-elle sur une
+ligne, la ligne et la colonne de son bloc, la seule couleur et le nombre de cases colorées de son bloc, sa place dans
+le bloc, la seule couleur des blocs voisins, la couleur de deux blocs égaux de part et d'autre, et la case à la même
+place dans le premier bloc et dans le bloc le plus rempli.
+
+| | Étape 41 | Avec les questions sur les blocs |
+|---|---:|---:|
+| Entraînement (400) | 166 | 168 (2 gagnées, aucune perdue) |
+| Évaluation (400), mesurée une fois | **78** (78 justes sur 87 réponses) | 78 (78 justes sur 87 réponses) |
+
+Les deux tâches d'entraînement gagnées ne se retrouvent pas dans l'évaluation : rien n'y change.
+
