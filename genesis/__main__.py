@@ -154,6 +154,8 @@ def main(argv=None) -> int:
     add_agent_parser(sub)
     from .external.qwen import add_parser as add_qwen_parser
     add_qwen_parser(sub)
+    from .assistant import add_parser as add_assistant_parser
+    add_assistant_parser(sub)
     hw = sub.add_parser("hardware", help="what this machine offers and what GENESIS will use (cores, SIMD, GPU)")
     hw.add_argument("--json", action="store_true")
     fam = sub.add_parser("family", help="GENESIS modules, their versions and latest public scores")
@@ -208,6 +210,9 @@ def main(argv=None) -> int:
     if args.cmd == "tools":
         from .grid_tools import main as run_tools
         return run_tools(args)
+    if args.cmd == "assistant":
+        from .assistant import main as run_assistant
+        return run_assistant(args)
     if args.cmd == "qwen":
         from .external.qwen import main as run_qwen
         return run_qwen(args)
