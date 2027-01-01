@@ -95,6 +95,28 @@ Deux façons de faire :
 réponse. Il garde une conversation Genesis par utilisateur, donc Genesis se souvient de ce que chaque personne lui a
 appris. Le jeton Genesis reste sur ta machine. Mets la vérification propre à ta plateforme dans `authorised`.
 
+## 5. L'assistant : une page de chat et une API
+
+```
+python -m genesis assistant --open
+```
+
+ouvre une page de chat sur `http://127.0.0.1:8770/`. Chaque message va à la partie de Genesis qui lui convient :
+
+- une liste d'au moins 6 nombres va à l'analyste des suites, qui donne les termes suivants et sa règle ;
+- une tâche ARC en JSON (`train` et `test`) va au solveur de grilles ;
+- un problème de calcul écrit va à Qwen3 quand ses poids sont téléchargés (`python -m genesis qwen fetch`), puis
+  Genesis refait ses calculs et compare avec son propre solveur ; sans Qwen3, le solveur de Genesis répond seul ;
+- tout le reste va à Qwen3 ; sans lui, Genesis dit ce qu'il sait faire au lieu de deviner.
+
+Chaque réponse dit quelle partie de Genesis l'a donnée, et les mots de Qwen3 arrivent au fil de l'écriture. Dans
+genesis-core, sans aucun modèle externe, la page fonctionne avec Genesis seul.
+
+Pour une application ou un chatbot : `POST /api/ask` avec `{"text": "..."}` renvoie des lignes de JSON,
+`{"token": "..."}` pendant que Qwen3 écrit, puis `{"done": true, "answer": "...", "by": "...", "details": {...}}`.
+`GET /api/info` dit ce que cette installation sait faire. Le serveur n'écoute que sur 127.0.0.1 par défaut,
+vérifie le nom d'hôte, n'accepte que du JSON de la même origine et répond à un message à la fois.
+
 ## Limites
 
 Genesis répond quand une règle explique tout ce qu'il a vu, et se tait sinon. Il raisonne sur des suites, des

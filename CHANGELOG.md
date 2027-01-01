@@ -8,6 +8,20 @@ Les modules sont décrits dans [`docs/MODULES.md`](docs/MODULES.md).
 Règle commune à toutes les étapes : les réglages sont choisis sur des données d'entraînement ou de développement,
 et le test public n'est lancé qu'une fois, à la fin. Rien n'est préentraîné et aucun autre modèle n'est utilisé.
 
+## Étape 42 : l'assistant Genesis, une page de chat et une API (1er janvier 2027)
+
+Branche `eval/48-chat-app`.
+
+- **Quoi.** `genesis/assistant.py` et `python -m genesis assistant` : une page de chat calme, claire ou sombre selon
+  l'appareil, et une API `POST /api/ask`. Chaque message va à la partie de Genesis qui lui convient : suites de
+  nombres, grilles ARC, problèmes de calcul (Qwen3 puis vérification des calculs par Genesis, ou le solveur de
+  Genesis seul) et conversation (Qwen3). Chaque réponse dit qui l'a donnée ; les mots de Qwen3 arrivent au fil de
+  l'écriture. `genesis/external/check.py` (étape écartée de la branche `eval/45-qwen-check`) sert ici à signaler un
+  calcul faux de Qwen3, sans changer sa réponse.
+- **Pourquoi.** Se servir de Genesis au quotidien, et le brancher derrière une application ou un chatbot.
+- **Mesures.** Sur cette machine (4 cœurs, sans carte graphique), Qwen3 répond en 10 à 40 secondes à une question
+  courte ou un problème de calcul ; les suites et les grilles répondent en moins d'une seconde. 6 tests de plus.
+
 ## Étape 41 : sur ARC, les grilles coupées par des lignes (1er janvier 2027)
 
 Branche `eval/46-arc-blocks`.
