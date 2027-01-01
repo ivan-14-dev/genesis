@@ -28,3 +28,13 @@ def test_a_grid_grown_into_copies_of_itself():
 
 def test_same_size_tasks_are_left_to_the_cell_rules():
     assert grid_resize.learn(_task([([[1]], [[2]])], [[[1]]])) is None
+
+
+def test_one_cell_for_each_block_between_the_lines():
+    # each block between the grey lines becomes one cell: coloured when the block holds two coloured cells
+    a = [[1, 1, 5, 0, 0], [0, 0, 5, 0, 1], [5, 5, 5, 5, 5], [0, 1, 5, 0, 0], [0, 0, 5, 0, 0]]
+    b = [[7, 0], [0, 0]]
+    c = [[0, 0, 5, 1, 0], [0, 0, 5, 0, 1], [5, 5, 5, 5, 5], [1, 0, 5, 1, 1], [0, 1, 5, 0, 0]]
+    d = [[0, 7], [7, 7]]
+    t = [[1, 0, 5, 0, 0], [1, 0, 5, 0, 0], [5, 5, 5, 5, 5], [0, 0, 5, 1, 0], [0, 0, 5, 0, 0]]
+    assert grid_resize.solve(_task([(a, b), (c, d)], [t])) == [[[7, 0], [0, 0]]]
